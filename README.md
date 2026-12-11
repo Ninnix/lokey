@@ -63,6 +63,7 @@ remain separate choices. See [supported languages](docs/LANGUAGES.md).
 | Qwen 3.5 · 0.8B | Prediction, autocorrection and translation | 533 MB |
 | Parakeet v3 · 0.6B | Dictation in 25 languages | 418 MB |
 | Qwen3 ASR · 0.6B | Dictation in 30 languages | 631 MB download, including its encoder |
+| Cohere Transcribe 2 Nano · 456M | Dictation in 14 languages | 335 MB |
 
 Lokey uses one active text model for prediction, autocorrection and translation,
 and one speech model for dictation. An LFM-only installation uses LFM for all
@@ -113,10 +114,11 @@ translations still need full native-speaker review.
 
 ## Credits
 
-Lokey uses the [Loina core](https://github.com/Loina-AI/loina-core),
-[llama.cpp](https://github.com/Loina-AI/llama.cpp), and
-[whisper.cpp](https://github.com/Loina-AI/whisper.cpp) forks. Their exact revisions
-are pinned in [runtimes.json](runtimes.json).
+Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
+[llama.cpp](https://github.com/Loina-AI/llama.cpp),
+[whisper.cpp](https://github.com/Loina-AI/whisper.cpp) and
+[transcribe.cpp](https://github.com/handy-computer/transcribe.cpp).
+Their exact revisions are pinned in [runtimes.json](runtimes.json).
 
 Models, dictionaries, recordings, icons and artwork have their own licenses.
 Attribution and license texts are bundled in the app, under Models → Models &

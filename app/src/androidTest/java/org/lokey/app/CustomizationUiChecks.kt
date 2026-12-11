@@ -175,11 +175,12 @@ object CustomizationUiChecks {
         }
         try {
             test.waitForIdleSync();test.runOnMainSync { walk(activity.window.decorView) }
-            check(actions.toSet()==setOf("lfm","qwen","parakeet","qwen_asr") && actions.size==4)
+            check(actions.toSet()==setOf("lfm","qwen","parakeet","qwen_asr","cohere") && actions.size==5)
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
             check(labels.containsAll(listOf("Prediction","Speak","Models & inference credits")))
-            check(views.filter { it.contentDescription?.toString()?.endsWith(" logo")==true }.size==4)
+            check(views.filter { it.contentDescription?.toString()?.endsWith(" logo")==true }.size==5)
+            check(views.any { it.contentDescription=="Cohere Labs logo" })
             val buttons=views.filterIsInstance<TextView>().filter { it.contentDescription?.toString()?.startsWith("Model action: ")==true }
             val selected=buttons.first { it.isSelected };val available=buttons.first { !it.isSelected }
             check(selected.currentTextColor!=available.currentTextColor)
@@ -192,7 +193,7 @@ object CustomizationUiChecks {
             val bitmap=test.uiAutomation.takeScreenshot() ?: error("Cannot capture model page")
             File(context.filesDir,"models-clean.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
             val pins=JSONObject(context.assets.open("runtimes.json").bufferedReader().use { it.readText() })
-            check(pins.length()==3)
+            check(pins.length()==4)
             for(name in pins.keys()) check(pins.getJSONObject(name).getString("revision").matches(Regex("[a-f0-9]{40}")))
             for(model in ModelCredits.all) check(context.assets.open("licenses/${model.file}").use { it.readBytes() }.size>1000)
             val creditsActivity=test.startActivitySync(Intent().setClass(context,CreditsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -203,7 +204,7 @@ object CustomizationUiChecks {
                 if(view is ViewGroup) for(i in 0 until view.childCount) collect(view.getChildAt(i),labels)
             }
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
-            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp")))
+            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp","transcribe.cpp")))
             check("Mechanical switch recordings" !in providerLabels)
             val bitmapCredits=test.uiAutomation.takeScreenshot() ?: error("Cannot capture credits")
             File(context.filesDir,"models-credits.png").outputStream().use { bitmapCredits.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmapCredits.recycle()

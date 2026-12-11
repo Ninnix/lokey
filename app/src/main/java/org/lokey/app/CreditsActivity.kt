@@ -43,7 +43,7 @@ class CreditsActivity:AppScreen() {
                 note(tr("Keyboard icons, alphabets, dictionaries, and conversion data."))
                 notice("Swipe dictionary · FrequencyWords","swipe-words/CREDITS.txt")
                 notice("Offline word context · Universal Dependencies","context/CREDITS.txt")
-                val covered=setOf("lfm-model.txt","qwen-model.txt","qwen3-asr.txt","parakeet-model.txt","loina-core.txt","llama.cpp.txt","whisper.cpp.txt","hexagon-toolchain.txt","android-ndk.txt","rotate-bits.txt","sha256.txt","xxhash.txt")
+                val covered=setOf("lfm-model.txt","qwen-model.txt","qwen3-asr.txt","parakeet-model.txt","cohere-model.txt","loina-core.txt","llama.cpp.txt","whisper.cpp.txt","transcribe.cpp.txt","hexagon-toolchain.txt","android-ndk.txt","rotate-bits.txt","sha256.txt","xxhash.txt")
                 for(file in assets.list("licenses").orEmpty().filter { it !in covered }.sorted()) notice(file.removeSuffix(".txt"),"licenses/$file")
                 for(file in listOf("input-method-sources.json","pinyin-sources.json","wubi-sources.json","japanese-sources.json")) notice(file.removeSuffix(".json"),file)
             }
@@ -67,14 +67,14 @@ class CreditsActivity:AppScreen() {
         }
         heading(tr("Inference"))
         val runtimes=JSONObject(assets.open("runtimes.json").bufferedReader().use { it.readText() })
-        val roles=mapOf("loina-core" to tr("Loina AI · C inference API and speech adapters."),"llama.cpp" to tr("ggml authors and Loina AI contributors · text inference, Qwen ASR and acceleration."),"whisper.cpp" to tr("ggml authors and Loina AI contributors · Parakeet speech inference in the Loina fork."))
-        for(name in listOf("loina-core","llama.cpp","whisper.cpp")) {
+        val roles=mapOf("loina-core" to tr("Loina AI · C inference API and speech adapters."),"llama.cpp" to tr("ggml authors and Loina AI contributors · text inference, Qwen ASR and acceleration."),"whisper.cpp" to tr("ggml authors and Loina AI contributors · Parakeet speech inference in the Loina fork."),"transcribe.cpp" to "handy-computer · Cohere Transcribe 2 Nano")
+        for(name in roles.keys) {
             val runtime=runtimes.getJSONObject(name);val revision=runtime.getString("revision");val url=runtime.getString("url")
             card().apply {
                 addView(text(name,19f,bold=true));note(roles.getValue(name)+tr("\nMIT License"))
                 addView(text(tr("Revision %1\$s",revision),11f,muted).apply { setTextIsSelectable(true) })
                 link(tr("Source at this revision"),"$url/tree/$revision")
-                if(name!="loina-core") link(tr("Upstream project"),"https://github.com/ggml-org/$name")
+                if(name=="llama.cpp" || name=="whisper.cpp") link(tr("Upstream project"),"https://github.com/ggml-org/$name")
                 notice(tr("License & contributor notices"),"licenses/$name.txt")
             }
         }

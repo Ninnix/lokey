@@ -25,11 +25,22 @@ object Downloads {
     internal val states=ConcurrentHashMap<String,State>()
     internal val stops=ConcurrentHashMap<String,()->Unit>()
     internal val worker=Executors.newSingleThreadExecutor { r -> Thread(r,"lokey-downloads") }
+    private val deleting=ConcurrentHashMap.newKeySet<String>()
     private val callbacks=HashMap<String,MutableList<(String?)->Unit>>()
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
     @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() }
     @Synchronized internal fun remove(context:Context,key:String) { store(context).edit().putString("queue",pending(context).filter { it!=key }.joinToString("\n")).commit() }
     fun state(context:Context,key:String)=states[key] ?: if(key in pending(context)) State("Queued",active=true) else null
+    fun deleting(key:String)=key in deleting
+    @Synchronized internal fun beginDelete(context:Context,keys:List<String>):Boolean {
+        val queued=pending(context)
+        if(keys.any { deleting(it) || it in queued || states[it]?.active==true || it in stops.keys }) return false
+        deleting.addAll(keys)
+        return true
+    }
+    @Synchronized internal fun finishDelete(keys:List<String>) {
+        keys.forEach { states.remove(it);deleting.remove(it) }
+    }
     private fun schedule(context:Context,key:String) {
         val scheduler=context.getSystemService(JobScheduler::class.java)
         if(scheduler.getPendingJob(key.hashCode())!=null) return
@@ -46,6 +57,7 @@ object Downloads {
         catch(_:Exception) { states[key]=State("Waiting to resume",active=true) }
     }
     @Synchronized fun start(context:Context,key:String,complete:(String?)->Unit={}) {
+        if(deleting(key)) { complete("Please retry");return }
         callbacks.getOrPut(key) { ArrayList() }.add(complete)
         if(key !in pending(context)) {
             states[key]=State("Queued",active=true)

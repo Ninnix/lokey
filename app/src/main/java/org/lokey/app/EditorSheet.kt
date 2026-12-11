@@ -26,8 +26,10 @@ class EditorSheet(context:Context,prefs:Prefs,title:String):Dialog(context) {
         gravity=Gravity.CENTER;minimumHeight=dp(48);setPadding(dp(12),dp(10),dp(12),dp(10));background=shape(if(primary) accent else surface)
         isClickable=true;isFocusable=true;isSoundEffectsEnabled=false;setOnClickListener { action() }
     }
-    fun action(label:String,primary:Boolean=false,run:()->Unit) {
-        footer.addView(button(label,primary,run),LinearLayout.LayoutParams(0,-2,1f).apply { if(footer.childCount>0) marginStart=dp(8) })
+    fun action(label:String,primary:Boolean=false,run:()->Unit):TextView {
+        val view=button(label,primary,run)
+        footer.addView(view,LinearLayout.LayoutParams(0,-2,1f).apply { if(footer.childCount>0) marginStart=dp(8) })
+        return view
     }
     init {
         val panel=LinearLayout(context).apply { orientation=LinearLayout.VERTICAL;background=shape(bg,24);setPadding(dp(20),dp(10),dp(20),dp(16)) }

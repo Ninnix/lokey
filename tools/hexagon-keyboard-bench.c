@@ -4,7 +4,7 @@
 static const jchar *path_chars(JNIEnv *env,jstring value,jboolean *copy) {
     (void)env;(void)copy;
     const char *path=(const char *)value;size_t length=strlen(path);
-    jchar *chars=malloc(length*sizeof(*chars));
+    jchar *chars=malloc((length+1)*sizeof(*chars));
     if(chars) for(size_t i=0;i<length;i++) chars[i]=(unsigned char)path[i];
     return chars;
 }

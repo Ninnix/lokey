@@ -143,7 +143,7 @@ class SetupActivity:AppScreen() {
                     addView(text(Models.downloadSize(model),11f,muted))
                     addView(modelLanguageFlags(languages,centered=true),LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
                 }
-                choices.addView(option,LinearLayout.LayoutParams(0,-1,1f).apply { if(index==0) marginEnd=dp(6) })
+                choices.addView(option,LinearLayout.LayoutParams(0,-1,1f).apply { if(index<models.lastIndex) marginEnd=dp(6) })
             }
             addView(choices,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
             val info=DownloadProgress(this@SetupActivity,accent,muted).apply { setPadding(0,dp(10),0,0) }

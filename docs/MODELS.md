@@ -6,9 +6,11 @@ Commands and repository paths below are relative to the repository root.
 
 Models offers LFM2.5-350M Instruct (230 MB) and Qwen3.5-0.8B Instruct (533 MB), both in Q4_K_M. Prediction, autocorrection and translation use the same resolved text model. LFM handles all three when it is the only installed text model. Qwen is not a separate translation requirement. Download the runtime-compatible Parakeet TDT 0.6B v3 GGUF for dictation. Keep the matching architecture for each slot; a GGUF extension alone does not imply compatibility.
 
-Automatic chooses models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. Devices with a supported Hexagon DSP prefer Qwen text and generally Qwen ASR. English, Spanish, French, Portuguese, German, Russian and Polish prefer Parakeet based on the recorded benchmarks. The nine Parakeet-only languages also use Parakeet. CPU devices prefer LFM where listed and Parakeet where listed. Chinese uses both Qwen models. Automatic can fall back to an installed model that supports the recording language. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Language support](LANGUAGES.md) · [Speech benchmarks](TESTING.md#multilingual-dictation)
+Automatic chooses models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. It suggests the highest-ranked voice model for each language and backend and uses the highest-ranked installed model for dictation. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Suggestions by language](LANGUAGES.md) · [Dictation rankings](AUTOMATIC-DICTATION.md)
 
-Qwen ASR uses the recording language for Hindi and Spanish, and for Arabic and Mandarin when the Hexagon backend is active.
+Use the red trash icon on an installed model’s card to remove its download. Deleting Qwen ASR removes both the decoder and audio encoder. If the selected model is deleted, Lokey uses an available replacement.
+
+Qwen ASR uses the recording language for Hindi and Spanish, and for Arabic and Mandarin when the Hexagon backend is active. Cohere uses the recording language as a hint when it supports that language and detects the language otherwise.
 
 Prediction still follows the language of recent text without changing the selected model; a new or ambiguous message may need several words to identify its language. The spacebar has no language label. Capability detection runs in the background; inference initialization retains CPU fallback.
 
@@ -90,7 +92,7 @@ expired models can be reclaimed when execution resumes. Shared runtime/device
 initialization stays available for subsequent loads; model files and user
 settings remain on disk.
 
-Models → Speak offers both Parakeet v3 and Qwen3-ASR-0.6B Q4_K. Qwen downloads the pinned `cstr/qwen3-asr-0.6b-GGUF` single-file conversion (631 MB), verifies SHA-256, and repacks it for llama.cpp into `Qwen3-ASR-0.6B-Q4_K.gguf` (429 MB) and `mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf` (208 MB). The Q4_K decoder and Q8_0 encoder payloads are copied without requantization; the adapter renames tensors, supplies runtime metadata and generates the deterministic audio position table. The prepared files occupy 637 MB instead of 1.02 GB. Preparation temporarily needs space for both the download and the prepared files (about 1.27 GB, plus any previous Q8 installation). Successful installation removes the source and obsolete Q8 files. Existing Q8 users download the replacement from Models.
+Models → Speak offers Parakeet v3, Qwen3-ASR-0.6B and Cohere Transcribe 2 Nano. Cohere uses the 335 MB handy-computer Q4_K_M single-file GGUF through transcribe.cpp. Qwen downloads the pinned `cstr/qwen3-asr-0.6b-GGUF` single-file conversion (631 MB), verifies SHA-256, and repacks it for llama.cpp into `Qwen3-ASR-0.6B-Q4_K.gguf` (429 MB) and `mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf` (208 MB). The Q4_K decoder and Q8_0 encoder payloads are copied without requantization; the adapter renames tensors, supplies runtime metadata and generates the deterministic audio position table. The prepared files occupy 637 MB instead of 1.02 GB. Preparation temporarily needs space for both the download and the prepared files (about 1.27 GB, plus any previous Q8 installation). Successful installation removes the source and obsolete Q8 files. Existing Q8 users download the replacement from Models.
 
 The C11 bridge uses llama.cpp and its mtmd public C APIs for the Qwen decoder and audio encoder. Speech jobs share one lock, can be cancelled, and preserve the active editor guard. The runtime revisions are pinned in `runtimes.json`; Parakeet carries a cropped relative-position view compatible with the newer shared GGML bounds checks.
 
@@ -100,7 +102,7 @@ On the OnePlus 15, Q4 passed repeated JFK transcription, official English and Ch
 
 The two text models are the curated Instruct versions. Both use Q4_K_M weights. Qwen3 ASR uses a Q4_K decoder and Q8_0 audio encoder from cstr's conversion. These format names are implementation details and are omitted from the Models cards. Paths and download URLs are defined in `app/src/main/java/org/lokey/app/Models.kt`; changing only a displayed name does not change a model.
 
-LFM weights use the LFM Open License v1.0, Qwen weights use Apache 2.0, and Parakeet weights use CC BY 4.0. Runtime libraries and model weights have separate licenses. Models → Models & inference credits links the original models, conversions, pinned runtime sources and offline license texts.
+LFM weights use the LFM Open License v1.0, Qwen and Cohere weights use Apache 2.0, and Parakeet weights use CC BY 4.0. Runtime libraries and model weights have separate licenses. Models → Models & inference credits links the original models, conversions, pinned runtime sources and offline license texts.
 
 Downloads use Hugging Face and may expose network metadata to the host. See [PRIVACY.md](PRIVACY.md). Lokey sends no prediction, translation or audio content in a model download.
 

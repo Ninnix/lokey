@@ -4,9 +4,22 @@ Lokey supports the **39 languages listed by Parakeet v3 or Qwen3 ASR**. Broader 
 
 Parakeet lists 25 languages and Qwen ASR lists 30; their union is 39. Sources: [Parakeet v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), [Qwen3 ASR](https://huggingface.co/Qwen/Qwen3-ASR-0.6B).
 
+Cohere Transcribe 2 Nano also supports Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. [Cohere model card](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
+
+Model flags follow approximate total speaker counts, including second-language speakers. [Ethnologue 2025 ranking](https://www.jetpunk.com/user-quizzes/2026529/top-200-languages-ethnologue-2025) · [European language estimates](https://www.ttn.ch/Languages)
+
 LFM lists 9 of these languages; Qwen text covers the complete supported set. Sources: [LFM2.5](https://huggingface.co/LiquidAI/LFM2.5-350M), [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-0.8B). On CPU devices, prefer LFM where listed and Parakeet where listed; Chinese uses both Qwen models. The suggested-text column below describes these CPU choices.
 
-With supported NPU acceleration, Automatic prefers Qwen text for all 39 languages. It prefers Parakeet for English, Spanish, French, Portuguese, German, Russian and Polish based on Lokey’s speech benchmarks. Bulgarian, Croatian, Estonian, Latvian, Lithuanian, Maltese, Slovak, Slovenian and Ukrainian also use Parakeet. Automatic uses the setup language or the device language, and dictation follows a manually selected language-specific layout. It can fall back to an installed model that supports the language. [Benchmarks](TESTING.md#multilingual-dictation)
+With supported NPU acceleration, Automatic prefers Qwen text for all 39 languages. Automatic uses the setup language or the device language, and dictation follows a manually selected language-specific layout.
+
+| CPU dictation | Hexagon dictation | Languages |
+| --- | --- | --- |
+| Cohere | Cohere | Arabic, Dutch, English, German, Greek, Japanese, Korean, Polish, Spanish, Vietnamese |
+| Cohere | Parakeet | French |
+| Parakeet | Parakeet | Bulgarian, Croatian, Czech, Danish, Estonian, Finnish, Hungarian, Italian, Latvian, Lithuanian, Maltese, Portuguese, Romanian, Russian, Slovak, Slovenian, Swedish, Ukrainian |
+| Qwen ASR | Qwen ASR | Cantonese, Chinese, Filipino, Hindi, Indonesian, Macedonian, Malay, Persian, Thai, Turkish |
+
+Automatic uses the highest-ranked installed model for the recording language. [Dictation rankings](AUTOMATIC-DICTATION.md)
 
 ## Complete supported list
 

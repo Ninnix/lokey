@@ -90,7 +90,11 @@ class Voice(private val context: Context) {
                             if(ticket!=generation) return@execute
                             processing=true;load(model)
                             if(ticket!=generation) return@execute
-                            val hint=if(model.id=="qwen_asr") ModelLanguages.dictationHint(language,Native.speechBackend().startsWith("HTP")) else ""
+                            val hint=when(model.id) {
+                                "qwen_asr" -> ModelLanguages.dictationHint(language,Native.speechBackend().startsWith("HTP"))
+                                "cohere" -> language.base.takeIf { language.cohere }.orEmpty()
+                                else -> ""
+                            }
                             transcribe(samples.copyOf(count),hint,if(trackTiming) { elapsed ->
                                 if(ticket==generation) stats.speechSample(model.id,count,elapsed)
                             } else null)

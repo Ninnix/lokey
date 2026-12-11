@@ -2,6 +2,7 @@ package org.lokey.app
 
 import android.app.Instrumentation
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.os.SystemClock
 import android.view.View
@@ -10,6 +11,7 @@ import android.widget.TextView
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.nio.file.Files
 import java.util.Locale
 
 object AutomaticChecks {
@@ -17,15 +19,16 @@ object AutomaticChecks {
         val npu=Acceleration.await()
         val languages=ModelLanguages.all(context)
         val cases=JSONArray()
-        val exceptions=setOf("bg","de","en","es","fr","hr","et","lv","lt","mt","pl","pt","ru","sk","sl","uk")
+        val cohere=setOf("ar","de","el","en","es","ja","ko","nl","pl","vi")
         check(languages.size==39)
         for(language in languages) {
             val cpu=Models.recommended(language,false);val accelerated=Models.recommended(language,true)
-            val expected=if(language.base in exceptions) "parakeet" else "qwen_asr"
+            val npuVoice=if(language.base in cohere) "cohere" else checkNotNull(language.voiceModel)
+            val cpuVoice=if(language.base=="fr") "cohere" else npuVoice
             check(cpu.first==if(language.lfm && language.base!="zh") "lfm" else "qwen")
-            check(cpu.second==if(language.parakeet) "parakeet" else "qwen_asr")
-            check(accelerated==("qwen" to expected)) { "${language.name}: $accelerated" }
-            check(if(expected=="parakeet") language.parakeet else language.qwenVoice)
+            check(cpu.second==cpuVoice) { "${language.name}: $cpu" }
+            check(accelerated==("qwen" to npuVoice)) { "${language.name}: $accelerated" }
+            check(language.supportsVoice(cpuVoice) && language.supportsVoice(npuVoice))
             cases.put(JSONObject().put("language",language.name).put("cpu_text",cpu.first).put("cpu_speech",cpu.second)
                 .put("npu_text",accelerated.first).put("npu_speech",accelerated.second))
         }
@@ -39,6 +42,18 @@ object AutomaticChecks {
         }
         try {
             prefs.model="auto"
+            val storage=Files.createTempDirectory(context.cacheDir.toPath(),"automatic-voice").toFile()
+            try {
+                val sandbox=object:ContextWrapper(context) { override fun getFilesDir()=storage }
+                val english=languages.first { it.code=="en" }
+                val marker=ByteArray(1025)
+                for(entry in listOf(Models.qwenAsr,Models.qwenEncoder)) Models.file(sandbox,entry).writeBytes(marker)
+                check(Models.selectedVoice(sandbox,prefs,english)==Models.qwenAsr)
+                Models.file(sandbox,Models.speech).writeBytes(marker)
+                check(Models.selectedVoice(sandbox,prefs,english)==Models.speech)
+                Models.file(sandbox,Models.cohere).writeBytes(marker)
+                check(Models.selectedVoice(sandbox,prefs,english)==Models.cohere)
+            } finally { storage.deleteRecursively() }
             prefs.setupLanguage="English"
             prefs.layout="pinyin"
             val mandarin=ModelLanguages.dictationLanguage(context,prefs)
@@ -49,7 +64,7 @@ object AutomaticChecks {
             prefs.layout="spanish"
             val spanish=ModelLanguages.dictationLanguage(context,prefs)
             check(spanish.base=="es" && ModelLanguages.dictationHint(spanish,true)=="Spanish")
-            check(Models.selectedVoice(context,prefs,spanish).id=="parakeet")
+            check(Models.selectedVoice(context,prefs,spanish).id==Models.recommended(spanish,npu).second)
             prefs.layout="arabic"
             val arabic=ModelLanguages.dictationLanguage(context,prefs)
             check(arabic.base=="ar" && ModelLanguages.dictationHint(arabic,true)=="Arabic" && ModelLanguages.dictationHint(arabic,false).isEmpty())
@@ -60,7 +75,7 @@ object AutomaticChecks {
             for((id,code) in listOf("azerty" to "fr","portuguese" to "pt")) {
                 prefs.layout=id
                 val active=ModelLanguages.dictationLanguage(context,prefs)
-                check(active.base==code && Models.selectedVoice(context,prefs,active).id=="parakeet")
+                check(active.base==code && Models.selectedVoice(context,prefs,active).id==Models.recommended(active,npu).second)
             }
             prefs.modelPair("lfm","qwen_asr")
             check(Models.selectedVoice(context,prefs,spanish).id=="qwen_asr")

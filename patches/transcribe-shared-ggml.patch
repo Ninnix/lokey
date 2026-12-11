@@ -1,0 +1,19 @@
+diff --git a/src/transcribe.cpp b/src/transcribe.cpp
+index 4056786..3520d32 100644
+--- a/src/transcribe.cpp
++++ b/src/transcribe.cpp
+@@ -742,2 +742,3 @@ static uint32_t effective_backend_mask(uint32_t host_mask) {
+
++#ifndef TRANSCRIBE_EXTERNAL_GGML
+ // Called from inside ggml's registry: must not touch the registry or throw.
+@@ -762,2 +763,4 @@ static const bool s_backend_reg_filter_installed = [] {
+
++#endif
++
+ static transcribe_status set_host_backend_mask(uint32_t mask) {
+@@ -939,3 +942,5 @@ void fill_device_info(ggml_backend_dev_t dev, uint64_t caller_size, struct trans
+     staged.device_type  = to_device_type(props.type);
++#ifndef TRANSCRIBE_EXTERNAL_GGML
+     staged.device_uuid  = props.device_uuid;
++#endif
+     copy_out_prefix(out, &staged, caller_size, sizeof(staged));

@@ -2,6 +2,7 @@ package org.lokey.app
 
 import android.app.*
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -12,8 +13,51 @@ import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONObject
 import java.io.File
+import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 object DownloadChecks {
+    fun modelDeletion(context:Context):JSONObject {
+        val storage=Files.createTempDirectory(context.cacheDir.toPath(),"model-delete").toFile()
+        val sandbox=object:ContextWrapper(context) {
+            override fun getApplicationContext():Context=this
+            override fun getFilesDir()=storage
+            override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("${storage.name}-$name",mode)
+        }
+        val prefs=Prefs(sandbox).apply { modelPair("lfm","qwen_asr");setupLanguage="English" }
+        val alias=listOf("model:${Models.qwenEncoder.id}")
+        fun delete(model:Models.Model):Boolean {
+            val done=CountDownLatch(1);var success=false
+            Models.delete(sandbox,model) { success=it;done.countDown() }
+            check(done.await(10,TimeUnit.SECONDS))
+            return success
+        }
+        try {
+            val model=Models.file(sandbox,Models.qwenAsr)
+            val encoder=Models.file(sandbox,Models.qwenEncoder)
+            val partial=File(model.path+".part")
+            val legacy=File(model.parentFile,"Qwen3-ASR-0.6B-Q8_0.gguf")
+            val other=Models.file(sandbox,Models.cohere)
+            val text=Models.file(sandbox,Models.text.first())
+            for(file in listOf(model,encoder,partial,legacy,other,text)) file.writeBytes(ByteArray(1025))
+            check(Models.ready(sandbox,Models.qwenAsr))
+            check(Downloads.beginDelete(sandbox,alias))
+            try { check(!delete(Models.qwenAsr) && model.exists() && encoder.exists()) }
+            finally { Downloads.finishDelete(alias) }
+            check(delete(Models.qwenAsr))
+            check(listOf(model,encoder,partial,legacy).none { it.exists() })
+            check(!Models.ready(sandbox,Models.qwenAsr))
+            check(Models.selectedVoice(sandbox,prefs)==Models.cohere && prefs.model=="lfm" && other.exists() && text.exists())
+            prefs.speechModel=Models.qwenAsr.id
+            check(Models.selectedVoice(sandbox,prefs)==Models.cohere)
+            return JSONObject().put("multipart_removed",true).put("partial_removed",true).put("alias_guard",true).put("installed_fallback",true)
+        } finally {
+            storage.deleteRecursively()
+            for(name in listOf("lokey","downloads")) context.deleteSharedPreferences("${storage.name}-$name")
+        }
+    }
+
     private fun find(view:View,label:String):View? {
         if(view.contentDescription?.toString()==label || view is TextView && view.text.toString()==label) return view
         if(view is ViewGroup) for(i in 0 until view.childCount) find(view.getChildAt(i),label)?.let { return it }

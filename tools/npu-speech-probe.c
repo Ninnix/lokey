@@ -58,7 +58,7 @@ done:
     fclose(file);return audio;
 }
 int main(int argc,char **argv) {
-    if(argc<5) { fprintf(stderr,"Usage: %s model encoder-or-empty auto|cpu|decoder|hexagon wav...\n",argv[0]);return 2; }
+    if(argc<5) { fprintf(stderr,"Usage: %s model encoder-or-empty auto|cpu|decoder|hexagon wav[=language]...\n",argv[0]);return 2; }
     int accelerator=!strcmp(argv[3],"auto")?0:!strcmp(argv[3],"cpu")?1:!strcmp(argv[3],"decoder")?2:3;
     const struct JNINativeInterface table={.GetStringChars=path_chars,.GetStringLength=path_length,.ReleaseStringChars=path_release,
         .NewString=new_string,.FindClass=find_class,.ThrowNew=throw_new,.DeleteLocalRef=delete_ref,.GetArrayLength=audio_length,.GetFloatArrayRegion=audio_region};
@@ -76,14 +76,20 @@ int main(int argc,char **argv) {
     char *backend=(char *)Java_org_lokey_app_Native_speechBackend(&env,NULL);json_string(backend);free(backend);
     printf(",\"trials\":[");fflush(stdout);
     int trial=0;
-    for(int pass=0;pass<2;pass++) for(int i=4;i<argc;i++) {
-        struct audio audio=read_audio(argv[i]);if(!audio.samples) return 2;
-        start=now_ms();char *text=(char *)Java_org_lokey_app_Native_transcribe(&env,NULL,(jfloatArray)&audio);
+    const char *repeats=getenv("LOKEY_SPEECH_PASSES");
+    int passes=repeats?atoi(repeats):2;
+    if(passes<1) return 2;
+    for(int pass=0;pass<passes;pass++) for(int i=4;i<argc;i++) {
+        char *fixture=strdup(argv[i]);if(!fixture) return 2;
+        char *hint=strchr(fixture,'=');
+        if(hint) *hint++=0;
+        struct audio audio=read_audio(fixture);if(!audio.samples) return 2;
+        start=now_ms();char *text=(char *)Java_org_lokey_app_Native_transcribe(&env,NULL,(jfloatArray)&audio,(jstring)(hint?hint:""));
         if(!text) return 1;
-        if(trial++) putchar(',');printf("{\"pass\":%d,\"ms\":%.3f,\"fixture\":",pass,now_ms()-start);json_string(argv[i]);
-        printf(",\"text\":");json_string(text);putchar('}');fflush(stdout);
-        free(text);free(audio.samples);
+        if(trial++) putchar(',');printf("{\"pass\":%d,\"ms\":%.3f,\"fixture\":",pass,now_ms()-start);json_string(fixture);
+        printf(",\"audio_seconds\":%.5f,\"text\":",audio.count/16000.);json_string(text);putchar('}');fflush(stdout);
+        free(fixture);free(text);free(audio.samples);
     }
-    puts("]}");free_asr();if(speech_ctx) parakeet_free(speech_ctx);if(capture) fclose(capture);
+    puts("]}");close_speech();if(capture) fclose(capture);
     return 0;
 }

@@ -2,7 +2,6 @@ package org.lokey.app
 
 import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -502,7 +501,32 @@ class MainActivity : Activity() {
         val title=text(model.title,19f,bold=true)
         val header=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
         header.addView(ModelCredits.logo(this,prefs,model.id),LinearLayout.LayoutParams(dp(40),dp(40)).apply { marginEnd=dp(12) })
-        header.addView(title,LinearLayout.LayoutParams(0,-2,1f));box.addView(header)
+        header.addView(title,LinearLayout.LayoutParams(0,-2,1f))
+        val red=if(prefs.appLight) 0xffb3261e.toInt() else 0xfff05c5e.toInt()
+        val delete=ImageButton(this).apply {
+            setImageDrawable(FeelIcon(FeelIcon.Kind.Trash,dp(18),red))
+            background=shape(control,12)
+            contentDescription=tr("Delete %1\$s?",model.title)
+            isSoundEffectsEnabled=false
+            visibility=View.GONE
+            setOnClickListener {
+                val sheet=EditorSheet(this@MainActivity,prefs,contentDescription.toString())
+                sheet.action(tr("Cancel")) { sheet.dismiss() }
+                sheet.action(tr("Delete"),true) {
+                    sheet.dismiss()
+                    Models.delete(applicationContext,model) { success ->
+                        if(!isFinishing && !isDestroyed) {
+                            if(!success) Toast.makeText(this@MainActivity,tr("Please retry"),Toast.LENGTH_SHORT).show()
+                            refresh()
+                        }
+                    }
+                    refresh()
+                }.apply { background=sheet.shape(red);setTextColor(KeyboardTheme.ink(red)) }
+                sheet.show()
+            }
+        }
+        header.addView(delete,LinearLayout.LayoutParams(dp(48),dp(48)).apply { marginStart=dp(8) })
+        box.addView(header)
         box.addView(text(tr(model.detail),12f,muted).apply { setPadding(0,dp(6),0,0) })
         box.addView(modelLanguageFlags(ModelLanguages.forModel(this,model.id)),LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
         val progress=DownloadProgress(this,accent,muted);box.addView(progress,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(10) })
@@ -518,13 +542,22 @@ class MainActivity : Activity() {
         box.addView(action,LinearLayout.LayoutParams(-1,-2))
         updates.add {
             val ready=Models.ready(this,model);val state=Models.downloadState(this,model)
-            val selected=(if(voice) Models.selectedVoice(this,prefs) else Models.selectedText(this,prefs)).id==model.id
+            val deleting=Models.deleting(model)
+            delete.visibility=if(ready && state?.active!=true) View.VISIBLE else View.GONE
+            action.isEnabled=!deleting
+            val language=if(voice) ModelLanguages.selected(this,prefs) else null
+            val selected=(if(language!=null) Models.selectedVoice(this,prefs,language) else Models.selectedText(this,prefs)).id==model.id
             val name=model.title+if(selected) "  ●" else ""
             if(title.text.toString()!=name) title.text=name
             val label=if(state?.active==true) tr("Cancel download") else if(!ready) tr("Download") else if(selected) { if(prefs.model=="auto") tr("Selected automatically") else tr("Selected") } else tr("Use model")
             if(action.text.toString()!=label) action.text=label
             modelActionStyle(action,ready && selected,state?.active==true)
-            progress.update(state?.takeIf { it.active || !ready },if(ready) tr("Ready on this device") else tr("Not downloaded"))
+            val status=when {
+                ready -> tr("Ready on this device")
+                language!=null && prefs.model=="auto" && Models.recommended(language).second==model.id -> tr("Suggested")+" · "+tr("Not downloaded")
+                else -> tr("Not downloaded")
+            }
+            progress.update(state?.takeIf { it.active || !ready },status)
         }
     }
     private fun lab() {

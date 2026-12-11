@@ -147,16 +147,18 @@ fixture is prepared/staged by `research/tools/research-local-fixtures.py` and
 model files/preferences remain in place.
 `adaptiveenable` enables adaptive letters and swipe for hands-on testing.
 
-The `memory` mode checks both text and both dictation models for warm reuse,
+The `memory` mode checks both text models and the dictation models for warm reuse,
 release, unmapped GGUF files and successful inference after reload. It also
 checks worker reservations and prediction/speech/translation cache invalidation.
 Use `--accelerator cpu` or `--accelerator hexagon` to require the actual backend;
 translation retains its CPU path. The public speech fixture is
 `../whisper.cpp/samples/jfk.wav`, staged as `files/jfk.wav` in the test app.
 
+The [Cohere ASR benchmark](COHERE-ASR-BENCHMARK.md) compares Cohere, Parakeet and Qwen on matched CPU and Hexagon runs across six languages.
+
 ### Polish dictation
 
-The `speechcorpus` mode reads `files/speech-corpus/fixtures.json` with a `file` field for each mono 16 kHz PCM WAV beside it. The optional `language` field defaults to Polish. The mode compares Parakeet where supported with Qwen language detection and Qwen given the fixture language. The report in `files/speech-corpus/results.json` includes text, audio duration, decode time, and the backend. Pass `-e speech_accelerator cpu` or `-e speech_accelerator hexagon` to select the backend.
+The `speechcorpus` mode reads `files/speech-corpus/fixtures.json` with a `file` field for each mono 16 kHz PCM WAV beside it. The optional `language` field defaults to Polish. The mode compares Parakeet, Qwen and, when staged, Cohere where supported. Qwen and Cohere each run with language detection and the fixture language. The report in `files/speech-corpus/results.json` includes text, audio duration, decode time, and the backend. Pass `-e speech_accelerator cpu` or `-e speech_accelerator hexagon` to select the backend.
 
 On the OnePlus 15, the same 24 Polish FLEURS test recordings contained 392 reference words. The sample used distinct reference sentences, random seed 181, and four recordings per speaker gender in each duration range from 0–6, 6–9, and 9–15 seconds. Word error rate ignores punctuation and casing and retains diacritics. Times measure decoding after model load. [FLEURS](https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd)
 
@@ -319,8 +321,9 @@ recordings as male, so the sample uses eight per duration range.
 | Brazilian Portuguese | Qwen3 ASR, automatic | 5.34% | 1,305 ms |
 | Brazilian Portuguese | Qwen3 ASR, Portuguese | 5.34% | 1,294 ms |
 
-The `modelpolicy` mode checks automatic model preferences for all
-39 languages, layout-based dictation routing, and manual model overrides.
+The `modelpolicy` mode checks automatic model preferences for all 39 languages,
+layout-based dictation routing, installed-model fallback, and manual overrides.
+Stage LFM, Qwen, Parakeet, Qwen ASR and Cohere before running it.
 
 ### Arabic, Indonesian, Russian, and German dictation
 
@@ -343,9 +346,10 @@ test splits label the sampled recordings as male.
 | German | Qwen3 ASR, automatic | 7.60% | 1,450 ms |
 | German | Qwen3 ASR, German | 7.14% | 1,353 ms |
 
-Automatic now prefers Parakeet for Russian and German when available.
-Arabic uses the Qwen language hint on Hexagon. Indonesian uses Qwen's
-language detection, which had the lower word error rate in this sample.
+In this comparison, Parakeet led Qwen in Russian and German. The current
+German and Arabic suggestions use the later [dictation rankings](AUTOMATIC-DICTATION.md).
+Indonesian uses Qwen's language detection, which had the lower word error
+rate in this sample.
 
 ### Idle memory and battery
 

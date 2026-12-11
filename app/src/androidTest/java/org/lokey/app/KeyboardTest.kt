@@ -99,6 +99,7 @@ class KeyboardTest : Instrumentation() {
             if(mode=="memoryidle") report.put("memoryidle",MemoryChecks.idle(this,targetContext,accelerator))
             if(mode=="popups") report.put("popups",PopupChecks.run(this,targetContext))
             if(mode=="downloads") report.put("downloads",DownloadChecks.run(this,targetContext))
+            if(mode=="modeldelete") report.put("modeldelete",DownloadChecks.modelDeletion(targetContext))
             if(mode=="layoutui") report.put("layoutui",LayoutChecks.live(this,targetContext))
             if(mode=="chineselayouts") report.put("chineselayouts",LayoutChecks.live(this,targetContext,chinese=true))
             if(mode=="layouttools") report.put("layouttools",LayoutChecks.live(this,targetContext,true))

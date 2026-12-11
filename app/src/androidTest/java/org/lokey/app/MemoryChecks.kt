@@ -88,7 +88,8 @@ object MemoryChecks {
                 empty();rows.put(row)
             }
             val samples=SpeechChecks.audio(File(context.filesDir,"jfk.wav"))
-            for(model in Models.voices) {
+            val speechModels=Models.voices.filter { it!=Models.cohere || Models.ready(context,it) }
+            for(model in speechModels) {
                 check(Models.ready(context,model))
                 val path=Models.file(context,model).path;val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path } ?: ""
                 val selected=if(accelerator==1) 1 else 3
@@ -108,7 +109,7 @@ object MemoryChecks {
                     val again=Native.transcribe(samples);check(again.contains("country",true) && again.contains("ask",true))
                 }
                 row.put("reload_and_transcribe_ms",SystemClock.elapsedRealtime()-reload)
-                if(model==Models.voices.last()) {
+                if(model==speechModels.last()) {
                     check(Native.loadText(Models.file(context,Models.text.first()).path,accelerator));rank()
                     SystemClock.sleep(150);Native.touchModel(ModelMemory.TEXT)
                     check(Native.trimModels(100)==2 && Native.residentModels()==1) { "Active prediction retained idle speech" }

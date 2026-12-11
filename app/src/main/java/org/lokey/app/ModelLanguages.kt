@@ -17,15 +17,18 @@ object ModelLanguages {
         val lfm get()=base in lfmCodes
         val parakeet get()=base in parakeetCodes
         val qwenVoice get()=base in qwenVoiceCodes
+        val cohere get()=base in cohereCodes
         val base get()=code.substringBefore('-')
+        fun supportsVoice(id:String)=when(id) { "parakeet" -> parakeet;"qwen_asr" -> qwenVoice;"cohere" -> cohere;else -> false }
         val textModel get()=if(lfm && base!="zh") "lfm" else "qwen"
         val voiceModel get()=when { parakeet -> "parakeet";qwenVoice -> "qwen_asr";else -> null }
         val textDescription get()=if(lfm) "LFM 2.5 · Qwen 3.5" else "Qwen 3.5"
-        val voiceDescription get()=listOfNotNull(if(parakeet) "Parakeet v3" else null,if(qwenVoice) "Qwen3 ASR" else null).joinToString(" · ").ifEmpty { "Not listed by either voice model" }
+        val voiceDescription get()=Models.voices.filter { supportsVoice(it.id) }.joinToString(" · ") { it.title }.ifEmpty { "Not listed" }
     }
     val lfmCodes="en ar zh fr de ja ko pt es".split(' ').toSet()
     val parakeetCodes="bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro sk sl es sv ru uk".split(' ').toSet()
     val qwenVoiceCodes="zh en yue ar de fr es pt id it ko ru th vi ja tr hi ms nl sv da fi pl cs fil fa el hu mk ro".split(' ').toSet()
+    private val cohereCodes="en fr de it es pt el nl pl zh ja ko vi ar".split(' ').toSet()
     private val aliases=mapOf("Simplified Chinese" to "zh","Traditional Chinese" to "zh-Hant","Standard Arabic" to "ar","Cantonese" to "yue","Tagalog" to "fil","Norwegian Bokmål" to "nb","Norwegian Nynorsk" to "nn","Tosk Albanian" to "sq","Halh Mongolian" to "mn","Northern Uzbek" to "uz","North Azerbaijani" to "az")
     private val iso=Locale.getISOLanguages().associateBy { Locale.forLanguageTag(it).getDisplayLanguage(Locale.ENGLISH) }
     fun code(name:String)=LanguageLayouts.all[name]?.code ?: aliases[name] ?: iso[name] ?: ""
@@ -43,9 +46,7 @@ object ModelLanguages {
         return when(id) {
             "lfm" -> languages.filter { it.lfm }
             "qwen" -> languages
-            "parakeet" -> languages.filter { it.parakeet }
-            "qwen_asr" -> languages.filter { it.qwenVoice }
-            else -> emptyList()
+            else -> languages.filter { it.supportsVoice(id) }
         }
     }
     fun inputHint(context:Context,prefs:Prefs):String? {

@@ -15,5 +15,11 @@
     "provider": "NVIDIA",
     "page": "https://www.nvidia.com/en-us/",
     "artwork": "Inline nvidia-logo-eye-mark SVG, original green"
+  },
+  {
+    "provider": "Cohere",
+    "page": "https://cohere.com/newsroom",
+    "artwork": "cohere_symbol_colour_rgb.svg from the Cohere press kit",
+    "sha256": "1365bb692dce95ad7bbb49e4e245bc27af5547139c1cec66ec8977741403a497"
   }
 ]

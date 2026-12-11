@@ -22,7 +22,8 @@ object SpeechChecks {
         val cases=JSONArray()
         try {
             for(model in Models.voices) {
-                val supported=recordings.filter { (_,language) -> if(model.id=="parakeet") language.parakeet else language.qwenVoice }
+                if(model==Models.cohere && !Models.ready(context,model)) continue
+                val supported=recordings.filter { (_,language) -> language.supportsVoice(model.id) }
                 if(supported.isEmpty()) continue
                 check(Models.ready(context,model))
                 val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path }.orEmpty()
@@ -30,7 +31,7 @@ object SpeechChecks {
                 val backend=Native.speechBackend()
                 for((name,language) in supported) {
                     val samples=audio(File(root,name))
-                    val hints=if(model.id=="qwen_asr") listOf("",language.name) else listOf("")
+                    val hints=when(model.id) { "qwen_asr" -> listOf("",language.name);"cohere" -> listOf("",language.base);else -> listOf("") }
                     for(hint in hints) {
                         val start=SystemClock.elapsedRealtimeNanos()
                         val text=Native.transcribe(samples,hint)
@@ -67,7 +68,7 @@ object SpeechChecks {
             if(source.exists()) Models.installQwen(context,source)
             val jfk=audio(File(context.filesDir,"jfk.wav"))
             val models=when(selected) {
-                null -> Models.voices
+                null -> Models.voices.filter { it!=Models.cohere || Models.ready(context,it) }
                 "selected" -> listOf(Models.selectedVoice(context,Prefs(context)))
                 "qwen_asr_q8" -> listOf(Models.qwenAsr.copy(filename="Qwen3-ASR-0.6B-Q8_0.gguf",parts=listOf(Models.qwenEncoder.copy(filename="mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"))))
                 else -> Models.voices.filter { it.id==selected }
@@ -78,12 +79,15 @@ object SpeechChecks {
                 val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path } ?: ""
                 val start=SystemClock.elapsedRealtime()
                 check(Native.loadSpeech(Models.file(context,model).path,encoder,accelerator)) { "Load failed: ${model.title}" }
-                val row=JSONObject().put("model",model.id).put("load_ms",SystemClock.elapsedRealtime()-start).put("backend",Native.speechBackend())
+                val backend=Native.speechBackend()
+                if(model==Models.cohere && accelerator!=0) check(if(accelerator==1) backend=="CPU" else backend.startsWith("HTP0"))
+                val row=JSONObject().put("model",model.id).put("load_ms",SystemClock.elapsedRealtime()-start).put("backend",backend)
                     .put("filename",model.filename)
                     .put("model_bytes",(listOf(model)+model.parts).sumOf { Models.file(context,it).length() })
                 val cases=JSONArray();row.put("cases",cases);result.put(row)
                 for(pass in 0..1) {
-                    val now=SystemClock.elapsedRealtime();val text=Native.transcribe(jfk)
+                    val hint=if(model==Models.cohere && pass==1) "en" else ""
+                    val now=SystemClock.elapsedRealtime();val text=Native.transcribe(jfk,hint)
                     cases.put(JSONObject().put("fixture","jfk").put("pass",pass).put("ms",SystemClock.elapsedRealtime()-now).put("text",text))
                     File(context.filesDir,"speech-details.json").writeText(result.toString(2))
                     check(text.contains("country",true) && text.contains("ask",true) && !text.startsWith("language ") && !text.contains("<asr_text>")) { "Unexpected ${model.id}: $text" }

@@ -11,7 +11,10 @@ root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial',required=True)
 parser.add_argument('--label',required=True)
-parser.add_argument('--model',choices=['qwen','parakeet'],default='qwen')
+parser.add_argument('--model',choices=['qwen','parakeet','cohere'],default='qwen')
+parser.add_argument('--remote',default='/data/local/tmp/lokey-hexagon')
+parser.add_argument('--passes',type=int,default=2)
+parser.add_argument('--profile',action='store_true')
 parser.add_argument('--backend',choices=['auto','cpu','decoder','hexagon'],default='hexagon')
 parser.add_argument('--op-filter',default='')
 parser.add_argument('--fusion',choices=['0','1'],default='1')
@@ -23,14 +26,15 @@ parser.add_argument('fixtures',nargs='*',default=['asr-zh.wav'])
 args=parser.parse_args()
 device_lock=open('/tmp/lokey-inference-'+args.serial.replace('/','_')+'.lock','w')
 fcntl.flock(device_lock,fcntl.LOCK_EX)
-assert args.batch>0
+assert args.batch>0 and args.passes>0
 assert all(c.isalnum() or c in '-_' for c in args.label)
-adb=str(Path.home()/'Android/Sdk/platform-tools/adb');remote='/data/local/tmp/lokey-hexagon'
+adb=str(Path.home()/'Android/Sdk/platform-tools/adb');remote=args.remote
 def run(*command):
     return subprocess.run([adb,'-s',args.serial,*command],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=300)
-model,encoder=('asr.gguf','encoder.gguf') if args.model=='qwen' else ('parakeet.gguf','')
+model,encoder=('asr.gguf','encoder.gguf') if args.model=='qwen' else (args.model+'.gguf','')
 command=['env',f'ADSP_LIBRARY_PATH={remote}',f'CDSP_LIBRARY_PATH={remote}','GGML_HEXAGON_POWER_MODE=balanced',
          f'GGML_HEXAGON_DMA64={args.dma64}',
+         f'LOKEY_SPEECH_PASSES={args.passes}',f'GGML_HEXAGON_PROFILE={int(args.profile)}',
          *([f'LOKEY_ENCODER_DUMP={args.label}.f32'] if args.capture else []),
          f'GGML_HEXAGON_OPFILTER={args.op_filter}',f'GGML_HEXAGON_OPFUSION={args.fusion}',f'GGML_HEXAGON_OPBATCH={args.batch}',f'GGML_HEXAGON_VERBOSE={int(args.verbose)}',
          './npu-speech-probe',model,encoder,args.backend,*args.fixtures]

@@ -18,6 +18,7 @@
 #include "parakeet.h"
 #include "mtmd.h"
 #include "mtmd-helper.h"
+#include "transcribe.h"
 #include "loina.h"
 #include "qwen-repack.h"
 
@@ -26,6 +27,7 @@ extern struct parakeet_context *loina_parakeet_load(const char *, unsigned, loin
 static struct llama_model *model;
 static struct llama_context *text_ctx;
 static struct parakeet_context *speech_ctx;
+static struct transcribe_session *cohere_session;
 static struct llama_model *asr_model;
 static struct llama_context *asr_ctx;
 static mtmd_context *asr_audio;
@@ -39,6 +41,7 @@ enum { MODEL_TEXT, MODEL_SPEECH, MODEL_TRANSLATION, MODEL_COUNT };
 static pthread_mutex_t *model_mutexes[]={&text_mutex,&speech_mutex,&translation_mutex};
 static atomic_uint_least64_t model_used[MODEL_COUNT],model_generation[MODEL_COUNT];
 static int model_users[MODEL_COUNT];
+static char *model_paths[MODEL_COUNT];
 static atomic_uint resident_models;
 static atomic_uint_least64_t translation_epoch;
 static uint64_t translation_active;
@@ -69,14 +72,16 @@ static uint64_t model_millis(void) {
 }
 static void model_touch(int kind) { atomic_store(&model_used[kind],model_millis()); }
 static void model_closed(int kind) {
+    free(model_paths[kind]);model_paths[kind]=NULL;
     atomic_fetch_and(&resident_models,~(1u<<kind));
     atomic_fetch_add(&model_generation[kind],1);
 }
-static void model_loaded(int kind) {
+static void model_loaded(int kind,char *path) {
+    model_paths[kind]=path;
     model_touch(kind);atomic_fetch_or(&resident_models,1u<<kind);
 }
 static void model_changed(JNIEnv *env,jobject self) {
-    if((*env)->ExceptionCheck(env)) return;
+    if(!self || (*env)->ExceptionCheck(env)) return;
     jclass type=(*env)->GetObjectClass(env,self);
     if(!type) return;
     jmethodID changed=(*env)->GetMethodID(env,type,"modelChanged","()V");
@@ -188,15 +193,16 @@ static struct llama_model_params cpu_model_params(void) {
     params.devices=cpu_devices;params.n_gpu_layers=0;
     return params;
 }
-#ifdef LOKEY_HEXAGON
-static bool accelerated_model(const char *path) {
+static bool model_arch_matches(const char *path,const char *first,const char *second) {
     struct gguf_context *metadata=gguf_init_from_file(path,(struct gguf_init_params){.no_alloc=true});
     if(!metadata) return false;
     int64_t key=gguf_find_key(metadata,"general.architecture");
     const char *arch=key>=0 && gguf_get_kv_type(metadata,key)==GGUF_TYPE_STRING?gguf_get_val_str(metadata,key):"";
-    bool supported=!strcmp(arch,"qwen35") || !strcmp(arch,"lfm2");
+    bool supported=!strcmp(arch,first) || (second && !strcmp(arch,second));
     gguf_free(metadata);return supported;
 }
+#ifdef LOKEY_HEXAGON
+static bool accelerated_model(const char *path) { return model_arch_matches(path,"qwen35","lfm2"); }
 #endif
 
 #define WORD_CACHE 16384
@@ -394,7 +400,7 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadText(JNIEnv *env,jobjec
 #ifdef LOKEY_HEXAGON
     if(accelerator!=1 && (accelerator==2 || accelerated_model(filename))) text_devices[0]=ggml_backend_dev_by_name("HTP0");
 #endif
-    if(accelerator==2 && !text_devices[0]) { free(filename);goto done; }
+    if(accelerator==2 && !text_devices[0]) goto done;
     struct llama_context_params cp=llama_context_default_params();
     cp.n_ctx=256;cp.n_batch=256;cp.n_ubatch=128;cp.n_threads=4;cp.n_threads_batch=4;cp.abort_callback=abort_run;
     for(int attempt=0;attempt<2;attempt++) {
@@ -408,7 +414,6 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadText(JNIEnv *env,jobjec
         if(!text_devices[0] || accelerator==2) break;
         text_devices[0]=NULL;
     }
-    free(filename);
     if(!text_ctx) goto done;
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     vocab_size=llama_vocab_n_tokens(vocab);
@@ -428,7 +433,8 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadText(JNIEnv *env,jobjec
     }
 done:
     loaded=text_ctx!=NULL;
-    if(loaded) model_loaded(MODEL_TEXT);else close_text();
+    if(loaded) model_loaded(MODEL_TEXT,filename);
+    else { free(filename);close_text(); }
     pthread_mutex_unlock(&text_mutex);
     model_changed(env,self);
     return loaded;
@@ -874,7 +880,34 @@ static void free_asr(void) {
 }
 static void close_speech(void) {
     if(speech_ctx) parakeet_free(speech_ctx);
+    transcribe_session_free(cohere_session);
+    cohere_session=NULL;
     speech_ctx=NULL;free_asr();model_closed(MODEL_SPEECH);
+}
+static bool load_cohere(const char *path,int accelerator) {
+    struct transcribe_model_load_params load;
+    transcribe_model_load_params_init(&load);
+    load.backend=TRANSCRIBE_BACKEND_CPU;
+#ifdef LOKEY_HEXAGON
+    if(accelerator!=1) for(int i=0;i<transcribe_device_count();i++) {
+        transcribe_device_t device=transcribe_device_get(i);
+        struct transcribe_device_info info;
+        transcribe_device_info_init(&info);
+        if(transcribe_device_get_info(device,&info)==TRANSCRIBE_OK && !strcmp(info.name,"HTP0")) {
+            load.backend=TRANSCRIBE_BACKEND_AUTO;
+            load.device=device;
+            break;
+        }
+    }
+#endif
+    if(accelerator>=2 && !load.device) return false;
+    struct transcribe_session_params session;
+    transcribe_session_params_init(&session);
+    session.n_threads=4;
+    if(transcribe_open(path,&load,&session,&cohere_session)!=TRANSCRIBE_OK) return false;
+    transcribe_set_abort_callback(cohere_session,abort_speech,NULL);
+    speech_accelerator=load.device?5:1;
+    return true;
 }
 static bool load_asr(const char *filename,const char *encoder,int accelerator) {
     speech_devices[0]=NULL;
@@ -913,6 +946,8 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadSpeech(JNIEnv *env,jobj
 #endif
         }
         if(!load_asr(filename,encoder,selected) && accelerator==0 && selected!=1) load_asr(filename,encoder,1);
+    } else if(filename && encoder && model_arch_matches(filename,"cohere_v2",NULL)) {
+        if(!load_cohere(filename,accelerator) && accelerator==0) load_cohere(filename,1);
     } else if(filename && encoder) {
         unsigned backends=LOINA_CPU;
 #ifdef LOKEY_HEXAGON
@@ -923,9 +958,10 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadSpeech(JNIEnv *env,jobj
         if(speech_ctx && accelerator>=2 && strcmp(parakeet_get_backend_name(speech_ctx),"HTP0")) { parakeet_free(speech_ctx);speech_ctx=NULL; }
         if(speech_ctx) speech_accelerator=!strcmp(parakeet_get_backend_name(speech_ctx),"HTP0")?4:1;
     }
-    free(filename);free(encoder);
-    jboolean loaded=speech_ctx!=NULL || asr_audio!=NULL;
-    if(loaded) model_loaded(MODEL_SPEECH);else close_speech();
+    free(encoder);
+    jboolean loaded=speech_ctx!=NULL || asr_audio!=NULL || cohere_session!=NULL;
+    if(loaded) model_loaded(MODEL_SPEECH,filename);
+    else { free(filename);close_speech(); }
     pthread_mutex_unlock(&speech_mutex);
     model_changed(env,self);
     return loaded;
@@ -933,7 +969,7 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadSpeech(JNIEnv *env,jobj
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_speechBackend(JNIEnv *env,jobject self) {
     (void)self;
     pthread_mutex_lock(&speech_mutex);
-    const char *backend=speech_accelerator==4?"HTP0 Parakeet":speech_accelerator==3?"HTP0 encoder + decoder":speech_accelerator==2?"CPU encoder + HTP0 decoder":"CPU";
+    const char *backend=speech_accelerator==5?"HTP0 + CPU Cohere":speech_accelerator==4?"HTP0 Parakeet":speech_accelerator==3?"HTP0 encoder + decoder":speech_accelerator==2?"CPU encoder + HTP0 decoder":"CPU";
     jstring result=java_string(env,backend);
     pthread_mutex_unlock(&speech_mutex);return result;
 }
@@ -1035,7 +1071,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_transcribe(JNIEnv *env,jobje
     (void)self;
     pthread_mutex_lock(&speech_mutex);
     jstring result=NULL;
-    if(!speech_ctx && !asr_audio) { fail(env,"Load a voice model first");goto done; }
+    if(!speech_ctx && !asr_audio && !cohere_session) { fail(env,"Load a voice model first");goto done; }
     atomic_store(&speech_cancelled,false);
     int n=(*env)->GetArrayLength(env,input);
     if(n==0) { result=java_string(env,"");goto done; }
@@ -1045,6 +1081,19 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_transcribe(JNIEnv *env,jobje
     double energy=0;
     for(int i=0;i<n;i++) energy+=(double)samples[i]*samples[i];
     if(energy<n*1e-10) { free(samples);result=java_string(env,"");goto done; }
+    if(cohere_session) {
+        char *language=utf(env,hint);
+        struct transcribe_run_params params;
+        transcribe_run_params_init(&params);
+        params.timestamps=TRANSCRIBE_TIMESTAMPS_NONE;
+        if(language && *language) params.language=language;
+        transcribe_status status=transcribe_run(cohere_session,samples,n,&params);
+        free(language);free(samples);
+        if(atomic_load(&speech_cancelled)) fail(env,"Transcription cancelled");
+        else if(status!=TRANSCRIBE_OK) fail(env,transcribe_status_string(status));
+        else result=java_string(env,transcribe_full_text(cohere_session));
+        goto done;
+    }
     if(asr_audio) {
         char *language=utf(env,hint);
         result=transcribe_qwen(env,samples,n,language);
@@ -1099,7 +1148,7 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTranslator(JNIEnv *env,
     if(!filename) { pthread_mutex_unlock(&translation_mutex);return false; }
     pthread_once(&backend_once,init_backends);
     struct llama_model_params mp=cpu_model_params();
-    translation_model=llama_model_load_from_file(filename,mp);free(filename);
+    translation_model=llama_model_load_from_file(filename,mp);
     if(translation_model) {
         struct llama_context_params cp=llama_context_default_params();
         cp.n_ctx=4096;cp.n_batch=512;cp.n_ubatch=128;cp.n_threads=4;cp.n_threads_batch=4;
@@ -1107,7 +1156,8 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTranslator(JNIEnv *env,
         translation_ctx=llama_init_from_model(translation_model,cp);
     }
     jboolean ready=translation_ctx!=NULL;
-    if(ready) model_loaded(MODEL_TRANSLATION);else free_translator();
+    if(ready) model_loaded(MODEL_TRANSLATION,filename);
+    else { free(filename);free_translator(); }
     pthread_mutex_unlock(&translation_mutex);
     model_changed(env,self);
     return ready;
@@ -1219,4 +1269,22 @@ JNIEXPORT void JNICALL Java_org_lokey_app_Native_release(JNIEnv *env,jobject sel
     close_translator();
     purge_models();
     model_changed(env,self);
+}
+JNIEXPORT void JNICALL Java_org_lokey_app_Native_unloadModel(JNIEnv *env,jobject self,jstring path,jboolean voice) {
+    char *filename=utf(env,path);
+    if(!filename) return;
+    bool freed=false;
+    for(int kind=0;kind<MODEL_COUNT;kind++) {
+        if((kind==MODEL_SPEECH)!=!!voice) continue;
+        pthread_mutex_lock(model_mutexes[kind]);
+        if(model_paths[kind] && !strcmp(model_paths[kind],filename)) {
+            if(kind==MODEL_TEXT) close_text();
+            else if(kind==MODEL_SPEECH) close_speech();
+            else free_translator();
+            freed=true;
+        }
+        pthread_mutex_unlock(model_mutexes[kind]);
+    }
+    free(filename);
+    if(freed) { purge_models();model_changed(env,self); }
 }

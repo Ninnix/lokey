@@ -30,5 +30,6 @@ object Native {
     external fun translate(text:String,target:String,epoch:Long,sink:Translation.Sink):String
     external fun cancelTranslation():Long
     external fun closeTranslator()
+    external fun unloadModel(path:String,voice:Boolean)
     external fun release()
 }

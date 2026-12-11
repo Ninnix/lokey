@@ -19,13 +19,14 @@ import java.io.File
 import java.util.Locale
 
 object SetupChecks {
-    private val flagCounts=mapOf("lfm" to 9,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30)
+    private val flagCounts=mapOf("lfm" to 9,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14)
     private fun checkFlags(card:ViewGroup,id:String) {
         val label=card.context.tr("Supported languages")+" · "
         val strip=(0 until card.childCount).map(card::getChildAt).filterIsInstance<TextView>()
             .single { it.contentDescription?.startsWith(label)==true }
         val flags=strip.text.split(' ')
         check(flags.size==flagCounts.getValue(id) && flags.distinct().size==flags.size) { "$id flags: $flags" }
+        check(flags.first()=="🇺🇸") { "$id flags should start with English" }
         check(flags.all { flag -> flag.codePoints().toArray().let { it.size==2 && it.all { code -> code in 0x1f1e6..0x1f1ff } } })
         check(strip.layout!=null && strip.lineCount>0 && strip.layout.getLineEnd(strip.lineCount-1)==strip.text.length)
     }
