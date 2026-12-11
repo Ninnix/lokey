@@ -3,11 +3,13 @@ package org.lokey.app
 import java.text.Normalizer
 
 object Composers {
+    fun wubi(kind:String)=kind=="wubi86" || kind=="wubi98"
     fun accepts(kind:String,value:String)=value.isNotEmpty() && when(kind) {
         "korean" -> value.all { it in 'ㄱ'..'ㅣ' }
         "pinyin" -> value.all { it.lowercaseChar() in 'a'..'z' || it=='\'' || it=='ü' || it=='Ü' }
         "jyutping" -> value.all { it.lowercaseChar() in 'a'..'z' || it=='\'' || it in '1'..'6' }
         "cangjie","sucheng" -> value.all { it.lowercaseChar() in 'a'..'z' || it=='\'' }
+        "wubi86","wubi98" -> value.all { it.lowercaseChar() in 'a'..'z' }
         "hindi_phonetic" -> value.all { it.lowercaseChar() in 'a'..'z' || it=='\'' }
         "japanese" -> value.all { it.lowercaseChar() in 'a'..'z' || it=='\'' || it=='-' || it=='ー' }
         "vietnamese" -> value.all { it.isLetter() }

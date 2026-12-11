@@ -11,7 +11,7 @@ object KeyboardLayouts {
         val behaviorId:String=id,val keyRows:List<List<CustomLayouts.Key>> = emptyList()
     ) {
         val dictionary get()=when(composer) {
-            "pinyin","japanese","jyutping","cangjie","sucheng" -> "$composer.tsv"
+            "pinyin","japanese","jyutping","cangjie","sucheng","wubi86","wubi98" -> "$composer.tsv"
             "hindi_phonetic" -> "hindi.tsv"
             else -> ""
         }
@@ -22,7 +22,7 @@ object KeyboardLayouts {
         val shiftLabel get()=when { behaviorId in listOf("arabic","persian") -> "marks";behaviorId=="japanese" -> "kana";cased -> "caps";else -> "shift" }
         fun punctuation(value:String):String=when(behaviorId) {
             "arabic","persian" -> when(value) { "?" -> "؟";"," -> "،";";" -> "؛";else -> value }
-            "pinyin","jyutping","cangjie","sucheng","japanese" -> when(value) { "." -> "。";"," -> if(behaviorId=="japanese") "、" else "，";"?" -> "？";"!" -> "！";":" -> "：";";" -> "；";"-" -> if(behaviorId=="japanese") "ー" else value;else -> value }
+            "pinyin","jyutping","cangjie","sucheng","wubi86","wubi98","japanese" -> when(value) { "." -> "。";"," -> if(behaviorId=="japanese") "、" else "，";"?" -> "？";"!" -> "！";":" -> "：";";" -> "；";"-" -> if(behaviorId=="japanese") "ー" else value;else -> value }
             "greek" -> if(value=="?") ";" else value
             "hindi","bolnagri","hindi_phonetic" -> if(value==".") "।" else value
             else -> value
@@ -67,6 +67,8 @@ object KeyboardLayouts {
         Layout("korean","한국어 · Korean",rows("ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ","ㅁㄴㅇㄹㅎㅗㅓㅏㅣ","ㅋㅌㅊㅍㅠㅜㅡ"),"Korean",false,composer="korean",cased=false,shifted=mapOf("ㅂ" to "ㅃ","ㅈ" to "ㅉ","ㄷ" to "ㄸ","ㄱ" to "ㄲ","ㅅ" to "ㅆ","ㅐ" to "ㅒ","ㅔ" to "ㅖ")),
         Layout("japanese","日本語 · Japanese",latinRows,"Japanese",composer="japanese",alternates=variants("a" to "あぁ","i" to "いぃ","u" to "うぅ","e" to "えぇ","o" to "おぉ","n" to "ん")),
         Layout("pinyin","中文 · Chinese Pinyin",latinRows,"Chinese",family="pinyin",variant="Pinyin",composer="pinyin"),
+        Layout("wubi86","五笔 · Wubi 86",latinRows,"Chinese",family="pinyin",variant="Wubi 86",composer="wubi86"),
+        Layout("wubi98","五笔 · Wubi 98",latinRows,"Chinese",family="pinyin",variant="Wubi 98",composer="wubi98"),
         Layout("jyutping","粵語 · Jyutping",latinRows,"Cantonese",family="pinyin",variant="Jyutping",composer="jyutping"),
         Layout("cangjie","倉頡 · Cangjie",latinRows,"Cantonese",family="pinyin",variant="Cangjie 5",composer="cangjie"),
         Layout("sucheng","速成 · Sucheng",latinRows,"Cantonese",family="pinyin",variant="Sucheng",composer="sucheng"),

@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.ln
 
 class Phonetic(private val context:Context,private val asset:String) {
+    private val wubi=Composers.wubi(asset.removeSuffix(".tsv"))
     private data class Entry(val reading:String,val text:String,val frequency:Int)
     private data class Reading(val key:String,val boundaries:Set<Int>,val tones:Map<Int,Char>)
     private fun reading(value:String):Reading {
@@ -51,6 +52,7 @@ class Phonetic(private val context:Context,private val asset:String) {
     private fun lookup(input:String):List<String> {
         val query=reading(input);val key=query.key
         if(key.isEmpty()) return emptyList()
+        if(wubi && key.length==4) return dictionary[key].orEmpty().map { it.text }+input
         fun fits(entry:Entry,start:Int,end:Int):Boolean {
             if(query.boundaries.isEmpty() && query.tones.isEmpty()) return true
             val parsed=reading(entry.reading)
@@ -59,7 +61,7 @@ class Phonetic(private val context:Context,private val asset:String) {
         }
         val exact=dictionary[key].orEmpty().filter { fits(it,0,key.length) }.map { Path(it.text,ln(it.frequency.toDouble()/60000000)) }
         val paths=Array(key.length+1) { ArrayList<Path>() };paths[0].add(Path("",0.0))
-        if(asset!="hindi.tsv") for(start in key.indices) {
+        if(!wubi && asset!="hindi.tsv") for(start in key.indices) {
             val previous=paths[start].sortedByDescending { it.score }.distinctBy { it.text }.take(8)
             if(previous.isEmpty()) continue
             for(end in start+1..minOf(key.length,start+40)) {

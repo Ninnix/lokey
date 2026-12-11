@@ -100,6 +100,7 @@ class KeyboardTest : Instrumentation() {
             if(mode=="popups") report.put("popups",PopupChecks.run(this,targetContext))
             if(mode=="downloads") report.put("downloads",DownloadChecks.run(this,targetContext))
             if(mode=="layoutui") report.put("layoutui",LayoutChecks.live(this,targetContext))
+            if(mode=="chineselayouts") report.put("chineselayouts",LayoutChecks.live(this,targetContext,chinese=true))
             if(mode=="layouttools") report.put("layouttools",LayoutChecks.live(this,targetContext,true))
             if(mode=="spellinglayouts") report.put("spellinglayouts",LayoutChecks.live(this,targetContext,spelling=true))
             if(mode=="statistics") report.put("statistics",StatisticsChecks.run(this,targetContext))

@@ -18,7 +18,7 @@ internal class LayoutTool(context:Context,private val prefs:Prefs,private val cl
             "intl" to "US GB","qwerty" to "EU 🌐","spanish" to "ES MX","portuguese" to "PT BR","turkish" to "TR","vietnamese" to "VN",
             "azerty" to "FR BE","qwertz" to "DE AT CH","cyrillic" to "RU","ukrainian" to "UA","arabic" to "SA EG","persian" to "IR",
             "greek" to "GR","hindi" to "IN","hindi_phonetic" to "IN","bolnagri" to "IN","korean" to "KR","japanese" to "JP",
-            "pinyin" to "CN SG","jyutping" to "HK","cangjie" to "TW HK","sucheng" to "HK","thai" to "TH"
+            "pinyin" to "CN SG","wubi86" to "CN","wubi98" to "CN","jyutping" to "HK","cangjie" to "TW HK","sucheng" to "HK","thai" to "TH"
         )
     }
     private val style=ToolStyle(context,prefs)

@@ -128,13 +128,15 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var composeReady=""
     private var composePage=0
     private var composeWaiting=false
-    private val composeQueued=ArrayList<String>()
+    private val composeQueued=ArrayList<String?>()
     private fun speedTestEditor()=currentInputEditorInfo?.let { it.packageName==packageName && it.privateImeOptions=="org.lokey.app.speedtest" }==true
     private fun statsAllowed()=!privateField && toolMode.isEmpty() && !speedTestEditor()
     private fun inputLayout()=prefs.currentLayout
     private fun inputHint()=if(speedTestEditor()) ModelLanguages.selected(this,prefs).name else ModelLanguages.inputHint(this,prefs)
     private fun composeKind()=if(toolMode=="languages" || privateField) "" else inputLayout().composer
     private fun phonetic()=KeyboardLayouts.all.any { it.composer==composeMethod.ifEmpty { composeKind() } && it.phonetic }
+    private fun wubiLookup()=Composers.wubi(composeMethod) && composeDraft.startsWith("z",true)
+    private fun fullWubiCode()=composeDraft.length==4 && Composers.wubi(composeMethod) && !wubiLookup()
     private fun unspaced()=toolMode!="languages" && !inputLayout().wordSpaces
     private fun displayComposition(final:Boolean=false)=Composers.display(composeMethod.ifEmpty { composeKind() },composeDraft,final)
     private fun compositionChoice()=composeChoices.getOrNull(composePage) ?: displayComposition(true)
@@ -168,7 +170,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val queued=composeQueued.toList()
         if(validComposition()) composeConnection?.commitText(value,1)
         resetComposition(false);refresh()
-        queued.forEach(::text)
+        queued.forEach { if(it==null) enter() else text(it) }
     }
     private fun composeInput(value:String) {
         val input=connection() ?: return
@@ -186,19 +188,36 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     }
     private fun requestComposition() {
         val draft=composeDraft
-        val japanese=composeMethod=="japanese"
+        val method=composeMethod
+        val lookup=wubiLookup()
         val converted=displayComposition(true)
-        val query=if(japanese) Japanese.hiragana(converted) else draft
+        val query=when {
+            lookup -> draft.drop(1)
+            method=="japanese" -> Japanese.hiragana(converted)
+            else -> draft
+        }
         showComposition()
-        dictionary().request(query) { choices ->
-            if(composeDraft!=draft || !validComposition()) return@request
+        val decoder=if(lookup) Phonetic.shared(this) else dictionary()
+        decoder.request(query) { choices ->
+            if(composeDraft!=draft || composeMethod!=method || !validComposition()) return@request
             composeReady=draft;composePage=0
-            composeChoices=if(japanese) {
-                val first=if(draft.firstOrNull()?.isUpperCase()==true) converted else choices.firstOrNull() ?: converted
-                val ordered=(listOf(first)+choices+converted+draft).distinct()
-                (ordered.take(2)+converted+ordered.drop(2)).distinct()
-            } else if(composeMethod=="hindi_phonetic") (choices.filter { it!=draft }+converted+draft).distinct() else choices
-            if(composeWaiting) chooseComposition(compositionChoice()) else showComposition()
+            composeChoices=when {
+                method=="pinyin" || lookup -> {
+                    val chinese=choices.filter { it!=query }
+                    chinese.take(1)+draft+chinese.drop(1)
+                }
+                method=="japanese" -> {
+                    val first=if(draft.firstOrNull()?.isUpperCase()==true) converted else choices.firstOrNull() ?: converted
+                    val ordered=(listOf(first)+choices+converted+draft).distinct()
+                    (ordered.take(2)+converted+ordered.drop(2)).distinct()
+                }
+                method=="hindi_phonetic" -> (choices.filter { it!=draft }+converted+draft).distinct()
+                else -> choices
+            }
+            // Ambiguous four-key codes stay available for selection until the next code starts.
+            if(composeWaiting || fullWubiCode() && choices.size==2 && choices.first()!=draft)
+                chooseComposition(compositionChoice())
+            else showComposition()
         }
     }
     override fun moreCandidates() {
@@ -453,7 +472,14 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(composeWaiting) { composeQueued.add(text);return }
         val kind=composeKind()
         val tone=kind=="jyutping" && text.any { it in '1'..'6' }
-        if(Composers.accepts(kind,text) && (!tone || composeDraft.lastOrNull()?.isLetter()==true)) { composeInput(text);return }
+        if((Composers.accepts(kind,text) || wubiLookup() && Composers.accepts("pinyin",text)) &&
+            (!tone || composeDraft.lastOrNull()?.isLetter()==true)) {
+            if(fullWubiCode()) {
+                if(composeReady!=composeDraft) { composeWaiting=true;composeQueued.add(text);return }
+                chooseComposition(compositionChoice())
+            }
+            composeInput(text);return
+        }
         if(composeDraft.isNotEmpty()) {
             if(phonetic()) {
                 if(composeReady!=composeDraft) { composeWaiting=true;if(text!=" " || !unspaced()) composeQueued.add(text);return }
@@ -554,8 +580,10 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     override fun enter() {
         resetLearning()
         clearDead(true)
+        if(composeWaiting) { composeQueued.add(null);return }
         if(composeDraft.isNotEmpty() && phonetic()) {
-            if(composeReady==composeDraft) chooseComposition(compositionChoice()) else composeWaiting=true
+            if(composeMethod=="pinyin" || wubiLookup()) chooseComposition(composeDraft)
+            else if(composeReady==composeDraft) chooseComposition(compositionChoice()) else composeWaiting=true
             return
         }
         resetComposition()

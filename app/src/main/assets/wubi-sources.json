@@ -1,0 +1,22 @@
+{
+  "wubi86_jidian.dict.yaml": {
+    "url": "https://raw.githubusercontent.com/KyleBing/rime-wubi86-jidian/4d08110b8080f6577dad733ada7e5ae5c5e878fd/wubi86_jidian.dict.yaml",
+    "sha256": "89df3685e4a0c3d319a1c56a3a64e3df4ee3bfa3ba3892a6dadc77b21c989c5b",
+    "license": "MIT"
+  },
+  "jidian-LICENSE": {
+    "url": "https://raw.githubusercontent.com/KyleBing/rime-wubi86-jidian/4d08110b8080f6577dad733ada7e5ae5c5e878fd/LICENSE",
+    "sha256": "e2396e96d15f17d1a1020e9798e5271edcef8749dcdf80f7284262659ab7ee53",
+    "license": "MIT"
+  },
+  "fcitx5-98wb.tar.xz": {
+    "url": "https://raw.githubusercontent.com/yanhuacuo/fcitx5-wubi98/206a6f2225b3ee674c718e9bd2b93e1956444d19/fcitx5-98wb.tar.xz",
+    "sha256": "782a61ee1a6f26517697259921156e9eb5625b3c60621985d63bcbebd1ff0455",
+    "license": "Unlicense"
+  },
+  "fcitx5-wubi98-LICENSE.md": {
+    "url": "https://raw.githubusercontent.com/yanhuacuo/fcitx5-wubi98/206a6f2225b3ee674c718e9bd2b93e1956444d19/LICENSE.md",
+    "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+    "license": "Unlicense"
+  }
+}

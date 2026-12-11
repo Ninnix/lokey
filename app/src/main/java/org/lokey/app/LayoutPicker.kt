@@ -160,6 +160,8 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
             "hindi" -> context.tr("InScript positions. Flick up on र for ृ; hold for ऋ and other vowel forms.")
             "hindi_phonetic" -> context.tr("Type namaste → नमस्ते. Space accepts a word; tap a suggestion to choose another spelling.")
             "bolnagri" -> context.tr("Hindi characters in phonetic QWERTY positions. Shift or hold a key for its other forms.")
+            "pinyin" -> "nihao + ${context.tr("Space")} → 你好 · nihao + ↵ → nihao"
+            "wubi86","wubi98" -> "wqvb + ${context.tr("Space")} → 你好 · znihao + ${context.tr("Space")} → 你好"
             "jyutping" -> context.tr("Type neihou → 你好. Optional tones: nei5hou2. Space accepts; the arrow shows more candidates.")
             "cangjie" -> context.tr("Cangjie 5 · Type character shape codes using the radical hints. Space accepts; the arrow shows more candidates.")
             "sucheng" -> context.tr("Sucheng · Type the first and last Cangjie codes of a character. Space accepts; the arrow shows more candidates.")

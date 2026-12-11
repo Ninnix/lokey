@@ -64,7 +64,7 @@ class SetupActivity:AppScreen() {
                 val code=when(id) {
                     "spanish" -> "es";"portuguese" -> "pt";"turkish" -> "tr";"vietnamese" -> "vi";"azerty" -> "fr";"qwertz" -> "de"
                     "cyrillic" -> "ru";"ukrainian" -> "uk";"arabic" -> "ar";"persian" -> "fa";"greek" -> "el";"hindi","hindi_phonetic","bolnagri" -> "hi"
-                    "korean" -> "ko";"japanese" -> "ja";"pinyin" -> "zh";"jyutping" -> "yue"
+                    "korean" -> "ko";"japanese" -> "ja";"pinyin","wubi86","wubi98" -> "zh";"jyutping" -> "yue"
                     "cangjie","sucheng" -> if(language.base in listOf("zh","yue")) language.base else "yue"
                     "thai" -> "th";else -> ""
                 }

@@ -15,6 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import org.json.JSONArray
@@ -271,7 +272,7 @@ object LayoutChecks {
         check(Hangul.render(Composers.delete("korean","ㅎㅏㄴ"))=="하")
         val locales=mapOf("en" to "intl","it" to "qwerty","fr" to "azerty","de" to "qwertz","es" to "spanish","pt" to "portuguese","tr" to "turkish","uk" to "ukrainian","ru" to "cyrillic","ar" to "arabic","fa" to "persian","el" to "greek","hi" to "hindi","ko" to "korean","ja" to "japanese","zh" to "pinyin","yue-HK" to "jyutping","vi" to "vietnamese","th" to "thai","bn" to "intl","he" to "intl","ur" to "intl")
         for((language,id) in locales) check(KeyboardLayouts.forLocale(java.util.Locale.forLanguageTag(language)).id==id) { language }
-        check(KeyboardLayouts.families.size==11 && KeyboardLayouts.all.size==23)
+        check(KeyboardLayouts.families.size==11 && KeyboardLayouts.all.size==25)
         check("ї" in KeyboardLayouts.find("cyrillic").variants("и"))
         check("پ" in KeyboardLayouts.find("arabic").variants("ب"))
         check(KeyboardLayouts.predictionLanguage("Hello","Russian")==null)
@@ -333,6 +334,8 @@ object LayoutChecks {
                     find(root,"Layout variant: Roman transliteration")!!.performClick();check(prefs.layout=="hindi_phonetic")
                     find(root,"Layout variant: Bolnagri")!!.performClick();check(prefs.layout=="bolnagri")
                     find(root,"Keyboard layout: Chinese & Cantonese")!!.performClick()
+                    find(root,"Layout variant: Wubi 86")!!.performClick();check(prefs.layout=="wubi86")
+                    find(root,"Layout variant: Wubi 98")!!.performClick();check(prefs.layout=="wubi98")
                     find(root,"Layout variant: Jyutping")!!.performClick();check(prefs.layout=="jyutping")
                     find(root,"Layout variant: Cangjie 5")!!.performClick();check(prefs.layout=="cangjie")
                     find(root,"Layout variant: Sucheng")!!.performClick();check(prefs.layout=="sucheng")
@@ -348,7 +351,7 @@ object LayoutChecks {
         if(view is ViewGroup) for(i in 0 until view.childCount) editor(view.getChildAt(i))?.let { return it }
         return null
     }
-    fun live(test:Instrumentation,context:Context,quick:Boolean=false,spelling:Boolean=false):JSONObject {
+    fun live(test:Instrumentation,context:Context,quick:Boolean=false,spelling:Boolean=false,chinese:Boolean=false):JSONObject {
         val prefs=Prefs(context);val original=if(prefs.automaticLayout) "auto" else prefs.layout
         val oldShortcuts=prefs.quickLayouts
         val oldLanguageKey=prefs.languageSwitchKey
@@ -374,9 +377,11 @@ object LayoutChecks {
                 Triple("qwerty","ciao","Ciao"),Triple("intl","'e","É"),Triple("spanish","niño","Niño"),Triple("portuguese","cç","Cç"),Triple("turkish","ıiş","Iiş"),
                 Triple("azerty","aze","Aze"),Triple("qwertz","qwe","Qwe"),Triple("cyrillic","йцу","Йцу"),Triple("ukrainian","привіт","Привіт"),
                 Triple("arabic","ضصث","ضصث"),Triple("persian","سلام","سلام"),Triple("greek","γεια","Γεια"),Triple("hindi","नमस्ते","नमस्ते"),Triple("bolnagri","नमस्ते","नमस्ते"),Triple("hindi_phonetic","namaste","नमस्ते "),
-                Triple("korean","ㅎㅏㄴㄱㅡㄹ","한글"),Triple("japanese","toukyou","東京"),Triple("pinyin","nihao","你好"),Triple("jyutping","nei5hou2","你好"),Triple("cangjie","onfvnd","你好"),Triple("sucheng","ofvd","你好"),Triple("vietnamese","tieengs","Tiếng"),Triple("thai","สวัสดี","สวัสดี")
+                Triple("korean","ㅎㅏㄴㄱㅡㄹ","한글"),Triple("japanese","toukyou","東京"),Triple("pinyin","nihao","你好"),Triple("wubi86","wqvb","你好"),Triple("wubi98","wqvb","你好"),
+                Triple("jyutping","nei5hou2","你好"),Triple("cangjie","onfvnd","你好"),Triple("sucheng","ofvd","你好"),Triple("vietnamese","tieengs","Tiếng"),Triple("thai","สวัสดี","สวัสดี")
             )
-            for((layout,raw,expected) in if(spelling) cases.filter { it.first in spellingCases } else cases) {
+            for((layout,raw,expected) in cases) {
+                if(spelling && layout !in spellingCases || chinese && KeyboardLayouts.find(layout).family!="pinyin") continue
                 val keys=raw.map { KeyboardLayouts.display(it.toString()) }
                 val firstKey=if(layout=="intl" && keys.first()=="'") "l" else keys.first()
                 prefs.layout=layout
@@ -419,15 +424,25 @@ object LayoutChecks {
                         SystemClock.sleep(50)
                     }
                     var details=""
-                    test.runOnMainSync { details="focus=${activity.hasWindowFocus()}, editor=${input.hasFocus()}, active=${activity.getSystemService(InputMethodManager::class.java).isActive(input)}" }
+                    test.runOnMainSync {
+                        details="focus=${activity.hasWindowFocus()}, editor=${input.hasFocus()}, active=${activity.getSystemService(InputMethodManager::class.java).isActive(input)}, composingFrom=${BaseInputConnection.getComposingSpanStart(input.text)}"
+                    }
                     val windows=test.uiAutomation.windows.joinToString { "${it.type}:${it.root?.packageName}" }
-                    error("$layout timed out: ${value()}; $details; $windows")
+                    error("$layout timed out: ${value()}; $details; first suggestion: ${firstSuggestion()}; $windows")
                 }
                 fun action(label:String,operation:Int=AccessibilityNodeInfo.ACTION_CLICK,popup:Boolean=false) {
                     await(requireFocus=!popup) { node(label,popup)!=null }
                     var target=node(label,popup)!!
                     if(popup) while(!target.isClickable) target=target.parent ?: error("No clickable menu entry: $label")
                     check(target.performAction(operation));SystemClock.sleep(30)
+                }
+                fun type(value:String) { for(key in value) action(key.toString()) }
+                fun enter()=action(if(node("↵")!=null) "↵" else context.tr("Done"))
+                fun clear() { test.runOnMainSync { input.setText("") };SystemClock.sleep(150) }
+                fun composing():Boolean {
+                    var active=false
+                    test.runOnMainSync { active=BaseInputConnection.getComposingSpanStart(input.text)>=0 }
+                    return active
                 }
                 try {
                     test.runOnMainSync { activity.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
@@ -597,6 +612,29 @@ object LayoutChecks {
                         test.runOnMainSync { input.setText("keep old end");input.setSelection(5,8) };SystemClock.sleep(150)
                         for(key in "nihao") action(key.toString())
                         await { node("Suggestion: 你好")!=null };action("space");await { value()=="keep 你好 end" }
+                        clear();type("to")
+                        await { node("Suggestion: to")!=null && firstSuggestion()?.any { it in '一'..'龯' }==true }
+                        enter();await { value()=="to" && !composing() }
+                        action("space");type("nihao")
+                        await { firstSuggestion()=="你好" && node("Suggestion: nihao")!=null }
+                        action("Suggestion: nihao");await { value()=="to nihao" && !composing() }
+                        clear();action("Shift off");type("to");enter()
+                        await { value()=="To" && !composing() }
+                    }
+                    if(Composers.wubi(layout)) {
+                        val unique=if(layout=="wubi86") "斯蒂芬" else "茉莉花"
+                        clear();type("aaaw");await { value()==unique && !composing() }
+                        clear();type("wqvb")
+                        await { node("Suggestion: 您好")!=null && composing() }
+                        action("Suggestion: 您好");await { value()=="您好" && !composing() }
+                        clear();type("wqvbaaaw");await { value()=="你好$unique" && !composing() }
+                        clear();type("qwer")
+                        await { value()=="qwer" && composing() }
+                        enter();await { value()=="qwer" && !composing() }
+                        clear();type("znihao")
+                        await { firstSuggestion()=="你好" }
+                        action("Suggestion: 你好");await { value()=="你好" && !composing() }
+                        type("wq");action("space");await { value()=="你好你" && !composing() }
                     }
                     if(layout=="hindi_phonetic") {
                         for(key in "mera") action(key.toString())

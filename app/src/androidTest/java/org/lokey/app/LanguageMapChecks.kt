@@ -31,7 +31,7 @@ object LanguageMapChecks {
         check(mapping("Cantonese").layout=="jyutping")
         check(languages.all { it.mapping!!.status=="available" })
         check(KeyboardLayouts.variants("hindi").map { it.id }==listOf("hindi","hindi_phonetic","bolnagri"))
-        check(KeyboardLayouts.variants("pinyin").map { it.id }==listOf("pinyin","jyutping","cangjie","sucheng"))
+        check(KeyboardLayouts.variants("pinyin").map { it.id }==listOf("pinyin","wubi86","wubi98","jyutping","cangjie","sucheng"))
         check("simplified" in mapping("Chinese").note)
         for(name in listOf("Bengali","Hebrew","Urdu","Welsh","Akan","Yoruba")) check(name !in LanguageLayouts.all)
         check(LatinAccents.common.values.flatten().none { it in listOf("ō","ŷ","ŵ","ẁ","ẃ","ẅ","ð","ĝ","ĥ","ĵ","þ") })

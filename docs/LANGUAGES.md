@@ -15,7 +15,7 @@ With supported NPU acceleration, Automatic prefers Qwen text for all 39 language
 | Arabic | Arabic script | available | — | Yes | LFM |
 | Bulgarian | Cyrillic | available | Yes | — | Qwen |
 | Cantonese | Jyutping / Cangjie / Sucheng | available | — | Yes | Qwen |
-| Chinese | Chinese Pinyin | available | — | Yes | Qwen |
+| Chinese | Pinyin / Wubi 86 / Wubi 98 | available | — | Yes | Qwen |
 | Croatian | QWERTZ | available | Yes | — | Qwen |
 | Czech | QWERTZ | available | Yes | Yes | Qwen |
 | Danish | QWERTY Accent | available | Yes | Yes | Qwen |
@@ -63,7 +63,7 @@ All 39 mappings now have an implemented input method and pass the main-character
 
 Some users will still need to adapt: Nordic letters use held/flicked alternatives, several Central European languages share a general QWERTZ, Bulgarian/Macedonian share Russian primary positions, Japanese uses Romaji rather than kana flick, and Korean uses Dubeolsik rather than a phone keypad. Adding the Hindi and Cantonese variants addresses those input-method preferences without claiming every regional layout is present.
 
-Chinese currently uses Simplified Pinyin. The [full mapping and accent audit](LANGUAGE-LAYOUTS.md) documents the source data and every retained common character.
+Chinese defaults to Simplified Pinyin. Wubi 86 and Wubi 98 are available in the Chinese & Cantonese layout picker. The [full mapping and accent audit](LANGUAGE-LAYOUTS.md) documents the language defaults and retained common characters.
 
 ## QWERTY accents
 
