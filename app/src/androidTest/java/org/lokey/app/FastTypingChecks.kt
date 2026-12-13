@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.InputType
 import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
@@ -163,9 +164,11 @@ object FastTypingChecks {
         fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(test.uiAutomation.executeShellCommand(command)).bufferedReader().use { it.readText().trim() }
         val originalIme=shell("settings get secure default_input_method")
         val prefs=Prefs(context);val originalLayout=prefs.layout
+        var inputType=InputType.TYPE_NULL
         val output=StringBuilder();var reads=0;var arrows=0
+        var legacyDeletes=0
         var activity:android.app.Activity?=null
-        var service:LokeyService?=null;var keyboard:KeyboardView?=null
+        lateinit var field:View
         try {
             shell("ime enable ${context.packageName}/org.lokey.app.LokeyService")
             shell("ime set ${context.packageName}/org.lokey.app.LokeyService")
@@ -173,15 +176,26 @@ object FastTypingChecks {
             activity=test.startActivitySync(android.content.Intent(context,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
             test.runOnMainSync {
                 val host=activity!!
-                val field=object:View(host) {
+                field=object:View(host) {
                     init { isFocusableInTouchMode=true }
                     override fun onCheckIsTextEditor()=true
                     override fun onCreateInputConnection(info:android.view.inputmethod.EditorInfo):android.view.inputmethod.InputConnection {
-                        info.inputType=0;info.imeOptions=android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN
-                        return object:BaseInputConnection(this,true) {
+                        info.inputType=inputType;info.imeOptions=android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN
+                        val raw=inputType==InputType.TYPE_NULL
+                        return object:BaseInputConnection(this,raw) {
                             fun flush() { val content=editable ?: return;output.append(content);content.clear() }
-                            override fun commitText(text:CharSequence?,position:Int):Boolean { super.commitText(text,position);flush();return true }
+                            override fun commitText(text:CharSequence?,position:Int):Boolean {
+                                if(raw) { super.commitText(text,position);flush() } else output.append(text ?: "")
+                                return true
+                            }
                             override fun finishComposingText():Boolean { super.finishComposingText();flush();return true }
+                            override fun deleteSurroundingText(before:Int,after:Int):Boolean {
+                                if(raw) return super.deleteSurroundingText(before,after)
+                                check(before==1 && after==0)
+                                legacyDeletes++
+                                if(output.isNotEmpty()) output.setLength(output.length-Character.charCount(Character.codePointBefore(output,output.length)))
+                                return true
+                            }
                             override fun getTextBeforeCursor(n:Int,flags:Int):CharSequence? { reads++;return super.getTextBeforeCursor(n,flags) }
                             override fun getTextAfterCursor(n:Int,flags:Int):CharSequence? { reads++;return super.getTextAfterCursor(n,flags) }
                             override fun getSelectedText(flags:Int):CharSequence? { reads++;return super.getSelectedText(flags) }
@@ -206,21 +220,27 @@ object FastTypingChecks {
                 if(view is android.view.ViewGroup) for(i in 0 until view.childCount) find(view.getChildAt(i))?.let { return it }
                 return null
             }
-            val until=SystemClock.uptimeMillis()+8000
-            while(service==null && SystemClock.uptimeMillis()<until) {
-                test.runOnMainSync {
-                    for(root in android.view.inspector.WindowInspector.getGlobalWindowViews()) {
-                        val view=find(root) ?: continue
-                        val listener=KeyboardView::class.java.getDeclaredField("listener").apply { isAccessible=true }.get(view) as? LokeyService ?: continue
-                        if(listener.currentInputEditorInfo?.let { it.inputType==0 && it.packageName==context.packageName }==true) { service=listener;keyboard=view;break }
+            fun awaitKeyboard(type:Int):Pair<LokeyService,KeyboardView> {
+                val until=SystemClock.uptimeMillis()+8000
+                while(SystemClock.uptimeMillis()<until) {
+                    var result:Pair<LokeyService,KeyboardView>?=null
+                    test.runOnMainSync {
+                        for(root in android.view.inspector.WindowInspector.getGlobalWindowViews()) {
+                            val view=find(root) ?: continue
+                            val listener=KeyboardView::class.java.getDeclaredField("listener").apply { isAccessible=true }.get(view) as? LokeyService ?: continue
+                            if(listener.currentInputEditorInfo?.let { it.inputType==type && it.packageName==context.packageName }==true) {
+                                result=listener to view;break
+                            }
+                        }
                     }
+                    result?.let { return it }
+                    SystemClock.sleep(30)
                 }
-                if(service==null) SystemClock.sleep(30)
+                error("Terminal editor type $type did not receive the IME")
             }
-            check(service!=null) { "Raw terminal editor did not receive the IME" }
+            val (ime,keyboard)=awaitKeyboard(InputType.TYPE_NULL)
             test.runOnMainSync {
-                val ime=service!!
-                check(keyboard!!.rawInput && !keyboard!!.adaptiveInput)
+                check(keyboard.rawInput && !keyboard.adaptiveInput)
                 reads=0;ime.text("ab😀");ime.delete();check(output.toString()=="ab")
                 ime.text("c");ime.enter();ime.cursor(-1);ime.cursor(1)
                 check(output.toString()=="abc\n" && arrows==2)
@@ -234,9 +254,17 @@ object FastTypingChecks {
                 check(output.toString()=="가")
                 ime.text("'");ime.text("e")
                 check(output.toString()=="가é") { "Raw input lost dead-key composition: $output" }
+                prefs.layout="qwerty";output.clear();inputType=InputType.TYPE_CLASS_TEXT
+                field.context.getSystemService(android.view.inputmethod.InputMethodManager::class.java).restartInput(field)
+            }
+            val (textIme,textKeyboard)=awaitKeyboard(InputType.TYPE_CLASS_TEXT)
+            test.runOnMainSync {
+                check(!textKeyboard.rawInput)
+                textIme.text("ab😀");textIme.delete();textIme.delete()
+                check(output.toString()=="a" && legacyDeletes==2) { "Terminal text connection did not delete once per tap: $output" }
             }
             return JSONObject().put("plain_editor_reads",0).put("unicode_backspace",true).put("enter_and_arrows",true)
-                .put("hangul_composition",true).put("dead_keys_and_pending_delete",true)
+                .put("hangul_composition",true).put("dead_keys_and_pending_delete",true).put("text_connection_backspaces",legacyDeletes)
         } finally {
             test.runOnMainSync { prefs.layout=originalLayout;activity?.finish() }
             shell("ime set $originalIme")

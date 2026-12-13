@@ -565,14 +565,14 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val learn=learningField() && Cursor.position(connection)==learningCaret && connection.getSelectedText(0).isNullOrEmpty()
         if (!connection.getSelectedText(0).isNullOrEmpty()) { connection.commitText("", 1);resetLearning() }
         else {
-            val before=if(learn) connection.getTextBeforeCursor(2,0)?.toString().orEmpty() else ""
-            val deleted=connection.deleteSurroundingTextInCodePoints(1,0)
+            val before=connection.getTextBeforeCursor(2,0)
+            // Some terminals expose an empty buffer and handle Backspace through UTF-16 deletion.
+            val deleted=before?.isEmpty()!=true && connection.deleteSurroundingTextInCodePoints(1,0)
             if(!deleted) {
-                val tail=connection.getTextBeforeCursor(2,0)?.toString().orEmpty()
-                val length=if(tail.isNotEmpty()) Character.charCount(Character.codePointBefore(tail,tail.length)) else 1
+                val length=if(before.isNullOrEmpty()) 1 else Character.charCount(Character.codePointBefore(before,before.length))
                 connection.deleteSurroundingText(length,0)
             }
-            if(deleted && learn && before.isNotEmpty()) { learningDraft.delete();learningCaret-=Character.charCount(Character.codePointBefore(before,before.length)) }
+            if(deleted && learn && !before.isNullOrEmpty()) { learningDraft.delete();learningCaret-=Character.charCount(Character.codePointBefore(before,before.length)) }
             else resetLearning()
         }
         scheduleRefresh(true)
