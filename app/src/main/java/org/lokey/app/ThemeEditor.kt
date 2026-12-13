@@ -26,10 +26,10 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
     init { orientation=VERTICAL;render() }
     private fun custom() {
         prefs.designDirty=true;prefs.activeDesign=""
-        if(prefs.keyboardTheme !in listOf("custom","image")) {
+        if(prefs.keyboardTheme !in listOf("custom","image",KeyboardTheme.CUSTOM_TERMINAL)) {
             val colors=KeyboardTheme.colors(prefs)
             prefs.themeBackground=colors.background;prefs.themeKeys=colors.keys;prefs.themeAccent=colors.accent
-            if(prefs.keyboardTheme=="wave") { prefs.themePicture="wave";prefs.keyboardTheme="image" } else prefs.keyboardTheme="custom"
+            if(prefs.keyboardTheme=="wave") { prefs.themePicture="wave";prefs.keyboardTheme="image" } else prefs.keyboardTheme=KeyboardTheme.customStyle(prefs.keyboardTheme)
         }
     }
     private fun image() { activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply { type="image/*";addCategory(Intent.CATEGORY_OPENABLE) },11) }
@@ -40,13 +40,14 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
             addView(text(context.tr("Choose a starting point, then edit its colors below."),12f))
             val saved=DesignPresets.all(prefs)
             val presets=KeyboardTheme.presets.map { (id,name) -> id to context.tr(name) }.toMutableList()
-            presets.addAll(saved.map { it.id to it.name })
+            val terminal=prefs.keyboardTheme.takeIf { it in KeyboardTheme.terminalColors }
             presets.add("image" to context.tr("Your image"))
+            presets.addAll(saved.map { it.id to it.name })
             for(pair in presets.chunked(2)) {
                 val row=LinearLayout(context)
                 for((id,name) in pair) {
                     val design=saved.firstOrNull { it.id==id }
-                    val selected=if(prefs.activeDesign.isNotEmpty()) prefs.activeDesign==id else if(prefs.keyboardTheme=="image" && prefs.themePicture=="wave") id=="wave" else prefs.keyboardTheme==id
+                    val selected=if(prefs.activeDesign.isNotEmpty()) prefs.activeDesign==id else if(prefs.keyboardTheme=="image" && prefs.themePicture=="wave") id=="wave" else if(id==KeyboardTheme.TERMINAL) terminal!=null else prefs.keyboardTheme==id
                     fun select() {
                         if(busy) return
                         if(design!=null) { work { check(DesignPresets.apply(prefs,id)); };return }
@@ -60,7 +61,7 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
                     }
                     val preview=if(id=="image" && (!prefs.userImageChosen || !KeyboardTheme.imageFile(context).exists()))
                         UploadPreview(context,accent) { select() }
-                    else PresetPreview(context,prefs,id,design=design) { select() }
+                    else PresetPreview(context,prefs,if(id==KeyboardTheme.TERMINAL && terminal!=null) terminal else id,design=design) { select() }
                     tile.addView(preview,LayoutParams(-1,-2))
                     tile.addView(text(name+if(selected) " ●" else "",13f).apply { gravity=Gravity.CENTER })
                     if(design!=null) tile.addView(button(context.tr("Delete")) {
@@ -71,6 +72,15 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
                 }
                 if(pair.size==1) row.addView(View(context),LayoutParams(0,1,1f))
                 addView(row,LayoutParams(-1,-2))
+            }
+            if(terminal!=null || prefs.keyboardTheme==KeyboardTheme.CUSTOM_TERMINAL) {
+                val themes=KeyboardTheme.terminalColors.keys.toList()
+                val names=themes.map { it.substringAfter(':') }.toTypedArray()
+                addView(button("Terminal · "+(terminal?.substringAfter(':') ?: context.tr("Your palette"))+" ▾") {
+                    AlertDialog.Builder(context).setTitle("Terminal").setSingleChoiceItems(names,themes.indexOf(terminal)) { dialog,index ->
+                        prefs.useTheme(themes[index]);dialog.dismiss();render()
+                    }.show()
+                })
             }
             if(prefs.designDirty) addView(button(context.tr("Save as new preset")) { save() }.apply { background=shape(accent);setTextColor(KeyboardTheme.ink(accent)) },LayoutParams(-1,-2).apply { topMargin=dp(8) })
         }

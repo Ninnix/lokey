@@ -126,7 +126,12 @@ class KeyboardTest : Instrumentation() {
             if(mode=="translationmodels") report.put("translationmodels",TranslationModelChecks.run(this,targetContext))
             if(mode=="translationui") report.put("translationui",translationUiTest())
             if(mode=="tools") report.put("tools",toolsTest())
-            if (mode == "themes") report.put("themes", themeTest())
+            if (mode == "themes") {
+                val prefs=Prefs(targetContext)
+                val setup=prefs.setupComplete
+                prefs.setupComplete=true
+                try { report.put("themes",themeTest()) } finally { prefs.setupComplete=setup }
+            }
             if(mode=="images") report.put("images",CustomizationChecks.images(targetContext))
             if(mode=="customization") report.put("customization",CustomizationChecks.run(this,targetContext))
             if(mode=="customizationui") report.put("customizationui",CustomizationUiChecks.run(this,targetContext))
@@ -820,7 +825,9 @@ class KeyboardTest : Instrumentation() {
                 val root=activity.window.decorView
                 val bitmap=android.graphics.Bitmap.createBitmap(root.width,root.height,android.graphics.Bitmap.Config.ARGB_8888)
                 root.draw(android.graphics.Canvas(bitmap));File(targetContext.filesDir,"theme-picker.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
-                views.first { it.contentDescription=="High contrast keyboard theme" }.performClick()
+                views.first { it.contentDescription=="Terminal keyboard theme" }.performClick()
+                check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
+                all(activity.window.decorView).first { it.contentDescription=="High contrast keyboard theme" }.performClick()
                 check(Prefs(targetContext).keyboardTheme==KeyboardTheme.HIGH_CONTRAST)
                 result.put("high_contrast_preset_selectable",true)
                 all(activity.window.decorView).first { it.contentDescription=="Dark keyboard theme" }.performClick()
@@ -890,6 +897,24 @@ class KeyboardTest : Instrumentation() {
                 view.layout(0,0,view.measuredWidth,view.measuredHeight);view.editor(false,"Done",false)
                 prefs.keyboardTheme="dark"
             }
+            for((id,colors) in KeyboardTheme.terminalColors) {
+                check(KeyboardTheme.contrast(colors.keys,colors.ink)>=7) { id }
+                check(KeyboardTheme.contrast(colors.special,colors.ink)>=7) { id }
+                check(KeyboardTheme.contrast(colors.background,colors.accent)>=3) { id }
+            }
+            result.put("terminal_palettes",KeyboardTheme.terminalColors.size)
+            for(id in listOf(KeyboardTheme.TERMINAL,"omarchy:White")) {
+                runOnMainSync { prefs.useTheme(id) }
+                val colors=KeyboardTheme.terminalColors.getValue(id)
+                val screen=draw("theme-terminal-${id.substringAfter(':').replace(' ','-')}.png")
+                check(screen.getPixel(1,screen.height/2)==colors.background)
+                val enter=bounds(42)
+                check(screen.getPixel(enter.left+enter.width()/5,enter.top+enter.height()/5)==colors.accent)
+                screen.recycle()
+            }
+            prefs.uniformKeys(android.graphics.Color.GRAY)
+            check(prefs.keyboardTheme==KeyboardTheme.CUSTOM_TERMINAL)
+            prefs.keyboardTheme="dark"
             val dark=draw("theme-dark.png");check(dark.getPixel(1,dark.height/2)==android.graphics.Color.rgb(23,24,25));dark.recycle()
             runOnMainSync { prefs.keyboardTheme=KeyboardTheme.HIGH_CONTRAST;prefs.numberRow=false;view.updateGeometry() }
             val highContrast=draw("theme-high-contrast.png")

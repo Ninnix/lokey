@@ -1,11 +1,11 @@
 # Releasing Lokey
 
 Commands below run from the repository root. The package is `org.lokey.app`.
-The current release is version 0.1.15, version code 16. Increase the version code
+The current release is version 0.1.16, version code 17. Increase the version code
 before uploading a later release to Play.
 
-For the 0.1.15 Play update, upload the signed AAB to the existing Lokey listing.
-It retains `org.lokey.app`, raises version code 15 to 16, and uses the existing
+For the 0.1.16 Play update, upload the signed AAB to the existing Lokey listing.
+It retains `org.lokey.app`, raises version code 16 to 17, and uses the existing
 upload certificate. Play App Signing continues to sign delivered updates with
 the app-signing key registered for that listing.
 

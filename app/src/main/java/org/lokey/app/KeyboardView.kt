@@ -55,8 +55,10 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     private val labelMetrics=object:LinkedHashMap<LabelSpec,LabelMetrics>(128,.75f,true) {
         override fun removeEldestEntry(eldest:MutableMap.MutableEntry<LabelSpec,LabelMetrics>)=size>256
     }
-    private val regularFont = Typeface.create("sans-serif", Typeface.NORMAL)
-    private val boldFont = Typeface.create("sans-serif", Typeface.BOLD)
+    private var terminal=false
+    private val regularFont get()=if(terminal) Typeface.MONOSPACE else Typeface.DEFAULT
+    private val monoBold=Typeface.create(Typeface.MONOSPACE,Typeface.BOLD)
+    private val boldFont get()=if(terminal) monoBold else Typeface.DEFAULT_BOLD
     private val strokes = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = dp(1.8f); strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
     private val shiftIcon = context.getDrawable(R.drawable.ic_shift)!!.mutate()
     private val capsIcon = context.getDrawable(R.drawable.ic_caps_lock)!!.mutate()
@@ -531,6 +533,12 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     private fun drawKeyboard(canvas:Canvas) {
         val saved=previewDesign
         val theme=saved?.settings?.getString("keyboard_theme") ?: previewTheme ?: prefs.keyboardTheme
+        val mono=KeyboardTheme.isTerminal(theme)
+        if(terminal!=mono) {
+            terminal=mono
+            labelMetrics.clear()
+        }
+        val overrides=theme=="custom" || theme=="image" || theme==KeyboardTheme.CUSTOM_TERMINAL
         val contrast=theme==KeyboardTheme.HIGH_CONTRAST
         palette=if(saved!=null) KeyboardTheme.colors(saved.settings) else KeyboardTheme.colors(prefs,theme)
         val builtin=theme=="wave" || theme=="image" && (saved?.settings?.optString("theme_picture") ?: prefs.themePicture)=="wave" && (previewTheme==null || saved!=null)
@@ -636,12 +644,17 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             val pressed = touches.values.any { it.key === key }
             val special = key.code == "shift" || key.code == "delete" || key.code == "symbols" || key.code == "page" || key.code==layoutSwitchCode
             val colorCode=key.custom?.id ?: key.code
-            val custom=if(theme=="custom" || theme=="image") if(saved==null) prefs.keyColor(colorCode) else saved.settings.opt("key_color.$colorCode") as? Int else null
-            val rowColor=if(theme=="custom" || theme=="image") if(saved==null) prefs.rowColor(key.row) else saved.settings.opt("row_color.${key.row}") as? Int else null
+            val custom=if(overrides) if(saved==null) prefs.keyColor(colorCode) else saved.settings.opt("key_color.$colorCode") as? Int else null
+            val rowColor=if(overrides) if(saved==null) prefs.rowColor(key.row) else saved.settings.opt("row_color.${key.row}") as? Int else null
             val active=key.code=="enter" || key.code=="shift" && shift
             val fill=when { active -> custom ?: accent; contrast -> keyColor; custom!=null -> custom; rowColor!=null -> rowColor; key.code=="space" -> palette.space; special -> palette.special; else -> keyColor }
             paint.color=if(pressed) KeyboardTheme.blend(fill,KeyboardTheme.ink(fill),.17f) else fill
-            var textColor=if(contrast) Color.BLACK else KeyboardTheme.ink(fill)
+            var textColor=when {
+                contrast -> Color.BLACK
+                terminal && !active && !overrides -> ink
+                terminal -> if(KeyboardTheme.light(fill)) Color.BLACK else Color.WHITE
+                else -> KeyboardTheme.ink(fill)
+            }
             if(bitmap!=null && !active && custom==null && rowColor==null) {
                 canvas.drawRoundRect(key.rect,dp(8f),dp(8f),paint)
                 paint.shader=keycapShader
@@ -649,9 +662,17 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 val pixel=bitmap.getPixel(imagePoint[0].toInt().coerceIn(0,bitmap.width-1),imagePoint[1].toInt().coerceIn(0,bitmap.height-1))
                 textColor=KeyboardTheme.ink(KeyboardTheme.blend(fill,pixel,Color.alpha(pixel)/255f))
             }
-            canvas.drawRoundRect(key.rect, dp(8f), dp(8f), paint);paint.shader=null
+            if(terminal) {
+                canvas.drawRect(key.rect,paint)
+                paint.style=Paint.Style.STROKE
+                paint.strokeWidth=dp(.65f)
+                paint.color=if(pressed || active) accent else KeyboardTheme.blend(fill,textColor,.16f)
+                canvas.drawRect(key.rect,paint)
+                paint.style=Paint.Style.FILL
+            } else canvas.drawRoundRect(key.rect,dp(8f),dp(8f),paint)
+            paint.shader=null
             if(bitmap!=null && pressed) { paint.color=0x33777777;canvas.drawRoundRect(key.rect,dp(8f),dp(8f),paint) }
-            if(!contrast) {
+            if(!contrast && !terminal) {
                 paint.color = palette.shadow
                 canvas.drawRoundRect(key.rect.left, key.rect.bottom - dp(2f), key.rect.right, key.rect.bottom + dp(1f), dp(8f), dp(8f), paint)
             }
@@ -702,7 +723,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                     } else {
                         val size=fitKeyLabel(hint,if(hint.length>2) 7f else 9f,labelArea)
                         labelArea.left=labelArea.right-metrics(hint,size).width
-                        keyLabel(canvas,hint,labelArea,size,if(bitmap!=null || contrast) color else KeyboardTheme.blend(color,fill,.35f))
+                        keyLabel(canvas,hint,labelArea,size,if(bitmap!=null || contrast) color else KeyboardTheme.blend(color,fill,if(terminal) .12f else .35f))
                     }
                 }
             }

@@ -156,7 +156,7 @@ class Prefs(context: Context) {
     fun clearRowColors() { val edit=store.edit();store.all.keys.filter { it.startsWith("row_color.") }.forEach { edit.remove(it) };edit.apply() }
     fun clearKeyColors() { val edit=store.edit();store.all.keys.filter { it.startsWith("key_color.") }.forEach { edit.remove(it) };edit.apply() }
     fun useTheme(theme:String) {
-        require(theme in KeyboardTheme.presets)
+        require(theme in KeyboardTheme.presets || theme in KeyboardTheme.terminalColors)
         val colors=KeyboardTheme.colors(this,theme)
         val edit=store.edit().putString("keyboard_theme",theme).putInt("theme_background",colors.background)
             .putInt("theme_keys",colors.keys).putInt("theme_accent",colors.accent).putBoolean("design_dirty",false).putString("active_design","")
@@ -165,7 +165,7 @@ class Prefs(context: Context) {
     }
     fun uniformKeys(color:Int) {
         val colors=KeyboardTheme.colors(this)
-        val edit=store.edit().putString("keyboard_theme","custom").putInt("theme_background",colors.background)
+        val edit=store.edit().putString("keyboard_theme",KeyboardTheme.customStyle(keyboardTheme)).putInt("theme_background",colors.background)
             .putInt("theme_keys",color).putInt("theme_accent",colors.accent).putBoolean("design_dirty",true).putString("active_design","")
         store.all.keys.filter { it.startsWith("key_color.") || it.startsWith("row_color.") }.forEach { edit.remove(it) }
         edit.apply()

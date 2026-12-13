@@ -13,21 +13,71 @@ import kotlin.math.roundToInt
 
 object KeyboardTheme {
     const val HIGH_CONTRAST="high_contrast"
-    val presets=linkedMapOf("dark" to "Dark","light" to "Light",HIGH_CONTRAST to "High contrast","wave" to "Great Wave")
+    const val TERMINAL="omarchy:Tokyo Night"
+    const val CUSTOM_TERMINAL="omarchy:custom"
+    // Omarchy background, bright_foreground and accent from OmaLauncher's stock themes.
+    val terminalColors=linkedMapOf(
+        "omarchy:Catppuccin" to terminal(0x1e1e2e, 0xcdd6f4, 0x89b4fa),
+        "omarchy:Catppuccin Latte" to terminal(0xeff1f5, 0x4c4f69, 0x1e66f5),
+        "omarchy:Ethereal" to terminal(0x060b1e, 0xffcead, 0x7d82d9),
+        "omarchy:Everforest" to terminal(0x2d353b, 0xd3c6aa, 0x7fbbb3),
+        "omarchy:Flexoki Light" to terminal(0xfffcf0, 0x100f0f, 0x205ea6),
+        "omarchy:Gruvbox" to terminal(0x282828, 0xd4be98, 0x7daea3),
+        "omarchy:Hackerman" to terminal(0x0b0c16, 0xddf7ff, 0x82fb9c),
+        "omarchy:Jade Horse" to terminal(0x142620, 0xf0faf4, 0x8bcbb1),
+        "omarchy:Kanagawa" to terminal(0x1f1f28, 0xdcd7ba, 0xdcd7ba),
+        "omarchy:Last Horizon" to terminal(0x0c0b0c, 0xe2dddc, 0xb59790),
+        "omarchy:Lumon" to terminal(0x16242d, 0xf2fcff, 0x8bc9eb),
+        "omarchy:Lupine" to terminal(0xfafafa, 0x000000, 0x3264eb),
+        "omarchy:Matte Black" to terminal(0x121212, 0xbebebe, 0xe68e0d),
+        "omarchy:Miasma" to terminal(0x222222, 0xc2c2b0, 0x78824b),
+        "omarchy:Nord" to terminal(0x2e3440, 0xd8dee9, 0x81a1c1),
+        "omarchy:Retro 82" to terminal(0x05182e, 0xf6dcac, 0xfaa968),
+        "omarchy:Ristretto" to terminal(0x2c2525, 0xe6d9db, 0xf38d70),
+        "omarchy:Rosé Pine" to terminal(0xfaf4ed, 0x575279, 0x56949f),
+        "omarchy:Solitude" to terminal(0x101315, 0xa5aeb4, 0x798186),
+        "omarchy:Starship" to terminal(0x1c1c1e, 0xffffff, 0xff9f0a),
+        "omarchy:Tokyo Night" to terminal(0x1a1b26, 0xc0caf5, 0x7aa2f7),
+        "omarchy:Vantablack" to terminal(0x000000, 0xffffff, 0x8d8d8d),
+        "omarchy:White" to terminal(0xffffff, 0x000000, 0x6e6e6e),
+    )
+    private fun terminal(background:Int,foreground:Int,highlight:Int):Colors {
+        val bg=background or Color.BLACK
+        val fg=foreground or Color.BLACK
+        val keys=blend(bg,fg,.055f)
+        val special=blend(bg,fg,.10f)
+        // Raised key backgrounds can reduce the stock terminal's text contrast.
+        val target=if(light(bg)) Color.BLACK else Color.WHITE
+        var ink=fg
+        while(contrast(ink,special)<7 && ink!=target) {
+            val next=blend(ink,target,.05f)
+            ink=if(next==ink) target else next
+        }
+        return Colors(bg,keys,special,special,ink,blend(ink,bg,.22f),highlight or Color.BLACK,blend(bg,fg,.21f))
+    }
+    fun isTerminal(theme:String)=theme==CUSTOM_TERMINAL || theme in terminalColors
+    fun customStyle(theme:String)=if(isTerminal(theme)) CUSTOM_TERMINAL else "custom"
+    val presets=linkedMapOf("dark" to "Dark","light" to "Light",TERMINAL to "Terminal",HIGH_CONTRAST to "High contrast","wave" to "Great Wave")
     data class Colors(val background:Int, val keys:Int, val special:Int, val space:Int, val ink:Int, val muted:Int, val accent:Int, val shadow:Int)
-    fun light(color:Int):Boolean {
+    fun light(color:Int)=luminance(color)>.179
+    fun contrast(a:Int,b:Int):Double {
+        val x=luminance(a)+.05
+        val y=luminance(b)+.05
+        return max(x/y,y/x)
+    }
+    private fun luminance(color:Int):Double {
         fun linear(value:Int):Double { val v=value/255.0;return if(v<=.04045) v/12.92 else Math.pow((v+.055)/1.055,2.4) }
-        return .2126*linear(Color.red(color))+.7152*linear(Color.green(color))+.0722*linear(Color.blue(color))>.179
+        return .2126*linear(Color.red(color))+.7152*linear(Color.green(color))+.0722*linear(Color.blue(color))
     }
     fun ink(color:Int) = if(light(color)) Color.rgb(28,29,30) else Color.rgb(245,240,231)
     fun blend(a:Int,b:Int,amount:Float):Int = Color.rgb((Color.red(a)*(1-amount)+Color.red(b)*amount).toInt(),(Color.green(a)*(1-amount)+Color.green(b)*amount).toInt(),(Color.blue(a)*(1-amount)+Color.blue(b)*amount).toInt())
     fun colors(prefs:Prefs,selected:String=prefs.keyboardTheme):Colors = colors(selected,prefs.themeBackground,prefs.themeKeys,prefs.themeAccent)
     fun colors(settings:org.json.JSONObject):Colors=colors(settings.getString("keyboard_theme"),settings.getInt("theme_background"),settings.getInt("theme_keys"),settings.getInt("theme_accent"))
-    private fun colors(selected:String,bg:Int,keys:Int,accent:Int):Colors = when(selected) {
+    private fun colors(selected:String,bg:Int,keys:Int,accent:Int):Colors = terminalColors[selected] ?: when(selected) {
         "light" -> Colors(Color.rgb(245,245,243),Color.WHITE,Color.WHITE,Color.WHITE,Color.rgb(28,29,30),Color.rgb(112,113,110),Color.rgb(255,90,0),Color.rgb(210,210,207))
         HIGH_CONTRAST -> Colors(Color.BLACK,Color.WHITE,Color.rgb(32,32,32),Color.WHITE,Color.WHITE,Color.WHITE,Color.rgb(255,224,64),Color.BLACK)
         "wave" -> waveColors
-        "custom","image" -> {
+        CUSTOM_TERMINAL,"custom","image" -> {
             Colors(bg,keys,keys,keys,ink(bg),blend(ink(bg),bg,.38f),accent,blend(bg,Color.BLACK,.3f))
         }
         else -> Colors(Color.rgb(23,24,25),Color.rgb(48,49,51),Color.rgb(37,38,40),Color.rgb(66,65,64),Color.rgb(245,240,231),Color.rgb(155,155,153),Color.rgb(240,92,94),Color.rgb(12,13,14))

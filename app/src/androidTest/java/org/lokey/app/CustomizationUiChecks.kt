@@ -106,11 +106,11 @@ object CustomizationUiChecks {
             press(desc=first.name+" keyboard theme");await { prefs.activeDesign==first.id }
             test.runOnMainSync {
                 val tiles=views(main.window.decorView).mapNotNull { it.contentDescription?.toString() }.filter { it.endsWith("keyboard theme") }
-                check(tiles.last()=="Your image keyboard theme")
+                check(tiles.take(6)==listOf("Dark","Light","Terminal","High contrast","Great Wave","Your image").map { "$it keyboard theme" })
             }
             shot("presets")
             press(desc="Delete design: ${second.name}");click("Delete",viewId="android:id/button1");await { DesignPresets.all(prefs).none { it.id==second.id } }
-            report.put("preset_save_as_new_apply_delete_and_image_last",true)
+            report.put("preset_save_as_new_apply_delete_and_theme_order",true)
             if(!prefs.appLight) press(desc="Switch to light theme")
             press("Background");shot("color-light");click("Cancel")
             report.put("color_panels_in_both_appearances",true)
