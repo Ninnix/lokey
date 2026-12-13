@@ -114,6 +114,9 @@ translations still need full native-speaker review.
 
 ## Credits
 
+Thanks to [Federico](https://github.com/federicoguastella0) for improving the
+Italian UI translations and autocorrect.
+
 Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
 [llama.cpp](https://github.com/Loina-AI/llama.cpp),
 [whisper.cpp](https://github.com/Loina-AI/whisper.cpp) and
