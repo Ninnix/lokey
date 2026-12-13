@@ -166,7 +166,7 @@ class Languages(private val context: Context) {
                     else -> null
                 }
                 if(fixed!=null) return Spelling(before.substring(previous.range.first),casing(fixed,previous.value,language.code)+gap+current.value,true)
-                if(language.code=="it" && first=="un" && last=="po") return Spelling(prefix,casing("po'",prefix,language.code),true)
+                if(language.code=="it" && first=="un" && last in listOf("po","pò")) return Spelling(prefix,casing("po'",prefix,language.code),true)
             }
         }
         if(capitals(prefix)) return if(language.code=="en" && (lower(prefix) in englishAliases || lower(prefix) in englishAlternatives)) Spelling(prefix,prefix,false) else null

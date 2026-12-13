@@ -1239,6 +1239,14 @@ class KeyboardTest : Instrumentation() {
         prefs.model="qwen";prefs.autocorrect=true
         val languages=Languages.shared(targetContext)
         check(languages.all.none { "azzurra" in it.words })
+        val italian=languages.all.first { it.code=="it" }
+        val accentedPo=languages.spelling(italian,"Ciao un pò")
+        check(accentedPo?.source=="pò" && accentedPo.word=="po'" && accentedPo.automatic) {
+            "The Italian typo un pò should be corrected contextually to un po'"
+        }
+        check(languages.spelling(italian,"Ciao pò")==null) {
+            "The correction must not rewrite pò outside the un po' expression"
+        }
         val cases=listOf(
             "" to "", "Im" to "I'm", "im" to "I'm", "I'm " to "",
             "C'é un amico mio che ha una casa in costa azzu" to "azzurra",
