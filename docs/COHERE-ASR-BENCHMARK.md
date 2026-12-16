@@ -1,5 +1,48 @@
 # Cohere Transcribe 2 Nano on OnePlus 15
 
+## Whisper fork comparison, 16 December 2026
+
+Lokey’s native speech probe compared the previous Cohere runtime with
+whisper.cpp `c700fb68` and Loina Core `e6dae01b` on a OnePlus 15 (CPH2747).
+The test used 42 FLEURS clips, three per supported language, totaling
+490.38 seconds. Both builds used automatic language detection and four CPU
+threads. Hexagon ran in balanced mode with DMA64 disabled.
+
+In the first run the phone changed power states. CPU medians were 1,445 ms
+for the previous build and 2,383 ms for the fork. Hexagon medians were 808 ms
+and 846 ms respectively. To check the difference, we repeated the full test
+in six groups of seven clips, alternating which build ran first. Each group
+started with an untimed JFK warmup for each build. CPU runs used cores 0–5
+(`taskset 3f`), and Hexagon runs kept default CPU affinity. The phone reported
+Dozing at the start of every group.
+
+| Repeat | Exact matches | Previous median | Fork median | Previous median RTF | Fork median RTF | Clips faster on fork |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hexagon | 42/42 | 693 ms | 727 ms | 0.067 | 0.066 | 24/42 |
+| CPU | 39/42 | 2,321 ms | 2,268 ms | 0.216 | 0.211 | 40/42 |
+
+The CPU slowdown did not recur under matched conditions. Hexagon timing
+varied by clip. Total Hexagon time rose from 37.4 to 39.1 seconds despite
+the small improvement in median real-time factor (RTF).
+
+Both runs produced the same transcripts for each build and backend. CPU
+differences involved English punctuation, Greek transliteration of Greenwich
+and Polish wording. Across the 12 languages scored by word, CPU errors went
+from 50 to 51 out of 837 reference words. Hexagon stayed at 49. Japanese and
+Chinese had 11 errors in 285 characters on both backends and builds.
+
+Android instrumentation passed Cohere on CPU, Hexagon and automatic selection,
+plus Parakeet and Qwen ASR on Hexagon. A 44-second recording of four consecutive
+JFK samples produced all four sentences on Hexagon.
+
+In a separate JFK run with `GGML_HEXAGON_PROFILE=1`, the native probe forwarded
+GGML debug messages to stderr. HTP0 recorded 580 matrix operations for Parakeet,
+3,876 for Qwen ASR and 1,354 for Cohere. These counts include fused operations
+and cover both encoder and decoder work. CPU fallback remains available for
+unsupported operations.
+
+## Earlier comparison across models
+
 Lokey ran all three models on a OnePlus 15 (CPH2747, Snapdragon SM8850, Hexagon v81, Android 17). The native probe invokes the same load and transcription entry points as Android dictation. Each configuration loaded once, processed the corpus once to warm up, then processed it again for measurement. CPU inference used four threads. Hexagon ran in balanced mode with the same CPU thread count for host work. All models used their default language detection.
 
 ## Shared clips

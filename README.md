@@ -118,9 +118,8 @@ Thanks to [Federico](https://github.com/federicoguastella0) for improving the
 Italian UI translations and autocorrect.
 
 Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
-[llama.cpp](https://github.com/Loina-AI/llama.cpp),
-[whisper.cpp](https://github.com/Loina-AI/whisper.cpp) and
-[transcribe.cpp](https://github.com/handy-computer/transcribe.cpp).
+[llama.cpp](https://github.com/Loina-AI/llama.cpp) and
+[whisper.cpp](https://github.com/Loina-AI/whisper.cpp).
 Their exact revisions are pinned in [runtimes.json](runtimes.json).
 
 Models, dictionaries, recordings, icons and artwork have their own licenses.

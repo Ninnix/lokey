@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Cohere Transcribe 2 Nano inference in src/cohere.c includes adaptations from
+https://github.com/handy-computer/transcribe.cpp (GGUF and inference graphs)
+and https://github.com/antirez/cohere-asr.c (audio frontend), under the same
+MIT license above.
+
+Copyright (c) 2026 The transcribe.cpp authors
+Copyright (c) 2026 Salvatore Sanfilippo

@@ -18,7 +18,7 @@
 #include "parakeet.h"
 #include "mtmd.h"
 #include "mtmd-helper.h"
-#include "transcribe.h"
+#include "cohere.h"
 #include "loina.h"
 #include "qwen-repack.h"
 
@@ -27,7 +27,7 @@ extern struct parakeet_context *loina_parakeet_load(const char *, unsigned, loin
 static struct llama_model *model;
 static struct llama_context *text_ctx;
 static struct parakeet_context *speech_ctx;
-static struct transcribe_session *cohere_session;
+static struct cohere_context *cohere_session;
 static struct llama_model *asr_model;
 static struct llama_context *asr_ctx;
 static mtmd_context *asr_audio;
@@ -880,33 +880,19 @@ static void free_asr(void) {
 }
 static void close_speech(void) {
     if(speech_ctx) parakeet_free(speech_ctx);
-    transcribe_session_free(cohere_session);
+    cohere_free(cohere_session);
     cohere_session=NULL;
     speech_ctx=NULL;free_asr();model_closed(MODEL_SPEECH);
 }
 static bool load_cohere(const char *path,int accelerator) {
-    struct transcribe_model_load_params load;
-    transcribe_model_load_params_init(&load);
-    load.backend=TRANSCRIBE_BACKEND_CPU;
+    const char *device=NULL;
 #ifdef LOKEY_HEXAGON
-    if(accelerator!=1) for(int i=0;i<transcribe_device_count();i++) {
-        transcribe_device_t device=transcribe_device_get(i);
-        struct transcribe_device_info info;
-        transcribe_device_info_init(&info);
-        if(transcribe_device_get_info(device,&info)==TRANSCRIBE_OK && !strcmp(info.name,"HTP0")) {
-            load.backend=TRANSCRIBE_BACKEND_AUTO;
-            load.device=device;
-            break;
-        }
-    }
+    if(accelerator!=1) device="HTP0";
 #endif
-    if(accelerator>=2 && !load.device) return false;
-    struct transcribe_session_params session;
-    transcribe_session_params_init(&session);
-    session.n_threads=4;
-    if(transcribe_open(path,&load,&session,&cohere_session)!=TRANSCRIBE_OK) return false;
-    transcribe_set_abort_callback(cohere_session,abort_speech,NULL);
-    speech_accelerator=load.device?5:1;
+    if(accelerator>=2 && !device) return false;
+    cohere_session=cohere_init(path,device,4);
+    if(!cohere_session) return false;
+    speech_accelerator=device?5:1;
     return true;
 }
 static bool load_asr(const char *filename,const char *encoder,int accelerator) {
@@ -1083,15 +1069,11 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_transcribe(JNIEnv *env,jobje
     if(energy<n*1e-10) { free(samples);result=java_string(env,"");goto done; }
     if(cohere_session) {
         char *language=utf(env,hint);
-        struct transcribe_run_params params;
-        transcribe_run_params_init(&params);
-        params.timestamps=TRANSCRIBE_TIMESTAMPS_NONE;
-        if(language && *language) params.language=language;
-        transcribe_status status=transcribe_run(cohere_session,samples,n,&params);
+        const char *text=cohere_transcribe(cohere_session,samples,n,language,abort_speech,NULL);
         free(language);free(samples);
         if(atomic_load(&speech_cancelled)) fail(env,"Transcription cancelled");
-        else if(status!=TRANSCRIBE_OK) fail(env,transcribe_status_string(status));
-        else result=java_string(env,transcribe_full_text(cohere_session));
+        else if(!text) fail(env,"Cohere transcription failed");
+        else result=java_string(env,text);
         goto done;
     }
     if(asr_audio) {

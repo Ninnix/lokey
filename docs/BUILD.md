@@ -4,20 +4,18 @@ Commands and repository paths below are relative to the repository root.
 
 ## Get the source
 
-From a parent directory, keep the app and its pinned runtimes beside
-each other:
+Keep the app and its pinned runtimes beside each other. If a pinned commit
+exists only locally, use the existing checkout for that runtime and skip its
+clone command. Run the following from the parent directory.
 
 ```sh
 git clone https://github.com/Ninnix/lokey.git
 git clone --filter=blob:none https://github.com/Loina-AI/loina-core.git
-git -C loina-core checkout b1c33435ccf9c04eca35a16d6c1920e398d8bf5d
+git -C loina-core checkout e6dae01b642a81e732f1a0aeb4190d1d3733cf0f
 git clone --filter=blob:none https://github.com/Loina-AI/llama.cpp.git
-git -C llama.cpp checkout a59247d746f5519a73e9d7c9de81c9c7aba488f4
+git -C llama.cpp checkout f74878cc370328c0e3696b60c0ae799f6fc804d7
 git clone --filter=blob:none https://github.com/Loina-AI/whisper.cpp.git
-git -C whisper.cpp checkout 42e358ab1258f46530b5b8494a930a9927bf9ed2
-git clone --filter=blob:none https://github.com/handy-computer/transcribe.cpp.git
-git -C transcribe.cpp checkout fcdf11ce393741db1bf7a84c9d3b6d74c6684866
-git -C transcribe.cpp apply ../lokey/patches/transcribe-shared-ggml.patch
+git -C whisper.cpp checkout c700fb6849f940ffc334899e34adf951f03bfa7b
 cd lokey
 ```
 
@@ -40,8 +38,7 @@ Inference dependencies:
 
 - [loina-core](https://github.com/Loina-AI/loina-core)
 - [llama.cpp](https://github.com/Loina-AI/llama.cpp)
-- [whisper.cpp](https://github.com/Loina-AI/whisper.cpp)
-- [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) for Cohere Transcribe 2 Nano, linked to the same GGML as the other runtimes
+- [whisper.cpp](https://github.com/Loina-AI/whisper.cpp) for Parakeet and Cohere Transcribe 2 Nano
 
 Runtime revisions are pinned in [runtimes.json](../runtimes.json).
 

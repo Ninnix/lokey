@@ -90,7 +90,7 @@ object SpeechChecks {
                     val now=SystemClock.elapsedRealtime();val text=Native.transcribe(jfk,hint)
                     cases.put(JSONObject().put("fixture","jfk").put("pass",pass).put("ms",SystemClock.elapsedRealtime()-now).put("text",text))
                     File(context.filesDir,"speech-details.json").writeText(result.toString(2))
-                    check(text.contains("country",true) && text.contains("ask",true) && !text.startsWith("language ") && !text.contains("<asr_text>")) { "Unexpected ${model.id}: $text" }
+                    check(text.contains("country",true) && text.contains("ask",true) && !text.startsWith("language ") && !text.contains("<asr_text>") && !text.contains("<|")) { "Unexpected ${model.id}: $text" }
                 }
                 check(Native.transcribe(FloatArray(16000)).isEmpty())
                 row.put("pss_kb",android.os.Debug.getPss())

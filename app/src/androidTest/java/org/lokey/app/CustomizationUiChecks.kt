@@ -204,7 +204,7 @@ object CustomizationUiChecks {
                 if(view is ViewGroup) for(i in 0 until view.childCount) collect(view.getChildAt(i),labels)
             }
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
-            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp","transcribe.cpp")))
+            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp")))
             check("Mechanical switch recordings" !in providerLabels)
             val bitmapCredits=test.uiAutomation.takeScreenshot() ?: error("Cannot capture credits")
             File(context.filesDir,"models-credits.png").outputStream().use { bitmapCredits.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmapCredits.recycle()
