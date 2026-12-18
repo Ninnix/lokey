@@ -35,6 +35,8 @@ object ToolIcons {
                 canvas.drawRoundRect(9f,2f,15f,7f,1f,1f,pen)
                 canvas.drawLine(9f,12f,15f,12f,pen);canvas.drawLine(9f,16f,15f,16f,pen)
             }
+            "apps" -> for(x in listOf(3f,14f)) for(y in listOf(3f,14f))
+                canvas.drawRoundRect(x,y,x+7f,y+7f,1.5f,1.5f,pen)
             "layout" -> {
                 for(row in 0..2) for(column in 0..2) {
                     val x=3f+column*6.5f;val y=4f+row*6.5f

@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Переключить язык"</string>
     <string name="ui_language_switch_help">"Нажимайте на глобус, чтобы переключаться между сохранёнными раскладками. Удерживайте его, чтобы открыть выбор раскладки."</string>
     <string name="ui_emoji">"Эмодзи"</string>
+    <string name="ui_apps">"Приложения"</string>
+    <string name="ui_search_apps">"Поиск приложений"</string>
+    <string name="ui_no_matches">"Ничего не найдено"</string>
 </resources>

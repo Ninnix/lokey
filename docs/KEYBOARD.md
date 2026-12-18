@@ -6,6 +6,14 @@ Commands and repository paths below are relative to the repository root.
 
 Tap the bottom-right key for the action shown. **Enter** sends Return in a terminal or inserts a new line in a text box. **Done** tells the app you’ve finished editing, which may close the keyboard. **Send**, **Search**, **Next** and **Go** follow the active field. The small microphone indicates that holding the same key starts dictation when available.
 
+## Apps and Super shortcuts
+
+Hold **?123** as **Super** and tap **Space** with another finger to open Apps. For one-handed use, release **?123** when Tools replaces the suggestions, then tap **Space** or **Apps**. You can also slide from **?123** to **Space** and release.
+
+The search panel floats below the status bar and shows up to five results. You can still tap the app between the panel and keyboard. Type part of a name, such as `tgm` for Telegram. The row above the keys has ↑, ↓ and Esc on the right. On the left, tap an icon to reopen an app you recently launched through Lokey. Swipe across the icons to see more. Use ↑ or ↓ to select a result and Enter to open it. Tap a result to open it directly. Esc or Back cancels the search. Search stays inside Lokey.
+
+In **Feel → Tools**, choose which menu items appear. Turn off **Super + Space** to keep Apps available from Tools alone. Turning off **Apps** disables both ways to open the launcher and clears its recent apps. Private fields, dictation and other open tools restrict availability.
+
 ## Neovim
 
 Enable **Feel → Keyboard size → Neovim** for an extra row above the text keyboard in any theme. Tap **Esc** to leave Insert mode, **Tab** to complete or indent, or use **← ↓ ↑ →** to move. Tap **Ctrl**, then a letter for a shortcut such as **Ctrl+C** or **Ctrl+W**. Ctrl highlights until the next key. Tap Ctrl again to cancel. The receiving terminal or editor handles the shortcuts. The number pad stays unchanged.
@@ -17,7 +25,7 @@ Enable **Feel → Keyboard size → Neovim** for an extra row above the text key
 - Tap period for `.`. Flick it right for `?`, left for `!`, or up for `,`, without waiting. Holding it opens only `! , ?`. Swipe up on a letter or digit for its printed alternate; hold and slide for the complete accent list.
 - Slide across the spacebar to move the cursor inside the active text field. It stops at the beginning and end, including in empty fields, without moving focus to other controls. Hold Enter to record and release to transcribe.
 - While holding Enter, slide up to lock recording. Release your finger and keep talking; the same Enter key becomes Stop. Tap it to stop and transcribe. Slide left while holding, or tap Cancel in the waveform row, to discard audio. The suggestion row shows live microphone levels and a timer while recording.
-- Tap Shift to cycle off → one uppercase letter → caps lock → off. Active Shift and caps lock use the theme’s accent color. Hold Delete for repeat. Hold ?123 for Clipboard, Translate, and Layout. Android’s system keyboard switcher remains available.
+- Tap Shift to cycle off → one uppercase letter → caps lock → off. Active Shift and caps lock use the theme’s accent color. Hold Delete for repeat. Hold ?123 for Clipboard, Translate, Layout, Emoji and Apps. Android’s system keyboard switcher remains available.
 - Hold comma for quick emojis and slide to **…** to open the emoji picker. You can also hold **?123** and choose **Emoji**.
 - Quick emojis show your six most used with **Learn from typing** on, or your six most recent with it off. Starter emojis fill any empty slots.
 - Hold the thin handle above predictions for 400 ms, then drag up/down to change keyboard height live between 85% and 120%. Release to save; a cancelled drag restores the prior height.

@@ -103,6 +103,18 @@ as audio files or upload them. The resulting text is inserted into the
 active editor. You can revoke microphone access in Android's app settings
 and continue using the keyboard without dictation.
 
+## App search
+
+When you open app search, Lokey asks Android for launchable apps and displays
+their names and icons. Search runs on your device. Lokey discards the query
+when you close the panel and keeps it out of the active text field, predictions
+and typing history. Lokey does not upload the app list or your searches.
+
+Lokey saves the Android component names of up to eight apps you most recently
+opened through Lokey. In Feel → Tools, turn off Apps to clear recent apps.
+Opening an app from the launcher sends it a launch request
+without your search text.
+
 ## Clipboard
 
 While Android permits clipboard access and Lokey is active outside a private

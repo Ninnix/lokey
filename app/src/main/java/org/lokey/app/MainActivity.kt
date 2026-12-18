@@ -290,6 +290,7 @@ class MainActivity : Activity() {
             addView(text("Esc    Ctrl    Tab    ←    ↓    ↑    →",13f,muted).apply { typeface=android.graphics.Typeface.MONOSPACE })
             addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
         }
+        toolSettings()
         section(tr("Typing features"))
         card().apply {
             addView(setting(tr("Swipe to type"),prefs.flow && prefs.currentLayout.flow,FeelIcon.Kind.Swipe) { prefs.flow=it }.apply { isEnabled=prefs.currentLayout.flow })
@@ -323,6 +324,33 @@ class MainActivity : Activity() {
                 Toast.makeText(this@MainActivity,tr("Learned data erased"),Toast.LENGTH_SHORT).show()
             },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(16) })
         }
+    }
+    private fun toolSettings() {
+        section(tr("tools").replaceFirstChar { it.titlecase(uiLocale()) })
+        val shortcuts=vertical()
+        card().apply {
+            addView(text(tr("hold").replaceFirstChar { it.titlecase(uiLocale()) }+" ?123",14f,muted))
+            for((code,name) in keyboardTools) {
+                val row=LinearLayout(this@MainActivity).apply { gravity=Gravity.CENTER_VERTICAL }
+                row.addView(ToolButton(this@MainActivity,code,tr(name),accent) {}.apply {
+                    isClickable=false;isFocusable=false;importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                },LinearLayout.LayoutParams(dp(26),dp(44)).apply { marginEnd=dp(10) })
+                val enabled=if(code=="apps") prefs.launcher else prefs.toolEnabled(code)
+                row.addView(setting(tr(name),enabled) {
+                    if(code=="apps") {
+                        prefs.launcher=it;shortcuts.visibility=if(it) View.VISIBLE else View.GONE
+                    } else prefs.enableTool(code,it)
+                },LinearLayout.LayoutParams(0,-2,1f))
+                addView(row)
+            }
+        }
+        shortcuts.apply {
+            background=shape(surface);setPadding(dp(20),dp(12),dp(20),dp(18))
+            visibility=if(prefs.launcher) View.VISIBLE else View.GONE
+            addView(setting("Super + "+tr("Space"),prefs.toolEnabled("super_space")) { prefs.enableTool("super_space",it) })
+            addView(text(tr("Search apps")+"  ·  "+tr("hold")+" ?123 + "+tr("Space"),14f,muted))
+        }
+        content.addView(shortcuts,LinearLayout.LayoutParams(-1,-2))
     }
     private fun section(title:String) {
         gap(20);content.addView(text(title,20f,bold=true));gap(14)

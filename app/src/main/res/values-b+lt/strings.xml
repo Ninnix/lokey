@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Perjungti kalbą"</string>
     <string name="ui_language_switch_help">"Palieskite gaublį, kad perjungtumėte išsaugotus išdėstymus. Palaikykite nuspaudę, kad atidarytumėte išdėstymų parinkiklį."</string>
     <string name="ui_emoji">"Jaustukai"</string>
+    <string name="ui_apps">"Programos"</string>
+    <string name="ui_search_apps">"Ieškoti programų"</string>
+    <string name="ui_no_matches">"Nieko nerasta"</string>
 </resources>

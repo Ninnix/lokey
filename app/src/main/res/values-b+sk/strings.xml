@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Prepnúť jazyk"</string>
     <string name="ui_language_switch_help">"Ťuknutím na glóbus prepínate medzi uloženými rozloženiami. Podržaním otvoríte výber rozloženia."</string>
     <string name="ui_emoji">"Emodži"</string>
+    <string name="ui_apps">"Aplikácie"</string>
+    <string name="ui_search_apps">"Hľadať aplikácie"</string>
+    <string name="ui_no_matches">"Žiadne výsledky"</string>
 </resources>

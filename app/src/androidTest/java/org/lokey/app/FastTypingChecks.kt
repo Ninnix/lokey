@@ -74,8 +74,10 @@ object FastTypingChecks {
             val store=sandbox.getSharedPreferences("lokey",0);store.edit().clear().commit()
             try {
                 val prefs=Prefs(sandbox).apply { layout="qwerty";flow=true }
+                val commands=mutableListOf<String>()
                 val typed=StringBuilder()
                 val view=KeyboardView(sandbox,prefs,object:KeyboardView.Listener {
+                    override fun tool(name:String) { commands.add(name) }
                     override fun text(text:String) { typed.append(text) }
                     override fun delete() {};override fun enter() {};override fun cursor(delta:Int) {}
                     override fun voice(start:Boolean)=false;override fun cancelVoice() {};override fun nextKeyboard() {}
@@ -95,8 +97,10 @@ object FastTypingChecks {
                 report.put("adaptive_selection_gate_rebuilds_geometry",true)
                 val down=SystemClock.uptimeMillis()
                 fun event(action:Int,vararg chars:Char) {
-                    val props=chars.map { ch -> MotionEvent.PointerProperties().apply { id=when(ch) { ' ' -> 26;'.' -> 27;else -> ch-'a' };toolType=MotionEvent.TOOL_TYPE_FINGER } }.toTypedArray()
-                    val coords=chars.map { ch -> keys.first { it.code==if(ch==' ') "space" else ch.toString() }.anchor.let { rect ->
+                    val props=chars.map { ch -> MotionEvent.PointerProperties().apply { id=when(ch) { ' ' -> 26;'.' -> 27;'?' -> 28;'#' -> 29;else -> ch-'a' };toolType=MotionEvent.TOOL_TYPE_FINGER } }.toTypedArray()
+                    val coords=chars.map { ch -> keys.first { it.code==when(ch) {
+                        ' ' -> "space";'?' -> "symbols";'#' -> "enter";else -> ch.toString()
+                    } }.anchor.let { rect ->
                         MotionEvent.PointerCoords().apply { x=rect.centerX();y=rect.centerY();pressure=1f;size=1f }
                     } }.toTypedArray()
                     val e=MotionEvent.obtain(down,SystemClock.uptimeMillis(),action,chars.size,props,coords,0,0,1f,1f,0,0,InputDevice.SOURCE_TOUCHSCREEN,0)
@@ -129,6 +133,58 @@ object FastTypingChecks {
                     }
                     check(typed.toString()=="${first}b".repeat(100)) { "Space or punctuation arrived after the next letter: $typed" }
                 }
+                typed.clear()
+                for(ch in " #bfnv.") {
+                    event(MotionEvent.ACTION_DOWN,'?')
+                    KeyboardView::class.java.getDeclaredMethod("hold",Int::class.javaPrimitiveType).apply {
+                        isAccessible=true;invoke(view,28)
+                    }
+                    event(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'?',ch)
+                    event(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'?',ch)
+                    event(MotionEvent.ACTION_UP,'?')
+                }
+                check(commands==listOf("apps"))
+                check(typed.toString()=="bfnv.")
+                typed.clear()
+                check(appRank("telegram","telegram")==0 && appRank("telegram","tel")==1 && appRank("telegram","gram")==2)
+                check(appRank("telegram","tgm")==3 && appRank("telegram","gmt")==-1)
+                view.superEnabled=false
+                event(MotionEvent.ACTION_DOWN,'?')
+                event(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'?','b')
+                event(MotionEvent.ACTION_CANCEL,'?','b')
+                check(commands.size==1)
+                view.superEnabled=true
+                fun openTools() {
+                    event(MotionEvent.ACTION_DOWN,'?')
+                    KeyboardView::class.java.getDeclaredMethod("hold",Int::class.javaPrimitiveType).apply { isAccessible=true;invoke(view,28) }
+                    event(MotionEvent.ACTION_UP,'?')
+                }
+                prefs.enableTool("clipboard",false)
+                openTools()
+                val menu=view.accessibilityNodeProvider.createAccessibilityNodeInfo(2000)!!
+                check(menu.contentDescription==context.tr("Translate"))
+                val menuBounds=android.graphics.Rect()
+                menu.getBoundsInParent(menuBounds)
+                check(menuBounds.bottom<=keys.minOf { it.rect.top }+1)
+                event(MotionEvent.ACTION_DOWN,' ');event(MotionEvent.ACTION_UP,' ')
+                check(commands==listOf("apps","apps"))
+                openTools();event(MotionEvent.ACTION_DOWN,'b');event(MotionEvent.ACTION_UP,'b')
+                check(commands.size==2 && typed.toString()=="b")
+                val symbols=keys.indexOfFirst { it.code=="symbols" }
+                fun hint()=view.accessibilityNodeProvider.createAccessibilityNodeInfo(symbols)!!.contentDescription.toString()
+                check("tools/super" in hint())
+                prefs.enableTool("super_space",false)
+                check("tools/super" !in hint())
+                openTools();event(MotionEvent.ACTION_DOWN,' ');event(MotionEvent.ACTION_UP,' ')
+                check(commands.size==2 && typed.toString()=="b ")
+                report.put("tools_visibility_and_one_handed_super",true)
+                val app=android.content.ComponentName(context,MainActivity::class.java)
+                prefs.launched(app);prefs.launched(app)
+                check(prefs.recentApps==listOf(app.flattenToString()))
+                prefs.enableTool("super_space",true)
+                prefs.launcher=false
+                check("tools/super" !in hint() && prefs.recentApps.isEmpty())
+                report.put("only_super_space",true)
                 view.cancelTouches();report.put("overlapping_thumb_pairs",100).put("overlapping_space_pairs",100).put("overlapping_punctuation_pairs",100)
             } finally { store.edit().clear().commit() }
         }
@@ -351,6 +407,17 @@ object FastTypingChecks {
                 action("Enter")
                 control("Close translation").performClick()
                 action("Done")
+                if(prefs.launcher) {
+                    hostIme.tool("apps")
+                    val query=control("Search apps") as LocalEditor
+                    hostIme.text("lokeyx");hostIme.delete()
+                    check(query.text.toString()=="lokey" && !keys.speechAllowed)
+                    for(label in listOf("↓","↑","Esc")) {
+                        check(keys.accessibilityNodeProvider.performAction(action(label),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null))
+                    }
+                    check(output.isEmpty() && submitted==0 && !keys.searchingApps)
+                    action("Done")
+                }
             }
             return JSONObject().put("translation_enter_and_search",true).put("enter_and_done",true).put("neovim_keys",true).put("plain_editor_reads",0).put("unicode_backspace",true).put("enter_and_arrows",true)
                 .put("hangul_composition",true).put("dead_keys_and_pending_delete",true).put("text_connection_backspaces",legacyDeletes)

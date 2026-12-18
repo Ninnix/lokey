@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Cambia lingua"</string>
     <string name="ui_language_switch_help">"Tocca il globo per passare da un layout salvato all’altro. Tienilo premuto per aprire il selettore dei layout."</string>
     <string name="ui_emoji">"Emoji"</string>
+    <string name="ui_apps">"App"</string>
+    <string name="ui_search_apps">"Cerca app"</string>
+    <string name="ui_no_matches">"Nessun risultato"</string>
 </resources>

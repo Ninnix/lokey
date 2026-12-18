@@ -42,7 +42,8 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun learningScope()=UsageLearning.scope(prefs.layout,displayedPrediction?.language ?: ModelLanguages.code(inputHint() ?: "English"))
     private lateinit var root:ImeLayout
     private var toolMode=""
-    private val keyboardPanelOpen get()=when(toolMode) { "languages","layouts","clipboard","emoji" -> true;else -> false }
+    private var launcher:AppLauncher?=null
+    private val keyboardPanelOpen get()=when(toolMode) { "apps","languages","layouts","clipboard","emoji" -> true;else -> false }
     private var editorAction="↵"
     private var translationBar:TranslationBar?=null
     private var sourceEditor:LocalEditor?=null
@@ -68,7 +69,11 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         inputRefreshUrgent=inputRefreshUrgent || urgent
         view.removeCallbacks(inputRefresh);view.postOnAnimation(inputRefresh)
     }
-    private fun editor():LocalEditor?=if(toolMode=="languages") languagePicker?.search else sourceEditor
+    private fun editor():LocalEditor?=when(toolMode) {
+        "apps" -> launcher?.search
+        "languages" -> languagePicker?.search
+        else -> sourceEditor
+    }
     private fun connection():InputConnection? {
         editor()?.let { return it.connection }
         val input=currentInputConnection ?: return null
@@ -99,6 +104,10 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private val layoutListener=android.content.SharedPreferences.OnSharedPreferenceChangeListener { _,key ->
         if(key=="split_landscape") {
             keyboard?.updateGeometry();keyboardBackground();refresh()
+        }
+        if(key=="launcher" || key=="tool_super_space") {
+            if(!prefs.launcher && toolMode=="apps") endTool()
+            keyboard?.cancelTouches()
         }
         if(key=="neovim") keyboard?.neovim=prefs.neovim && toolMode.isEmpty()
         if(key=="number_row" || key=="language_switch_key") keyboard?.updateGeometry()
@@ -275,22 +284,37 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     override fun onConfigurationChanged(newConfig:Configuration) {
         super.onConfigurationChanged(newConfig);keyboardBackground();refresh()
     }
+    override fun onComputeInsets(outInsets:Insets) {
+        super.onComputeInsets(outInsets)
+        if(::root.isInitialized) root.launcherInsets(outInsets)
+    }
     private fun keyboardBackground() {
         if(!::root.isInitialized) return
         val split=keyboard?.let { it.parent===root && it.split }==true
         val color=KeyboardTheme.colors(prefs).background
         root.background(color,split)
-        window?.window?.let { AppWindow.keyboard(it,color,split) }
+        window?.window?.let { AppWindow.keyboard(it,color,split || launcher!=null) }
     }
     private fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
     private fun renderTool() {
         if(!::root.isInitialized) return
-        root.removeAllViews();translationBar=null;languagePicker=null
-        keyboard?.suggestionsVisible=toolMode!="languages"
+        root.removeAllViews();translationBar=null;languagePicker=null;launcher=null
+        keyboard?.superEnabled=toolMode.isEmpty() || toolMode=="apps"
+        keyboard?.searchingApps=toolMode=="apps"
+        keyboard?.suggestionsVisible=toolMode!="languages" && toolMode!="apps"
         keyboard?.neovim=prefs.neovim && toolMode.isEmpty()
         keyboard?.forceLatin=toolMode=="languages"
         val height=dp((if(resources.configuration.screenWidthDp>resources.configuration.screenHeightDp) 260 else 325)*prefs.height/100)
         when(toolMode) {
+            "apps" -> {
+                val panel=AppLauncher(this,prefs) {
+                    if(!launchApp(it)) { message(tr("No matches"));renderTool() }
+                }
+                launcher=panel;root.addView(panel)
+                keyboard?.let { root.addView(it,LinearLayout.LayoutParams(-1,-2)) }
+                root.addView(panel.recentStrip)
+                panel.search.requestFocus()
+            }
             "layouts" -> {
                 val panel=LayoutTool(this,prefs) { toolMode=if(sourceEditor!=null) "translate" else "";renderTool();refresh() }
                 root.addView(panel,LinearLayout.LayoutParams(-1,height))
@@ -337,16 +361,37 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         resetLearning()
         clearDead()
         resetComposition()
+        if(toolMode=="apps") keyboard?.resetLayer()
         toolMode="";translation.cancel();sourceEditor?.changed=null;sourceEditor=null;translationTarget=null;translationResult=null;translationSource=null;outputPaused=false
         main.removeCallbacks(localRefresh);clearGlide();correction.reset()
         renderTool();if(update) refresh()
     }
+    private fun launchApp(id:android.content.ComponentName):Boolean {
+        try {
+            startActivity(Intent.makeMainActivity(id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
+        } catch(_:android.content.ActivityNotFoundException) {
+            return false
+        } catch(_:SecurityException) {
+            return false
+        }
+        prefs.launched(id)
+        endTool()
+        return true
+    }
     override fun tool(name:String) {
         if(privateField && name!="layout" && name!="emoji") { message(tr("Unavailable in private fields"));return }
         if(recording || processing) { message(tr("Finish recording first"));return }
+        val apps=name=="apps"
+        if(toolMode=="apps" && !apps) return
+        if(apps && (!prefs.launcher || toolMode.isNotEmpty() && toolMode!="apps")) return
         resetLearning()
         clearDead(true);resetComposition();clearGlide();correction.reset()
-        if(name=="clipboard") { translation.cancel();translationSource=null;toolMode="clipboard";captureClipboard();renderTool() }
+        if(apps) {
+            if(toolMode=="apps") { endTool();return }
+            clearPrediction();keyboard?.resetLayer()
+            toolMode="apps";renderTool();refresh()
+        }
+        else if(name=="clipboard") { translation.cancel();translationSource=null;toolMode="clipboard";captureClipboard();renderTool() }
         else if(name=="layout") { translation.cancel();translationSource=null;toolMode="layouts";renderTool() }
         else if(name=="emoji") { translation.cancel();translationSource=null;toolMode="emoji";renderTool();refresh() }
         else if(name=="translate") {
@@ -452,11 +497,13 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         return java.text.DecimalFormatSymbols.getInstance(locale).decimalSeparator
     }
     override fun symbol(text:String) {
+        if(toolMode=="apps") return text(text)
         if(inputLayout().composer=="dead" && toolMode!="languages") {
             clearDead(true);typeText(text)
         } else text(text)
     }
     override fun text(text: String) {
+        if(toolMode=="apps") { editor()?.connection?.commitText(text,1);return }
         if(inputLayout().composer=="dead" && toolMode!="languages" && !numberField() && text.length==1) {
             if(deadKeys.pending.isNotEmpty() && !validDead()) clearDead()
             val value=deadKeys.input(text)
@@ -586,6 +633,17 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         scheduleRefresh(true)
     }
     override fun editingKey(code:Int,modifiers:Int) {
+        if(toolMode=="apps") {
+            when(code) {
+                KeyEvent.KEYCODE_ESCAPE -> endTool()
+                KeyEvent.KEYCODE_DPAD_UP -> launcher?.move(-1)
+                KeyEvent.KEYCODE_DPAD_DOWN,KeyEvent.KEYCODE_TAB -> launcher?.move(1)
+                KeyEvent.KEYCODE_DPAD_LEFT -> cursor(-1)
+                KeyEvent.KEYCODE_DPAD_RIGHT -> cursor(1)
+                KeyEvent.KEYCODE_ENTER -> enter()
+            }
+            return
+        }
         val input=currentInputConnection ?: return
         resetLearning();clearDead();resetComposition();clearGlide();correction.reset()
         editorConnection?.invalidate()
@@ -597,6 +655,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         scheduleRefresh()
     }
     override fun enter() {
+        if(toolMode=="apps") { launcher?.choose();return }
         resetLearning()
         clearDead(true)
         if(composeWaiting) { composeQueued.add(null);return }
@@ -762,6 +821,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
                 keyboard?.status(tr("Accent %1\$s · Letter to compose · Space for literal",deadKeys.pending));return
             }
         }
+        if(toolMode=="apps") { keyboard?.action("↵");return }
         keyboard?.action(if(toolMode=="languages") "⌕" else if(sourceEditor!=null) "↵" else editorAction)
         if(!rawEditor()) currentInputEditorInfo?.let { info ->
             val connection=connection()
@@ -819,7 +879,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
             if (recording) { recording = false; processing = true; keyboard?.voiceState = tr("Transcribing on device…"); voice.stop();updateFloatingSpeech() }
             return true
         }
-        if (recording || processing || toolMode=="languages") return false
+        if (recording || processing || toolMode=="languages" || toolMode=="apps") return false
         if (privateField) { message(tr("Voice is disabled in private fields")); return false }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("microphone", true)); return false
@@ -874,6 +934,15 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     override fun feedback(key: String, down: Boolean) { feedback.tap(key, down, !recording) }
     private fun message(text: String) { Toast.makeText(this, tr(text), Toast.LENGTH_LONG).show() }
     override fun onKeyDown(keyCode:Int,event:KeyEvent):Boolean {
+        if(toolMode=="apps" && keyCode!=KeyEvent.KEYCODE_BACK && !event.isSystem) {
+            when(keyCode) {
+                KeyEvent.KEYCODE_DEL -> delete()
+                KeyEvent.KEYCODE_ESCAPE,KeyEvent.KEYCODE_DPAD_UP,KeyEvent.KEYCODE_DPAD_DOWN,KeyEvent.KEYCODE_TAB,
+                KeyEvent.KEYCODE_DPAD_LEFT,KeyEvent.KEYCODE_DPAD_RIGHT,KeyEvent.KEYCODE_ENTER -> editingKey(keyCode,0)
+                else -> if(event.unicodeChar in 32..Character.MAX_CODE_POINT) text(String(Character.toChars(event.unicodeChar)))
+            }
+            return true
+        }
         if(keyCode==KeyEvent.KEYCODE_BACK && toolMode.isNotEmpty()) {
             val layouts=root.getChildAt(0) as? LayoutTool
             if(layouts!=null) layouts.back()

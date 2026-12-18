@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Van taal wisselen"</string>
     <string name="ui_language_switch_help">"Tik op de wereldbol om tussen opgeslagen indelingen te wisselen. Houd hem ingedrukt om de indelingskiezer te openen."</string>
     <string name="ui_emoji">"Emoji’s"</string>
+    <string name="ui_apps">"Apps"</string>
+    <string name="ui_search_apps">"Apps zoeken"</string>
+    <string name="ui_no_matches">"Geen resultaten"</string>
 </resources>

@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"切換語言"</string>
     <string name="ui_language_switch_help">"撳地球圖示就可以輪流切換已儲存嘅鍵盤配置。撳住就可以開啟配置選擇器。"</string>
     <string name="ui_emoji">"表情符號"</string>
+    <string name="ui_apps">"應用程式"</string>
+    <string name="ui_search_apps">"搜尋應用程式"</string>
+    <string name="ui_no_matches">"搵唔到結果"</string>
 </resources>

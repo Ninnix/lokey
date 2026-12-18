@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Nyelvváltás"</string>
     <string name="ui_language_switch_help">"A földgömb megérintésével válthat a mentett kiosztások között. A kiosztásválasztó megnyitásához tartsa lenyomva."</string>
     <string name="ui_emoji">"Emodzsik"</string>
+    <string name="ui_apps">"Appok"</string>
+    <string name="ui_search_apps">"Alkalmazások keresése"</string>
+    <string name="ui_no_matches">"Nincs találat"</string>
 </resources>

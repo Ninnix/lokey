@@ -197,6 +197,20 @@ class Prefs(context: Context) {
     var height: Int
         get() = store.getInt("height", 100)
         set(value) { store.edit().putInt("height", value).apply() }
+    fun toolEnabled(code:String)=store.getBoolean("tool_$code",true)
+    fun enableTool(code:String,enabled:Boolean) { store.edit().putBoolean("tool_$code",enabled).apply() }
+    var launcher:Boolean
+        get()=store.getBoolean("launcher",true)
+        set(value) {
+            val edit=store.edit().putBoolean("launcher",value)
+            if(!value) edit.remove("recent_apps")
+            edit.apply()
+        }
+    val recentApps get()=store.getString("recent_apps","")!!.split(' ').filter { it.isNotEmpty() }
+    fun launched(id:android.content.ComponentName) {
+        val recent=(listOf(id.flattenToString())+recentApps).distinct().take(8)
+        store.edit().putString("recent_apps",recent.joinToString(" ")).apply()
+    }
     var neovim:Boolean
         get()=store.getBoolean("neovim",false)
         set(value) { store.edit().putBoolean("neovim",value).apply() }

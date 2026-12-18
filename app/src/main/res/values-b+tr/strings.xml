@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"Dili değiştir"</string>
     <string name="ui_language_switch_help">"Kayıtlı düzenler arasında geçiş yapmak için küreye dokunun. Düzen seçiciyi açmak için basılı tutun."</string>
     <string name="ui_emoji">"Emojiler"</string>
+    <string name="ui_apps">"Uygulamalar"</string>
+    <string name="ui_search_apps">"Uygulama ara"</string>
+    <string name="ui_no_matches">"Sonuç yok"</string>
 </resources>

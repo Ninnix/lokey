@@ -349,6 +349,9 @@ class KeyboardTest : Instrumentation() {
         val height = prefs.height
         val adaptive = prefs.adaptive
         val language=prefs.setupLanguage;prefs.setupLanguage="Italian"
+        val settings=targetContext.getSharedPreferences("lokey",0)
+        val layout=settings.getString("layout",null)
+        settings.edit().putString("layout","qwerty").apply()
         try {
             val result = JSONObject()
             val typed = StringBuilder()
@@ -420,9 +423,11 @@ class KeyboardTest : Instrumentation() {
             result.put("tap_drift_preserves_primary",true)
             runOnMainSync {
                 "!@#$%^&*()".forEachIndexed { i, symbol ->
-                    check(view.accessibilityNodeProvider.createAccessibilityNodeInfo(i)!!.contentDescription.endsWith("hold for $symbol"))
+                    val actual=view.accessibilityNodeProvider.createAccessibilityNodeInfo(i)!!.contentDescription.toString()
+                    val expected=targetContext.getString(R.string.ui_1_s_hold_for_2_s,"1234567890"[i],symbol)
+                    check(actual==expected) { "Expected $expected, got $actual" }
                 }
-                check(view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.contentDescription.toString() == "e, hold for è")
+                check(view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.contentDescription.toString() == targetContext.getString(R.string.ui_1_s_hold_for_2_s,"e","è"))
                 check(view.accessibilityNodeProvider.createAccessibilityNodeInfo(10)!!.contentDescription.toString() == "q")
             }
             holdKey(20); check(typed.endsWith("à")) { "A did not default to à: $typed" }
@@ -599,6 +604,7 @@ class KeyboardTest : Instrumentation() {
             return result
         } finally {
             prefs.height = height; prefs.adaptive = adaptive;prefs.setupLanguage=language
+            settings.edit().putString("layout",layout).apply()
         }
     }
     private fun imeFlowTest(): JSONObject {
@@ -852,6 +858,101 @@ class KeyboardTest : Instrumentation() {
                 all(activity.window.decorView).first { it.contentDescription=="Dark keyboard theme" }.performClick()
                 all(activity.window.decorView).first { it.contentDescription=="Terminal keyboard theme" }.performClick()
                 check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
+            }
+            lateinit var launcher:AppLauncher
+            val loaded=java.util.concurrent.CountDownLatch(1)
+            var picked:android.content.ComponentName?=null
+            val recent=android.content.ComponentName(activity,MainActivity::class.java)
+            runOnMainSync {
+                val sandbox=object:android.content.ContextWrapper(activity) {
+                    override fun getSharedPreferences(name:String,mode:Int)=super.getSharedPreferences("launcher-test-$name",mode)
+                }
+                val panelPrefs=Prefs(sandbox).apply { keyboardTheme=KeyboardTheme.TERMINAL;launched(recent) }
+                launcher=AppLauncher(activity,panelPrefs) { picked=it }
+                launcher.search.setText("lokey")
+                val list=all(launcher).filterIsInstance<android.widget.ListView>().single()
+                list.adapter.registerDataSetObserver(object:android.database.DataSetObserver() {
+                    override fun onChanged() { if(list.adapter.count>0) loaded.countDown() }
+                })
+                val root=ImeLayout(activity)
+                root.addView(launcher)
+                root.addView(KeyboardView(activity,panelPrefs,object:KeyboardView.Listener {
+                    override fun text(text:String) {}
+                    override fun delete() {}
+                    override fun enter() {}
+                    override fun cursor(delta:Int) {}
+                    override fun voice(start:Boolean)=false
+                    override fun cancelVoice() {}
+                    override fun nextKeyboard() {}
+                    override fun candidate(word:String) {}
+                    override fun feedback(key:String,down:Boolean) {}
+                }).apply { searchingApps=true;suggestionsVisible=false })
+                root.addView(launcher.recentStrip)
+                activity.addContentView(root,android.view.ViewGroup.LayoutParams(-1,-1))
+            }
+            check(loaded.await(5,java.util.concurrent.TimeUnit.SECONDS))
+            val iconDeadline=SystemClock.uptimeMillis()+3000
+            var ready=false
+            while(!ready && SystemClock.uptimeMillis()<iconDeadline) {
+                waitForIdleSync()
+                runOnMainSync {
+                    val icons=all(launcher).filterIsInstance<android.widget.ImageView>()
+                    val shortcut=all(launcher.recentStrip).filterIsInstance<android.widget.ImageView>().singleOrNull()
+                    ready=shortcut?.drawable!=null && icons.isNotEmpty() && icons.all { it.drawable!=null }
+                }
+                if(!ready) SystemClock.sleep(40)
+            }
+            check(ready) { "Launcher icons did not load" }
+            runOnMainSync {
+                check(launcher.search.typeface==android.graphics.Typeface.MONOSPACE)
+                val bitmap=android.graphics.Bitmap.createBitmap(launcher.width,launcher.height,android.graphics.Bitmap.Config.ARGB_8888)
+                launcher.draw(android.graphics.Canvas(bitmap))
+                File(targetContext.filesDir,"terminal-launcher.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                bitmap.recycle()
+                launcher.choose()
+                val first=checkNotNull(picked)
+                launcher.move(1);launcher.move(-1);launcher.choose()
+                check(picked==first)
+                picked=null;launcher.search.setText("no_such_lokey_app_97531");launcher.choose()
+                check(picked==null)
+                val bar=launcher.recentStrip
+                all(bar).filterIsInstance<android.widget.ImageView>().single().performClick()
+                check(picked==recent)
+                val root=launcher.parent as ImeLayout
+                val keys=root.getChildAt(1) as KeyboardView
+                val density=activity.resources.displayMetrics.density
+                fun checkPanel(width:Int,height:Int) {
+                    val w=(width*density).toInt();val h=(height*density).toInt()
+                    root.measure(View.MeasureSpec.makeMeasureSpec(w,View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(h,View.MeasureSpec.AT_MOST))
+                    root.layout(0,0,w,h)
+                    check(launcher.top in 1..(16*density).toInt() && launcher.bottom<bar.top && bar.top==keys.top && bar.bottom<keys.bottom)
+                    check(keys.bottom==h-root.paddingBottom && launcher.left>0 && launcher.right<w)
+                    var edge=bar.right
+                    for((index,label) in listOf("↑","↓","Esc").withIndex()) {
+                        val info=keys.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!
+                        check(info.contentDescription.toString().startsWith(label))
+                        val rect=android.graphics.Rect()
+                        info.getBoundsInParent(rect)
+                        check(rect.left+keys.left>=edge && rect.bottom<=bar.height)
+                        edge=keys.left+rect.right
+                    }
+                    val insets=android.inputmethodservice.InputMethodService.Insets()
+                    root.launcherInsets(insets)
+                    val origin=IntArray(2);root.getLocationInWindow(origin)
+                    val x=origin[0]+w/2
+                    check(insets.contentTopInsets==origin[1]+bar.top && insets.visibleTopInsets==insets.contentTopInsets)
+                    check(insets.touchableRegion.contains(x,origin[1]+launcher.top+1))
+                    check(!insets.touchableRegion.contains(x,origin[1]+(launcher.bottom+bar.top)/2))
+                    check(insets.touchableRegion.contains(x,origin[1]+bar.top+1))
+                    check(insets.touchableRegion.contains(x,origin[1]+bar.bottom+1))
+                }
+                launcher.search.setText("")
+                checkPanel(400,800);checkPanel(800,360)
+                (root.parent as android.view.ViewGroup).removeView(root)
+                result.put("launcher_controls_and_recents",true)
+                result.put("launcher_touch_regions",true)
+                result.put("terminal_app_launcher",true)
             }
             for(action in listOf("Cancel","Apply")) {
                 runOnMainSync { all(activity.window.decorView).first { it.contentDescription=="Terminal keyboard theme" }.performClick() }

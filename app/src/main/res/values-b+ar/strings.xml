@@ -549,4 +549,7 @@
     <string name="ui_switch_language">"تبديل اللغة"</string>
     <string name="ui_language_switch_help">"اضغط على رمز الكرة الأرضية للتنقل بين اختصارات التخطيطات. اضغط مطولًا لفتح منتقي التخطيطات."</string>
     <string name="ui_emoji">"الرموز التعبيرية"</string>
+    <string name="ui_apps">"التطبيقات"</string>
+    <string name="ui_search_apps">"البحث عن تطبيقات"</string>
+    <string name="ui_no_matches">"لا توجد نتائج"</string>
 </resources>
