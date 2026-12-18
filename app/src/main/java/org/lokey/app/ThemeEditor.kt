@@ -33,6 +33,59 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
         }
     }
     private fun image() { activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply { type="image/*";addCategory(Intent.CATEGORY_OPENABLE) },11) }
+    private fun terminalPicker() {
+        var selected=prefs.keyboardTheme
+        val height=(resources.configuration.screenHeightDp/4).coerceIn(72,200)
+        val preview=PresetPreview(activity,prefs,selected,height) {}
+        val sheet=EditorSheet(activity,prefs,"Terminal",preview)
+        fun showPreview() {
+            preview.showTheme(selected)
+            preview.background=sheet.shape(KeyboardTheme.colors(prefs,selected).background)
+        }
+        showPreview()
+        val choices=mutableMapOf<String,TextView>()
+        fun mark(id:String,checked:Boolean) {
+            val tile=choices[id] ?: return
+            val colors=KeyboardTheme.terminalColors.getValue(id)
+            tile.isSelected=checked
+            tile.text=id.substringAfter(':')+if(checked) " ✓" else ""
+            tile.background=sheet.shape(colors.background).apply {
+                setStroke(dp(if(checked) 2 else 1),if(checked) colors.accent else colors.shadow)
+            }
+        }
+        for(pair in KeyboardTheme.terminalColors.entries.chunked(2)) {
+            val row=LinearLayout(activity).apply { isBaselineAligned=false }
+            for((id,colors) in pair) {
+                val name=id.substringAfter(':')
+                val tile=sheet.button(name) {
+                    mark(selected,false)
+                    selected=id
+                    mark(id,true)
+                    showPreview()
+                }.apply {
+                    contentDescription=name
+                    gravity=Gravity.START or Gravity.CENTER_VERTICAL
+                    textSize=13f
+                    setPadding(dp(10),dp(8),dp(10),dp(8))
+                    setTextColor(colors.ink)
+                    val chip=sheet.shape(colors.accent,4).apply { setSize(dp(16),dp(16)) }
+                    setCompoundDrawablesRelativeWithIntrinsicBounds(chip,null,null,null)
+                    compoundDrawablePadding=dp(8)
+                }
+                choices[id]=tile
+                mark(id,id==selected)
+                row.addView(tile,LayoutParams(0,-1,1f).apply { setMargins(dp(3),dp(4),dp(3),dp(4)) })
+            }
+            if(pair.size==1) row.addView(View(activity),LayoutParams(0,1,1f))
+            sheet.body.addView(row)
+        }
+        sheet.action(context.tr("Cancel")) { sheet.dismiss() }
+        sheet.action(context.tr("Apply"),true) {
+            sheet.dismiss()
+            if(selected!=prefs.keyboardTheme) { prefs.useTheme(selected);render() }
+        }
+        sheet.show()
+    }
     private fun render() {
         removeAllViews()
         card().apply {
@@ -52,6 +105,7 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
                         if(busy) return
                         if(design!=null) { work { check(DesignPresets.apply(prefs,id)); };return }
                         if(id=="image") { image();return }
+                        if(id==KeyboardTheme.TERMINAL && KeyboardTheme.isTerminal(prefs.keyboardTheme)) { terminalPicker();return }
                         prefs.useTheme(id);render()
                     }
                     val tile=LinearLayout(context).apply {
@@ -74,12 +128,11 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
                 addView(row,LayoutParams(-1,-2))
             }
             if(terminal!=null || prefs.keyboardTheme==KeyboardTheme.CUSTOM_TERMINAL) {
-                val themes=KeyboardTheme.terminalColors.keys.toList()
-                val names=themes.map { it.substringAfter(':') }.toTypedArray()
-                addView(button("Terminal · "+(terminal?.substringAfter(':') ?: context.tr("Your palette"))+" ▾") {
-                    AlertDialog.Builder(context).setTitle("Terminal").setSingleChoiceItems(names,themes.indexOf(terminal)) { dialog,index ->
-                        prefs.useTheme(themes[index]);dialog.dismiss();render()
-                    }.show()
+                val name=terminal?.substringAfter(':') ?: context.tr("Your palette")
+                addView(button("Terminal · $name ▾") { terminalPicker() }.apply {
+                    isFocusable=true
+                    background=shape(KeyboardTheme.blend(surface,ink,.06f))
+                    minimumHeight=dp(48)
                 })
             }
             if(prefs.designDirty) addView(button(context.tr("Save as new preset")) { save() }.apply { background=shape(accent);setTextColor(KeyboardTheme.ink(accent)) },LayoutParams(-1,-2).apply { topMargin=dp(8) })

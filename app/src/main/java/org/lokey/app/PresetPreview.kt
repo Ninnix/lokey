@@ -23,6 +23,7 @@ class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeig
         editor(false,"Done",false)
     }
     init { clipChildren=true;addView(keyboard,LayoutParams(fullWidth,fullHeight)) }
+    fun showTheme(theme:String) { keyboard.previewTheme=theme;keyboard.invalidate() }
     fun refresh() { keyboard.editor(false,"Done",false);requestLayout();invalidate() }
     override fun onMeasure(widthMeasureSpec:Int,heightMeasureSpec:Int) {
         val width=MeasureSpec.getSize(widthMeasureSpec)

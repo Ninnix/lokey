@@ -825,13 +825,6 @@ class KeyboardTest : Instrumentation() {
                 val root=activity.window.decorView
                 val bitmap=android.graphics.Bitmap.createBitmap(root.width,root.height,android.graphics.Bitmap.Config.ARGB_8888)
                 root.draw(android.graphics.Canvas(bitmap));File(targetContext.filesDir,"theme-picker.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
-                views.first { it.contentDescription=="Terminal keyboard theme" }.performClick()
-                check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
-                all(activity.window.decorView).first { it.contentDescription=="High contrast keyboard theme" }.performClick()
-                check(Prefs(targetContext).keyboardTheme==KeyboardTheme.HIGH_CONTRAST)
-                result.put("high_contrast_preset_selectable",true)
-                all(activity.window.decorView).first { it.contentDescription=="Dark keyboard theme" }.performClick()
-                all(activity.window.decorView).filterIsInstance<android.widget.TextView>().first { it.text.toString()=="Accent" }.performClick()
             }
             waitForIdleSync()
             fun find(node:android.view.accessibility.AccessibilityNodeInfo,predicate:(android.view.accessibility.AccessibilityNodeInfo)->Boolean):android.view.accessibility.AccessibilityNodeInfo? {
@@ -849,6 +842,47 @@ class KeyboardTest : Instrumentation() {
                 }
                 error("Color picker did not become ready in Lokey")
             }
+            fun tap(label:String) {
+                val root=rootWith { it.contentDescription==label || it.text==label }
+                val item=find(root) { it.contentDescription==label || it.text==label }!!
+                check(item.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
+                waitForIdleSync()
+            }
+            runOnMainSync {
+                all(activity.window.decorView).first { it.contentDescription=="Dark keyboard theme" }.performClick()
+                all(activity.window.decorView).first { it.contentDescription=="Terminal keyboard theme" }.performClick()
+                check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
+            }
+            for(action in listOf("Cancel","Apply")) {
+                runOnMainSync { all(activity.window.decorView).first { it.contentDescription=="Terminal keyboard theme" }.performClick() }
+                tap("Catppuccin")
+                rootWith { it.contentDescription=="Catppuccin" && it.isSelected }
+                check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
+                if(action=="Apply") {
+                    val picker=rootWith { it.isScrollable }
+                    check(find(picker) { it.isScrollable }!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))
+                    SystemClock.sleep(400)
+                    tap("Nord")
+                    rootWith { it.contentDescription=="Nord" && it.isSelected }
+                    check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
+                    SystemClock.sleep(300)
+                    uiAutomation.takeScreenshot()?.let { bitmap ->
+                        File(targetContext.filesDir,"terminal-picker.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                        bitmap.recycle()
+                    }
+                }
+                tap(action)
+                check(prefs.keyboardTheme==if(action=="Apply") "omarchy:Nord" else KeyboardTheme.TERMINAL)
+            }
+            result.put("terminal_preview_cancel_apply",true)
+            runOnMainSync {
+                all(activity.window.decorView).first { it.contentDescription=="High contrast keyboard theme" }.performClick()
+                check(Prefs(targetContext).keyboardTheme==KeyboardTheme.HIGH_CONTRAST)
+                result.put("high_contrast_preset_selectable",true)
+                all(activity.window.decorView).first { it.contentDescription=="Dark keyboard theme" }.performClick()
+                all(activity.window.decorView).filterIsInstance<android.widget.TextView>().first { it.text.toString()=="Accent" }.performClick()
+            }
+            waitForIdleSync()
             val dialog=rootWith { it.contentDescription=="Orange" }
             check(find(dialog) { it.contentDescription=="Orange" }!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
             waitForIdleSync()

@@ -11,7 +11,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.*
 
-class EditorSheet(context:Context,prefs:Prefs,title:String):Dialog(context) {
+class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):Dialog(context) {
     val ink=if(prefs.appLight) 0xff1c1d1e.toInt() else 0xfff5f0e7.toInt()
     val muted=if(prefs.appLight) 0xff6e6f6c.toInt() else 0xffa0a19e.toInt()
     val accent=if(prefs.appLight) 0xffff5a00.toInt() else 0xfff05c5e.toInt()
@@ -37,14 +37,15 @@ class EditorSheet(context:Context,prefs:Prefs,title:String):Dialog(context) {
         header.addView(text(title,21f).apply { typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL) },LinearLayout.LayoutParams(0,-2,1f))
         header.addView(button("×") { dismiss() }.apply { contentDescription=context.tr("Close %1\$s",title);background=null;textSize=24f;setTextColor(muted) },LinearLayout.LayoutParams(dp(44),dp(48)))
         panel.addView(header)
+        if(preview!=null) panel.addView(preview,LinearLayout.LayoutParams(-1,-2))
         val scroll=object:ScrollView(context) {
             override fun onMeasure(widthSpec:Int,heightSpec:Int) {
                 val frame=Rect();window?.decorView?.getWindowVisibleDisplayFrame(frame)
-                val available=(if(frame.height()>0) frame.height() else resources.displayMetrics.heightPixels)-dp(150)
+                val available=(if(frame.height()>0) frame.height() else resources.displayMetrics.heightPixels)-dp(150)-(preview?.measuredHeight ?: 0)
                 val limit=if(MeasureSpec.getMode(heightSpec)==MeasureSpec.UNSPECIFIED) available else minOf(available,MeasureSpec.getSize(heightSpec)-dp(64))
                 super.onMeasure(widthSpec,MeasureSpec.makeMeasureSpec(minOf(dp(560),limit.coerceAtLeast(dp(100))),MeasureSpec.AT_MOST))
             }
-        }.apply { isFillViewport=false;clipToPadding=false;setPadding(0,dp(8),0,dp(8));addView(body) }
+        }.apply { isFillViewport=false;clipToPadding=preview!=null;setPadding(0,dp(8),0,dp(8));addView(body) }
         panel.addView(scroll,LinearLayout.LayoutParams(-1,-2))
         panel.addView(footer,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10) })
         val wrapper=FrameLayout(context).apply { setPadding(dp(12),0,dp(12),dp(12));addView(panel) }
