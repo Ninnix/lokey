@@ -149,7 +149,15 @@ object LocaleChecks {
                     view.layout(0,0,view.measuredWidth,view.measuredHeight);view.editor(false,localized.tr("Done"),false)
                     check(view.layoutDirection==View.LAYOUT_DIRECTION_LTR)
                     check(view.accessibilityNodeProvider.createAccessibilityNodeInfo(37)!!.contentDescription==localized.tr("Backspace, hold to keep deleting"))
-                    val bitmap=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888);view.draw(Canvas(bitmap));bitmap.recycle()
+                    val bitmap=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
+                    for(label in listOf("Enter","Done","Go","Next","Send","Search")) {
+                        val name=localized.tr(label)
+                        view.action(when(label) { "Enter" -> "↵";"Search" -> "⌕";else -> name })
+                        view.draw(Canvas(bitmap))
+                        val key=view.accessibilityNodeProvider.createAccessibilityNodeInfo(42)!!
+                        check(key.contentDescription==localized.tr("%1\$s, hold to record, slide up to lock",name)) { "$code $label" }
+                    }
+                    bitmap.recycle()
                     val history=ClipboardHistory(localized,"localization-check")
                     history.clearRecent();history.add("Models")
                     val panel=ClipboardPanel(localized,prefs,history,{},{})

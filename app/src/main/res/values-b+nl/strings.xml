@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Een zachte, ronde koepelpers en een diepe hak."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Een subtiele bobbel, gevolgd door een zachte bottom-out."</string>
     <string name="ui_accuracy">"NAUWKEURIGHEID"</string>
-    <string name="ui_accent">"Accentkleur interface"</string>
+    <string name="ui_accent">"Accentkleur"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · Brief om op te stellen · Ruimte voor letterlijke letters"</string>
     <string name="ui_accent_menus">"Accenten"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptieve letterformaten"</string>
     <string name="ui_add_1_s_in_lokey_models">"%1$s toevoegen in Lokey → Modellen"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Voeg een tekstmodel toe in Lokey → Te vertalen modellen."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Voeg voor vertalingen een tekstmodel toe via Lokey → Modellen."</string>
     <string name="ui_add_key">"Toetsenbordtoets toevoegen"</string>
     <string name="ui_add_key_to_row_1_s">"Toetsenbordtoets toevoegen aan rij %1$s"</string>
     <string name="ui_add_row">"Rij toevoegen"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Geannuleerd"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Typ tekenvormcodes met behulp van de radicale hints. De ruimte accepteert; de pijl toont meer kandidaten."</string>
     <string name="ui_cannot_open_microphone">"Kan microfoon niet openen"</string>
-    <string name="ui_caps">"Doppen"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Capslock aan"</string>
     <string name="ui_character_coverage_needs_review">"De karakterdekking moet worden herzien"</string>
     <string name="ui_charcoal">"Houtskool"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"Klembord"</string>
     <string name="ui_close">"Sluiten"</string>
     <string name="ui_close_1_s">"Sluit %1$s"</string>
-    <string name="ui_close_translation">"Gesloten vertaling"</string>
+    <string name="ui_close_translation">"Vertaling sluiten"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"Kleur een hele rij. Actietoetsenbordtoetsen behouden hun accent."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"Kopieer een bericht om het hier te bewaren. Pinclips die u wilt behouden."</string>
     <string name="ui_coral">"Koraal"</string>
@@ -160,7 +160,8 @@
     <string name="ui_edit_layout">"Lay-out bewerken"</string>
     <string name="ui_enable_lokey">"Schakel Lokey in"</string>
     <string name="ui_english_translation_prediction_assisted">"Engelse vertaling · Voorspelling ondersteund"</string>
-    <string name="ui_enter">"Kom binnen"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s begint een nieuwe regel of voert een terminalopdracht uit. %2$s beëindigt het bewerken. Houd de toets ingedrukt om te dicteren als je de microfoon ziet."</string>
     <string name="ui_enter_microphone">"Enter / microfoon"</string>
     <string name="ui_enter_a_name">"Voer een naam in"</string>
     <string name="ui_enter_text_or_choose_an_action">"Voer tekst in of kies een actie"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Romeins · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, Romeinse transliteratie, of Bolnagri; ृ is een tikje/vasthouden op र in InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Onvolledige download; tik op Downloaden om te hervatten"</string>
-    <string name="ui_individual_keys">"Individuele toetsenbordtoetsen"</string>
+    <string name="ui_individual_keys">"Afzonderlijke toetsen"</string>
     <string name="ui_inference">"Gevolgtrekking"</string>
     <string name="ui_info">"Info"</string>
     <string name="ui_input_design_credits">"Invoer- en ontwerpkredieten"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Toetsenbordgrootte"</string>
     <string name="ui_keyboard_themes">"Toetsenbordthema\'s"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Toetsenbordthema\'s, afbeeldingen en kleuren."</string>
-    <string name="ui_keys">"Toetsenbordtoetsen"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Toetsenbordtoetsen passen één kleur toe op elke toetsenbordtoets en resetten rij- en individuele kleuren. Enter en actieve Caps gebruiken Accent."</string>
+    <string name="ui_keys">"Toetsen"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Een gemeenschappelijke kleur vervangt de kleuren van rijen en afzonderlijke toetsen."</string>
     <string name="ui_keys_1_s">"toetsenbordtoetsen · %1$s"</string>
     <string name="ui_korean_hangul">"Koreaanse Hangul"</string>
     <string name="ui_language_coverage">"Taaldekking"</string>
@@ -356,7 +357,7 @@
     <string name="ui_save_layout">"Lay-out opslaan"</string>
     <string name="ui_sea_blue">"Zeeblauw"</string>
     <string name="ui_search">"Zoeken"</string>
-    <string name="ui_search_languages">"Zoektalen"</string>
+    <string name="ui_search_languages">"Talen zoeken"</string>
     <string name="ui_search_supported_languages">"Zoek naar ondersteunde talen"</string>
     <string name="ui_secondary_choices_one_per_line">"Secundaire keuzes · één per regel"</string>
     <string name="ui_see_all_supported_languages">"Bekijk alle ondersteunde talen"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Symbolen/gereedschappen"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbolen, emoji of tekst. Veeg omhoog voor de eerste keuze."</string>
     <string name="ui_tactile">"Tactiele sleutelschakelaars"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tik op een onderstaande toetsenbordtoets om de kleur ervan in te stellen. Enter en actieve hoofdletters gebruiken het accent, tenzij u ze overschrijft."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tik op een toets om de kleur te wijzigen. Enter en de actieve Shift-toets gebruiken standaard de accentkleur."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tik op een toetsenbordtoets om de tekst, actie of secundaire keuzes ervan te wijzigen. Houd ingedrukt en sleep om het te verplaatsen, ook tussen rijen."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tik op een schakelaar om deze te selecteren en te horen."</string>
     <string name="ui_teal">"Wintertaling"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"De vertaling is mislukt. Probeer het opnieuw."</string>
     <string name="ui_translation_is_too_long">"De vertaling is te lang"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"De vertaling is te lang; kies een kortere passage"</string>
-    <string name="ui_translation_source">"Vertaalbron"</string>
+    <string name="ui_translation_source">"Brontekst"</string>
     <string name="ui_translation_status">"Vertaalstatus"</string>
     <string name="ui_truncated_mp3_frame">"Afgeknot MP3-frame"</string>
     <string name="ui_try_a_few_taps">"Probeer een paar tikken"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml biedt tensorbewerkingen en CPU/DSP-kernels. De optionele Hexagon-backend is gebouwd met de SDK van Qualcomm en gebruikt de Qualcomm-systeembibliotheken van de telefoon onder afzonderlijke leveranciersvoorwaarden. CPU-fallback blijft beschikbaar."</string>
     <string name="ui_ggml_source_in_this_build">"ggml-bron in deze build"</string>
     <string name="ui_hold">"Houd ingedrukt"</string>
-    <string name="ui_hold_voice">"houd stem vast"</string>
+    <string name="ui_hold_voice">"Houd ingedrukt om te dicteren"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritische tekens"</string>
     <string name="ui_more">"Meer symbolen"</string>

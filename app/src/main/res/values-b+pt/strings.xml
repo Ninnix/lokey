@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Uma prensa de cúpula macia e arredondada e um golpe profundo."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Uma colisão sutil, seguida por uma suave descida."</string>
     <string name="ui_accuracy">"PRECISÃO"</string>
-    <string name="ui_accent">"Cor de destaque da interface"</string>
+    <string name="ui_accent">"Cor de destaque"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Acento %1$s · Letra para compor · Espaço para literal"</string>
     <string name="ui_accent_menus">"Acentos"</string>
     <string name="ui_adaptive_letter_sizes">"Tamanhos de letras adaptáveis"</string>
     <string name="ui_add_1_s_in_lokey_models">"Adicionar %1$s em Lokey → Modelos"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Adicione um modelo de texto em Lokey → Modelos para traduzir."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Para traduzir, adicione um modelo de texto em Lokey → Modelos."</string>
     <string name="ui_add_key">"Adicionar tecla do teclado"</string>
     <string name="ui_add_key_to_row_1_s">"Adicionar tecla do teclado à linha %1$s"</string>
     <string name="ui_add_row">"Adicionar linha"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Cancelado"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Digite códigos de formato de caractere usando as dicas radicais. O espaço aceita; a seta mostra mais candidatos."</string>
     <string name="ui_cannot_open_microphone">"Não é possível abrir o microfone"</string>
-    <string name="ui_caps">"Tampas"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock ativado"</string>
     <string name="ui_character_coverage_needs_review">"A cobertura dos personagens precisa de revisão"</string>
     <string name="ui_charcoal">"Carvão"</string>
@@ -142,7 +142,7 @@
     <string name="ui_devanagari_inscript">"Devanágari InScript"</string>
     <string name="ui_discard">"Descarte"</string>
     <string name="ui_discard_layout_changes">"Descartar alterações de layout?"</string>
-    <string name="ui_done">"Feito"</string>
+    <string name="ui_done">"Concluído"</string>
     <string name="ui_download">"Baixar"</string>
     <string name="ui_download_68fbb1d">"Baixar "</string>
     <string name="ui_download_failed">"Falha no download"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Editar layout"</string>
     <string name="ui_enable_lokey">"Habilitar Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Tradução em inglês · Predição assistida"</string>
-    <string name="ui_enter">"Entrar"</string>
-    <string name="ui_enter_microphone">"Entrar/microfone"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s inicia uma nova linha ou executa um comando no terminal. %2$s conclui a edição. Quando o microfone aparecer, mantenha a tecla pressionada para ditar."</string>
+    <string name="ui_enter_microphone">"Enter / microfone"</string>
     <string name="ui_enter_a_name">"Insira um nome"</string>
     <string name="ui_enter_text_or_choose_an_action">"Insira o texto ou escolha uma ação"</string>
     <string name="ui_espa_ol_spanish">"Espanhol · Espanhol"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Alemanha e Europa Central"</string>
     <string name="ui_give_your_design_a_name">"Dê um nome ao seu projeto"</string>
     <string name="ui_give_your_layout_a_name">"Dê um nome ao seu layout"</string>
-    <string name="ui_go">"Vá"</string>
+    <string name="ui_go">"Ir"</string>
     <string name="ui_gray">"Cinza"</string>
     <string name="ui_great_wave">"Grande Onda"</string>
     <string name="ui_high_contrast">"Alto contraste"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Romano · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, transliteração romana, ou Bolnagri; ृ é um toque/manter र em InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Download incompleto; toque em Baixar para continuar"</string>
-    <string name="ui_individual_keys">"Teclas individuais do teclado"</string>
+    <string name="ui_individual_keys">"Teclas individuais"</string>
     <string name="ui_inference">"Inferência"</string>
     <string name="ui_info">"Informações"</string>
     <string name="ui_input_design_credits">"Créditos de entrada e design"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Tamanho do teclado"</string>
     <string name="ui_keyboard_themes">"Temas de teclado"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Temas, imagens e cores do teclado."</string>
-    <string name="ui_keys">"Teclas do teclado"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Teclas do teclado aplica uma cor a cada tecla do teclado e redefine linhas e cores individuais. Entre e ative Caps use Accent."</string>
+    <string name="ui_keys">"Teclas"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"A cor comum substitui as cores das linhas e das teclas individuais."</string>
     <string name="ui_keys_1_s">"Teclas do teclado · %1$s"</string>
     <string name="ui_korean_hangul">"Hangul Coreano"</string>
     <string name="ui_language_coverage">"Cobertura linguística"</string>
@@ -355,8 +356,8 @@
     <string name="ui_save_custom_layout">"Salvar layout personalizado"</string>
     <string name="ui_save_layout">"Salvar layout"</string>
     <string name="ui_sea_blue">"Azul mar"</string>
-    <string name="ui_search">"Pesquisa"</string>
-    <string name="ui_search_languages">"Idiomas de pesquisa"</string>
+    <string name="ui_search">"Buscar"</string>
+    <string name="ui_search_languages">"Buscar idiomas"</string>
     <string name="ui_search_supported_languages">"Pesquisar idiomas suportados"</string>
     <string name="ui_secondary_choices_one_per_line">"Escolhas secundárias · uma por linha"</string>
     <string name="ui_see_all_supported_languages">"Ver todos os idiomas suportados"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Símbolos/ferramentas"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Símbolos, emoji ou texto. Clique para ver a primeira escolha."</string>
     <string name="ui_tactile">"Chaves táteis do teclado"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Toque em uma tecla do teclado abaixo para definir sua cor. Enter e Caps ativos usam o acento, a menos que você os substitua."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Toque em uma tecla para mudar a cor. Por padrão, Enter e Shift ativo usam a cor de destaque."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Toque em uma tecla do teclado para alterar seu texto, ação ou escolhas secundárias. Segure e arraste para movê-lo, inclusive entre linhas."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Toque em um botão para selecioná-lo e ouvi-lo."</string>
     <string name="ui_teal">"Azul-petróleo"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"A tradução falhou. Tente novamente."</string>
     <string name="ui_translation_is_too_long">"A tradução é muito longa"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"A tradução é muito longa; selecione uma passagem mais curta"</string>
-    <string name="ui_translation_source">"Fonte de tradução"</string>
+    <string name="ui_translation_source">"Texto original"</string>
     <string name="ui_translation_status">"Status de tradução"</string>
     <string name="ui_truncated_mp3_frame">"Quadro MP3 truncado"</string>
     <string name="ui_try_a_few_taps">"Experimente alguns toques"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml fornece operações de tensor e kernels CPU/DSP. O back-end Hexagon opcional é desenvolvido com o SDK da Qualcomm e usa as bibliotecas do sistema Qualcomm do telefone sob termos de fornecedores separados. O substituto da CPU permanece disponível."</string>
     <string name="ui_ggml_source_in_this_build">"fonte ggml nesta construção"</string>
     <string name="ui_hold">"Pressione e segure"</string>
-    <string name="ui_hold_voice">"segurar · voz"</string>
+    <string name="ui_hold_voice">"Mantenha pressionado para ditar"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diacríticos"</string>
     <string name="ui_more">"Mais símbolos"</string>

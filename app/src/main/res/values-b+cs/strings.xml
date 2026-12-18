@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Měkký, zaoblený kopulovitý lis a hluboký záď."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Jemný náraz, následovaný jemným vytažením zdola."</string>
     <string name="ui_accuracy">"PŘESNOST"</string>
-    <string name="ui_accent">"Barva zvýraznění rozhraní"</string>
+    <string name="ui_accent">"Barva zvýraznění"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Přízvuk %1$s · Písmeno ke skládání · Prostor pro doslov"</string>
     <string name="ui_accent_menus">"Diakritika"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptivní velikosti písmen"</string>
     <string name="ui_add_1_s_in_lokey_models">"Přidat %1$s do Lokey → Modely"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Přidejte textový model v Lokey → Modely k překladu."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pro překlad přidejte textový model v části Lokey → Modely."</string>
     <string name="ui_add_key">"Přidat klávesu klávesnice"</string>
     <string name="ui_add_key_to_row_1_s">"Přidejte klávesu klávesnice do řádku %1$s"</string>
     <string name="ui_add_row">"Přidat řádek"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Zrušeno"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Zadejte kódy tvaru znaků pomocí radikálních rad. Prostor přijímá; šipka ukazuje více kandidátů."</string>
     <string name="ui_cannot_open_microphone">"Nelze otevřít mikrofon"</string>
-    <string name="ui_caps">"Čepice"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock zapnutý"</string>
     <string name="ui_character_coverage_needs_review">"Pokrytí znaků vyžaduje revizi"</string>
     <string name="ui_charcoal">"Dřevěné uhlí"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Upravit rozložení"</string>
     <string name="ui_enable_lokey">"Povolit Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Anglický překlad · Predikce asistovaná"</string>
-    <string name="ui_enter">"Vstupte"</string>
-    <string name="ui_enter_microphone">"Vstup / mikrofon"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s vloží nový řádek nebo spustí příkaz v terminálu. %2$s ukončí úpravy. Pokud vidíte mikrofon, podržením klávesy můžete diktovat."</string>
+    <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Zadejte jméno"</string>
     <string name="ui_enter_text_or_choose_an_action">"Zadejte text nebo vyberte akci"</string>
     <string name="ui_espa_ol_spanish">"Español · Španělština"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Německo a střední Evropa"</string>
     <string name="ui_give_your_design_a_name">"Pojmenujte svůj design"</string>
     <string name="ui_give_your_layout_a_name">"Dejte svému rozvržení název"</string>
-    <string name="ui_go">"Jít"</string>
+    <string name="ui_go">"Přejít"</string>
     <string name="ui_gray">"Šedá"</string>
     <string name="ui_great_wave">"Velká vlna"</string>
     <string name="ui_high_contrast">"Vysoký kontrast"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Roman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, římský přepis nebo Bolnagri; ृ je švihnutí/podržení र v InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Neúplné stažení; pro pokračování klepněte na Stáhnout"</string>
-    <string name="ui_individual_keys">"Jednotlivé klávesy klávesnice"</string>
+    <string name="ui_individual_keys">"Jednotlivé klávesy"</string>
     <string name="ui_inference">"Odvození"</string>
     <string name="ui_info">"Informace"</string>
     <string name="ui_input_design_credits">"Vstupní a designové kredity"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Velikost klávesnice"</string>
     <string name="ui_keyboard_themes">"Motivy klávesnice"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Motivy klávesnice, obrázky a barvy."</string>
-    <string name="ui_keys">"Klávesy klávesnice"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Klávesy klávesnice aplikují jednu barvu na každou klávesu klávesnice a resetují barvy řady a jednotlivých barev. Enter a aktivní Caps používají Accent."</string>
+    <string name="ui_keys">"Klávesy"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Společná barva nahradí vlastní barvy řádků a kláves."</string>
     <string name="ui_keys_1_s">"Klávesy klávesnice · %1$s"</string>
     <string name="ui_korean_hangul">"korejský Hangul"</string>
     <string name="ui_language_coverage">"Jazykové pokrytí"</string>
@@ -273,7 +274,7 @@
     <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Stažení modelu se připojí k Hugging Face, který obdrží vaši IP adresu. Psaní a zvuk zůstávají na vašem zařízení."</string>
     <string name="ui_model_license">"Modelová licence"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Váhy modelů a odvozený kód mají samostatné licence. Jejich oznámení jsou k dispozici zde offline."</string>
-    <string name="ui_models">"Modelky"</string>
+    <string name="ui_models">"Modely"</string>
     <string name="ui_models_inference_credits">"Modely a závěry"</string>
     <string name="ui_more_candidates">"Více kandidátů"</string>
     <string name="ui_move_key">"Přesunout klávesu klávesnice"</string>
@@ -283,7 +284,7 @@
     <string name="ui_navy">"námořnictvo"</string>
     <string name="ui_neither_speech_model_lists_1_s_you_can_continue_with_text_only">"Ani jeden řečový model neuvádí %1$s. Pokračovat můžete pouze textem."</string>
     <string name="ui_new_personal_best_1_s_points">"Nový osobní rekord · %1$s body"</string>
-    <string name="ui_next">"Dále"</string>
+    <string name="ui_next">"Další"</string>
     <string name="ui_no_keyboard_mapping">"Žádné mapování klávesnice"</string>
     <string name="ui_no_speech_detected">"Nebyla zjištěna žádná řeč"</string>
     <string name="ui_not_available_yet">"Zatím není k dispozici"</string>
@@ -355,8 +356,8 @@
     <string name="ui_save_custom_layout">"Uložit vlastní rozvržení"</string>
     <string name="ui_save_layout">"Uložit rozložení"</string>
     <string name="ui_sea_blue">"Mořská modř"</string>
-    <string name="ui_search">"Vyhledávání"</string>
-    <string name="ui_search_languages">"Hledat jazyky"</string>
+    <string name="ui_search">"Hledat"</string>
+    <string name="ui_search_languages">"Hledat jazyk"</string>
     <string name="ui_search_supported_languages">"Vyhledejte podporované jazyky"</string>
     <string name="ui_secondary_choices_one_per_line">"Sekundární možnosti · jedna na řádek"</string>
     <string name="ui_see_all_supported_languages">"Viz všechny podporované jazyky"</string>
@@ -365,7 +366,7 @@
     <string name="ui_selected_9a976fc">"Vybraný"</string>
     <string name="ui_selected_automatically">"Vybráno automaticky"</string>
     <string name="ui_selected_keyboard_preview">"Náhled vybrané klávesnice"</string>
-    <string name="ui_send">"Poslat"</string>
+    <string name="ui_send">"Odeslat"</string>
     <string name="ui_setup_continue">"Nastavení pokračuje"</string>
     <string name="ui_setup_model_1_s">"Model nastavení: %1$s"</string>
     <string name="ui_setup_preview_layout">"Nastavení rozvržení náhledu"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Symboly / nástroje"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboly, emotikony nebo text. Švihnutím nahoru zobrazíte první volbu."</string>
     <string name="ui_tactile">"Dotykové klíčové spínače"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Klepnutím na klávesu klávesnice níže nastavíte její barvu. Enter a aktivní velká písmena používají diakritiku, pokud je nepřepíšete."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Klepnutím na klávesu změníte její barvu. Enter a aktivní Shift mají ve výchozím nastavení barvu zvýraznění."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Klepnutím na klávesu klávesnice změníte její text, akci nebo sekundární volby. Podržením a přetažením jej přesunete, a to i mezi řádky."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Klepnutím na přepínač jej vyberete a uslyšíte."</string>
     <string name="ui_teal">"Teal"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Překlad se nezdařil. Zkuste to znovu."</string>
     <string name="ui_translation_is_too_long">"Překlad je příliš dlouhý"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Překlad je příliš dlouhý; vyberte kratší pasáž"</string>
-    <string name="ui_translation_source">"Zdroj překladu"</string>
+    <string name="ui_translation_source">"Text k překladu"</string>
     <string name="ui_translation_status">"Stav překladu"</string>
     <string name="ui_truncated_mp3_frame">"Zkrácený rámeček MP3"</string>
     <string name="ui_try_a_few_taps">"Zkuste několik klepnutí"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml poskytuje tenzorové operace a CPU/DSP jádra. Volitelný backend Hexagon je postaven na sadě Qualcomm SDK a využívá systémové knihovny Qualcomm telefonu za podmínek samostatných dodavatelů. Záložní procesor CPU zůstává k dispozici."</string>
     <string name="ui_ggml_source_in_this_build">"ggml source v této sestavě"</string>
     <string name="ui_hold">"Stiskněte a podržte"</string>
-    <string name="ui_hold_voice">"držet · hlas"</string>
+    <string name="ui_hold_voice">"Podržením diktujte"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritika"</string>
     <string name="ui_more">"Více symbolů"</string>

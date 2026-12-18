@@ -2,6 +2,14 @@
 
 Commands and repository paths below are relative to the repository root.
 
+## Enter and Done
+
+Tap the bottom-right key for the action shown. **Enter** sends Return in a terminal or inserts a new line in a text box. **Done** tells the app you’ve finished editing, which may close the keyboard. **Send**, **Search**, **Next** and **Go** follow the active field. The small microphone indicates that holding the same key starts dictation when available.
+
+## Neovim
+
+Enable **Feel → Keyboard size → Neovim** for an extra row above the text keyboard in any theme. Tap **Esc** to leave Insert mode, **Tab** to complete or indent, or use **← ↓ ↑ →** to move. Tap **Ctrl**, then a letter for a shortcut such as **Ctrl+C** or **Ctrl+W**. Ctrl highlights until the next key. Tap Ctrl again to cancel. The receiving terminal or editor handles the shortcuts. The number pad stays unchanged.
+
 ## Gestures
 
 - The number row is visible by default. Hold a digit for its alternate symbol.

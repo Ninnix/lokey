@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Mesin penekan kubah yang lembut dan bulat dan batang yang dalam."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Benjolan halus, diikuti dengan bahagian bawah keluar yang lembut."</string>
     <string name="ui_accuracy">"KETEPATAN"</string>
-    <string name="ui_accent">"Warna aksen antara muka"</string>
+    <string name="ui_accent">"Warna aksen"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Loghat %1$s · Surat untuk mengarang · Ruang untuk literal"</string>
     <string name="ui_accent_menus">"Aksen"</string>
     <string name="ui_adaptive_letter_sizes">"Saiz huruf penyesuaian"</string>
     <string name="ui_add_1_s_in_lokey_models">"Tambahkan %1$s dalam Lokey → Model"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Tambah model teks dalam Lokey → Model untuk menterjemah."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Untuk menterjemah, tambah model teks dalam Lokey → Model."</string>
     <string name="ui_add_key">"Tambah kekunci papan kekunci"</string>
     <string name="ui_add_key_to_row_1_s">"Tambahkan kekunci papan kekunci pada baris %1$s"</string>
     <string name="ui_add_row">"Tambah baris"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Dibatalkan"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Taip kod bentuk aksara menggunakan pembayang radikal. Ruang menerima; anak panah menunjukkan lebih ramai calon."</string>
     <string name="ui_cannot_open_microphone">"Tidak boleh membuka mikrofon"</string>
-    <string name="ui_caps">"Huruf"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock dihidupkan"</string>
     <string name="ui_character_coverage_needs_review">"Liputan aksara memerlukan semakan"</string>
     <string name="ui_charcoal">"Arang"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Edit reka letak"</string>
     <string name="ui_enable_lokey">"Dayakan Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Terjemahan bahasa Inggeris · Ramalan dibantu"</string>
-    <string name="ui_enter">"Masukkan"</string>
-    <string name="ui_enter_microphone">"Masukkan / mikrofon"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s memulakan baris baharu atau menjalankan perintah terminal. %2$s menamatkan penyuntingan. Apabila mikrofon kelihatan, tekan lama kekunci untuk mengimlak."</string>
+    <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Masukkan nama"</string>
     <string name="ui_enter_text_or_choose_an_action">"Masukkan teks atau pilih tindakan"</string>
     <string name="ui_espa_ol_spanish">"Español · Sepanyol"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Roman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, transliterasi Rom atau Bolnagri; ृ ialah kuis/tahan pada र dalam InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Muat turun tidak lengkap; ketik Muat turun untuk menyambung semula"</string>
-    <string name="ui_individual_keys">"Kekunci papan kekunci individu"</string>
+    <string name="ui_individual_keys">"Kekunci individu"</string>
     <string name="ui_inference">"Inferens"</string>
     <string name="ui_info">"Maklumat"</string>
     <string name="ui_input_design_credits">"Kredit input &amp; reka bentuk"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Saiz papan kekunci"</string>
     <string name="ui_keyboard_themes">"Tema papan kekunci"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Tema papan kekunci, imej dan warna."</string>
-    <string name="ui_keys">"Kekunci papan kekunci"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Kekunci papan kekunci menggunakan satu warna pada setiap kekunci papan kekunci dan menetapkan semula warna baris dan individu. Masukkan dan aktifkan Caps menggunakan Accent."</string>
+    <string name="ui_keys">"Kekunci"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Warna seragam menggantikan warna baris dan kekunci individu."</string>
     <string name="ui_keys_1_s">"Kekunci papan kekunci · %1$s"</string>
     <string name="ui_korean_hangul">"Hangul Korea"</string>
     <string name="ui_language_coverage">"Liputan bahasa"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Bahasa Sepanyol QWERTY"</string>
     <string name="ui_speak">"Dikte"</string>
     <string name="ui_speed_test">"Ujian kelajuan"</string>
-    <string name="ui_stop">"Berhenti"</string>
+    <string name="ui_stop">"Henti"</string>
     <string name="ui_stop_recording">"Hentikan rakaman"</string>
     <string name="ui_strong_tactile">"Sentuhan yang kuat"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Taip kod Cangjie yang pertama dan terakhir bagi aksara. Ruang menerima; anak panah menunjukkan lebih ramai calon."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Simbol / alatan"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simbol, emoji atau teks. Kuis ke atas untuk pilihan pertama."</string>
     <string name="ui_tactile">"Suis kekunci papan kekunci sentuhan"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ketik kekunci papan kekunci di bawah untuk menetapkan warnanya. Enter dan Caps aktif menggunakan aksen melainkan anda mengatasinya."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ketik kekunci untuk menukar warnanya. Secara lalai, Enter dan Shift yang aktif menggunakan warna aksen."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Ketik kekunci papan kekunci untuk menukar teks, tindakan atau pilihan kedua. Tahan dan seret untuk mengalihkannya, termasuk antara baris."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Ketik suis untuk memilih dan mendengarnya."</string>
     <string name="ui_teal">"Teal"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Terjemahan gagal. Cuba lagi."</string>
     <string name="ui_translation_is_too_long">"Terjemahan terlalu panjang"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Terjemahan terlalu panjang; pilih petikan yang lebih pendek"</string>
-    <string name="ui_translation_source">"Sumber terjemahan"</string>
+    <string name="ui_translation_source">"Teks asal"</string>
     <string name="ui_translation_status">"Status terjemahan"</string>
     <string name="ui_truncated_mp3_frame">"Bingkai MP3 terpenggal"</string>
     <string name="ui_try_a_few_taps">"Cuba beberapa ketikan"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml menyediakan operasi tensor dan kernel CPU / DSP. Bahagian belakang Hexagon pilihan dibina dengan SDK Qualcomm dan menggunakan perpustakaan sistem Qualcomm telefon di bawah syarat vendor yang berasingan. Saling balik CPU kekal tersedia."</string>
     <string name="ui_ggml_source_in_this_build">"sumber ggml dalam binaan ini"</string>
     <string name="ui_hold">"Tekan dan tahan"</string>
-    <string name="ui_hold_voice">"tahan · suara"</string>
+    <string name="ui_hold_voice">"Tekan lama untuk mengimlak"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritik"</string>
     <string name="ui_more">"Lebih banyak simbol"</string>

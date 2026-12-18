@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"پرس گنبدی نرم و گرد و یک قلاب عمیق."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"یک برآمدگی ظریف، به دنبال آن یک پایین به بیرون ملایم."</string>
     <string name="ui_accuracy">"دقت"</string>
-    <string name="ui_accent">"رنگ لهجه رابط"</string>
+    <string name="ui_accent">"رنگ تأکیدی"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"لهجه %1$s · نامه برای نوشتن · فضایی برای لفظ"</string>
     <string name="ui_accent_menus">"نشانه‌های آوایی"</string>
     <string name="ui_adaptive_letter_sizes">"اندازه حروف تطبیقی"</string>
     <string name="ui_add_1_s_in_lokey_models">"%1$s را در Lokey → Models اضافه کنید"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"یک مدل نوشتاری در Lokey → Models to translate اضافه کنید."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"برای ترجمه، یک مدل متنی در Lokey → مدل‌ها اضافه کنید."</string>
     <string name="ui_add_key">"افزودن کلید صفحه کلید"</string>
     <string name="ui_add_key_to_row_1_s">"کلید صفحه کلید را به ردیف %1$s اضافه کنید"</string>
     <string name="ui_add_row">"افزودن ردیف"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"لغو شد"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · کدهای شکل کاراکتر را با استفاده از نکات رادیکال تایپ کنید. فضا می پذیرد. فلش نامزدهای بیشتری را نشان می دهد."</string>
     <string name="ui_cannot_open_microphone">"نمی توان میکروفون را باز کرد"</string>
-    <string name="ui_caps">"کلاه"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock روشن است"</string>
     <string name="ui_character_coverage_needs_review">"پوشش شخصیت نیاز به بررسی دارد"</string>
     <string name="ui_charcoal">"زغال چوب"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"ویرایش طرح"</string>
     <string name="ui_enable_lokey">"Lokey را فعال کنید"</string>
     <string name="ui_english_translation_prediction_assisted">"ترجمه انگلیسی · کمک به پیش بینی"</string>
-    <string name="ui_enter">"وارد شوید"</string>
-    <string name="ui_enter_microphone">"وارد / میکروفون"</string>
+    <string name="ui_enter">"اینتر"</string>
+    <string name="ui_enter_help">"%1$s سطر جدیدی ایجاد می‌کند یا فرمانی را در ترمینال اجرا می‌کند. %2$s به ویرایش پایان می‌دهد. وقتی میکروفون را می‌بینید، برای گفتارنویسی کلید را نگه دارید."</string>
+    <string name="ui_enter_microphone">"اینتر / میکروفون"</string>
     <string name="ui_enter_a_name">"یک نام وارد کنید"</string>
     <string name="ui_enter_text_or_choose_an_action">"متن را وارد کنید یا اقدامی را انتخاب کنید"</string>
     <string name="ui_espa_ol_spanish">"اسپانیایی · اسپانیایی"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · رومی · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript، نویسه‌گردانی رومی، یا Bolnagri؛ ृ در InScript یک تلنگر/نگهداشت بر روی र است"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"دانلود ناقص. برای از سرگیری روی دانلود ضربه بزنید"</string>
-    <string name="ui_individual_keys">"کلیدهای صفحه کلید مجزا"</string>
+    <string name="ui_individual_keys">"تک‌کلیدها"</string>
     <string name="ui_inference">"استنتاج"</string>
     <string name="ui_info">"اطلاعات"</string>
     <string name="ui_input_design_credits">"اعتبارات ورودی و طراحی"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"اندازه صفحه کلید"</string>
     <string name="ui_keyboard_themes">"تم های صفحه کلید"</string>
     <string name="ui_keyboard_themes_images_and_colors">"تم ها، تصاویر و رنگ های صفحه کلید."</string>
-    <string name="ui_keys">"کلیدهای صفحه کلید"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"کلیدهای صفحه کلید یک رنگ را برای هر کلید صفحه کلید اعمال می کند و ردیف و رنگ های جداگانه را بازنشانی می کند. Caps را وارد کنید و فعال کنید از Accent استفاده کنید."</string>
+    <string name="ui_keys">"کلیدها"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"انتخاب رنگ یکسان، رنگ‌های اختصاصی ردیف‌ها و کلیدها را جایگزین می‌کند."</string>
     <string name="ui_keys_1_s">"کلیدهای صفحه کلید · %1$s"</string>
     <string name="ui_korean_hangul">"هانگول کره ای"</string>
     <string name="ui_language_coverage">"پوشش زبان"</string>
@@ -273,7 +274,7 @@
     <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"دانلودهای مدل به Hugging Face متصل می شوند که آدرس IP شما را دریافت می کند. تایپ و صدا در دستگاه شما باقی می ماند."</string>
     <string name="ui_model_license">"پروانه نمونه"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"وزن مدل و کد استنتاج مجوز جداگانه دارند. اعلامیه های آنها در اینجا به صورت آفلاین در دسترس است."</string>
-    <string name="ui_models">"مدل ها"</string>
+    <string name="ui_models">"مدل‌ها"</string>
     <string name="ui_models_inference_credits">"مدل‌ها و اعتبارات استنتاج"</string>
     <string name="ui_more_candidates">"نامزدهای بیشتر"</string>
     <string name="ui_move_key">"کلید صفحه کلید را جابجا کنید"</string>
@@ -365,7 +366,7 @@
     <string name="ui_selected_9a976fc">"انتخاب شد"</string>
     <string name="ui_selected_automatically">"به طور خودکار انتخاب شد"</string>
     <string name="ui_selected_keyboard_preview">"پیش نمایش صفحه کلید انتخاب شده"</string>
-    <string name="ui_send">"ارسال کنید"</string>
+    <string name="ui_send">"ارسال"</string>
     <string name="ui_setup_continue">"راه اندازی ادامه دارد"</string>
     <string name="ui_setup_model_1_s">"مدل راه اندازی: %1$s"</string>
     <string name="ui_setup_preview_layout">"تنظیم طرح پیش نمایش"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"اسپانیایی QWERTY"</string>
     <string name="ui_speak">"دیکته"</string>
     <string name="ui_speed_test">"تست سرعت"</string>
-    <string name="ui_stop">"توقف کنید"</string>
+    <string name="ui_stop">"توقف"</string>
     <string name="ui_stop_recording">"ضبط را متوقف کنید"</string>
     <string name="ui_strong_tactile">"لمسی قوی"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · اولین و آخرین کد Cangjie یک کاراکتر را تایپ کنید. فضا می پذیرد. فلش نامزدهای بیشتری را نشان می دهد."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"نمادها / ابزار"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"نمادها، شکلک‌ها یا متن. برای انتخاب اول به بالا تلنگر بزنید."</string>
     <string name="ui_tactile">"کلیدهای صفحه کلید لمسی"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"روی یک کلید صفحه کلید در زیر ضربه بزنید تا رنگ آن را تنظیم کنید. Enter و Caps فعال از لهجه استفاده می کنند مگر اینکه آنها را لغو کنید."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"برای تغییر رنگ، روی کلید بزنید. اینتر و Shift فعال به‌طور پیش‌فرض از رنگ تأکیدی استفاده می‌کنند."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"روی یک کلید صفحه کلید ضربه بزنید تا متن، عملکرد یا گزینه های ثانویه آن را تغییر دهید. برای جابجایی آن، از جمله بین ردیف‌ها، نگه دارید و بکشید."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"روی یک کلید برای انتخاب و شنیدن آن ضربه بزنید."</string>
     <string name="ui_teal">"سبزه"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"ترجمه ناموفق بود. دوباره امتحان کنید."</string>
     <string name="ui_translation_is_too_long">"ترجمه خیلی طولانی است"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"ترجمه خیلی طولانی است. متن کوتاه تری را انتخاب کنید"</string>
-    <string name="ui_translation_source">"منبع ترجمه"</string>
+    <string name="ui_translation_source">"متن مبدأ"</string>
     <string name="ui_translation_status">"وضعیت ترجمه"</string>
     <string name="ui_truncated_mp3_frame">"قاب MP3 کوتاه شده"</string>
     <string name="ui_try_a_few_taps">"چند ضربه را امتحان کنید"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml عملیات تانسور و هسته های CPU/DSP را فراهم می کند. پشتیبان اختیاری Hexagon با SDK Qualcomm ساخته شده است و از کتابخانه های سیستم Qualcomm گوشی تحت شرایط فروشنده جداگانه استفاده می کند. بازگشت مجدد CPU همچنان در دسترس است."</string>
     <string name="ui_ggml_source_in_this_build">"منبع ggml در این ساخت"</string>
     <string name="ui_hold">"فشار دهید و نگه دارید"</string>
-    <string name="ui_hold_voice">"نگه دارید · صدا"</string>
+    <string name="ui_hold_voice">"برای گفتارنویسی نگه دارید"</string>
     <string name="ui_kana">"کانا"</string>
     <string name="ui_marks">"دیاکریتیک"</string>
     <string name="ui_more">"نمادهای بیشتر"</string>

@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Μια μαλακή, στρογγυλεμένη πρέσα θόλου και ένα βαθύ άγκιστρο."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Ένα λεπτό χτύπημα, ακολουθούμενο από ένα απαλό κάτω προς τα έξω."</string>
     <string name="ui_accuracy">"ΑΚΡΙΒΕΙΑ"</string>
-    <string name="ui_accent">"Χρώμα προφοράς διεπαφής"</string>
+    <string name="ui_accent">"Χρώμα έμφασης"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Προφορά %1$s · Γράμμα για σύνθεση · Χώρος για κυριολεκτικά"</string>
     <string name="ui_accent_menus">"Τόνοι"</string>
     <string name="ui_adaptive_letter_sizes">"Προσαρμόσιμα μεγέθη γραμμάτων"</string>
     <string name="ui_add_1_s_in_lokey_models">"Προσθήκη %1$s στο Lokey → Μοντέλα"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Προσθέστε ένα μοντέλο κειμένου στο Lokey → Μοντέλα προς μετάφραση."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Για μετάφραση, προσθέστε ένα μοντέλο κειμένου στο Lokey → Μοντέλα."</string>
     <string name="ui_add_key">"Προσθήκη πλήκτρου πληκτρολογίου"</string>
     <string name="ui_add_key_to_row_1_s">"Προσθήκη πλήκτρου πληκτρολογίου στη σειρά %1$s"</string>
     <string name="ui_add_row">"Προσθήκη σειράς"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Ακυρώθηκε"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Πληκτρολογήστε κωδικούς σχήματος χαρακτήρων χρησιμοποιώντας τις ριζικές υποδείξεις. Ο χώρος δέχεται. το βέλος δείχνει περισσότερους υποψηφίους."</string>
     <string name="ui_cannot_open_microphone">"Δεν είναι δυνατό το άνοιγμα του μικροφώνου"</string>
-    <string name="ui_caps">"Καπ"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock ενεργοποιημένο"</string>
     <string name="ui_character_coverage_needs_review">"Η κάλυψη χαρακτήρων χρειάζεται επανεξέταση"</string>
     <string name="ui_charcoal">"Κάρβουνο"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Επεξεργασία διάταξης"</string>
     <string name="ui_enable_lokey">"Ενεργοποίηση Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Αγγλική μετάφραση · Υποβοήθηση πρόβλεψης"</string>
-    <string name="ui_enter">"Εισάγετε"</string>
-    <string name="ui_enter_microphone">"Είσοδος / μικρόφωνο"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"Το %1$s ξεκινά νέα γραμμή ή εκτελεί εντολή στο τερματικό. Το %2$s ολοκληρώνει την επεξεργασία. Όταν βλέπετε το μικρόφωνο, κρατήστε πατημένο το πλήκτρο για υπαγόρευση."</string>
+    <string name="ui_enter_microphone">"Enter / μικρόφωνο"</string>
     <string name="ui_enter_a_name">"Εισαγάγετε ένα όνομα"</string>
     <string name="ui_enter_text_or_choose_an_action">"Εισαγάγετε κείμενο ή επιλέξτε μια ενέργεια"</string>
     <string name="ui_espa_ol_spanish">"Español · Ισπανικά"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Γερμανία &amp; Κεντρική Ευρώπη"</string>
     <string name="ui_give_your_design_a_name">"Δώστε ένα όνομα στο σχέδιό σας"</string>
     <string name="ui_give_your_layout_a_name">"Δώστε ένα όνομα στη διάταξή σας"</string>
-    <string name="ui_go">"Πήγαινε"</string>
+    <string name="ui_go">"Μετάβαση"</string>
     <string name="ui_gray">"Γκρι"</string>
     <string name="ui_great_wave">"Μεγάλο Κύμα"</string>
     <string name="ui_high_contrast">"Υψηλή αντίθεση"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Roman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, ρωμαϊκή μεταγραφή ή Bolnagri; Το ृ είναι μια κίνηση/αναμονή στο र στο InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Ημιτελής λήψη. πατήστε Λήψη για συνέχιση"</string>
-    <string name="ui_individual_keys">"Μεμονωμένα πλήκτρα πληκτρολογίου"</string>
+    <string name="ui_individual_keys">"Μεμονωμένα πλήκτρα"</string>
     <string name="ui_inference">"Συμπέρασμα"</string>
     <string name="ui_info">"Πληροφορίες"</string>
     <string name="ui_input_design_credits">"Πιστώσεις εισόδου και σχεδίασης"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Μέγεθος πληκτρολογίου"</string>
     <string name="ui_keyboard_themes">"Θέματα πληκτρολογίου"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Θέματα, εικόνες και χρώματα πληκτρολογίου."</string>
-    <string name="ui_keys">"Πλήκτρα πληκτρολογίου"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Τα πλήκτρα πληκτρολογίου εφαρμόζουν ένα χρώμα σε κάθε πλήκτρο πληκτρολογίου και επαναφέρουν τη σειρά και τα μεμονωμένα χρώματα. Εισαγάγετε και τα ενεργά Caps χρησιμοποιήστε το Accent."</string>
+    <string name="ui_keys">"Πλήκτρα"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Το κοινό χρώμα αντικαθιστά τα χρώματα των σειρών και των μεμονωμένων πλήκτρων."</string>
     <string name="ui_keys_1_s">"Πλήκτρα πληκτρολογίου · %1$s"</string>
     <string name="ui_korean_hangul">"Κορεάτικο Χανγκούλ"</string>
     <string name="ui_language_coverage">"Γλωσσική κάλυψη"</string>
@@ -356,7 +357,7 @@
     <string name="ui_save_layout">"Αποθήκευση διάταξης"</string>
     <string name="ui_sea_blue">"Μπλε της θάλασσας"</string>
     <string name="ui_search">"Αναζήτηση"</string>
-    <string name="ui_search_languages">"Αναζήτηση γλωσσών"</string>
+    <string name="ui_search_languages">"Αναζήτηση γλώσσας"</string>
     <string name="ui_search_supported_languages">"Αναζήτηση υποστηριζόμενων γλωσσών"</string>
     <string name="ui_secondary_choices_one_per_line">"Δευτερεύουσες επιλογές · μία ανά γραμμή"</string>
     <string name="ui_see_all_supported_languages">"Δείτε όλες τις υποστηριζόμενες γλώσσες"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Ισπανικά QWERTY"</string>
     <string name="ui_speak">"Υπαγόρευση"</string>
     <string name="ui_speed_test">"Δοκιμή ταχύτητας"</string>
-    <string name="ui_stop">"Στάση"</string>
+    <string name="ui_stop">"Διακοπή"</string>
     <string name="ui_stop_recording">"Διακοπή εγγραφής"</string>
     <string name="ui_strong_tactile">"Δυνατό απτικό"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Πληκτρολογήστε τον πρώτο και τον τελευταίο κωδικό Cangjie ενός χαρακτήρα. Ο χώρος δέχεται. το βέλος δείχνει περισσότερους υποψηφίους."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Σύμβολα / εργαλεία"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Σύμβολα, emoji ή κείμενο. Γυρίστε προς τα πάνω για την πρώτη επιλογή."</string>
     <string name="ui_tactile">"Διακόπτες με απτικό κλειδί"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Πατήστε ένα πλήκτρο πληκτρολογίου παρακάτω για να ορίσετε το χρώμα του. Εισαγάγετε και τα ενεργά κεφαλαία χρησιμοποιούν τον τόνο εκτός και αν τα παρακάμψετε."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Πατήστε ένα πλήκτρο για να αλλάξετε το χρώμα του. Από προεπιλογή, το Enter και το ενεργό Shift έχουν το χρώμα έμφασης."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Πατήστε ένα πλήκτρο πληκτρολογίου για να αλλάξετε τις επιλογές κειμένου, δράσης ή δευτερεύουσες επιλογές. Κρατήστε πατημένο και σύρετε για να το μετακινήσετε, μεταξύ των σειρών."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Πατήστε έναν διακόπτη για να τον επιλέξετε και να τον ακούσετε."</string>
     <string name="ui_teal">"Κιρκίρι"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Η μετάφραση απέτυχε. Προσπαθήστε ξανά."</string>
     <string name="ui_translation_is_too_long">"Η μετάφραση είναι πολύ μεγάλη"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Η μετάφραση είναι πολύ μεγάλη. επιλέξτε ένα μικρότερο απόσπασμα"</string>
-    <string name="ui_translation_source">"Πηγή μετάφρασης"</string>
+    <string name="ui_translation_source">"Κείμενο για μετάφραση"</string>
     <string name="ui_translation_status">"Κατάσταση μετάφρασης"</string>
     <string name="ui_truncated_mp3_frame">"Περικομμένο πλαίσιο MP3"</string>
     <string name="ui_try_a_few_taps">"Δοκιμάστε μερικά χτυπήματα"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"Το ggml παρέχει λειτουργίες τανυστήρα και πυρήνες CPU/DSP. Το προαιρετικό εξάγωνο backend είναι κατασκευασμένο με το SDK της Qualcomm και χρησιμοποιεί τις βιβλιοθήκες συστήματος Qualcomm του τηλεφώνου υπό ξεχωριστούς όρους προμηθευτή. Η εναλλακτική CPU παραμένει διαθέσιμη."</string>
     <string name="ui_ggml_source_in_this_build">"πηγή ggml σε αυτήν την έκδοση"</string>
     <string name="ui_hold">"Πατήστε και κρατήστε πατημένο"</string>
-    <string name="ui_hold_voice">"κράτημα · φωνή"</string>
+    <string name="ui_hold_voice">"Παρατεταμένο πάτημα για υπαγόρευση"</string>
     <string name="ui_kana">"Κανά"</string>
     <string name="ui_marks">"Διακριτικά"</string>
     <string name="ui_more">"Περισσότερα σύμβολα"</string>

@@ -197,6 +197,9 @@ class Prefs(context: Context) {
     var height: Int
         get() = store.getInt("height", 100)
         set(value) { store.edit().putInt("height", value).apply() }
+    var neovim:Boolean
+        get()=store.getBoolean("neovim",false)
+        set(value) { store.edit().putBoolean("neovim",value).apply() }
     var numberRow:Boolean
         get()=store.getBoolean("number_row",true)
         set(value) { store.edit().putBoolean("number_row",value).apply() }

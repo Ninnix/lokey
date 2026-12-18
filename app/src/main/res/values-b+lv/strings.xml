@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Mīksta, noapaļota kupola prese un dziļa dakša."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Smalks trieciens, kam seko maiga apakšas izgriešana."</string>
     <string name="ui_accuracy">"PRECIZITĀTE"</string>
-    <string name="ui_accent">"Interfeisa akcenta krāsa"</string>
+    <string name="ui_accent">"Akcenta krāsa"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Uzsvars %1$s · Vēstule sacerēšanai · Atstarpe burtiem"</string>
     <string name="ui_accent_menus">"Diakritiskās zīmes"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptīvi burtu izmēri"</string>
     <string name="ui_add_1_s_in_lokey_models">"Pievienojiet %1$s sadaļā Lokey → Modeļi"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pievienojiet teksta modeli sadaļā Lokey → Tulkojamie modeļi."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Lai tulkotu, sadaļā Lokey → Modeļi pievienojiet teksta modeli."</string>
     <string name="ui_add_key">"Pievienojiet tastatūras taustiņu"</string>
     <string name="ui_add_key_to_row_1_s">"Pievienojiet tastatūras taustiņu rindai %1$s"</string>
     <string name="ui_add_row">"Pievienot rindu"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Atcelts"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Ievadiet rakstzīmju formas kodus, izmantojot radikālus padomus. Kosmoss pieņem; bultiņa parāda vairāk kandidātu."</string>
     <string name="ui_cannot_open_microphone">"Nevar atvērt mikrofonu"</string>
-    <string name="ui_caps">"Caps"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock ieslēgts"</string>
     <string name="ui_character_coverage_needs_review">"Rakstzīmju pārklājums ir jāpārskata"</string>
     <string name="ui_charcoal">"Kokogles"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Rediģēt izkārtojumu"</string>
     <string name="ui_enable_lokey">"Iespējot Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Tulkojums angļu valodā · Paredzēšana"</string>
-    <string name="ui_enter">"Ievadiet"</string>
-    <string name="ui_enter_microphone">"Ievadiet / mikrofons"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s sāk jaunu rindu vai izpilda komandu terminālī. %2$s pabeidz rediģēšanu. Kad redzams mikrofons, turiet taustiņu nospiestu, lai diktētu."</string>
+    <string name="ui_enter_microphone">"Enter / mikrofons"</string>
     <string name="ui_enter_a_name">"Ievadiet nosaukumu"</string>
     <string name="ui_enter_text_or_choose_an_action">"Ievadiet tekstu vai izvēlieties darbību"</string>
     <string name="ui_espa_ol_spanish">"Español · spāņu valoda"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Romiešu · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, romiešu transliterācija vai Bolnagri; ृ ir InScript ekrāna švīka/turēšana uz र"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Nepilnīga lejupielāde; pieskarieties Lejupielādēt, lai atsāktu"</string>
-    <string name="ui_individual_keys">"Atsevišķi tastatūras taustiņi"</string>
+    <string name="ui_individual_keys">"Atsevišķi taustiņi"</string>
     <string name="ui_inference">"Secinājums"</string>
     <string name="ui_info">"Informācija"</string>
     <string name="ui_input_design_credits">"Ievades un dizaina kredīti"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Tastatūras izmērs"</string>
     <string name="ui_keyboard_themes">"Tastatūras motīvi"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Tastatūras motīvi, attēli un krāsas."</string>
-    <string name="ui_keys">"Tastatūras taustiņi"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Tastatūras taustiņi lieto vienu krāsu katram tastatūras taustiņam un atiestata rindu un atsevišķas krāsas. Ievadiet un aktīvie burti izmanto akcentu."</string>
+    <string name="ui_keys">"Taustiņi"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Kopīgā krāsa aizstāj rindu un atsevišķu taustiņu krāsas."</string>
     <string name="ui_keys_1_s">"tastatūras taustiņi · %1$s"</string>
     <string name="ui_korean_hangul">"Korejas hanguls"</string>
     <string name="ui_language_coverage">"Valodas pārklājums"</string>
@@ -283,7 +284,7 @@
     <string name="ui_navy">"Navy"</string>
     <string name="ui_neither_speech_model_lists_1_s_you_can_continue_with_text_only">"Nevienā runas modelī nav norādīts %1$s. Varat turpināt tikai ar tekstu."</string>
     <string name="ui_new_personal_best_1_s_points">"Jauns personiskais rekords · %1$s punkti"</string>
-    <string name="ui_next">"Nākamais"</string>
+    <string name="ui_next">"Tālāk"</string>
     <string name="ui_no_keyboard_mapping">"Nav tastatūras kartēšanas"</string>
     <string name="ui_no_speech_detected">"Runa nav noteikta"</string>
     <string name="ui_not_available_yet">"Vēl nav pieejams"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Spāņu QWERTY"</string>
     <string name="ui_speak">"Diktāts"</string>
     <string name="ui_speed_test">"Ātruma pārbaude"</string>
-    <string name="ui_stop">"Apstāties"</string>
+    <string name="ui_stop">"Apturēt"</string>
     <string name="ui_stop_recording">"Pārtraukt ierakstīšanu"</string>
     <string name="ui_strong_tactile">"Spēcīga tauste"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Ievadiet rakstzīmes pirmo un pēdējo Cangjie kodu. Kosmoss pieņem; bultiņa parāda vairāk kandidātu."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Simboli/rīki"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emocijzīmes vai teksts. Pavelciet uz augšu, lai izvēlētos pirmo izvēli."</string>
     <string name="ui_tactile">"Sataustāmi tastatūras taustiņu slēdži"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Pieskarieties tālāk redzamajam tastatūras taustiņam, lai iestatītu tā krāsu. Ievadiet un aktīvie burti izmanto uzsvaru, ja vien jūs tos neaizstājat."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Pieskarieties taustiņam, lai mainītu tā krāsu. Pēc noklusējuma Enter un aktīvais Shift izmanto akcenta krāsu."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Pieskarieties tastatūras taustiņam, lai mainītu tā tekstu, darbību vai sekundārās izvēles. Turiet un velciet, lai to pārvietotu, tostarp starp rindām."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Pieskarieties slēdzim, lai to atlasītu un dzirdētu."</string>
     <string name="ui_teal">"Teal"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Tulkošana neizdevās. Mēģiniet vēlreiz."</string>
     <string name="ui_translation_is_too_long">"Tulkojums ir pārāk garš"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Tulkojums ir pārāk garš; izvēlieties īsāku fragmentu"</string>
-    <string name="ui_translation_source">"Tulkošanas avots"</string>
+    <string name="ui_translation_source">"Avota teksts"</string>
     <string name="ui_translation_status">"Tulkošanas statuss"</string>
     <string name="ui_truncated_mp3_frame">"Saīsināts MP3 rāmis"</string>
     <string name="ui_try_a_few_taps">"Izmēģiniet dažus pieskārienus"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml nodrošina tenzora darbības un CPU/DSP kodolus. Papildu Hexagon aizmugursistēma ir veidota ar Qualcomm SDK un izmanto tālruņa Qualcomm sistēmas bibliotēkas saskaņā ar atsevišķiem piegādātāja noteikumiem. CPU atkāpšanās joprojām ir pieejama."</string>
     <string name="ui_ggml_source_in_this_build">"ggml avots šajā būvniecībā"</string>
     <string name="ui_hold">"Nospiediet un turiet"</string>
-    <string name="ui_hold_voice">"turēt · balss"</string>
+    <string name="ui_hold_voice">"Turiet nospiestu, lai diktētu"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritiķi"</string>
     <string name="ui_more">"Vairāk simbolu"</string>

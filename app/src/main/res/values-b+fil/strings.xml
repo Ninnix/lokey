@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Isang malambot, bilugan na dome press at isang malalim na thock."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Isang banayad na bump, na sinusundan ng isang banayad na bottom-out."</string>
     <string name="ui_accuracy">"TUMPAK"</string>
-    <string name="ui_accent">"Kulay ng accent ng interface"</string>
+    <string name="ui_accent">"Kulay ng accent"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · Sulat na bubuuin · Puwang para sa literal"</string>
     <string name="ui_accent_menus">"Mga tuldik"</string>
     <string name="ui_adaptive_letter_sizes">"Mga adaptive na laki ng titik"</string>
     <string name="ui_add_1_s_in_lokey_models">"Magdagdag ng %1$s sa Lokey → Mga Modelo"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Magdagdag ng isang modelo ng teksto sa Lokey → Mga modelo na isasalin."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Para magsalin, magdagdag ng modelo ng teksto sa Lokey → Mga modelo."</string>
     <string name="ui_add_key">"Magdagdag ng keyboard key"</string>
     <string name="ui_add_key_to_row_1_s">"Magdagdag ng keyboard key sa row %1$s"</string>
     <string name="ui_add_row">"Magdagdag ng hilera"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Kinansela"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · I-type ang mga code ng hugis ng character gamit ang mga radikal na pahiwatig. Tumatanggap ang espasyo; ang arrow ay nagpapakita ng higit pang mga kandidato."</string>
     <string name="ui_cannot_open_microphone">"Hindi mabuksan ang mikropono"</string>
-    <string name="ui_caps">"Caps"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Naka-on ang caps lock"</string>
     <string name="ui_character_coverage_needs_review">"Kailangang suriin ang saklaw ng karakter"</string>
     <string name="ui_charcoal">"Uling"</string>
@@ -142,7 +142,7 @@
     <string name="ui_devanagari_inscript">"Devanagari InScript"</string>
     <string name="ui_discard">"Itapon"</string>
     <string name="ui_discard_layout_changes">"Itapon ang mga pagbabago sa layout?"</string>
-    <string name="ui_done">"Tapos na"</string>
+    <string name="ui_done">"Tapos"</string>
     <string name="ui_download">"I-download"</string>
     <string name="ui_download_68fbb1d">"I-download "</string>
     <string name="ui_download_failed">"Nabigo ang pag-download"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"I-edit ang layout"</string>
     <string name="ui_enable_lokey">"Paganahin ang Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Pagsasalin sa Ingles · Tinulungan ng hula"</string>
-    <string name="ui_enter">"Ipasok"</string>
-    <string name="ui_enter_microphone">"Ipasok / mikropono"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"Nagsisimula ng bagong linya o nagpapatakbo ng utos sa terminal ang %1$s. Tinatapos ng %2$s ang pag-edit. Kapag nakikita ang mikropono, pindutin nang matagal ang key para magdikta."</string>
+    <string name="ui_enter_microphone">"Enter / mikropono"</string>
     <string name="ui_enter_a_name">"Maglagay ng pangalan"</string>
     <string name="ui_enter_text_or_choose_an_action">"Maglagay ng text o pumili ng aksyon"</string>
     <string name="ui_espa_ol_spanish">"Español · Espanyol"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"German at Central Europe"</string>
     <string name="ui_give_your_design_a_name">"Bigyan ng pangalan ang iyong disenyo"</string>
     <string name="ui_give_your_layout_a_name">"Bigyan ng pangalan ang iyong layout"</string>
-    <string name="ui_go">"Pumunta ka"</string>
+    <string name="ui_go">"Pumunta"</string>
     <string name="ui_gray">"Gray"</string>
     <string name="ui_great_wave">"Mahusay na Alon"</string>
     <string name="ui_high_contrast">"Mataas na contrast"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Romano · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, Roman transliteration, o Bolnagri; Ang ृ ay isang flick/hold sa र sa InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Hindi kumpletong pag-download; i-tap ang I-download upang ipagpatuloy"</string>
-    <string name="ui_individual_keys">"Mga indibidwal na key ng keyboard"</string>
+    <string name="ui_individual_keys">"Mga indibidwal na key"</string>
     <string name="ui_inference">"Hinuha"</string>
     <string name="ui_info">"Impormasyon"</string>
     <string name="ui_input_design_credits">"Mga kredito sa input at disenyo"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Laki ng keyboard"</string>
     <string name="ui_keyboard_themes">"Mga tema sa keyboard"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Mga tema, larawan, at kulay ng keyboard."</string>
-    <string name="ui_keys">"Mga key ng keyboard"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Ang mga keyboard Key ay naglalapat ng isang kulay sa bawat key ng keyboard at nire-reset ang row at indibidwal na mga kulay. Ang Enter at aktibong Caps ay gumagamit ng Accent."</string>
+    <string name="ui_keys">"Mga key"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Papalitan ng iisang kulay ang mga kulay ng mga hilera at indibidwal na key."</string>
     <string name="ui_keys_1_s">"keyboard Keys · %1$s"</string>
     <string name="ui_korean_hangul">"Korean Hangul"</string>
     <string name="ui_language_coverage">"Saklaw ng wika"</string>
@@ -273,7 +274,7 @@
     <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Ang mga pag-download ng modelo ay kumokonekta sa Hugging Face, na tumatanggap ng iyong IP address. Ang pagta-type at audio ay mananatili sa iyong device."</string>
     <string name="ui_model_license">"Lisensya ng modelo"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Ang mga timbang ng modelo at inference code ay may magkahiwalay na lisensya. Ang kanilang mga paunawa ay magagamit dito offline."</string>
-    <string name="ui_models">"Mga Modelo"</string>
+    <string name="ui_models">"Mga modelo"</string>
     <string name="ui_models_inference_credits">"Mga modelo at kredito sa hinuha"</string>
     <string name="ui_more_candidates">"Mas maraming kandidato"</string>
     <string name="ui_move_key">"Ilipat ang keyboard key"</string>
@@ -356,7 +357,7 @@
     <string name="ui_save_layout">"I-save ang layout"</string>
     <string name="ui_sea_blue">"Asul na dagat"</string>
     <string name="ui_search">"Hanapin"</string>
-    <string name="ui_search_languages">"Maghanap ng mga wika"</string>
+    <string name="ui_search_languages">"Maghanap ng wika"</string>
     <string name="ui_search_supported_languages">"Maghanap ng mga sinusuportahang wika"</string>
     <string name="ui_secondary_choices_one_per_line">"Mga pangalawang pagpipilian · isa bawat linya"</string>
     <string name="ui_see_all_supported_languages">"Tingnan ang lahat ng sinusuportahang wika"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Espanyol QWERTY"</string>
     <string name="ui_speak">"Pagdidikta"</string>
     <string name="ui_speed_test">"Pagsubok sa bilis"</string>
-    <string name="ui_stop">"Tumigil ka"</string>
+    <string name="ui_stop">"Ihinto"</string>
     <string name="ui_stop_recording">"Ihinto ang pagre-record"</string>
     <string name="ui_strong_tactile">"Malakas na pandamdam"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · I-type ang una at huling Cangjie code ng isang character. Tumatanggap ang espasyo; ang arrow ay nagpapakita ng higit pang mga kandidato."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Mga simbolo / tool"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Mga simbolo, emoji, o text. I-flick up para sa unang pagpipilian."</string>
     <string name="ui_tactile">"Mga tactile key switch"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Mag-tap ng keyboard key sa ibaba para itakda ang kulay nito. Ang Enter at ang aktibong Caps ay gumagamit ng accent maliban kung i-override mo ang mga ito."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"I-tap ang key para baguhin ang kulay nito. Ginagamit ng Enter at aktibong Shift ang kulay ng accent bilang default."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Mag-tap ng keyboard key para baguhin ang text, aksyon, o pangalawang pagpipilian nito. I-hold at i-drag upang ilipat ito, kasama ang pagitan ng mga row."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Mag-tap ng switch para piliin at marinig ito."</string>
     <string name="ui_teal">"Teal"</string>
@@ -421,7 +422,7 @@
     <string name="ui_top_letters">"Mga nangungunang titik"</string>
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Pindutin ang mga keyboard key upang ihambing ang press at return."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Mga tradisyunal na karakter; opsyonal na mga tono ng Jyutping, o mga code ng hugis"</string>
-    <string name="ui_transcribing">"Pagsasalin"</string>
+    <string name="ui_transcribing">"Ginagawang teksto ang audio"</string>
     <string name="ui_transcribing_on_device">"Pag-transcribe sa device..."</string>
     <string name="ui_transcription_failed">"Nabigo ang transkripsyon"</string>
     <string name="ui_translate">"Isalin"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Nabigo ang pagsasalin. Subukan muli."</string>
     <string name="ui_translation_is_too_long">"Masyadong mahaba ang pagsasalin"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Masyadong mahaba ang pagsasalin; pumili ng mas maikling sipi"</string>
-    <string name="ui_translation_source">"Pinagmulan ng pagsasalin"</string>
+    <string name="ui_translation_source">"Tekstong isasalin"</string>
     <string name="ui_translation_status">"Katayuan ng pagsasalin"</string>
     <string name="ui_truncated_mp3_frame">"Pinutol na MP3 frame"</string>
     <string name="ui_try_a_few_taps">"Subukan ang ilang pag-tap"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"Ang ggml ay nagbibigay ng mga pagpapatakbo ng tensor at mga kernel ng CPU / DSP. Ang opsyonal na Hexagon backend ay binuo gamit ang Qualcomm\'s SDK at ginagamit ang Qualcomm system library ng telepono sa ilalim ng magkahiwalay na termino ng vendor. Nananatiling available ang CPU fallback."</string>
     <string name="ui_ggml_source_in_this_build">"ggml source sa build na ito"</string>
     <string name="ui_hold">"Pindutin nang matagal"</string>
-    <string name="ui_hold_voice">"hawakan · boses"</string>
+    <string name="ui_hold_voice">"Pindutin nang matagal para magdikta"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diacritics"</string>
     <string name="ui_more">"Higit pang mga simbolo"</string>

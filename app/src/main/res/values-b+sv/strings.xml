@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"En mjuk, rund kupolpress och en djup stöt."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"En subtil bula, följt av en mjuk botten."</string>
     <string name="ui_accuracy">"NOGGRANNHET"</string>
-    <string name="ui_accent">"Gränssnittsaccentfärg"</string>
+    <string name="ui_accent">"Accentfärg"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · Bokstav att komponera · Utrymme för bokstavlig"</string>
     <string name="ui_accent_menus">"Accenter"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptiva bokstavsstorlekar"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lägg till %1$s i Lokey → Modeller"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Lägg till en textmodell i Lokey → Modeller för att översätta."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Lägg till en textmodell under Lokey → Modeller för att översätta."</string>
     <string name="ui_add_key">"Lägg till tangentbordstangent"</string>
     <string name="ui_add_key_to_row_1_s">"Lägg till tangentbordstangent till raden %1$s"</string>
     <string name="ui_add_row">"Lägg till rad"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Avbruten"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Skriv teckenformkoder med hjälp av radikala tips. Space accepterar; pilen visar fler kandidater."</string>
     <string name="ui_cannot_open_microphone">"Kan inte öppna mikrofonen"</string>
-    <string name="ui_caps">"Caps"</string>
+    <string name="ui_caps">"Skift"</string>
     <string name="ui_caps_lock_on">"Caps Lock på"</string>
     <string name="ui_character_coverage_needs_review">"Karaktärstäckning behöver ses över"</string>
     <string name="ui_charcoal">"Kol"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"Urklipp"</string>
     <string name="ui_close">"Stäng"</string>
     <string name="ui_close_1_s">"Stäng %1$s"</string>
-    <string name="ui_close_translation">"Nära översättning"</string>
+    <string name="ui_close_translation">"Stäng översättningen"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"Färglägg en hel rad. Actiontangentbord behåller sin accent."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"Kopiera ett meddelande för att behålla det här. Nåla fast klipp som du vill behålla."</string>
     <string name="ui_coral">"Korall"</string>
@@ -160,7 +160,8 @@
     <string name="ui_edit_layout">"Redigera layout"</string>
     <string name="ui_enable_lokey">"Aktivera Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Engelsk översättning · Förutsägelse assisterad"</string>
-    <string name="ui_enter">"Gå in"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s börjar en ny rad eller kör ett terminalkommando. %2$s avslutar redigeringen. Håll ned tangenten för att diktera när mikrofonen visas."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Ange ett namn"</string>
     <string name="ui_enter_text_or_choose_an_action">"Skriv in text eller välj en åtgärd"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Roman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, romersk translitteration eller Bolnagri; ृ är ett snärt/håll på र i InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Ofullständig nedladdning; tryck på Ladda ner för att fortsätta"</string>
-    <string name="ui_individual_keys">"Individuella tangenter på tangentbordet"</string>
+    <string name="ui_individual_keys">"Enskilda tangenter"</string>
     <string name="ui_inference">"Slutledning"</string>
     <string name="ui_info">"Info"</string>
     <string name="ui_input_design_credits">"Input &amp; design credits"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Tangentbordsstorlek"</string>
     <string name="ui_keyboard_themes">"Tangentbordsteman"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Tangentbordsteman, bilder och färger."</string>
-    <string name="ui_keys">"Tangentbordstangenter"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"tangentbordstangenter tillämpar en färg på varje tangentbordstangent och återställer rader och individuella färger. Enter och aktiv Caps använder Accent."</string>
+    <string name="ui_keys">"Tangenter"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"En gemensam färg ersätter färgerna för rader och enskilda tangenter."</string>
     <string name="ui_keys_1_s">"tangentbordstangenter · %1$s"</string>
     <string name="ui_korean_hangul">"Koreansk Hangul"</string>
     <string name="ui_language_coverage">"Språktäckning"</string>
@@ -341,7 +342,7 @@
     <string name="ui_reset_row_colors">"Återställ radfärger"</string>
     <string name="ui_restart">"Starta om"</string>
     <string name="ui_retry">"Försök igen"</string>
-    <string name="ui_retry_translation">"Försök översättning igen"</string>
+    <string name="ui_retry_translation">"Försök översätta igen"</string>
     <string name="ui_revision_1_s">"Revision %1$s"</string>
     <string name="ui_roman_transliteration">"Romersk translitteration"</string>
     <string name="ui_row_1_s_525c656">"Rad %1$s"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Symboler / verktyg"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboler, emoji eller text. Dra uppåt för förstahandsvalet."</string>
     <string name="ui_tactile">"Taktila tangentbordsknappar"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tryck på en tangent på tangentbordet nedan för att ställa in dess färg. Enter och aktiva Caps använder accenten om du inte åsidosätter dem."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tryck på en tangent för att byta färg. Enter och aktiv Skift använder accentfärgen som standard."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tryck på en tangentbordstangent för att ändra dess text, åtgärd eller sekundära val. Håll och dra för att flytta den, inklusive mellan rader."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tryck på en knapp för att välja och höra den."</string>
     <string name="ui_teal">"Kricka"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Översättning misslyckades. Försök igen."</string>
     <string name="ui_translation_is_too_long">"Översättningen är för lång"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Översättningen är för lång; välj en kortare passage"</string>
-    <string name="ui_translation_source">"Översättningskälla"</string>
+    <string name="ui_translation_source">"Källtext"</string>
     <string name="ui_translation_status">"Översättningsstatus"</string>
     <string name="ui_truncated_mp3_frame">"Trunkerad MP3-ram"</string>
     <string name="ui_try_a_few_taps">"Prova några tryck"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml tillhandahåller tensoroperationer och CPU/DSP-kärnor. Den valfria Hexagon-backend är byggd med Qualcomms SDK och använder telefonens Qualcomm-systembibliotek under separata leverantörsvillkor. CPU reserv förblir tillgänglig."</string>
     <string name="ui_ggml_source_in_this_build">"ggml-källa i denna build"</string>
     <string name="ui_hold">"Tryck och håll"</string>
-    <string name="ui_hold_voice">"håll · röst"</string>
+    <string name="ui_hold_voice">"Håll ned för att diktera"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritiska tecken"</string>
     <string name="ui_more">"Fler symboler"</string>

@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Máy ép dạng vòm tròn, mềm và độ dày sâu."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Một cú va chạm tinh tế, theo sau là một cú chạm từ dưới lên nhẹ nhàng."</string>
     <string name="ui_accuracy">"ĐỘ CHÍNH XÁC"</string>
-    <string name="ui_accent">"Màu nhấn giao diện"</string>
+    <string name="ui_accent">"Màu nhấn"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Giọng %1$s · Thư để sáng tác · Khoảng trống cho nghĩa đen"</string>
     <string name="ui_accent_menus">"Dấu thanh"</string>
     <string name="ui_adaptive_letter_sizes">"Kích thước chữ thích ứng"</string>
     <string name="ui_add_1_s_in_lokey_models">"Thêm %1$s vào Lokey → Kiểu máy"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Thêm mô hình văn bản trong Lokey → Mô hình cần dịch."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Để dịch, hãy thêm mô hình văn bản trong mục Lokey → Mô hình."</string>
     <string name="ui_add_key">"Thêm phím bàn phím"</string>
     <string name="ui_add_key_to_row_1_s">"Thêm phím bàn phím vào hàng %1$s"</string>
     <string name="ui_add_row">"Thêm hàng"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Đã hủy"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Nhập mã hình dạng ký tự bằng cách sử dụng gợi ý căn bản. Không gian chấp nhận; mũi tên hiển thị nhiều ứng cử viên hơn."</string>
     <string name="ui_cannot_open_microphone">"Không thể mở micrô"</string>
-    <string name="ui_caps">"Mũ"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock bật"</string>
     <string name="ui_character_coverage_needs_review">"Độ phủ sóng của nhân vật cần được xem xét lại"</string>
     <string name="ui_charcoal">"Than củi"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Chỉnh sửa bố cục"</string>
     <string name="ui_enable_lokey">"Kích hoạt Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Dịch thuật tiếng Anh · Hỗ trợ dự đoán"</string>
-    <string name="ui_enter">"Nhập"</string>
-    <string name="ui_enter_microphone">"Nhập / micrô"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s xuống dòng hoặc chạy lệnh trong terminal. %2$s kết thúc chỉnh sửa. Khi thấy micrô, hãy nhấn giữ phím để nhập bằng giọng nói."</string>
+    <string name="ui_enter_microphone">"Enter / micrô"</string>
     <string name="ui_enter_a_name">"Nhập tên"</string>
     <string name="ui_enter_text_or_choose_an_action">"Nhập văn bản hoặc chọn hành động"</string>
     <string name="ui_espa_ol_spanish">"Español · Tiếng Tây Ban Nha"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · La Mã · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, phiên âm La Mã hoặc Bolnagri; ृ là một cái búng/giữ र trong InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Tải xuống chưa đầy đủ; nhấn Tải xuống để tiếp tục"</string>
-    <string name="ui_individual_keys">"Các phím bàn phím riêng lẻ"</string>
+    <string name="ui_individual_keys">"Từng phím"</string>
     <string name="ui_inference">"Suy luận"</string>
     <string name="ui_info">"Thông tin"</string>
     <string name="ui_input_design_credits">"Tín dụng đầu vào và thiết kế"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Kích thước bàn phím"</string>
     <string name="ui_keyboard_themes">"Chủ đề bàn phím"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Chủ đề, hình ảnh và màu sắc bàn phím."</string>
-    <string name="ui_keys">"Phím bàn phím"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Phím bàn phím áp dụng một màu cho mọi phím trên bàn phím và đặt lại hàng và màu riêng lẻ. Nhập và kích hoạt Caps sử dụng Accent."</string>
+    <string name="ui_keys">"Phím"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Màu chung thay thế màu riêng của từng hàng và từng phím."</string>
     <string name="ui_keys_1_s">"Phím bàn phím · %1$s"</string>
     <string name="ui_korean_hangul">"Hangul Hàn Quốc"</string>
     <string name="ui_language_coverage">"Phạm vi ngôn ngữ"</string>
@@ -283,7 +284,7 @@
     <string name="ui_navy">"Hải quân"</string>
     <string name="ui_neither_speech_model_lists_1_s_you_can_continue_with_text_only">"Cả hai mẫu giọng nói đều không liệt kê %1$s. Bạn chỉ có thể tiếp tục bằng văn bản."</string>
     <string name="ui_new_personal_best_1_s_points">"Cá nhân mới tốt nhất · Điểm %1$s"</string>
-    <string name="ui_next">"Tiếp theo"</string>
+    <string name="ui_next">"Tiếp"</string>
     <string name="ui_no_keyboard_mapping">"Không có ánh xạ bàn phím"</string>
     <string name="ui_no_speech_detected">"Không phát hiện được giọng nói"</string>
     <string name="ui_not_available_yet">"Chưa có sẵn"</string>
@@ -355,8 +356,8 @@
     <string name="ui_save_custom_layout">"Lưu bố cục tùy chỉnh"</string>
     <string name="ui_save_layout">"Lưu bố cục"</string>
     <string name="ui_sea_blue">"Xanh biển"</string>
-    <string name="ui_search">"Tìm kiếm"</string>
-    <string name="ui_search_languages">"Tìm kiếm ngôn ngữ"</string>
+    <string name="ui_search">"Tìm"</string>
+    <string name="ui_search_languages">"Tìm ngôn ngữ"</string>
     <string name="ui_search_supported_languages">"Tìm kiếm các ngôn ngữ được hỗ trợ"</string>
     <string name="ui_secondary_choices_one_per_line">"Các lựa chọn phụ · một lựa chọn trên mỗi dòng"</string>
     <string name="ui_see_all_supported_languages">"Xem tất cả các ngôn ngữ được hỗ trợ"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Tây Ban Nha QWERTY"</string>
     <string name="ui_speak">"Đọc chính tả"</string>
     <string name="ui_speed_test">"Kiểm tra tốc độ"</string>
-    <string name="ui_stop">"Dừng lại"</string>
+    <string name="ui_stop">"Dừng"</string>
     <string name="ui_stop_recording">"Dừng ghi"</string>
     <string name="ui_strong_tactile">"Xúc giác mạnh"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Nhập mã Cangjie đầu tiên và cuối cùng của một ký tự. Không gian chấp nhận; mũi tên hiển thị nhiều ứng cử viên hơn."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Ký hiệu/công cụ"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Biểu tượng, biểu tượng cảm xúc hoặc văn bản. Vuốt lên để có lựa chọn đầu tiên."</string>
     <string name="ui_tactile">"Công tắc phím bàn phím xúc giác"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Nhấn vào phím bàn phím bên dưới để đặt màu cho phím đó. Enter và Caps đang hoạt động sẽ sử dụng dấu trừ khi bạn ghi đè chúng."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Nhấn vào phím để đổi màu. Theo mặc định, Enter và Shift khi bật sẽ dùng màu nhấn."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Nhấn vào một phím trên bàn phím để thay đổi văn bản, hành động hoặc lựa chọn phụ của nó. Giữ và kéo để di chuyển nó, kể cả giữa các hàng."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Nhấn vào công tắc để chọn và nghe."</string>
     <string name="ui_teal">"Màu xanh mòng két"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Dịch không thành công. Hãy thử lại."</string>
     <string name="ui_translation_is_too_long">"Bản dịch quá dài"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Bản dịch quá dài; chọn một đoạn văn ngắn hơn"</string>
-    <string name="ui_translation_source">"Nguồn dịch"</string>
+    <string name="ui_translation_source">"Văn bản gốc"</string>
     <string name="ui_translation_status">"Trạng thái dịch"</string>
     <string name="ui_truncated_mp3_frame">"Khung MP3 bị cắt bớt"</string>
     <string name="ui_try_a_few_taps">"Hãy thử một vài thao tác"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml cung cấp các hoạt động tensor và nhân CPU/DSP. Phần phụ trợ Hexagon tùy chọn được xây dựng bằng SDK của Qualcomm và sử dụng thư viện hệ thống Qualcomm của điện thoại theo các điều khoản riêng của nhà cung cấp. Dự phòng CPU vẫn có sẵn."</string>
     <string name="ui_ggml_source_in_this_build">"nguồn ggml trong bản dựng này"</string>
     <string name="ui_hold">"Nhấn và giữ"</string>
-    <string name="ui_hold_voice">"giữ · giọng nói"</string>
+    <string name="ui_hold_voice">"Nhấn giữ để đọc chính tả"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Dấu phụ"</string>
     <string name="ui_more">"Thêm ký hiệu"</string>

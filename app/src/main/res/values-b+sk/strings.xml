@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Mäkký, zaoblený kopulovitý lis a hlboký zárez."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Jemný hrbolček, po ktorom nasleduje jemné dnu."</string>
     <string name="ui_accuracy">"PRESNOSŤ"</string>
-    <string name="ui_accent">"Farba zvýraznenia rozhrania"</string>
+    <string name="ui_accent">"Farba zvýraznenia"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Prízvuk %1$s · Písmeno na zostavenie · Priestor pre doslov"</string>
     <string name="ui_accent_menus">"Diakritika"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptívne veľkosti písmen"</string>
     <string name="ui_add_1_s_in_lokey_models">"Pridajte %1$s do Lokey → Modely"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pridajte textový model v Lokey → Modely na preklad."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Ak chcete prekladať, pridajte textový model v časti Lokey → Modely."</string>
     <string name="ui_add_key">"Pridať kláves na klávesnici"</string>
     <string name="ui_add_key_to_row_1_s">"Pridajte kláves klávesnice do riadku %1$s"</string>
     <string name="ui_add_row">"Pridať riadok"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Zrušené"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Zadajte kódy tvaru znakov pomocou radikálnych rád. Priestor akceptuje; šípka ukazuje viac kandidátov."</string>
     <string name="ui_cannot_open_microphone">"Nedá sa otvoriť mikrofón"</string>
-    <string name="ui_caps">"Čiapky"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock zapnutý"</string>
     <string name="ui_character_coverage_needs_review">"Pokrytie znakov si vyžaduje preskúmanie"</string>
     <string name="ui_charcoal">"Drevené uhlie"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"Schránka"</string>
     <string name="ui_close">"Zatvorte"</string>
     <string name="ui_close_1_s">"Zatvorte %1$s"</string>
-    <string name="ui_close_translation">"Uzavretý preklad"</string>
+    <string name="ui_close_translation">"Zavrieť preklad"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"Vyfarbite celý rad. Klávesy akčnej klávesnice si zachovávajú svoj prízvuk."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"Skopírujte správu, aby ste ju ponechali tu. Pripnite klipy, ktoré si chcete ponechať."</string>
     <string name="ui_coral">"Coral"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Upraviť rozloženie"</string>
     <string name="ui_enable_lokey">"Povoliť Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Anglický preklad · Predikcia asistovaná"</string>
-    <string name="ui_enter">"Zadajte"</string>
-    <string name="ui_enter_microphone">"Vstup / mikrofón"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s začne nový riadok alebo spustí príkaz v termináli. %2$s ukončí úpravy. Keď vidíte mikrofón, podržaním klávesu môžete diktovať."</string>
+    <string name="ui_enter_microphone">"Enter / mikrofón"</string>
     <string name="ui_enter_a_name">"Zadajte názov"</string>
     <string name="ui_enter_text_or_choose_an_action">"Zadajte text alebo vyberte akciu"</string>
     <string name="ui_espa_ol_spanish">"Španielčina · Španielčina"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Nemecko a stredná Európa"</string>
     <string name="ui_give_your_design_a_name">"Pomenujte svoj dizajn"</string>
     <string name="ui_give_your_layout_a_name">"Pomenujte svoje rozloženie"</string>
-    <string name="ui_go">"Choď"</string>
+    <string name="ui_go">"Prejsť"</string>
     <string name="ui_gray">"Šedá"</string>
     <string name="ui_great_wave">"Veľká vlna"</string>
     <string name="ui_high_contrast">"Vysoký kontrast"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Roman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, rímsky prepis alebo Bolnagri; ृ je rýchly pohyb/podržanie र v InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Neúplné sťahovanie; klepnite na Stiahnuť pre pokračovanie"</string>
-    <string name="ui_individual_keys">"Jednotlivé klávesy klávesnice"</string>
+    <string name="ui_individual_keys">"Jednotlivé klávesy"</string>
     <string name="ui_inference">"Dedukcia"</string>
     <string name="ui_info">"Informácie"</string>
     <string name="ui_input_design_credits">"Vstupné a dizajnové kredity"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Veľkosť klávesnice"</string>
     <string name="ui_keyboard_themes">"Témy klávesnice"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Témy klávesnice, obrázky a farby."</string>
-    <string name="ui_keys">"Klávesy klávesnice"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Klávesy klávesnice použijú jednu farbu na každý kláves klávesnice a vynulujú farby riadkov a jednotlivých farieb. Enter a aktívne veľké písmená používajú Accent."</string>
+    <string name="ui_keys">"Klávesy"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Spoločná farba nahradí farby riadkov a jednotlivých klávesov."</string>
     <string name="ui_keys_1_s">"Klávesy klávesnice · %1$s"</string>
     <string name="ui_korean_hangul">"kórejský hangul"</string>
     <string name="ui_language_coverage">"Jazykové pokrytie"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Symboly/nástroje"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboly, emoji alebo text. Rýchlym pohybom nahor zobrazíte prvú voľbu."</string>
     <string name="ui_tactile">"Dotykové klávesové spínače"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Klepnutím na kláves klávesnice nižšie nastavíte jeho farbu. Enter a aktívne veľké písmená používajú diakritické znamienka, pokiaľ ich neprepíšete."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ťuknutím na kláves zmeníte jeho farbu. Enter a aktívny Shift predvolene používajú farbu zvýraznenia."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Klepnutím na kláves klávesnice zmeníte jeho text, akciu alebo sekundárne voľby. Podržaním a potiahnutím ho presuniete, a to aj medzi riadkami."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Klepnutím na prepínač ho vyberiete a vypočujete."</string>
     <string name="ui_teal">"Teal"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Preklad zlyhal. Skúste to znova."</string>
     <string name="ui_translation_is_too_long">"Preklad je príliš dlhý"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Preklad je príliš dlhý; vyberte kratší priechod"</string>
-    <string name="ui_translation_source">"Zdroj prekladu"</string>
+    <string name="ui_translation_source">"Text na preklad"</string>
     <string name="ui_translation_status">"Stav prekladu"</string>
     <string name="ui_truncated_mp3_frame">"Skrátený rám MP3"</string>
     <string name="ui_try_a_few_taps">"Skúste niekoľko ťuknutí"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml poskytuje tenzorové operácie a CPU/DSP jadrá. Voliteľný backend Hexagon je zostavený so súpravou Qualcomm SDK a používa systémové knižnice Qualcomm telefónu za samostatných podmienok dodávateľa. Záložný procesor zostáva dostupný."</string>
     <string name="ui_ggml_source_in_this_build">"Zdroj ggml v tejto zostave"</string>
     <string name="ui_hold">"Stlačte a podržte"</string>
-    <string name="ui_hold_voice">"držať · hlas"</string>
+    <string name="ui_hold_voice">"Podržaním diktujte"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritika"</string>
     <string name="ui_more">"Viac symbolov"</string>

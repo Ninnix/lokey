@@ -286,6 +286,8 @@ class MainActivity : Activity() {
             slider(this,tr("Keyboard height"),prefs.height,85,120) { prefs.height=it }
             addView(text(tr("Hold the top edge of the keyboard and drag to resize while typing."),13f,muted))
             addView(setting(tr("Show number row"),prefs.numberRow,FeelIcon.Kind.NumberRow) { prefs.numberRow=it;layoutPreview.invalidate() })
+            addView(setting("Neovim",prefs.neovim,FeelIcon.Kind.NumberRow) { prefs.neovim=it })
+            addView(text("Esc    Ctrl    Tab    ←    ↓    ↑    →",13f,muted).apply { typeface=android.graphics.Typeface.MONOSPACE })
             addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
         }
         section(tr("Typing features"))
@@ -303,6 +305,8 @@ class MainActivity : Activity() {
             addView(spacebarHelp)
             addView(setting(tr("Adaptive letter sizes"),prefs.adaptive,FeelIcon.Kind.Adapt) { prefs.adaptive=it })
             addView(text(tr("Likely keys grow; letter positions stay fixed."),13f,muted))
+            addView(text(tr("Enter / microphone"),15f,bold=true).apply { setPadding(0,dp(16),0,dp(8)) })
+            addView(text(getString(R.string.ui_enter_help,tr("Enter"),tr("Done")),13f,muted))
             addView(setting(tr("One-tap speech"),prefs.oneTapSpeech,FeelIcon.Kind.Speech) {
                 prefs.oneTapSpeech=it
                 if(it && !Settings.canDrawOverlays(this@MainActivity)) {

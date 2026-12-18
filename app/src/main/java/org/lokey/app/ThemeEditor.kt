@@ -191,7 +191,7 @@ class ThemeEditor(private val activity:Activity,private val prefs:Prefs):LinearL
                 override fun candidate(word:String) { }
                 override fun feedback(key:String,down:Boolean) { }
             })
-            preview.editor(false,context.tr("Done"),false)
+            preview.editor(false,"↵",false)
             preview.chooseKey={ code ->
                 val action=prefs.currentLayout.keyRows.flatten().firstOrNull { it.id==code }?.action ?: code
                 val color=prefs.keyColor(code) ?: if(action=="enter" || action=="shift") KeyboardTheme.colors(prefs).accent else KeyboardTheme.colors(prefs).keys

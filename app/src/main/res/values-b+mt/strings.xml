@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Pressa ta \'koppla artab u tond u thock fil-fond."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Ħotob sottili, segwit minn isfel ġentili."</string>
     <string name="ui_accuracy">"EŻATEĊITÀ"</string>
-    <string name="ui_accent">"Kulur tal-aċċent tal-interface"</string>
+    <string name="ui_accent">"Kulur tal-aċċent"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Aċċent %1$s · Ittra biex tikkomponi · Spazju għal letterali"</string>
     <string name="ui_accent_menus">"Aċċenti"</string>
     <string name="ui_adaptive_letter_sizes">"Daqsijiet tal-ittri adattivi"</string>
     <string name="ui_add_1_s_in_lokey_models">"Żid %1$s f\'Lokey → Mudelli"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Żid mudell ta\' test f\'Lokey → Mudelli biex tittraduċi."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Biex tittraduċi, żid mudell tat-test f’Lokey → Mudelli."</string>
     <string name="ui_add_key">"Żid iċ-ċavetta tat-tastiera"</string>
     <string name="ui_add_key_to_row_1_s">"Żid iċ-ċavetta tat-tastiera mar-ringiela %1$s"</string>
     <string name="ui_add_row">"Żid ringiela"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Ikkanċellat"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Ittajpja kodiċijiet tal-forma tal-karattri billi tuża l-ħjiel radikali. L-ispazju jaċċetta; il-vleġġa turi aktar kandidati."</string>
     <string name="ui_cannot_open_microphone">"Ma jistax jiftaħ il-mikrofonu"</string>
-    <string name="ui_caps">"Tappijiet"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock mixgħula"</string>
     <string name="ui_character_coverage_needs_review">"Il-kopertura tal-karattri teħtieġ reviżjoni"</string>
     <string name="ui_charcoal">"Faħam"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"Clipboard"</string>
     <string name="ui_close">"Agħlaq"</string>
     <string name="ui_close_1_s">"Agħlaq %1$s"</string>
-    <string name="ui_close_translation">"Traduzzjoni mill-qrib"</string>
+    <string name="ui_close_translation">"Agħlaq it-traduzzjoni"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"Ikkulurita ringiela sħiħa. It-tasti tat-tastiera tal-azzjoni jżommu l-aċċent tagħhom."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"Ikkopja messaġġ biex iżżommu hawn. Pin clips li trid iżżomm."</string>
     <string name="ui_coral">"Korall"</string>
@@ -142,7 +142,7 @@
     <string name="ui_devanagari_inscript">"Devanagari InScript"</string>
     <string name="ui_discard">"Armi"</string>
     <string name="ui_discard_layout_changes">"Armi l-bidliet fit-tqassim?"</string>
-    <string name="ui_done">"Magħmul"</string>
+    <string name="ui_done">"Lest"</string>
     <string name="ui_download">"Niżżel"</string>
     <string name="ui_download_68fbb1d">"Niżżel "</string>
     <string name="ui_download_failed">"It-tniżżil falla"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Editja t-tqassim"</string>
     <string name="ui_enable_lokey">"Ippermetti Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Traduzzjoni bl-Ingliż · Tbassir assistit"</string>
-    <string name="ui_enter">"Daħħal"</string>
-    <string name="ui_enter_microphone">"Daħħal / mikrofonu"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s jibda linja ġdida jew iħaddem kmand fit-terminal. %2$s itemm l-editjar. Meta tara l-mikrofonu, żomm it-tast magħfus biex tiddetta."</string>
+    <string name="ui_enter_microphone">"Enter / mikrofonu"</string>
     <string name="ui_enter_a_name">"Daħħal isem"</string>
     <string name="ui_enter_text_or_choose_an_action">"Daħħal it-test jew agħżel azzjoni"</string>
     <string name="ui_espa_ol_spanish">"Español · Spanjol"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Ruman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, traslitterazzjoni Rumana, jew Bolnagri; ृ huwa flick/hold fuq र f\'InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Tniżżil mhux komplut; tektek Niżżel biex tkompli"</string>
-    <string name="ui_individual_keys">"Tasti tat-tastiera individwali"</string>
+    <string name="ui_individual_keys">"Tasti individwali"</string>
     <string name="ui_inference">"Inferenza"</string>
     <string name="ui_info">"Informazzjoni"</string>
     <string name="ui_input_design_credits">"Input u krediti tad-disinn"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Daqs tat-tastiera"</string>
     <string name="ui_keyboard_themes">"Temi tat-tastiera"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Temi tat-tastiera, stampi, u kuluri."</string>
-    <string name="ui_keys">"Tasti tat-tastiera"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Keyboard Keys tapplika kulur wieħed għal kull keyboard key u tirreset il-kuluri tar-ringiela u individwali. Daħħal u attivi Caps jużaw Aċċent."</string>
+    <string name="ui_keys">"Tasti"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Kulur wieħed jieħu post il-kuluri tar-ringieli u tat-tasti individwali."</string>
     <string name="ui_keys_1_s">"Keyboard Keys · %1$s"</string>
     <string name="ui_korean_hangul">"Hangul Korean"</string>
     <string name="ui_language_coverage">"Kopertura tal-lingwa"</string>
@@ -356,7 +357,7 @@
     <string name="ui_save_layout">"Issejvja t-tqassim"</string>
     <string name="ui_sea_blue">"Blu tal-baħar"</string>
     <string name="ui_search">"Fittex"</string>
-    <string name="ui_search_languages">"Fittex il-lingwi"</string>
+    <string name="ui_search_languages">"Fittex lingwa"</string>
     <string name="ui_search_supported_languages">"Fittex lingwi appoġġjati"</string>
     <string name="ui_secondary_choices_one_per_line">"Għażliet sekondarji · waħda għal kull linja"</string>
     <string name="ui_see_all_supported_languages">"Ara l-lingwi kollha appoġġjati"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Simboli / għodda"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emoji, jew test. Flick up għall-ewwel għażla."</string>
     <string name="ui_tactile">"Swiċċijiet taċ-ċwievet tat-tastiera li jintmess"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tektek ċavetta tat-tastiera hawn taħt biex tissettja l-kulur tagħha. Ikteb u Caps attivi jużaw l-aċċent sakemm ma tegħlebhomx."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Mess tast biex tibdel il-kulur tiegħu. B’mod awtomatiku, Enter u Shift meta jkun attiv jużaw il-kulur tal-aċċent."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tektek ċavetta tat-tastiera biex tibdel it-test, l-azzjoni jew l-għażliet sekondarji tagħha. Żomm u drag biex iċċaqlaqha, inkluż bejn ir-ringieli."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tektek swiċċ biex tagħżel u tismagħha."</string>
     <string name="ui_teal">"Teal"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"It-traduzzjoni falliet. Erġa\' pprova."</string>
     <string name="ui_translation_is_too_long">"It-traduzzjoni hija twila wisq"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"It-traduzzjoni hija twila wisq; agħżel passaġġ iqsar"</string>
-    <string name="ui_translation_source">"Sors tat-traduzzjoni"</string>
+    <string name="ui_translation_source">"Test oriġinali"</string>
     <string name="ui_translation_status">"L-istatus tat-traduzzjoni"</string>
     <string name="ui_truncated_mp3_frame">"Frejm MP3 maqtugħ"</string>
     <string name="ui_try_a_few_taps">"Ipprova ftit viti"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml jipprovdi operazzjonijiet tensor u kernels CPU / DSP. Il-backend fakultattiv Hexagon huwa mibni bl-SDK ta \'Qualcomm u juża l-libreriji tas-sistema Qualcomm tat-telefon taħt termini separati tal-bejjiegħ. Il-fallback tas-CPU jibqa\' disponibbli."</string>
     <string name="ui_ggml_source_in_this_build">"sors ggml f\'din il-bini"</string>
     <string name="ui_hold">"Agħfas u żommha"</string>
-    <string name="ui_hold_voice">"żomm · vuċi"</string>
+    <string name="ui_hold_voice">"Żomm magħfus biex tiddetta"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Dijakritiċi"</string>
     <string name="ui_more">"Aktar simboli"</string>

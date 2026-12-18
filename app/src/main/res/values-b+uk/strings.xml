@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"М’який, округлий куполоподібний прес і глибокий удар."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Тонкий підйом, а потім м’яке випадання."</string>
     <string name="ui_accuracy">"ТОЧНІСТЬ"</string>
-    <string name="ui_accent">"Акцентний колір інтерфейсу"</string>
+    <string name="ui_accent">"Акцентний колір"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Акцент %1$s · Літера для складання · Пробіл для літерала"</string>
     <string name="ui_accent_menus">"Діакритика"</string>
     <string name="ui_adaptive_letter_sizes">"Адаптивні розміри букв"</string>
     <string name="ui_add_1_s_in_lokey_models">"Додайте %1$s у Lokey → Моделі"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Додайте текстову модель у Lokey → Моделі для перекладу."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Для перекладу додайте текстову модель у розділі Lokey → Моделі."</string>
     <string name="ui_add_key">"Додати клавішу клавіатури"</string>
     <string name="ui_add_key_to_row_1_s">"Додайте клавішу клавіатури до рядка %1$s"</string>
     <string name="ui_add_row">"Додати рядок"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Скасовано"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Введіть коди форм символів, використовуючи радикальні підказки. Простір приймає; стрілка показує більше кандидатів."</string>
     <string name="ui_cannot_open_microphone">"Не вдається відкрити мікрофон"</string>
-    <string name="ui_caps">"Капс"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps Lock увімкнено"</string>
     <string name="ui_character_coverage_needs_review">"Охоплення символів потребує перегляду"</string>
     <string name="ui_charcoal">"Деревне вугілля"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Редагувати макет"</string>
     <string name="ui_enable_lokey">"Увімкнути Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Англійський переклад · Підтримка прогнозування"</string>
-    <string name="ui_enter">"Введіть"</string>
-    <string name="ui_enter_microphone">"Вхід / мікрофон"</string>
+    <string name="ui_enter">"Ввід"</string>
+    <string name="ui_enter_help">"%1$s починає новий рядок або виконує команду в терміналі. %2$s завершує редагування. Коли видно мікрофон, утримуйте клавішу для диктування."</string>
+    <string name="ui_enter_microphone">"Ввід / мікрофон"</string>
     <string name="ui_enter_a_name">"Введіть назву"</string>
     <string name="ui_enter_text_or_choose_an_action">"Введіть текст або виберіть дію"</string>
     <string name="ui_espa_ol_spanish">"Español · Іспанська"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Німеччина та Центральна Європа"</string>
     <string name="ui_give_your_design_a_name">"Дайте назву своєму дизайну"</string>
     <string name="ui_give_your_layout_a_name">"Назвіть свій макет"</string>
-    <string name="ui_go">"Йди"</string>
+    <string name="ui_go">"Перейти"</string>
     <string name="ui_gray">"Сірий"</string>
     <string name="ui_great_wave">"Велика хвиля"</string>
     <string name="ui_high_contrast">"Висока контрастність"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Роман · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, латинська транслітерація, або Bolnagri; ृ це рух/утримання र у InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Неповне завантаження; натисніть Завантажити, щоб продовжити"</string>
-    <string name="ui_individual_keys">"Індивідуальні клавіші клавіатури"</string>
+    <string name="ui_individual_keys">"Окремі клавіші"</string>
     <string name="ui_inference">"Висновок"</string>
     <string name="ui_info">"Інформація"</string>
     <string name="ui_input_design_credits">"Вхідні та дизайнерські кредити"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Розмір клавіатури"</string>
     <string name="ui_keyboard_themes">"Теми клавіатури"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Теми, зображення та кольори клавіатури."</string>
-    <string name="ui_keys">"Клавіші клавіатури"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Клавіші клавіатури застосовують один колір до кожної клавіші клавіатури та скидають кольори рядків і окремих кольорів. Enter і активні Caps використовують акцент."</string>
+    <string name="ui_keys">"Клавіші"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Спільний колір замінює кольори рядків і окремих клавіш."</string>
     <string name="ui_keys_1_s">"Клавіші клавіатури · %1$s"</string>
     <string name="ui_korean_hangul">"Корейський хангиль"</string>
     <string name="ui_language_coverage">"Мовне покриття"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Символи / інструменти"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символи, емодзі або текст. Гортайте вгору, щоб вибрати перший."</string>
     <string name="ui_tactile">"Перемикачі клавіш тактильної клавіатури"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Торкніться клавіші клавіатури нижче, щоб встановити її колір. Enter і активні Caps використовують наголос, якщо ви не заміните їх."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Торкніться клавіші, щоб змінити її колір. За замовчуванням клавіша «Ввід» й активна клавіша Shift мають акцентний колір."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Торкніться клавіші клавіатури, щоб змінити її текст, дію або додаткові параметри. Утримуйте та перетягуйте, щоб перемістити його, зокрема між рядками."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Торкніться перемикача, щоб вибрати та почути його."</string>
     <string name="ui_teal">"Бірюзовий"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Помилка перекладу. Спробуйте знову."</string>
     <string name="ui_translation_is_too_long">"Переклад занадто довгий"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Переклад занадто довгий; виберіть коротший уривок"</string>
-    <string name="ui_translation_source">"Джерело перекладу"</string>
+    <string name="ui_translation_source">"Початковий текст"</string>
     <string name="ui_translation_status">"Статус перекладу"</string>
     <string name="ui_truncated_mp3_frame">"Усічений кадр MP3"</string>
     <string name="ui_try_a_few_taps">"Спробуйте кілька натискань"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml забезпечує тензорні операції та ядра CPU/DSP. Додаткова серверна частина Hexagon створена за допомогою Qualcomm SDK і використовує системні бібліотеки Qualcomm телефону відповідно до умов окремого постачальника. Резервний процесор залишається доступним."</string>
     <string name="ui_ggml_source_in_this_build">"джерело ggml у цій збірці"</string>
     <string name="ui_hold">"Натисніть і утримуйте"</string>
-    <string name="ui_hold_voice">"тримати · голос"</string>
+    <string name="ui_hold_voice">"Утримуйте для диктування"</string>
     <string name="ui_kana">"Кана"</string>
     <string name="ui_marks">"Діакритичні знаки"</string>
     <string name="ui_more">"Більше символів"</string>

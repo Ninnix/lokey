@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"เครื่องรีดแบบโดมกลมและนุ่มและมีความหนาลึก"</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"การกระแทกเล็กน้อย ตามด้วยการปัดจากด้านล่างออกอย่างอ่อนโยน"</string>
     <string name="ui_accuracy">"ความแม่นยำ"</string>
-    <string name="ui_accent">"สีเน้นอินเทอร์เฟซ"</string>
+    <string name="ui_accent">"สีเน้น"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"สำเนียง %1$s · ตัวอักษรที่จะเขียน · พื้นที่สำหรับตัวอักษร"</string>
     <string name="ui_accent_menus">"เครื่องหมายกำกับ"</string>
     <string name="ui_adaptive_letter_sizes">"ขนาดตัวอักษรที่ปรับเปลี่ยนได้"</string>
     <string name="ui_add_1_s_in_lokey_models">"เพิ่ม %1$s ใน Lokey → รุ่น"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"เพิ่มโมเดลข้อความใน Lokey → โมเดลที่จะแปล"</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"หากต้องการแปล ให้เพิ่มโมเดลข้อความใน Lokey → โมเดล"</string>
     <string name="ui_add_key">"เพิ่มแป้นคีย์บอร์ด"</string>
     <string name="ui_add_key_to_row_1_s">"เพิ่มแป้นคีย์บอร์ดไปที่แถว %1$s"</string>
     <string name="ui_add_row">"เพิ่มแถว"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"ยกเลิกแล้ว"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · พิมพ์โค้ดรูปร่างอักขระโดยใช้เครื่องหมายกรณฑ์ พื้นที่ยอมรับ; ลูกศรแสดงผู้สมัครเพิ่มเติม"</string>
     <string name="ui_cannot_open_microphone">"ไม่สามารถเปิดไมโครโฟนได้"</string>
-    <string name="ui_caps">"หมวกแก๊ป"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"เปิดแคปล็อคแล้ว"</string>
     <string name="ui_character_coverage_needs_review">"ความครอบคลุมของตัวละครจำเป็นต้องได้รับการตรวจสอบ"</string>
     <string name="ui_charcoal">"ชาร์โคล"</string>
@@ -142,7 +142,7 @@
     <string name="ui_devanagari_inscript">"เทวนาครี InScript"</string>
     <string name="ui_discard">"ทิ้ง"</string>
     <string name="ui_discard_layout_changes">"ยกเลิกการเปลี่ยนแปลงเค้าโครงหรือไม่"</string>
-    <string name="ui_done">"เสร็จแล้ว"</string>
+    <string name="ui_done">"เสร็จ"</string>
     <string name="ui_download">"ดาวน์โหลด"</string>
     <string name="ui_download_68fbb1d">"ดาวน์โหลด "</string>
     <string name="ui_download_failed">"การดาวน์โหลดล้มเหลว"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"แก้ไขเค้าโครง"</string>
     <string name="ui_enable_lokey">"เปิดใช้งาน Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"การแปลภาษาอังกฤษ · ช่วยทำนาย"</string>
-    <string name="ui_enter">"เข้า"</string>
-    <string name="ui_enter_microphone">"เข้า / ไมโครโฟน"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s ขึ้นบรรทัดใหม่หรือเรียกใช้คำสั่งในเทอร์มินัล %2$s จบการแก้ไข เมื่อเห็นไมโครโฟน ให้กดปุ่มค้างไว้เพื่อพิมพ์ด้วยเสียง"</string>
+    <string name="ui_enter_microphone">"Enter / ไมโครโฟน"</string>
     <string name="ui_enter_a_name">"ป้อนชื่อ"</string>
     <string name="ui_enter_text_or_choose_an_action">"ป้อนข้อความหรือเลือกการดำเนินการ"</string>
     <string name="ui_espa_ol_spanish">"สเปน · สเปน"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"เยอรมันและยุโรปกลาง"</string>
     <string name="ui_give_your_design_a_name">"ตั้งชื่อให้กับการออกแบบของคุณ"</string>
     <string name="ui_give_your_layout_a_name">"ตั้งชื่อเค้าโครงของคุณ"</string>
-    <string name="ui_go">"ไปสิ"</string>
+    <string name="ui_go">"ไป"</string>
     <string name="ui_gray">"สีเทา"</string>
     <string name="ui_great_wave">"คลื่นยักษ์"</string>
     <string name="ui_high_contrast">"คอนทราสต์สูง"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · โรมัน · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript การทับศัพท์โรมัน หรือ Bolnagri ृ เป็นการสะบัด/กดค้างไว้ र ใน InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"การดาวน์โหลดไม่สมบูรณ์ แตะดาวน์โหลดเพื่อดำเนินการต่อ"</string>
-    <string name="ui_individual_keys">"ปุ่มแป้นพิมพ์ส่วนบุคคล"</string>
+    <string name="ui_individual_keys">"แต่ละปุ่ม"</string>
     <string name="ui_inference">"การอนุมาน"</string>
     <string name="ui_info">"ข้อมูล"</string>
     <string name="ui_input_design_credits">"เครดิตการป้อนข้อมูลและการออกแบบ"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"ขนาดแป้นพิมพ์"</string>
     <string name="ui_keyboard_themes">"ธีมแป้นพิมพ์"</string>
     <string name="ui_keyboard_themes_images_and_colors">"ธีม รูปภาพ และสีของแป้นพิมพ์"</string>
-    <string name="ui_keys">"ปุ่มคีย์บอร์ด"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"ปุ่มบนแป้นพิมพ์จะใช้สีเดียวกับทุกปุ่มของแป้นพิมพ์ และรีเซ็ตแถวและแต่ละสี ป้อนและใช้งาน Caps ให้ใช้ Accent"</string>
+    <string name="ui_keys">"ปุ่ม"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"การเลือกสีเดียวจะแทนที่สีที่ตั้งไว้สำหรับแต่ละแถวและแต่ละปุ่ม"</string>
     <string name="ui_keys_1_s">"แป้นคีย์บอร์ด · %1$s"</string>
     <string name="ui_korean_hangul">"อังกูลเกาหลี"</string>
     <string name="ui_language_coverage">"ครอบคลุมภาษา"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"สัญลักษณ์/เครื่องมือ"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"สัญลักษณ์ อีโมจิ หรือข้อความ ปัดขึ้นสำหรับตัวเลือกแรก"</string>
     <string name="ui_tactile">"สวิตช์ปุ่มคีย์บอร์ดแบบสัมผัส"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"แตะแป้นคีย์บอร์ดด้านล่างเพื่อตั้งค่าสี การป้อนและตัวพิมพ์ใหญ่ที่ใช้งานอยู่จะใช้การเน้นเสียง เว้นแต่คุณจะลบล้างมัน"</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"แตะปุ่มเพื่อเปลี่ยนสี ตามค่าเริ่มต้น ปุ่ม Enter และปุ่ม Shift ที่เปิดใช้งานจะใช้สีเน้น"</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"แตะแป้นคีย์บอร์ดเพื่อเปลี่ยนข้อความ การกระทำ หรือตัวเลือกรอง กดค้างไว้แล้วลากเพื่อย้าย รวมถึงระหว่างแถวด้วย"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"แตะสวิตช์เพื่อเลือกและฟัง"</string>
     <string name="ui_teal">"นกเป็ดน้ำ"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"การแปลล้มเหลว ลองอีกครั้ง"</string>
     <string name="ui_translation_is_too_long">"การแปลยาวเกินไป"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"การแปลยาวเกินไป เลือกข้อความที่สั้นกว่า"</string>
-    <string name="ui_translation_source">"แหล่งแปล"</string>
+    <string name="ui_translation_source">"ข้อความต้นฉบับ"</string>
     <string name="ui_translation_status">"สถานะการแปล"</string>
     <string name="ui_truncated_mp3_frame">"เฟรม MP3 ที่ถูกตัดทอน"</string>
     <string name="ui_try_a_few_taps">"ลองแตะสองสามครั้ง"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml ให้การทำงานของเทนเซอร์และเคอร์เนล CPU / DSP แบ็กเอนด์หกเหลี่ยมที่เป็นอุปกรณ์เสริมสร้างขึ้นด้วย SDK ของ Qualcomm และใช้ไลบรารีระบบ Qualcomm ของโทรศัพท์ภายใต้ข้อกำหนดของผู้จำหน่ายที่แยกต่างหาก CPU สำรองยังคงใช้งานได้"</string>
     <string name="ui_ggml_source_in_this_build">"แหล่งที่มา ggml ในบิลด์นี้"</string>
     <string name="ui_hold">"กดค้างไว้"</string>
-    <string name="ui_hold_voice">"กดค้างไว้ · เสียง"</string>
+    <string name="ui_hold_voice">"กดค้างเพื่อพิมพ์ด้วยเสียง"</string>
     <string name="ui_kana">"คานะ"</string>
     <string name="ui_marks">"ตัวกำกับเสียง"</string>
     <string name="ui_more">"สัญลักษณ์เพิ่มเติม"</string>

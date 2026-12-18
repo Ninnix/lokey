@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"En blød, afrundet kuppelpresse og et dybt stød."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Et subtilt bump efterfulgt af et blidt bundfald."</string>
     <string name="ui_accuracy">"NØJAGTIGHED"</string>
-    <string name="ui_accent">"Interface accent farve"</string>
+    <string name="ui_accent">"Accentfarve"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · Bogstav at komponere · Plads til bogstaveligt"</string>
     <string name="ui_accent_menus">"Accenter"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptive bogstavstørrelser"</string>
     <string name="ui_add_1_s_in_lokey_models">"Tilføj %1$s i Lokey → Modeller"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Tilføj en tekstmodel i Lokey → Modeller for at oversætte."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Tilføj en tekstmodel under Lokey → Modeller for at oversætte."</string>
     <string name="ui_add_key">"Tilføj tastaturtast"</string>
     <string name="ui_add_key_to_row_1_s">"Tilføj tastaturtast til række %1$s"</string>
     <string name="ui_add_row">"Tilføj række"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Annulleret"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Indtast tegnformkoder ved hjælp af radikale hints. Plads accepterer; pilen viser flere kandidater."</string>
     <string name="ui_cannot_open_microphone">"Mikrofonen kan ikke åbnes"</string>
-    <string name="ui_caps">"Kasketter"</string>
+    <string name="ui_caps">"Skift"</string>
     <string name="ui_caps_lock_on">"Caps lock på"</string>
     <string name="ui_character_coverage_needs_review">"Karakterdækning skal gennemgås"</string>
     <string name="ui_charcoal">"Trækul"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"Udklipsholder"</string>
     <string name="ui_close">"Luk"</string>
     <string name="ui_close_1_s">"Luk %1$s"</string>
-    <string name="ui_close_translation">"Nær oversættelse"</string>
+    <string name="ui_close_translation">"Luk oversættelse"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"Farvelæg en hel række. Action-tastaturtaster bevarer deres accent."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"Kopier en besked for at beholde den her. Fastgør klip, du vil beholde."</string>
     <string name="ui_coral">"Koral"</string>
@@ -160,7 +160,8 @@
     <string name="ui_edit_layout">"Rediger layout"</string>
     <string name="ui_enable_lokey">"Aktiver Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Engelsk oversættelse · Forudsigelse assisteret"</string>
-    <string name="ui_enter">"Indtast"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s starter en ny linje eller kører en kommando i terminalen. %2$s afslutter redigeringen. Hold tasten nede for at diktere, når mikrofonen vises."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Indtast et navn"</string>
     <string name="ui_enter_text_or_choose_an_action">"Indtast tekst eller vælg en handling"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Roman · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, romersk translitteration eller Bolnagri; ृ er et svirp/hold på र i InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Ufuldstændig download; tryk på Download for at genoptage"</string>
-    <string name="ui_individual_keys">"Individuelle tastaturtaster"</string>
+    <string name="ui_individual_keys">"Enkelte taster"</string>
     <string name="ui_inference">"Inferens"</string>
     <string name="ui_info">"Info"</string>
     <string name="ui_input_design_credits">"Input &amp; design credits"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Tastatur størrelse"</string>
     <string name="ui_keyboard_themes">"Tastatur temaer"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Tastaturtemaer, billeder og farver."</string>
-    <string name="ui_keys">"Tastaturtaster"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"tastaturtaster anvender én farve på hver tastaturtast og nulstiller række og individuelle farver. Indtast og aktiv Caps bruge Accent."</string>
+    <string name="ui_keys">"Taster"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"En fælles farve erstatter farverne på rækker og enkelte taster."</string>
     <string name="ui_keys_1_s">"tastatur Taster · %1$s"</string>
     <string name="ui_korean_hangul">"Koreansk Hangul"</string>
     <string name="ui_language_coverage">"Sprogdækning"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Symboler/værktøjer"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboler, emoji eller tekst. Svirp op for det første valg."</string>
     <string name="ui_tactile">"Taktile nøglekontakter"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tryk på en tastaturtast nedenfor for at indstille dens farve. Enter og aktive Caps bruger accenten, medmindre du tilsidesætter dem."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tryk på en tast for at ændre farven. Enter og aktiv Skift bruger som standard accentfarven."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tryk på en tastaturtast for at ændre dens tekst, handling eller sekundære valg. Hold og træk for at flytte den, også mellem rækker."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tryk på en kontakt for at vælge og høre den."</string>
     <string name="ui_teal">"Blågrøn"</string>
@@ -424,14 +425,14 @@
     <string name="ui_transcribing">"Transskribering"</string>
     <string name="ui_transcribing_on_device">"Transskriberer på enhed..."</string>
     <string name="ui_transcription_failed">"Transskription mislykkedes"</string>
-    <string name="ui_translate">"Oversætte"</string>
+    <string name="ui_translate">"Oversæt"</string>
     <string name="ui_translate_to">"Oversæt til"</string>
     <string name="ui_translating">"Oversætter..."</string>
     <string name="ui_translation_appears_in_your_app">"Oversættelse vises i din app"</string>
     <string name="ui_translation_failed_try_again">"Oversættelse mislykkedes. Prøv igen."</string>
     <string name="ui_translation_is_too_long">"Oversættelsen er for lang"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Oversættelsen er for lang; vælg en kortere passage"</string>
-    <string name="ui_translation_source">"Oversættelseskilde"</string>
+    <string name="ui_translation_source">"Kildetekst"</string>
     <string name="ui_translation_status">"Oversættelsesstatus"</string>
     <string name="ui_truncated_mp3_frame">"Afkortet MP3-ramme"</string>
     <string name="ui_try_a_few_taps">"Prøv et par tryk"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml leverer tensor-operationer og CPU/DSP-kerner. Den valgfrie Hexagon-backend er bygget med Qualcomms SDK og bruger telefonens Qualcomm-systembiblioteker under separate leverandørvilkår. CPU fallback forbliver tilgængelig."</string>
     <string name="ui_ggml_source_in_this_build">"ggml-kilde i denne build"</string>
     <string name="ui_hold">"Tryk og hold"</string>
-    <string name="ui_hold_voice">"hold · stemme"</string>
+    <string name="ui_hold_voice">"Hold for at diktere"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritiske tegn"</string>
     <string name="ui_more">"Flere symboler"</string>

@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Мека, заоблена куполна преса и дълбока подложка."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Леко изпъкналост, последвано от нежно дъно навън."</string>
     <string name="ui_accuracy">"ТОЧНОСТ"</string>
-    <string name="ui_accent">"Акцентен цвят на интерфейса"</string>
+    <string name="ui_accent">"Акцентен цвят"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Акцент %1$s · Писмо за съставяне · Място за буквално"</string>
     <string name="ui_accent_menus">"Диакритични знаци"</string>
     <string name="ui_adaptive_letter_sizes">"Адаптивни размери на буквите"</string>
     <string name="ui_add_1_s_in_lokey_models">"Добавете %1$s в Lokey → Модели"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Добавяне на текстов модел в Lokey → Модели за превод."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"За да превеждате, добавете текстов модел в Lokey → Модели."</string>
     <string name="ui_add_key">"Добавете клавиш на клавиатурата"</string>
     <string name="ui_add_key_to_row_1_s">"Добавете клавиш на клавиатурата към ред %1$s"</string>
     <string name="ui_add_row">"Добавете ред"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Отменено"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Въведете кодове за форма на знаци, като използвате радикалните съвети. Пространството приема; стрелката показва повече кандидати."</string>
     <string name="ui_cannot_open_microphone">"Микрофонът не може да се отвори"</string>
-    <string name="ui_caps">"Caps"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps Lock е включен"</string>
     <string name="ui_character_coverage_needs_review">"Покритието на знаците се нуждае от преглед"</string>
     <string name="ui_charcoal">"Въглен"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"Клипборд"</string>
     <string name="ui_close">"Затвори"</string>
     <string name="ui_close_1_s">"Затворете %1$s"</string>
-    <string name="ui_close_translation">"Близък превод"</string>
+    <string name="ui_close_translation">"Затваряне на превода"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"Оцветете цял ред. Клавишите на клавиатурата за действие запазват своя акцент."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"Копирайте съобщение, за да го запазите тук. Фиксирайте клипове, които искате да запазите."</string>
     <string name="ui_coral">"Корал"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Редактиране на оформлението"</string>
     <string name="ui_enable_lokey">"Разрешете Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Превод на английски · Подпомогнато предвиждане"</string>
-    <string name="ui_enter">"Въведете"</string>
-    <string name="ui_enter_microphone">"Въведете / микрофон"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s започва нов ред или изпълнява команда в терминала. %2$s завършва редактирането. Когато виждате микрофона, задръжте клавиша за диктовка."</string>
+    <string name="ui_enter_microphone">"Enter / микрофон"</string>
     <string name="ui_enter_a_name">"Въведете име"</string>
     <string name="ui_enter_text_or_choose_an_action">"Въведете текст или изберете действие"</string>
     <string name="ui_espa_ol_spanish">"Español · Испански"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Германия и Централна Европа"</string>
     <string name="ui_give_your_design_a_name">"Дайте име на дизайна си"</string>
     <string name="ui_give_your_layout_a_name">"Дайте име на вашето оформление"</string>
-    <string name="ui_go">"Върви"</string>
+    <string name="ui_go">"Отвори"</string>
     <string name="ui_gray">"Сив"</string>
     <string name="ui_great_wave">"Голяма вълна"</string>
     <string name="ui_high_contrast">"Висок контраст"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Римски · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, римска транслитерация или Bolnagri; ृ е движение/задръжте र в InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Непълно изтегляне; докоснете Изтегляне, за да продължите"</string>
-    <string name="ui_individual_keys">"Индивидуални клавиши на клавиатурата"</string>
+    <string name="ui_individual_keys">"Отделни клавиши"</string>
     <string name="ui_inference">"Извод"</string>
     <string name="ui_info">"Информация"</string>
     <string name="ui_input_design_credits">"Кредити за въвеждане и проектиране"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Размер на клавиатурата"</string>
     <string name="ui_keyboard_themes">"Теми за клавиатура"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Теми, изображения и цветове на клавиатурата."</string>
-    <string name="ui_keys">"Клавиши на клавиатурата"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Keyboard Keys прилага един цвят към всеки клавиш на клавиатурата и нулира реда и отделните цветове. Enter и активните главни букви използват акцент."</string>
+    <string name="ui_keys">"Клавиши"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Общият цвят заменя цветовете на редовете и отделните клавиши."</string>
     <string name="ui_keys_1_s">"клавиши на клавиатурата · %1$s"</string>
     <string name="ui_korean_hangul">"Корейски хангъл"</string>
     <string name="ui_language_coverage">"Езиково покритие"</string>
@@ -283,7 +284,7 @@
     <string name="ui_navy">"ВМС"</string>
     <string name="ui_neither_speech_model_lists_1_s_you_can_continue_with_text_only">"Нито един модел на реч не изброява %1$s. Можете да продължите само с текст."</string>
     <string name="ui_new_personal_best_1_s_points">"Нов личен рекорд · %1$s точки"</string>
-    <string name="ui_next">"Следващ"</string>
+    <string name="ui_next">"Напред"</string>
     <string name="ui_no_keyboard_mapping">"Няма картографиране на клавиатурата"</string>
     <string name="ui_no_speech_detected">"Не е открита реч"</string>
     <string name="ui_not_available_yet">"Все още не е наличен"</string>
@@ -355,8 +356,8 @@
     <string name="ui_save_custom_layout">"Запазване на персонализирано оформление"</string>
     <string name="ui_save_layout">"Запазване на оформлението"</string>
     <string name="ui_sea_blue">"Морско синьо"</string>
-    <string name="ui_search">"Търсене"</string>
-    <string name="ui_search_languages">"Езици за търсене"</string>
+    <string name="ui_search">"Търси"</string>
+    <string name="ui_search_languages">"Търсене на език"</string>
     <string name="ui_search_supported_languages">"Търсете поддържани езици"</string>
     <string name="ui_secondary_choices_one_per_line">"Вторични избори · по един на ред"</string>
     <string name="ui_see_all_supported_languages">"Вижте всички поддържани езици"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Испански QWERTY"</string>
     <string name="ui_speak">"Диктовка"</string>
     <string name="ui_speed_test">"Тест за скорост"</string>
-    <string name="ui_stop">"Спри"</string>
+    <string name="ui_stop">"Стоп"</string>
     <string name="ui_stop_recording">"Спрете записа"</string>
     <string name="ui_strong_tactile">"Силен тактилен"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Въведете първия и последния Cangjie код на символ. Пространството приема; стрелката показва повече кандидати."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Символи / инструменти"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символи, емотикони или текст. Превъртете нагоре за първия избор."</string>
     <string name="ui_tactile">"Тактилни клавишни превключватели"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Докоснете клавиш на клавиатурата по-долу, за да зададете цвета му. Enter и активните главни букви използват ударението, освен ако не ги замените."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Докоснете клавиш, за да промените цвета му. По подразбиране Enter и активният Shift използват акцентния цвят."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Докоснете клавиш на клавиатурата, за да промените неговия текст, действие или вторични избори. Задръжте и плъзнете, за да го преместите, включително между редовете."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Докоснете превключвател, за да го изберете и чуете."</string>
     <string name="ui_teal">"Синьозелен"</string>
@@ -431,7 +432,7 @@
     <string name="ui_translation_failed_try_again">"Преводът е неуспешен. Опитайте отново."</string>
     <string name="ui_translation_is_too_long">"Преводът е твърде дълъг"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Преводът е твърде дълъг; изберете по-кратък пасаж"</string>
-    <string name="ui_translation_source">"Източник на превод"</string>
+    <string name="ui_translation_source">"Текст за превод"</string>
     <string name="ui_translation_status">"Състояние на превода"</string>
     <string name="ui_truncated_mp3_frame">"Скъсен MP3 кадър"</string>
     <string name="ui_try_a_few_taps">"Опитайте няколко докосвания"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml предоставя тензорни операции и CPU/DSP ядра. Допълнителният бекенд на Hexagon е изграден с SDK на Qualcomm и използва системните библиотеки на Qualcomm на телефона при отделни условия на доставчика. Резервният CPU остава наличен."</string>
     <string name="ui_ggml_source_in_this_build">"ggml източник в тази компилация"</string>
     <string name="ui_hold">"Натиснете и задръжте"</string>
-    <string name="ui_hold_voice">"задържане · глас"</string>
+    <string name="ui_hold_voice">"Задръжте за диктовка"</string>
     <string name="ui_kana">"Кана"</string>
     <string name="ui_marks">"Диакритични знаци"</string>
     <string name="ui_more">"Още символи"</string>

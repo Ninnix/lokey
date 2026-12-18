@@ -161,6 +161,7 @@
     <string name="ui_enable_lokey">"Enable Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"English translation · Prediction assisted"</string>
     <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s starts a new line or runs a terminal command. %2$s finishes editing. Hold the key to dictate when the microphone is visible."</string>
     <string name="ui_enter_microphone">"Enter / microphone"</string>
     <string name="ui_enter_a_name">"Enter a name"</string>
     <string name="ui_enter_text_or_choose_an_action">"Enter text or choose an action"</string>

@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"柔軟的、圓形的圓頂壓力機和深的衝擊力。"</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"微妙的顛簸，隨後是溫和的觸底。"</string>
     <string name="ui_accuracy">"準確性"</string>
-    <string name="ui_accent">"介面強調色"</string>
+    <string name="ui_accent">"強調色"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"重音%1$s·要撰寫的字母·文字的空格"</string>
     <string name="ui_accent_menus">"附加符號"</string>
     <string name="ui_adaptive_letter_sizes">"自適應字母大小"</string>
     <string name="ui_add_1_s_in_lokey_models">"在Lokey→型號中加入%1$s"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"在Lokey→要翻譯的模型中加入文字模型。"</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"如需翻譯，請在「Lokey → 模型」中加入文字模型。"</string>
     <string name="ui_add_key">"新增鍵盤按鍵"</string>
     <string name="ui_add_key_to_row_1_s">"將鍵盤按鍵加入到行%1$s"</string>
     <string name="ui_add_row">"新增行"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"已取消"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5·使用部首提示鍵入字元形狀代碼。空間接受；箭頭顯示更多候選者。"</string>
     <string name="ui_cannot_open_microphone">"無法開啟麥克風"</string>
-    <string name="ui_caps">"帽"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"大寫鎖定打開"</string>
     <string name="ui_character_coverage_needs_review">"字元覆蓋需要審查"</string>
     <string name="ui_charcoal">"木炭"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"編輯版面"</string>
     <string name="ui_enable_lokey">"啟用Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"英文翻譯·預測輔助"</string>
-    <string name="ui_enter">"輸入"</string>
-    <string name="ui_enter_microphone">"輸入/麥克風"</string>
+    <string name="ui_enter">"換行"</string>
+    <string name="ui_enter_help">"點按「%1$s」可換行或執行終端機指令，點按「%2$s」可結束編輯。顯示麥克風時，長按此鍵即可聽寫。"</string>
+    <string name="ui_enter_microphone">"換行 / 麥克風"</string>
     <string name="ui_enter_a_name">"輸入名稱"</string>
     <string name="ui_enter_text_or_choose_an_action">"輸入文字或選擇動作"</string>
     <string name="ui_espa_ol_spanish">"西班牙語 · 西班牙語"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"德國與中歐"</string>
     <string name="ui_give_your_design_a_name">"為您的設計命名"</string>
     <string name="ui_give_your_layout_a_name">"為您的佈局命名"</string>
-    <string name="ui_go">"去"</string>
+    <string name="ui_go">"前往"</string>
     <string name="ui_gray">"灰色"</string>
     <string name="ui_great_wave">"巨浪"</string>
     <string name="ui_high_contrast">"高對比"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript·羅馬·Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript，羅馬音譯，或 Bolnagri；ृ 是 InScript 中的 र 的輕擊/按住"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"下載不完整；點擊下載以繼續"</string>
-    <string name="ui_individual_keys">"單獨的鍵盤按鍵"</string>
+    <string name="ui_individual_keys">"個別按鍵"</string>
     <string name="ui_inference">"推論"</string>
     <string name="ui_info">"訊息"</string>
     <string name="ui_input_design_credits">"輸入與設計學分"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"鍵盤尺寸"</string>
     <string name="ui_keyboard_themes">"鍵盤主題"</string>
     <string name="ui_keyboard_themes_images_and_colors">"鍵盤主題、圖像和顏色。"</string>
-    <string name="ui_keys">"鍵盤按鍵"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"鍵盤按鍵將一種顏色套用於每個鍵盤按鍵並重設行和單獨的顏色。輸入和活動大寫字母使用重音。"</string>
+    <string name="ui_keys">"按鍵"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"統一設定按鍵顏色會重設各列及個別按鍵的自訂顏色。"</string>
     <string name="ui_keys_1_s">"鍵盤按鍵·%1$s"</string>
     <string name="ui_korean_hangul">"韓文韓文"</string>
     <string name="ui_language_coverage">"語言覆蓋範圍"</string>
@@ -273,7 +274,7 @@
     <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"模型下载连接到 Hugging Face，后者接收您的 IP 地址。打字和音訊保留在您的裝置上。"</string>
     <string name="ui_model_license">"示範許可證"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"模型權重和推理代碼具有單獨的許可證。他們的通知可在此處離線查看。"</string>
-    <string name="ui_models">"型號"</string>
+    <string name="ui_models">"模型"</string>
     <string name="ui_models_inference_credits">"模型與推理學分"</string>
     <string name="ui_more_candidates">"更多候選者"</string>
     <string name="ui_move_key">"移動式鍵盤按鍵"</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"符號/工具"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"符號、表情符號或文字。向上滑動即可找到第一個選擇。"</string>
     <string name="ui_tactile">"觸覺鍵盤按鍵開關"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"點擊下面的鍵盤按鍵來設定其顏色。 Enter 和活動大寫字母使用重音符號，除非您覆寫它們。"</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"點按按鍵即可更改顏色。「換行」鍵和已啟用的 Shift 鍵預設使用強調色。"</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"輕擊鍵盤鍵以改變其文字、動作或輔助選擇。按住並拖曳可移動它，包括在行之間移動。"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"輕擊開關以選擇並聽到它。"</string>
     <string name="ui_teal">"青色"</string>
@@ -426,12 +427,12 @@
     <string name="ui_transcription_failed">"轉錄失敗"</string>
     <string name="ui_translate">"翻譯"</string>
     <string name="ui_translate_to">"翻譯為"</string>
-    <string name="ui_translating">"翻譯…"</string>
+    <string name="ui_translating">"翻譯中…"</string>
     <string name="ui_translation_appears_in_your_app">"翻譯出現在您的應用程式中"</string>
     <string name="ui_translation_failed_try_again">"翻譯失敗。再試一次。"</string>
     <string name="ui_translation_is_too_long">"翻譯太長"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"翻譯過長；選擇較短的段落"</string>
-    <string name="ui_translation_source">"翻譯來源"</string>
+    <string name="ui_translation_source">"原文"</string>
     <string name="ui_translation_status">"翻譯狀態"</string>
     <string name="ui_truncated_mp3_frame">"截斷的MP3幀"</string>
     <string name="ui_try_a_few_taps">"嘗試幾次輕敲"</string>
@@ -440,7 +441,7 @@
     <string name="ui_two_ways_to_use_qwerty">"QWERTY的兩種使用方式"</string>
     <string name="ui_type_namaste_space_accepts_a_word_tap_a_suggestion_to_choose_anot">"鍵入namaste→नमस्ते。空間接受一個字；點擊建議以選擇其他拼字。"</string>
     <string name="ui_type_neihou_optional_tones_nei5hou2_space_accepts_the_arrow_shows">"型neihou→你好。選配音調：nei5hou2。空間接受；箭頭顯示更多候選者。"</string>
-    <string name="ui_type_or_dictate_in_your_language">"用您的語言輸入或聽寫"</string>
+    <string name="ui_type_or_dictate_in_your_language">"用你的語言打字或語音輸入"</string>
     <string name="ui_type_or_speak_stay_in_your_flow">"打字或說話。保持在你的流程中。"</string>
     <string name="ui_type_something_or_say_it">"輸入一些內容。或者說吧。"</string>
     <string name="ui_type_text">"輸入文本"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml提供張量運算和CPU/DSP核心。可選的 Hexagon 後端是使用 Qualcomm SDK 構建的，並根據單獨的供應商條款使用手機的 Qualcomm 系統庫。 CPU 回退仍然可用。"</string>
     <string name="ui_ggml_source_in_this_build">"此建構中的ggml源"</string>
     <string name="ui_hold">"按住"</string>
-    <string name="ui_hold_voice">"保持·聲音"</string>
+    <string name="ui_hold_voice">"長按即可聽寫"</string>
     <string name="ui_kana">"假名"</string>
     <string name="ui_marks">"變音符號"</string>
     <string name="ui_more">"更多符號"</string>

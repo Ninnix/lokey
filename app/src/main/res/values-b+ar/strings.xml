@@ -16,7 +16,7 @@
     <string name="ui_1_s_variants">"متغيرات %1$s"</string>
     <string name="ui_1_s_device_language">"%1$s · لغة الجهاز"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s، اضغط مع الاستمرار على %2$s"</string>
-    <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s، اضغط للتسجيل، ثم قم بالتمرير لأعلى للقفل"</string>
+    <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s، اضغط مطوّلًا للتسجيل واسحب لأعلى لمتابعة التسجيل دون ضغط"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · مجموعة %2$s ×%3$s %4$s نقاط"</string>
     <string name="ui_selected">"، محدد"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 لغة، بما في ذلك الصينية والعربية"</string>
@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"مكبس قبة ناعم ومستدير وصدمة عميقة."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"نتوء دقيق، يتبعه هبوط لطيف من الأسفل إلى الخارج."</string>
     <string name="ui_accuracy">"الدقة"</string>
-    <string name="ui_accent">"لون مميز للواجهة"</string>
+    <string name="ui_accent">"لون التمييز"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"تشكيل %1$s · حرف للتأليف · مسافة للحرف"</string>
     <string name="ui_accent_menus">"علامات التشكيل"</string>
     <string name="ui_adaptive_letter_sizes">"أحجام الحروف التكيفية"</string>
     <string name="ui_add_1_s_in_lokey_models">"أضف %1$s في Lokey → النماذج"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"أضف نموذجًا نصيًا في Lokey → نماذج للترجمة."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"للترجمة، أضف نموذجًا نصيًا في Lokey → النماذج."</string>
     <string name="ui_add_key">"إضافة مفتاح لوحة المفاتيح"</string>
     <string name="ui_add_key_to_row_1_s">"أضف مفتاح لوحة المفاتيح إلى الصف %1$s"</string>
     <string name="ui_add_row">"إضافة صف"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"تم الإلغاء"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · اكتب رموز شكل الحرف باستخدام التلميحات الجذرية. الفضاء يقبل؛ يظهر السهم المزيد من المرشحين."</string>
     <string name="ui_cannot_open_microphone">"لا يمكن فتح الميكروفون"</string>
-    <string name="ui_caps">"قبعات"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"قفل الحروف الكبيرة قيد التشغيل"</string>
     <string name="ui_character_coverage_needs_review">"تحتاج تغطية الشخصية إلى مراجعة"</string>
     <string name="ui_charcoal">"الفحم"</string>
@@ -101,7 +101,7 @@
     <string name="ui_clipboard">"الحافظة"</string>
     <string name="ui_close">"إغلاق"</string>
     <string name="ui_close_1_s">"أغلق %1$s"</string>
-    <string name="ui_close_translation">"ترجمة قريبة"</string>
+    <string name="ui_close_translation">"إغلاق الترجمة"</string>
     <string name="ui_color_a_whole_row_action_keys_keep_their_accent">"تلوين صف كامل. تحافظ مفاتيح لوحة المفاتيح العملية على لهجتها."</string>
     <string name="ui_copy_a_message_to_keep_it_here_pin_clips_you_want_to_keep">"انسخ رسالة للاحتفاظ بها هنا. قم بتثبيت المقاطع التي تريد الاحتفاظ بها."</string>
     <string name="ui_coral">"مرجاني"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"تحرير التخطيط"</string>
     <string name="ui_enable_lokey">"تمكين Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"الترجمة الإنجليزية · المساعدة في التنبؤ"</string>
-    <string name="ui_enter">"أدخل"</string>
-    <string name="ui_enter_microphone">"أدخل / الميكروفون"</string>
+    <string name="ui_enter">"إدخال"</string>
+    <string name="ui_enter_help">"يبدأ %1$s سطرًا جديدًا أو ينفّذ أمرًا في الطرفية. ينهي %2$s التحرير. عند ظهور الميكروفون، اضغط مطوّلًا على المفتاح للإملاء."</string>
+    <string name="ui_enter_microphone">"إدخال / ميكروفون"</string>
     <string name="ui_enter_a_name">"أدخل اسمًا"</string>
     <string name="ui_enter_text_or_choose_an_action">"أدخل نصًا أو اختر إجراءً"</string>
     <string name="ui_espa_ol_spanish">"الأسبانية · الأسبانية"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"ألمانيا وأوروبا الوسطى"</string>
     <string name="ui_give_your_design_a_name">"قم بتسمية التصميم الخاص بك"</string>
     <string name="ui_give_your_layout_a_name">"قم بتسمية التخطيط الخاص بك"</string>
-    <string name="ui_go">"اذهب"</string>
+    <string name="ui_go">"انتقال"</string>
     <string name="ui_gray">"رمادي"</string>
     <string name="ui_great_wave">"الموجة العظيمة"</string>
     <string name="ui_high_contrast">"تباين عالٍ"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · الرومانية · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript، الكتابة الصوتية الرومانية، أو Bolnagri؛ ृ عبارة عن نقرة/استمرار على र في InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"تنزيل غير مكتمل؛ انقر فوق تنزيل للاستئناف"</string>
-    <string name="ui_individual_keys">"مفاتيح لوحة المفاتيح الفردية"</string>
+    <string name="ui_individual_keys">"مفاتيح منفردة"</string>
     <string name="ui_inference">"الاستدلال"</string>
     <string name="ui_info">"معلومات"</string>
     <string name="ui_input_design_credits">"اعتمادات الإدخال والتصميم"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"حجم لوحة المفاتيح"</string>
     <string name="ui_keyboard_themes">"سمات لوحة المفاتيح"</string>
     <string name="ui_keyboard_themes_images_and_colors">"سمات لوحة المفاتيح والصور والألوان."</string>
-    <string name="ui_keys">"مفاتيح لوحة المفاتيح"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"تطبق مفاتيح لوحة المفاتيح لونًا واحدًا على كل مفتاح لوحة مفاتيح وتعيد تعيين الصف والألوان الفردية. أدخل والحرف الكبير النشط يستخدم اللكنة."</string>
+    <string name="ui_keys">"المفاتيح"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"اختيار لون موحّد يلغي ألوان الصفوف والمفاتيح المخصصة."</string>
     <string name="ui_keys_1_s">"مفاتيح لوحة المفاتيح · %1$s"</string>
     <string name="ui_korean_hangul">"الهانغول الكورية"</string>
     <string name="ui_language_coverage">"التغطية اللغوية"</string>
@@ -356,7 +357,7 @@
     <string name="ui_save_layout">"حفظ التخطيط"</string>
     <string name="ui_sea_blue">"البحر الأزرق"</string>
     <string name="ui_search">"بحث"</string>
-    <string name="ui_search_languages">"لغات البحث"</string>
+    <string name="ui_search_languages">"البحث عن لغة"</string>
     <string name="ui_search_supported_languages">"البحث في اللغات المدعومة"</string>
     <string name="ui_secondary_choices_one_per_line">"الاختيارات الثانوية · واحد لكل سطر"</string>
     <string name="ui_see_all_supported_languages">"شاهد جميع اللغات المدعومة"</string>
@@ -365,7 +366,7 @@
     <string name="ui_selected_9a976fc">"تم التحديد"</string>
     <string name="ui_selected_automatically">"يتم تحديده تلقائيًا"</string>
     <string name="ui_selected_keyboard_preview">"معاينة لوحة المفاتيح المحددة"</string>
-    <string name="ui_send">"أرسل"</string>
+    <string name="ui_send">"إرسال"</string>
     <string name="ui_setup_continue">"متابعة الإعداد"</string>
     <string name="ui_setup_model_1_s">"نموذج الإعداد: %1$s"</string>
     <string name="ui_setup_preview_layout">"إعداد تخطيط المعاينة"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"الاسبانية QWERTY"</string>
     <string name="ui_speak">"الإملاء"</string>
     <string name="ui_speed_test">"اختبار السرعة"</string>
-    <string name="ui_stop">"توقف"</string>
+    <string name="ui_stop">"إيقاف"</string>
     <string name="ui_stop_recording">"إيقاف التسجيل"</string>
     <string name="ui_strong_tactile">"ملمس قوي"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · اكتب الرمزين الأول والأخير Cangjie للحرف. الفضاء يقبل؛ يظهر السهم المزيد من المرشحين."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"الرموز / الأدوات"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"الرموز أو الرموز التعبيرية أو النص. نفض الغبار عن الخيار الأول."</string>
     <string name="ui_tactile">"مفاتيح المفاتيح اللمسية"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"اضغط على مفتاح لوحة المفاتيح أدناه لتعيين لونه. يستخدم Enter وactive Caps اللكنة إلا إذا قمت بتجاوزها."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"اضغط على مفتاح لتغيير لونه. يستخدم إدخال وShift عند تفعيله لون التمييز افتراضيًا."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"اضغط على مفتاح لوحة المفاتيح لتغيير النص أو الإجراء أو الاختيارات الثانوية الخاصة به. اضغط مع الاستمرار واسحب لتحريكه، بما في ذلك بين الصفوف."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"اضغط على المفتاح لتحديده وسماعه."</string>
     <string name="ui_teal">"البط البري"</string>
@@ -425,13 +426,13 @@
     <string name="ui_transcribing_on_device">"جاري النسخ على الجهاز..."</string>
     <string name="ui_transcription_failed">"فشل النسخ"</string>
     <string name="ui_translate">"ترجمة"</string>
-    <string name="ui_translate_to">"ترجمة ل"</string>
+    <string name="ui_translate_to">"ترجمة إلى"</string>
     <string name="ui_translating">"الترجمة…"</string>
-    <string name="ui_translation_appears_in_your_app">"تظهر الترجمة في التطبيق الخاص بك"</string>
+    <string name="ui_translation_appears_in_your_app">"تظهر الترجمة في تطبيقك"</string>
     <string name="ui_translation_failed_try_again">"فشلت الترجمة. حاول ثانية."</string>
     <string name="ui_translation_is_too_long">"الترجمة طويلة جدًا"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"الترجمة طويلة جدًا؛ اختر مقطعًا أقصر"</string>
-    <string name="ui_translation_source">"مصدر الترجمة"</string>
+    <string name="ui_translation_source">"النص الأصلي"</string>
     <string name="ui_translation_status">"حالة الترجمة"</string>
     <string name="ui_truncated_mp3_frame">"إطار MP3 مقطوع"</string>
     <string name="ui_try_a_few_taps">"حاول بضع نقرات"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"يوفر ggml عمليات الموتر ونواة وحدة المعالجة المركزية/DSP. تم تصميم الواجهة الخلفية Hexagon الاختيارية باستخدام Qualcomm\'s SDK وتستخدم مكتبات نظام Qualcomm الخاصة بالهاتف بموجب شروط بائع منفصلة. يظل احتياطي وحدة المعالجة المركزية متاحًا."</string>
     <string name="ui_ggml_source_in_this_build">"مصدر ggml في هذا الإصدار"</string>
     <string name="ui_hold">"اضغط مع الاستمرار"</string>
-    <string name="ui_hold_voice">"عقد · صوت"</string>
+    <string name="ui_hold_voice">"اضغط مطوّلًا للإملاء"</string>
     <string name="ui_kana">"كانا"</string>
     <string name="ui_marks">"علامات التشكيل"</string>
     <string name="ui_more">"المزيد من الرموز"</string>

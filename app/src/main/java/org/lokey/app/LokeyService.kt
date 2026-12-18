@@ -100,6 +100,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(key=="split_landscape") {
             keyboard?.updateGeometry();keyboardBackground();refresh()
         }
+        if(key=="neovim") keyboard?.neovim=prefs.neovim && toolMode.isEmpty()
         if(key=="number_row" || key=="language_switch_key") keyboard?.updateGeometry()
         if(key=="spacebar_action") keyboard?.updateSpacebar()
         if(key==EmojiHistory.key || key=="learning") keyboard?.updateEmojiShortcuts()
@@ -286,6 +287,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(!::root.isInitialized) return
         root.removeAllViews();translationBar=null;languagePicker=null
         keyboard?.suggestionsVisible=toolMode!="languages"
+        keyboard?.neovim=prefs.neovim && toolMode.isEmpty()
         keyboard?.forceLatin=toolMode=="languages"
         val height=dp((if(resources.configuration.screenWidthDp>resources.configuration.screenHeightDp) 260 else 325)*prefs.height/100)
         when(toolMode) {
@@ -416,14 +418,20 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         keyboard?.adaptiveInput=false
         keyboard?.speechAllowed=!privateField
     }
+    private fun enterAction(info:EditorInfo):Int {
+        if(info.inputType and InputType.TYPE_MASK_CLASS==InputType.TYPE_NULL ||
+            info.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION!=0) return EditorInfo.IME_ACTION_NONE
+        return info.imeOptions and EditorInfo.IME_MASK_ACTION
+    }
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         inputVisible=true
         keyboard?.spacePredictionsAllowed=AdaptiveKeys.allowed(info.inputType,info.imeOptions)
-        val action = when (info.imeOptions and EditorInfo.IME_MASK_ACTION) {
+        val action = when (enterAction(info)) {
             EditorInfo.IME_ACTION_SEARCH -> "⌕"
             EditorInfo.IME_ACTION_GO -> tr("Go")
             EditorInfo.IME_ACTION_SEND -> tr("Send")
+            EditorInfo.IME_ACTION_PREVIOUS -> "⇤"
             EditorInfo.IME_ACTION_NEXT -> tr("Next")
             EditorInfo.IME_ACTION_DONE -> tr("Done")
             else -> "↵"
@@ -577,6 +585,17 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         }
         scheduleRefresh(true)
     }
+    override fun editingKey(code:Int,modifiers:Int) {
+        val input=currentInputConnection ?: return
+        resetLearning();clearDead();resetComposition();clearGlide();correction.reset()
+        editorConnection?.invalidate()
+        val now=android.os.SystemClock.uptimeMillis()
+        val down=KeyEvent(now,now,KeyEvent.ACTION_DOWN,code,0,modifiers,
+            android.view.KeyCharacterMap.VIRTUAL_KEYBOARD,0,KeyEvent.FLAG_SOFT_KEYBOARD,android.view.InputDevice.SOURCE_KEYBOARD)
+        input.sendKeyEvent(down)
+        input.sendKeyEvent(KeyEvent.changeAction(down,KeyEvent.ACTION_UP))
+        scheduleRefresh()
+    }
     override fun enter() {
         resetLearning()
         clearDead(true)
@@ -592,8 +611,8 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(toolMode=="languages") { languagePicker?.chooseFirst();return }
         if(sourceEditor!=null) { text("\n");return }
         val info = currentInputEditorInfo ?: return
-        val action = info.imeOptions and EditorInfo.IME_MASK_ACTION
-        if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED && info.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION == 0)
+        val action = enterAction(info)
+        if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED)
             connection()?.performEditorAction(action)
         else text("\n")
     }

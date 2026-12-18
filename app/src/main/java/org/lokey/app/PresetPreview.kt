@@ -18,13 +18,14 @@ class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeig
         override fun candidate(word:String) { }
         override fun feedback(key:String,down:Boolean) { }
     }).apply {
+        neovim=prefs.neovim
         previewTheme=theme;previewDesign=design;selectPreview=selected;pivotX=0f;pivotY=0f
         importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        editor(false,"Done",false)
+        editor(false,"↵",false)
     }
     init { clipChildren=true;addView(keyboard,LayoutParams(fullWidth,fullHeight)) }
     fun showTheme(theme:String) { keyboard.previewTheme=theme;keyboard.invalidate() }
-    fun refresh() { keyboard.editor(false,"Done",false);requestLayout();invalidate() }
+    fun refresh() { keyboard.editor(false,"↵",false);requestLayout();invalidate() }
     override fun onMeasure(widthMeasureSpec:Int,heightMeasureSpec:Int) {
         val width=MeasureSpec.getSize(widthMeasureSpec)
         keyboard.measure(MeasureSpec.makeMeasureSpec(fullWidth,MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(fullHeight,MeasureSpec.EXACTLY))

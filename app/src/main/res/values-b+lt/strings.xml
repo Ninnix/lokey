@@ -39,12 +39,12 @@
     <string name="ui_a_soft_rounded_dome_press_and_a_deep_thock">"Minkštas, suapvalintas kupolo presas ir gilus įdubimas."</string>
     <string name="ui_a_subtle_bump_followed_by_a_gentle_bottom_out">"Subtilus guzas, po kurio seka švelnus apačia."</string>
     <string name="ui_accuracy">"TIKSLUMAS"</string>
-    <string name="ui_accent">"Sąsajos akcento spalva"</string>
+    <string name="ui_accent">"Paryškinimo spalva"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Kirtis %1$s · Raidė rašyti · Tarpas pažodžiui"</string>
     <string name="ui_accent_menus">"Diakritiniai ženklai"</string>
     <string name="ui_adaptive_letter_sizes">"Prisitaikantys raidžių dydžiai"</string>
     <string name="ui_add_1_s_in_lokey_models">"Pridėti %1$s prie Lokey → Modeliai"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pridėkite teksto modelį į Lokey → Models to versti."</string>
+    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Norėdami versti, skiltyje Lokey → Modeliai pridėkite teksto modelį."</string>
     <string name="ui_add_key">"Pridėti klaviatūros klavišą"</string>
     <string name="ui_add_key_to_row_1_s">"Pridėkite klaviatūros klavišą prie %1$s eilutės"</string>
     <string name="ui_add_row">"Pridėti eilutę"</string>
@@ -79,7 +79,7 @@
     <string name="ui_cancelled">"Atšauktas"</string>
     <string name="ui_cangjie_5_type_character_shape_codes_using_the_radical_hints_spac">"Cangjie 5 · Įveskite simbolių formos kodus naudodami radikalias užuominas. Erdvė priima; rodyklė rodo daugiau kandidatų."</string>
     <string name="ui_cannot_open_microphone">"Negalima atidaryti mikrofono"</string>
-    <string name="ui_caps">"Caps"</string>
+    <string name="ui_caps">"Shift"</string>
     <string name="ui_caps_lock_on">"Caps lock įjungtas"</string>
     <string name="ui_character_coverage_needs_review">"Reikia peržiūrėti veikėjų aprėptį"</string>
     <string name="ui_charcoal">"Anglis"</string>
@@ -160,8 +160,9 @@
     <string name="ui_edit_layout">"Redaguoti išdėstymą"</string>
     <string name="ui_enable_lokey">"Įjungti Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Vertimas į anglų kalbą · Pagalba numatymui"</string>
-    <string name="ui_enter">"Įveskite"</string>
-    <string name="ui_enter_microphone">"Įėjimas / mikrofonas"</string>
+    <string name="ui_enter">"Enter"</string>
+    <string name="ui_enter_help">"%1$s pradeda naują eilutę arba vykdo komandą terminale. %2$s baigia redagavimą. Kai matote mikrofoną, palaikykite klavišą, kad galėtumėte diktuoti."</string>
+    <string name="ui_enter_microphone">"Enter / mikrofonas"</string>
     <string name="ui_enter_a_name">"Įveskite pavadinimą"</string>
     <string name="ui_enter_text_or_choose_an_action">"Įveskite tekstą arba pasirinkite veiksmą"</string>
     <string name="ui_espa_ol_spanish">"Ispanija · Ispanų"</string>
@@ -179,7 +180,7 @@
     <string name="ui_german_central_europe">"Vokietija ir Vidurio Europa"</string>
     <string name="ui_give_your_design_a_name">"Suteikite savo dizainui pavadinimą"</string>
     <string name="ui_give_your_layout_a_name">"Pavadinkite savo maketą"</string>
-    <string name="ui_go">"Pirmyn"</string>
+    <string name="ui_go">"Eiti"</string>
     <string name="ui_gray">"Pilka"</string>
     <string name="ui_great_wave">"Didžioji banga"</string>
     <string name="ui_high_contrast">"Didelis kontrastas"</string>
@@ -201,7 +202,7 @@
     <string name="ui_inscript_roman_bolnagri">"InScript · Romanas · Bolnagri"</string>
     <string name="ui_inscript_roman_transliteration_or_bolnagri_is_a_flick_hold_on_in_">"InScript, romėniška transliteracija arba Bolnagri; ृ yra brūkštelėjimas / palaikymas र InScript"</string>
     <string name="ui_incomplete_download_tap_download_to_resume">"Neužbaigtas atsisiuntimas; Norėdami tęsti, bakstelėkite Atsisiųsti"</string>
-    <string name="ui_individual_keys">"Atskiri klaviatūros klavišai"</string>
+    <string name="ui_individual_keys">"Atskiri klavišai"</string>
     <string name="ui_inference">"Išvada"</string>
     <string name="ui_info">"Informacija"</string>
     <string name="ui_input_design_credits">"Įvesties ir dizaino kreditai"</string>
@@ -232,8 +233,8 @@
     <string name="ui_keyboard_size">"Klaviatūros dydis"</string>
     <string name="ui_keyboard_themes">"Klaviatūros temos"</string>
     <string name="ui_keyboard_themes_images_and_colors">"Klaviatūros temos, vaizdai ir spalvos."</string>
-    <string name="ui_keys">"Klaviatūros klavišai"</string>
-    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Klaviatūros klavišai pritaiko vieną spalvą kiekvienam klaviatūros klavišui ir iš naujo nustato eilutę bei atskiras spalvas. Įveskite ir aktyvūs didžiosios raidės naudoja „Accent“."</string>
+    <string name="ui_keys">"Klavišai"</string>
+    <string name="ui_keys_applies_one_color_to_every_key_and_resets_row_and_individual">"Bendra spalva pakeičia eilučių ir atskirų klavišų spalvas."</string>
     <string name="ui_keys_1_s">"klaviatūros klavišai · %1$s"</string>
     <string name="ui_korean_hangul">"Korėjos hangulas"</string>
     <string name="ui_language_coverage">"Kalbos aprėptis"</string>
@@ -355,7 +356,7 @@
     <string name="ui_save_custom_layout">"Išsaugoti pasirinktinį išdėstymą"</string>
     <string name="ui_save_layout">"Išsaugoti išdėstymą"</string>
     <string name="ui_sea_blue">"Jūros mėlyna"</string>
-    <string name="ui_search">"Paieška"</string>
+    <string name="ui_search">"Ieškoti"</string>
     <string name="ui_search_languages">"Ieškoti kalbų"</string>
     <string name="ui_search_supported_languages">"Ieškokite palaikomų kalbų"</string>
     <string name="ui_secondary_choices_one_per_line">"Antriniai pasirinkimai – po vieną eilutėje"</string>
@@ -389,7 +390,7 @@
     <string name="ui_spanish_qwerty">"Ispanų QWERTY"</string>
     <string name="ui_speak">"Diktantas"</string>
     <string name="ui_speed_test">"Greičio testas"</string>
-    <string name="ui_stop">"Stop"</string>
+    <string name="ui_stop">"Stabdyti"</string>
     <string name="ui_stop_recording">"Sustabdykite įrašymą"</string>
     <string name="ui_strong_tactile">"Stiprus lytėjimas"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Įveskite pirmąjį ir paskutinį simbolio Cangjie kodus. Erdvė priima; rodyklė rodo daugiau kandidatų."</string>
@@ -407,7 +408,7 @@
     <string name="ui_symbols_tools">"Simboliai / įrankiai"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboliai, jaustukai arba tekstas. Brūkštelėkite aukštyn, kad pasirinktumėte pirmąjį pasirinkimą."</string>
     <string name="ui_tactile">"Lytėjimo klaviatūros klavišų jungikliai"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Bakstelėkite toliau esantį klaviatūros klavišą, kad nustatytumėte jo spalvą. Įveskite ir aktyvūs didžiosios raidės naudoja kirtį, nebent jų nepaisysite."</string>
+    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Palieskite klavišą, kad pakeistumėte jo spalvą. Pagal numatytąsias nuostatas Enter ir aktyvus Shift naudoja paryškinimo spalvą."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Bakstelėkite klaviatūros klavišą, kad pakeistumėte jo tekstą, veiksmą ar antrinius pasirinkimus. Laikykite ir vilkite, kad perkeltumėte, įskaitant tarp eilučių."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Bakstelėkite jungiklį, kad pasirinktumėte ir išgirstumėte."</string>
     <string name="ui_teal">"Žalioji"</string>
@@ -425,13 +426,13 @@
     <string name="ui_transcribing_on_device">"Perrašoma įrenginyje…"</string>
     <string name="ui_transcription_failed">"Transkripcija nepavyko"</string>
     <string name="ui_translate">"Išversti"</string>
-    <string name="ui_translate_to">"Išversti į"</string>
+    <string name="ui_translate_to">"Versti į"</string>
     <string name="ui_translating">"Verčiama…"</string>
     <string name="ui_translation_appears_in_your_app">"Vertimas rodomas jūsų programoje"</string>
     <string name="ui_translation_failed_try_again">"Vertimas nepavyko. Bandykite dar kartą."</string>
     <string name="ui_translation_is_too_long">"Vertimas per ilgas"</string>
     <string name="ui_translation_is_too_long_select_a_shorter_passage">"Vertimas per ilgas; pasirinkite trumpesnę ištrauką"</string>
-    <string name="ui_translation_source">"Vertimo šaltinis"</string>
+    <string name="ui_translation_source">"Pradinis tekstas"</string>
     <string name="ui_translation_status">"Vertimo būsena"</string>
     <string name="ui_truncated_mp3_frame">"Sutrumpintas MP3 rėmelis"</string>
     <string name="ui_try_a_few_taps">"Pabandykite kelis kartus"</string>
@@ -486,7 +487,7 @@
     <string name="ui_ggml_provides_tensor_operations_and_cpu_dsp_kernels_the_optional_">"ggml teikia tenzorines operacijas ir CPU / DSP branduolius. Pasirenkama „Hexagon“ užpakalinė programa sukurta naudojant „Qualcomm“ SDK ir naudoja telefono „Qualcomm“ sistemos bibliotekas pagal atskiras tiekėjo sąlygas. Atsarginis procesorius išlieka."</string>
     <string name="ui_ggml_source_in_this_build">"ggml šaltinis šioje versijoje"</string>
     <string name="ui_hold">"Paspauskite ir palaikykite"</string>
-    <string name="ui_hold_voice">"palaikykite · balsą"</string>
+    <string name="ui_hold_voice">"Palaikykite norėdami diktuoti"</string>
     <string name="ui_kana">"Kana"</string>
     <string name="ui_marks">"Diakritikai"</string>
     <string name="ui_more">"Daugiau simbolių"</string>

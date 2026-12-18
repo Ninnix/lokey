@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
+import android.view.KeyCharacterMap
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
@@ -28,6 +30,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         fun symbol(text: String) = text(text)
         fun delete()
         fun enter()
+        fun editingKey(code:Int,modifiers:Int) {}
         fun cursor(delta: Int)
         fun voice(start: Boolean): Boolean
         fun pauseVoice(paused:Boolean):Boolean = false
@@ -41,7 +44,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         fun tool(name:String) { }
         fun moreCandidates() { }
     }
-    data class Key(val label: String, val alternate: String, val weight: Float = 1f, val code: String = label, val rect: RectF = RectF(), var row:Int=0,val native:Boolean=false,val custom:CustomLayouts.Key?=null,val anchor:RectF=RectF(),val menu:List<String> = emptyList())
+    data class Key(val label: String, val alternate: String, val weight: Float = 1f, val code: String = label, val rect: RectF = RectF(), var row:Int=0,val native:Boolean=false,val custom:CustomLayouts.Key?=null,val anchor:RectF=RectF(),val menu:List<String> = emptyList(),val edit:Int=0)
     private data class Touch(val key: Key, val startX: Float, val startY: Float, var x: Float, var held: Boolean = false, var cursor: Boolean = false, var choice: Int = -1, var recording: Boolean = false, var stopping: Boolean = false, var flick: String? = null, var glide: Boolean = false, var committed:Boolean=false, val trace: MutableList<Glide.Point> = ArrayList(), val centers: Map<Char, Glide.Point> = emptyMap())
     private val main = Handler(Looper.getMainLooper())
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -94,6 +97,11 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     var adaptiveInput=true
         set(value) { if(field!=value) { field=value;adaptKeys();invalidate() } }
     var rawInput=false
+    var neovim=false
+        set(value) { if(field!=value) { field=value;updateGeometry() } }
+    private val editingRow get()=neovim && !numeric
+    private var ctrl=false
+    private val keyMap by lazy { KeyCharacterMap.load(KeyCharacterMap.VIRTUAL_KEYBOARD) }
     internal var spacePredictionsAllowed=true
         set(value) { if(field!=value) { field=value;invalidate() } }
     private var configuredSpace=prefs.spacebarAction
@@ -114,7 +122,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     // Resolve preferences once per drawing or geometry pass.
     private var frameLayout:KeyboardLayouts.Layout?=null
     private val layout get()=frameLayout ?: previewLayout ?: if(forceLatin) KeyboardLayouts.find("qwerty") else prefs.currentLayout
-    private val flowEnabled get()=!rawInput && prefs.flow && layout.flow
+    private val flowEnabled get()=!ctrl && !rawInput && prefs.flow && layout.flow
     private fun punctuation(value:String)=layout.punctuation(value)
     private fun nativeDigit(digit:Char):String? {
         val zero=when(layout.behaviorId) {
@@ -160,7 +168,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     private fun hintArea(key:Key,area:RectF) {
         area.set(key.rect.left+dp(3f),key.rect.top+dp(3f),key.rect.right-dp(3f),key.rect.top+key.rect.height()*.36f-dp(2f))
     }
-    private fun units()=293f+(if(numeric || symbols) 0 else if(layout.keyRows.isNotEmpty()) layout.keyRows.size-5 else layout.rows.size-3)*48
+    private fun units()=baseUnits()+(if(editingRow) 48 else 0)
+    private fun baseUnits()=293f+(if(numeric || symbols) 0 else if(layout.keyRows.isNotEmpty()) layout.keyRows.size-5 else layout.rows.size-3)*48
     private fun baseHeight()=(if(landscape) 260f else 325f)*units()/325f
     private var showSuggestions=true
     var suggestionsVisible:Boolean
@@ -363,7 +372,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         val margin = dp(5f)
         val gap = dp(4f)
         val rowHeight = 48 * u
-        var rowIndex=0
+        var rowIndex=if(editingRow) -1 else 0
         splitEdge=if(split) min(dp(340f),width*.39f) else 0f
         numberInset=if(numeric) max(0f,(width-dp(380f))/2f) else 0f
         fun place(items:List<Key?>, y:Float, h:Float, left:Float, right:Float) {
@@ -377,7 +386,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 val weight=key?.weight ?: 1f
                 val w=if(minimum>0f) minimum+flexible*weight/sum else (available+gap)*weight/sum-gap
                 if(key!=null) {
-                    val top=y-(if(suggestionsVisible) 0f else 48*u)
+                    val offset=if(editingRow && rowIndex>=0) rowHeight else 0f
+                    val top=y+offset-(if(suggestionsVisible) 0f else 48*u)
                     key.rect.set(x,top,x+w,top+h-5*u)
                     key.anchor.set(key.rect);key.row=rowIndex;keys.add(key)
                 }
@@ -434,6 +444,13 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             )
             place(bottom,228*u,60*u,margin+numberInset,width-margin-numberInset)
             return
+        }
+        if(editingRow) {
+            fun edit(name:String,code:Int)=Key(name,"",code="edit:$code",edit=code)
+            row(listOf(edit("Esc",KeyEvent.KEYCODE_ESCAPE),edit("Ctrl",KeyEvent.KEYCODE_CTRL_LEFT),
+                edit("Tab",KeyEvent.KEYCODE_TAB),edit("←",KeyEvent.KEYCODE_DPAD_LEFT),
+                edit("↓",KeyEvent.KEYCODE_DPAD_DOWN),edit("↑",KeyEvent.KEYCODE_DPAD_UP),
+                edit("→",KeyEvent.KEYCODE_DPAD_RIGHT)),48*u)
         }
         val showLanguageKey=allowLayoutSwitch && !forceLatin && prefs.languageSwitchKey
         fun withLanguageKey(items:List<Key>):List<Key> {
@@ -507,7 +524,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             Key("space", context.tr("Hold for cursor"), (if(layout.id=="persian") 4f else 4.9f)-idleAmount*.3f,"space"),
             Key(punctuation("."),listOf("!",",","?").joinToString(" ") { punctuation(it) },0.9f,"."), Key(enterLabel, context.tr("hold · voice"), 1.5f + idleAmount * 0.3f, "enter"))
         if(layout.id=="persian") bottom.add(3,Key("½","",.9f,"\u200c",native=true))
-        row(if(showLanguageKey) withLanguageKey(bottom) else bottom,(units()-53)*u,h=53*u)
+        row(if(showLanguageKey) withLanguageKey(bottom) else bottom,(baseUnits()-53)*u,h=53*u)
         adaptKeys()
     }
     private fun adaptKeys() {
@@ -642,11 +659,11 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         }
         for (key in keys) {
             val pressed = touches.values.any { it.key === key }
-            val special = key.code == "shift" || key.code == "delete" || key.code == "symbols" || key.code == "page" || key.code==layoutSwitchCode
+            val special = key.edit!=0 || key.code == "shift" || key.code == "delete" || key.code == "symbols" || key.code == "page" || key.code==layoutSwitchCode
             val colorCode=key.custom?.id ?: key.code
             val custom=if(overrides) if(saved==null) prefs.keyColor(colorCode) else saved.settings.opt("key_color.$colorCode") as? Int else null
             val rowColor=if(overrides) if(saved==null) prefs.rowColor(key.row) else saved.settings.opt("row_color.${key.row}") as? Int else null
-            val active=key.code=="enter" || key.code=="shift" && shift
+            val active=key.edit==KeyEvent.KEYCODE_CTRL_LEFT && ctrl || key.code=="enter" || key.code=="shift" && shift
             val fill=when { active -> custom ?: accent; contrast -> keyColor; custom!=null -> custom; rowColor!=null -> rowColor; key.code=="space" -> palette.space; special -> palette.special; else -> keyColor }
             paint.color=if(pressed) KeyboardTheme.blend(fill,KeyboardTheme.ink(fill),.17f) else fill
             var textColor=when {
@@ -678,7 +695,10 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             }
             val color = textColor
             imageLabels=bitmap!=null && !active && custom==null && rowColor==null
-            if (key.code == "space") {
+            if(key.edit!=0) {
+                labelArea.set(key.rect);labelArea.inset(dp(3f),dp(3f))
+                keyLabel(canvas,key.label,labelArea,if(key.label.length==1) 21f else 14f,color,bold=active || contrast)
+            } else if (key.code == "space") {
                 val cursor=touches.values.any { it.cursor }
                 val caption=if(cursor) context.tr("‹  Move cursor  ›") else context.tr(spaceAction.caption)
                 label(canvas,caption,key.rect.centerX(),if(cursor) key.rect.centerY()+dp(4f) else key.rect.bottom-dp(5f),
@@ -699,10 +719,15 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 } else if (voiceState.isNotEmpty()) {
                     label(canvas, "…", key.rect.centerX(), key.rect.centerY() + dp(5f), 23f, color)
                 } else {
-                    val x = key.rect.centerX(); val y = key.rect.centerY() - dp(4f)
-                    drawMic(canvas, x, y, color)
-                    val action = when (key.label) { "↵" -> context.tr("Enter"); "⌕" -> context.tr("Search"); else -> key.label }
-                    label(canvas, action, x, key.rect.bottom - dp(5f), fitSize(action,9f,key.rect.width()-dp(8f)), color)
+                    labelArea.set(key.rect);labelArea.inset(dp(3f),dp(3f))
+                    if(speechAllowed) {
+                        val x=key.rect.centerX()
+                        val y=key.rect.top+key.rect.height()*.32f
+                        val scale=minOf(.95f,key.rect.height()/dp(42f),key.rect.width()/dp(24f))
+                        canvas.save();canvas.scale(scale,scale,x,y);drawMic(canvas,x,y,color);canvas.restore()
+                        labelArea.top=key.rect.top+key.rect.height()*.60f
+                    }
+                    keyLabel(canvas,actionName(key.label),labelArea,if(speechAllowed) 10.5f else 12f,color,bold=contrast)
                 }
             } else {
                 val baseSize=if(key.label.length>2) { if(contrast) 16f else 13f } else { if(contrast) 30f else 22f }
@@ -815,6 +840,11 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         canvas.drawText(text, x, y, paint)
         paint.clearShadowLayer()
     }
+    private fun actionName(label:String)=when(label) {
+        "↵" -> context.tr("Enter")
+        "⌕" -> context.tr("Search")
+        else -> label
+    }
     private fun drawMic(canvas: Canvas, x: Float, y: Float, color: Int) {
         val width = strokes.strokeWidth
         strokes.strokeWidth = dp(1.35f)
@@ -861,7 +891,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         return RectF(left,top,left+width,top+height)
     }
     private fun startRecording(): Boolean {
-        if (voiceState.isNotEmpty() || !listener.voice(true)) return false
+        if (!speechAllowed || voiceState.isNotEmpty() || !listener.voice(true)) return false
         voiceState = "Listening"
         return true
     }
@@ -1014,7 +1044,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 val key = hit(x, y) ?: return true
                 // A second thumb can land and lift before the first one lifts.
                 for((otherId,other) in touches) if(!other.committed && !other.held && !other.glide && other.flick==null &&
-                    (other.key.code.length==1 || other.key.code=="space" || other.key.custom?.action=="")) {
+                    (other.key.edit==KeyEvent.KEYCODE_CTRL_LEFT || other.key.code.length==1 || other.key.code=="space" || other.key.custom?.action=="")) {
                     callbacks.remove(otherId)?.let { main.removeCallbacks(it) }
                     other.committed=true;activate(other.key)
                 }
@@ -1027,10 +1057,11 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 touches[id] = touch
                 activity()
                 listener.feedback(key.code)
+                if(key.code=="delete" && ctrl) { activate(key);touch.committed=true;return true }
                 if (key.code == "delete") listener.delete()
                 val hasHold = if(key.custom?.action=="") key.custom.secondary.isNotEmpty() else key.code in listOf("space", "enter", "delete", "shift", "symbols", layoutSwitchCode) ||
                     period(key) || key.custom?.secondary?.isNotEmpty()==true || ((key.native || key.code.length==1) && key.alternate.isNotBlank())
-                if (hasHold && !touch.stopping) {
+                if (hasHold && !touch.stopping && (!ctrl || key.code=="symbols")) {
                     val task = Runnable { hold(id) }; callbacks[id] = task
                     main.postDelayed(task, when (key.code) { "shift", "symbols" -> 250L; else -> 320L })
                 }
@@ -1078,7 +1109,20 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         }
         return true
     }
+    private fun editingKey(code:Int,modifiers:Int=0) {
+        val meta=if(ctrl) modifiers or KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON else modifiers
+        ctrl=false
+        listener.editingKey(code,meta)
+        invalidate()
+    }
     private fun activate(key: Key) {
+        if(key.edit==KeyEvent.KEYCODE_CTRL_LEFT) { ctrl=!ctrl;invalidate();return }
+        if(key.edit!=0) { editingKey(key.edit);return }
+        if(ctrl) when(key.code) {
+            "space" -> return editingKey(KeyEvent.KEYCODE_SPACE)
+            "enter" -> return editingKey(KeyEvent.KEYCODE_ENTER)
+            "delete" -> return editingKey(KeyEvent.KEYCODE_DEL)
+        }
         if(key.custom?.action=="") { emit(customOutput(key.custom));return }
         when (key.code) {
             "shift" -> { when { caps -> { caps = false; shift = false }; shift -> caps = true; else -> shift = true }; layoutKeys() }
@@ -1112,6 +1156,14 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     private fun adaptiveTouch()=prefs.adaptive && adaptiveInput && !numeric && !symbols && !forceLatin &&
         previewLayout==null && previewTheme==null && previewDesign==null && layout.keyRows.isEmpty() && layout.composer in listOf("","dead")
     private fun emit(text: String) {
+        if(ctrl) {
+            // Use the virtual keyboard mapping so punctuation keeps its required modifiers.
+            val event=if(text.length==1) keyMap.getEvents(charArrayOf(text[0].lowercaseChar()))?.firstOrNull {
+                it.action==KeyEvent.ACTION_DOWN && !KeyEvent.isModifierKey(it.keyCode)
+            } else null
+            if(event!=null) return editingKey(event.keyCode,event.metaState)
+            ctrl=false
+        }
         if(symbols) listener.symbol(text) else listener.text(text)
         if(!caps && shift && !(layout.composer=="dead" && text in listOf("'","`","^","~","\""))) { shift=false;layoutKeys() }
     }
@@ -1141,6 +1193,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     override fun onAttachedToWindow() { super.onAttachedToWindow();layoutKeys();invalidate();activity() }
     override fun onWindowVisibilityChanged(visibility: Int) { super.onWindowVisibilityChanged(visibility); if (visibility == VISIBLE) activity() else { main.removeCallbacks(idle); idleAnimation?.cancel() } }
     fun cancelTouches() {
+        ctrl=false
         speechPointer=-1;speechAction=-1;toolsOpen=false;endResize()
         callbacks.values.forEach { main.removeCallbacks(it) };callbacks.clear();touches.clear()
         val changed=accentLanguage!=nextAccentLanguage;accentLanguage=nextAccentLanguage
@@ -1212,9 +1265,10 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                     "delete" -> context.tr("Backspace, hold to keep deleting")
                     layoutSwitchCode -> context.tr("Switch language")
                     "\u200c" -> context.tr("Half space")
-                    "enter" -> if (listening) context.tr("Stop recording") else if (voiceState.isNotEmpty()) context.tr("Transcribing") else context.tr("%1\$s, hold to record, slide up to lock",key.label)
+                    "enter" -> if (listening) context.tr("Stop recording") else if (voiceState.isNotEmpty()) context.tr("Transcribing") else if(speechAllowed) context.tr("%1\$s, hold to record, slide up to lock",actionName(key.label)) else actionName(key.label)
                     else -> secondaryLabel(key).let { if(it.isBlank()) key.label else context.tr("%1\$s, hold for %2\$s",key.label,it) }
                 }
+                if(key.edit==KeyEvent.KEYCODE_CTRL_LEFT) { isCheckable=true;isChecked=ctrl }
                 isEnabled = true; isClickable = true; isFocusable = true; isVisibleToUser = true
                 val r = Rect(); key.rect.roundOut(r); setBoundsInParent(r)
                 val location = IntArray(2); getLocationOnScreen(location); r.offset(location[0], location[1]); setBoundsInScreen(r)
@@ -1223,7 +1277,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 if(key.code==layoutSwitchCode) {
                     isLongClickable=true
                     addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK,context.tr("Keyboard layout")))
-                } else addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK)
+                } else if(key.code!="enter" || speechAllowed) addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK)
             }
         }
         override fun performAction(id: Int, action: Int, args: Bundle?): Boolean {
@@ -1246,6 +1300,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             }
             if (action == AccessibilityNodeInfo.ACTION_LONG_CLICK) {
                 val key=keys.getOrNull(id)
+                if(key?.code=="enter" && !speechAllowed) return false
                 if(key?.code==layoutSwitchCode) { listener.tool("layout");return true }
                 if(key?.code=="space" && key.custom?.secondary.isNullOrEmpty()) {
                     when(spaceAction) {

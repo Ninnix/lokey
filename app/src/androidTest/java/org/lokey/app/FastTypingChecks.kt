@@ -8,6 +8,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.text.InputType
 import android.view.InputDevice
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.BaseInputConnection
@@ -164,6 +166,9 @@ object FastTypingChecks {
         fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(test.uiAutomation.executeShellCommand(command)).bufferedReader().use { it.readText().trim() }
         val originalIme=shell("settings get secure default_input_method")
         val prefs=Prefs(context);val originalLayout=prefs.layout
+        val oldNeovim=prefs.neovim;val setup=prefs.setupComplete;val target=prefs.translationTarget
+        val events=ArrayList<KeyEvent>()
+        var submitted=0
         var inputType=InputType.TYPE_NULL
         val output=StringBuilder();var reads=0;var arrows=0
         var legacyDeletes=0
@@ -172,7 +177,7 @@ object FastTypingChecks {
         try {
             shell("ime enable ${context.packageName}/org.lokey.app.LokeyService")
             shell("ime set ${context.packageName}/org.lokey.app.LokeyService")
-            test.runOnMainSync { prefs.layout="qwerty" }
+            test.runOnMainSync { prefs.setupComplete=true;prefs.layout="qwerty";prefs.neovim=true }
             activity=test.startActivitySync(android.content.Intent(context,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
             test.runOnMainSync {
                 val host=activity!!
@@ -180,7 +185,8 @@ object FastTypingChecks {
                     init { isFocusableInTouchMode=true }
                     override fun onCheckIsTextEditor()=true
                     override fun onCreateInputConnection(info:android.view.inputmethod.EditorInfo):android.view.inputmethod.InputConnection {
-                        info.inputType=inputType;info.imeOptions=android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN
+                        info.inputType=inputType;info.imeOptions=EditorInfo.IME_FLAG_NO_FULLSCREEN or EditorInfo.IME_ACTION_DONE
+                        if(inputType==InputType.TYPE_CLASS_TEXT) info.imeOptions=info.imeOptions or EditorInfo.IME_FLAG_NO_ENTER_ACTION
                         val raw=inputType==InputType.TYPE_NULL
                         return object:BaseInputConnection(this,raw) {
                             fun flush() { val content=editable ?: return;output.append(content);content.clear() }
@@ -201,7 +207,11 @@ object FastTypingChecks {
                             override fun getSelectedText(flags:Int):CharSequence? { reads++;return super.getSelectedText(flags) }
                             override fun getCursorCapsMode(types:Int):Int { reads++;return super.getCursorCapsMode(types) }
                             override fun getSurroundingText(before:Int,after:Int,flags:Int):SurroundingText? { reads++;return super.getSurroundingText(before,after,flags) }
+                            override fun getExtractedText(request:android.view.inputmethod.ExtractedTextRequest?,flags:Int)=
+                                android.view.inputmethod.ExtractedText().apply { text=output.toString();selectionStart=output.length;selectionEnd=output.length }
+                            override fun performEditorAction(action:Int):Boolean { submitted=action;return true }
                             override fun sendKeyEvent(event:android.view.KeyEvent):Boolean {
+                                events.add(KeyEvent(event))
                                 if(event.action==android.view.KeyEvent.ACTION_DOWN) when(event.keyCode) {
                                     android.view.KeyEvent.KEYCODE_DEL -> if(output.isNotEmpty()) output.setLength(output.length-Character.charCount(Character.codePointBefore(output,output.length)))
                                     android.view.KeyEvent.KEYCODE_ENTER -> output.append('\n')
@@ -238,9 +248,41 @@ object FastTypingChecks {
                 }
                 error("Terminal editor type $type did not receive the IME")
             }
+            fun editingKeys(view:KeyboardView) {
+                val nodes=view.accessibilityNodeProvider
+                fun button(label:String):Int=(0..60).first { id ->
+                    nodes.createAccessibilityNodeInfo(id)?.contentDescription?.toString()?.substringBefore(',')==label
+                }
+                fun tap(label:String) {
+                    val bounds=android.graphics.Rect()
+                    nodes.createAccessibilityNodeInfo(button(label))!!.getBoundsInParent(bounds)
+                    val now=SystemClock.uptimeMillis()
+                    for(action in listOf(MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP)) {
+                        val event=MotionEvent.obtain(now,now,action,bounds.exactCenterX(),bounds.exactCenterY(),0)
+                        view.onTouchEvent(event);event.recycle()
+                    }
+                }
+                check(button(context.tr("Enter"))>button("Tab"))
+                events.clear()
+                tap("Esc");tap("Tab");tap("Ctrl")
+                check(nodes.createAccessibilityNodeInfo(button("Ctrl"))!!.isChecked)
+                tap("c");tap("←");tap("↓");tap("↑");tap("→")
+                val codes=listOf(KeyEvent.KEYCODE_ESCAPE,KeyEvent.KEYCODE_TAB,KeyEvent.KEYCODE_C,
+                    KeyEvent.KEYCODE_DPAD_LEFT,KeyEvent.KEYCODE_DPAD_DOWN,KeyEvent.KEYCODE_DPAD_UP,KeyEvent.KEYCODE_DPAD_RIGHT)
+                check(events.map { it.keyCode }==codes.flatMap { listOf(it,it) }) { events.toString() }
+                events.forEachIndexed { index,event ->
+                    check(event.action==index%2 && event.isCtrlPressed==(event.keyCode==KeyEvent.KEYCODE_C))
+                }
+            }
             val (ime,keyboard)=awaitKeyboard(InputType.TYPE_NULL)
             test.runOnMainSync {
                 check(keyboard.rawInput && !keyboard.adaptiveInput)
+                editingKeys(keyboard)
+                arrows=0
+                val shot=android.graphics.Bitmap.createBitmap(keyboard.width,keyboard.height,android.graphics.Bitmap.Config.ARGB_8888)
+                keyboard.draw(android.graphics.Canvas(shot))
+                context.openFileOutput("neovim.png",Context.MODE_PRIVATE).use { shot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                shot.recycle()
                 reads=0;ime.text("ab😀");ime.delete();check(output.toString()=="ab")
                 ime.text("c");ime.enter();ime.cursor(-1);ime.cursor(1)
                 check(output.toString()=="abc\n" && arrows==2)
@@ -260,13 +302,60 @@ object FastTypingChecks {
             val (textIme,textKeyboard)=awaitKeyboard(InputType.TYPE_CLASS_TEXT)
             test.runOnMainSync {
                 check(!textKeyboard.rawInput)
+                editingKeys(textKeyboard)
                 textIme.text("ab😀");textIme.delete();textIme.delete()
                 check(output.toString()=="a" && legacyDeletes==2) { "Terminal text connection did not delete once per tap: $output" }
             }
-            return JSONObject().put("plain_editor_reads",0).put("unicode_backspace",true).put("enter_and_arrows",true)
+            test.runOnMainSync {
+                textIme.enter()
+                check(output.toString()=="a\n" && submitted==0)
+                inputType=InputType.TYPE_CLASS_NUMBER
+                field.context.getSystemService(android.view.inputmethod.InputMethodManager::class.java).restartInput(field)
+            }
+            val (numberIme,pad)=awaitKeyboard(InputType.TYPE_CLASS_NUMBER)
+            test.runOnMainSync {
+                val labels=(0..23).mapNotNull { pad.accessibilityNodeProvider.createAccessibilityNodeInfo(it)?.contentDescription?.toString()?.substringBefore(',') }
+                check(context.tr("Done") in labels && "Esc" !in labels)
+                numberIme.enter()
+                check(submitted==EditorInfo.IME_ACTION_DONE)
+            }
+            val hostType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            test.runOnMainSync {
+                inputType=hostType;submitted=0;output.clear()
+                field.context.getSystemService(android.view.inputmethod.InputMethodManager::class.java).restartInput(field)
+            }
+            val (hostIme,keys)=awaitKeyboard(hostType)
+            test.runOnMainSync {
+                fun findControl(view:View,label:String):View? {
+                    if(view.contentDescription==context.tr(label)) return view
+                    if(view is android.view.ViewGroup) for(i in 0 until view.childCount) findControl(view.getChildAt(i),label)?.let { return it }
+                    return null
+                }
+                fun control(label:String)=checkNotNull(findControl(keys.rootView,label)) { label }
+                fun action(label:String):Int {
+                    val nodes=keys.accessibilityNodeProvider
+                    val name=context.tr(label)
+                    return (0..60).first { nodes.createAccessibilityNodeInfo(it)?.contentDescription?.startsWith(name)==true }
+                }
+                action("Done")
+                hostIme.tool("translate")
+                val source=control("Translation source") as LocalEditor
+                keys.accessibilityNodeProvider.performAction(action("Enter"),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null)
+                check(source.text.toString()=="\n" && submitted==0 && output.isEmpty())
+                control("Choose translation language").performClick()
+                val search=control("Search languages") as LocalEditor
+                search.setText("jap")
+                check(!keys.speechAllowed)
+                keys.accessibilityNodeProvider.performAction(action("Search"),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null)
+                check(prefs.translationTarget=="Japanese" && source.text.toString()=="\n" && submitted==0)
+                action("Enter")
+                control("Close translation").performClick()
+                action("Done")
+            }
+            return JSONObject().put("translation_enter_and_search",true).put("enter_and_done",true).put("neovim_keys",true).put("plain_editor_reads",0).put("unicode_backspace",true).put("enter_and_arrows",true)
                 .put("hangul_composition",true).put("dead_keys_and_pending_delete",true).put("text_connection_backspaces",legacyDeletes)
         } finally {
-            test.runOnMainSync { prefs.layout=originalLayout;activity?.finish() }
+            test.runOnMainSync { prefs.translationTarget=target;prefs.neovim=oldNeovim;prefs.setupComplete=setup;prefs.layout=originalLayout;activity?.finish() }
             shell("ime set $originalIme")
         }
     }
