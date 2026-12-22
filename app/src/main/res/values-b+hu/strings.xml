@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Válassza ki modelljeit."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Szöveg- és beszédmodellt választ ki az Ön nyelvéhez."</string>
     <string name="ui_clear_recent_clips">"A legutóbbi klipek törlése"</string>
-    <string name="ui_click_bar">"Kattintson a sávra"</string>
-    <string name="ui_clicky">"Kattanó billentyûzetkapcsolók"</string>
+    <string name="ui_click_bar">"Kattanó rúd"</string>
+    <string name="ui_clicky">"Kattanó"</string>
     <string name="ui_clipboard">"Vágólap"</string>
     <string name="ui_close">"Közeli"</string>
     <string name="ui_close_1_s">"Zárja be a %1$s-t"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Gyenge"</string>
     <string name="ui_light_switch_recording">"Fénykapcsolós felvétel"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"A valószínű billentyűk nőnek, a betűk helyben maradnak. Gépelési adatok nem tárolódnak."</string>
-    <string name="ui_linear">"Lineáris billentyűzet kapcsolók"</string>
+    <string name="ui_linear">"Lineáris"</string>
     <string name="ui_listening">"Hallgatás"</string>
     <string name="ui_load_a_voice_model_first">"Először töltsön be egy hangmodellt"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C következtetés API és beszédadapterek."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Sebesség teszt"</string>
     <string name="ui_stop">"Leállítás"</string>
     <string name="ui_stop_recording">"Állítsa le a felvételt"</string>
-    <string name="ui_strong_tactile">"Erős tapintású"</string>
+    <string name="ui_strong_tactile">"Erősen taktilis"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Írja be egy karakter elsõ és utolsó Cangjie kódját. A tér elfogadja; a nyíl több jelöltet mutat."</string>
     <string name="ui_suggested">"Javasolt"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Az Ön nyelvéhez és eszközéhez javasolt. A letöltések az eszközön maradnak. Qwen A ASR tartalmazza a hangkódolót."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Váltson világos üzemmódba"</string>
     <string name="ui_symbols_tools">"Szimbólumok / eszközök"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Szimbólumok, hangulatjelek vagy szöveg. Pöccintsen felfelé az első választáshoz."</string>
-    <string name="ui_tactile">"Tapintható billentyűzet kapcsolók"</string>
+    <string name="ui_tactile">"Taktilis"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"A szín módosításához koppintson egy billentyűre. Az Enter és az aktív Shift alapértelmezés szerint a kiemelőszínt használja."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Koppintson a billentyűzet egyik billentyűjére a szöveg, a művelet vagy a másodlagos opciók módosításához. Tartsa lenyomva és húzza a mozgatásához, beleértve a sorok közötti mozgatást is."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Érintsen meg egy kapcsolót a kiválasztásához és meghallgatásához."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Fejlesztő"</string>
     <string name="ui_contributors">"Közreműködők"</string>
     <string name="ui_download_suggested_model">"Javasolt modell letöltése"</string>
+    <string name="ui_adjust">"Beállítás"</string>
+    <string name="ui_sounds">"Hangok"</string>
+    <string name="ui_typing_summary">"Csúsztatás, automatikus javítás, szóköz"</string>
+    <string name="ui_tools_summary">"Vágólap, fordítás, alkalmazásparancsok"</string>
 </resources>

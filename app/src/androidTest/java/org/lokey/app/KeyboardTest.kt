@@ -193,9 +193,13 @@ class KeyboardTest : Instrumentation() {
             awaitFocus(activity)
             checkBack("Keyboard layout settings")
             checkBack("Appearance and keyboard themes")
+            checkBack("Keyboard size")
+            checkBack(activity.getString(R.string.ui_adjust))
+            checkBack("Typing features")
+            checkBack(activity.tr("tools").replaceFirstChar { it.titlecase(activity.uiLocale()) })
             runOnMainSync { check(button("Models")?.performClick()==true) }
             checkBack("Statistics for nerds")
-            return JSONObject().put("layout_to_feel",true).put("theme_to_feel",true).put("statistics_to_models",true)
+            return JSONObject().put("layout_to_feel",true).put("theme_to_feel",true).put("compact_settings_to_feel",true).put("statistics_to_models",true)
         } finally { runOnMainSync { activity.finish() } }
     }
     private fun launchTest(): JSONObject {
@@ -804,7 +808,7 @@ class KeyboardTest : Instrumentation() {
             SystemClock.sleep(150);waitForIdleSync()
             runOnMainSync {
                 val scroll=all(activity.window.decorView).filterIsInstance<android.widget.ScrollView>().first()
-                check(scrollPosition>0 && scroll.scrollY==scrollPosition) { "Switch selection moved Feel to ${scroll.scrollY}, expected $scrollPosition" }
+                check(scroll.scrollY==scrollPosition) { "Switch selection moved Feel to ${scroll.scrollY}, expected $scrollPosition" }
                 for(light in listOf(true,false)) {
                     if(prefs.appLight!=light) all(activity.window.decorView).filterIsInstance<ThemeToggle>().first().performClick()
                     val expected=if(light) android.graphics.Color.rgb(255,90,0) else android.graphics.Color.rgb(240,92,94)
@@ -816,8 +820,13 @@ class KeyboardTest : Instrumentation() {
             result.put("switch_selection_preserves_scroll",true).put("toggles_follow_app_accent",true)
             runOnMainSync {
                 val labels=all(activity.window.decorView).filterIsInstance<android.widget.TextView>().map { it.text.toString() }
-                check(labels.containsAll(listOf("Appearance","Sound & feedback","Typing features","Keyboard size")))
-                check(labels.indexOf("Typing features")<labels.indexOf("Tools"))
+                val order=listOf("Keyboard layout","Appearance","Keyboard size","Sound & feedback","Typing features","Tools")
+                check(labels.filter { it in order }==order)
+                check(all(activity.window.decorView).none { it is android.widget.SeekBar })
+                check(all(activity.window.decorView).filterIsInstance<android.widget.Switch>().map { it.text.toString() }==listOf("Sounds","Haptics"))
+                check("Follow your language" !in labels && "Voice & cursor" !in labels)
+                result.put("feel_settings_grouped",true)
+                all(activity.window.decorView).first { it.contentDescription=="Keyboard size" }.performClick()
                 val toggles=all(activity.window.decorView).filterIsInstance<android.widget.Switch>()
                 val numberRow=toggles.single { it.text=="Show number row" }
                 val split=toggles.single { it.text=="Split keyboard in landscape" }
@@ -826,8 +835,10 @@ class KeyboardTest : Instrumentation() {
                 numberRow.performClick();check(!Prefs(targetContext).numberRow)
                 numberRow.performClick();check(Prefs(targetContext).numberRow)
                 result.put("number_row_setting_persists",true)
-                check("Follow your language" !in labels && "Voice & cursor" !in labels)
-                result.put("feel_settings_grouped",true)
+                all(activity.window.decorView).filterIsInstance<BackButton>().single().performClick()
+            }
+            waitForIdleSync()
+            runOnMainSync {
                 val icons=all(activity.window.decorView).filterIsInstance<SwitchIcon>()
                 check(icons.size==8)
                 val positions=icons.map { v -> IntArray(2).also { v.getLocationOnScreen(it) } }
@@ -837,7 +848,7 @@ class KeyboardTest : Instrumentation() {
                 val bitmap=android.graphics.Bitmap.createBitmap(root.width,root.height,android.graphics.Bitmap.Config.ARGB_8888)
                 root.draw(android.graphics.Canvas(bitmap));File(targetContext.filesDir,"feel-grid.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
                 val section=all(root).first { it.contentDescription=="Appearance and keyboard themes" }
-                check(section.height>targetContext.resources.displayMetrics.density*130)
+                check(section.isClickable && section.height/targetContext.resources.displayMetrics.density in 48f..80f)
                 val grid=all(root).first { it.tag=="switch-strip" }
                 val switches=android.graphics.Bitmap.createBitmap(grid.width,grid.height,android.graphics.Bitmap.Config.ARGB_8888)
                 val switchCanvas=android.graphics.Canvas(switches);switchCanvas.drawColor(if(prefs.appLight) android.graphics.Color.rgb(248,248,245) else android.graphics.Color.rgb(23,24,25));grid.draw(switchCanvas)
@@ -845,7 +856,7 @@ class KeyboardTest : Instrumentation() {
                 section.performClick()
                 check(all(activity.window.decorView).any { it is BackButton })
             }
-            result.put("appearance_section_prominent",true).put("back_to_feel",true).put("horizontal_switch_cards",true)
+            result.put("compact_appearance_row",true).put("back_to_feel",true).put("horizontal_switch_cards",true)
             SystemClock.sleep(200);waitForIdleSync()
             runOnMainSync {
                 val views=all(activity.window.decorView)

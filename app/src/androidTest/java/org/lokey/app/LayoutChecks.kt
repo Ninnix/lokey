@@ -286,6 +286,7 @@ object LayoutChecks {
     }
     fun picker(test:Instrumentation,context:Context):JSONObject {
         val prefs=Prefs(context);val original=if(prefs.automaticLayout) "auto" else prefs.layout;val light=prefs.appLight
+        val shortcuts=prefs.quickLayouts
         val oldLanguageKey=prefs.languageSwitchKey
         var activity:Activity?=null
         fun find(view:View,label:String):View? {
@@ -344,7 +345,7 @@ object LayoutChecks {
                 test.runOnMainSync { activity!!.finish() };activity=null
             }
             return JSONObject().put("layout_before_appearance",true).put("family_and_variant_selection",true).put("automatic_restored",true).put("dark_and_light",true)
-        } finally { prefs.layout=original;prefs.appLight=light;prefs.languageSwitchKey=oldLanguageKey;activity?.let { a -> test.runOnMainSync { a.finish() } } }
+        } finally { prefs.layout=original;prefs.quickLayouts=shortcuts;prefs.appLight=light;prefs.languageSwitchKey=oldLanguageKey;activity?.let { a -> test.runOnMainSync { a.finish() } } }
     }
     private fun editor(view:View):EditText? {
         if(view is EditText) return view

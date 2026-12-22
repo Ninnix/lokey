@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Kiest tekst- en spraakmodellen voor uw taal."</string>
     <string name="ui_clear_recent_clips">"Recente clips wissen"</string>
     <string name="ui_click_bar">"Klikbalk"</string>
-    <string name="ui_clicky">"Clicky-sleutelschakelaars"</string>
+    <string name="ui_clicky">"Klikkend"</string>
     <string name="ui_clipboard">"Klembord"</string>
     <string name="ui_close">"Sluiten"</string>
     <string name="ui_close_1_s">"Sluit %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Licht"</string>
     <string name="ui_light_switch_recording">"Opname met lichtschakelaar"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Waarschijnlijke toetsen worden groter; letters blijven staan. Er worden geen typgegevens opgeslagen."</string>
-    <string name="ui_linear">"Lineaire sleutelschakelaars"</string>
+    <string name="ui_linear">"Lineair"</string>
     <string name="ui_listening">"Luisteren"</string>
     <string name="ui_load_a_voice_model_first">"Laad eerst een stemmodel"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C-inferentie-API en spraakadapters."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Snelheidstest"</string>
     <string name="ui_stop">"Stop"</string>
     <string name="ui_stop_recording">"Stop met opnemen"</string>
-    <string name="ui_strong_tactile">"Sterk tastbaar"</string>
+    <string name="ui_strong_tactile">"Sterk tactiel"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Typ de eerste en laatste Cangjie-code van een teken. De ruimte accepteert; de pijl toont meer kandidaten."</string>
     <string name="ui_suggested">"Aanbevolen"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Aanbevolen voor uw taal en apparaat. Downloads blijven op uw apparaat staan. Qwen ASR bevat de audio-encoder."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Schakel over naar de lichtmodus"</string>
     <string name="ui_symbols_tools">"Symbolen/gereedschappen"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbolen, emoji of tekst. Veeg omhoog voor de eerste keuze."</string>
-    <string name="ui_tactile">"Tactiele sleutelschakelaars"</string>
+    <string name="ui_tactile">"Tactiel"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tik op een toets om de kleur te wijzigen. Enter en de actieve Shift-toets gebruiken standaard de accentkleur."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tik op een toetsenbordtoets om de tekst, actie of secundaire keuzes ervan te wijzigen. Houd ingedrukt en sleep om het te verplaatsen, ook tussen rijen."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tik op een schakelaar om deze te selecteren en te horen."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Ontwikkelaar"</string>
     <string name="ui_contributors">"Bijdragers"</string>
     <string name="ui_download_suggested_model">"Aanbevolen model downloaden"</string>
+    <string name="ui_adjust">"Aanpassen"</string>
+    <string name="ui_sounds">"Geluiden"</string>
+    <string name="ui_typing_summary">"Swipen, autocorrectie, spatiebalk"</string>
+    <string name="ui_tools_summary">"Klembord, vertalen, app-snelkoppelingen"</string>
 </resources>

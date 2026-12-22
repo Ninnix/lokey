@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Επιλέγει μοντέλα κειμένου και ομιλίας για τη γλώσσα σας."</string>
     <string name="ui_clear_recent_clips">"Διαγραφή πρόσφατων κλιπ"</string>
     <string name="ui_click_bar">"Γραμμή κλικ"</string>
-    <string name="ui_clicky">"Διακόπτες πλήκτρων Clicky"</string>
+    <string name="ui_clicky">"Με κλικ"</string>
     <string name="ui_clipboard">"Πρόχειρο"</string>
     <string name="ui_close">"Κλείσιμο"</string>
     <string name="ui_close_1_s">"Κλείσιμο %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Ήπια"</string>
     <string name="ui_light_switch_recording">"Εγγραφή με διακόπτη φωτός"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Τα πιθανά πλήκτρα μεγαλώνουν, τα γράμματα μένουν σταθερά. Δεν αποθηκεύονται δεδομένα πληκτρολόγησης."</string>
-    <string name="ui_linear">"Γραμμικοί διακόπτες με κλειδί"</string>
+    <string name="ui_linear">"Γραμμικός"</string>
     <string name="ui_listening">"Ακούγοντας"</string>
     <string name="ui_load_a_voice_model_first">"Φορτώστε πρώτα ένα φωνητικό μοντέλο"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API και προσαρμογείς ομιλίας."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Δοκιμή ταχύτητας"</string>
     <string name="ui_stop">"Διακοπή"</string>
     <string name="ui_stop_recording">"Διακοπή εγγραφής"</string>
-    <string name="ui_strong_tactile">"Δυνατό απτικό"</string>
+    <string name="ui_strong_tactile">"Έντονα απτικός"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Πληκτρολογήστε τον πρώτο και τον τελευταίο κωδικό Cangjie ενός χαρακτήρα. Ο χώρος δέχεται. το βέλος δείχνει περισσότερους υποψηφίους."</string>
     <string name="ui_suggested">"Προτεινόμενο"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Προτείνεται για τη γλώσσα και τη συσκευή σας. Οι λήψεις παραμένουν στη συσκευή σας. Qwen Το ASR περιλαμβάνει τον κωδικοποιητή ήχου του."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Μετάβαση σε λειτουργία φωτός"</string>
     <string name="ui_symbols_tools">"Σύμβολα / εργαλεία"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Σύμβολα, emoji ή κείμενο. Γυρίστε προς τα πάνω για την πρώτη επιλογή."</string>
-    <string name="ui_tactile">"Διακόπτες με απτικό κλειδί"</string>
+    <string name="ui_tactile">"Απτικός"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Πατήστε ένα πλήκτρο για να αλλάξετε το χρώμα του. Από προεπιλογή, το Enter και το ενεργό Shift έχουν το χρώμα έμφασης."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Πατήστε ένα πλήκτρο πληκτρολογίου για να αλλάξετε τις επιλογές κειμένου, δράσης ή δευτερεύουσες επιλογές. Κρατήστε πατημένο και σύρετε για να το μετακινήσετε, μεταξύ των σειρών."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Πατήστε έναν διακόπτη για να τον επιλέξετε και να τον ακούσετε."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Προγραμματιστής"</string>
     <string name="ui_contributors">"Συντελεστές"</string>
     <string name="ui_download_suggested_model">"Λήψη προτεινόμενου μοντέλου"</string>
+    <string name="ui_adjust">"Ρύθμιση"</string>
+    <string name="ui_sounds">"Ήχοι"</string>
+    <string name="ui_typing_summary">"Σύρσιμο, αυτόματη διόρθωση, διάστημα"</string>
+    <string name="ui_tools_summary">"Πρόχειρο, μετάφραση, συντομεύσεις εφαρμογών"</string>
 </resources>

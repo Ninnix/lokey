@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Pasirinkite savo modelius."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Parenka teksto ir kalbos modelius jūsų kalbai."</string>
     <string name="ui_clear_recent_clips">"Išvalyti naujausius klipus"</string>
-    <string name="ui_click_bar">"Spustelėkite juosta"</string>
-    <string name="ui_clicky">"Spustelėję klaviatūros klavišų jungikliai"</string>
+    <string name="ui_click_bar">"Spragtuko juosta"</string>
+    <string name="ui_clicky">"Spragsintis"</string>
     <string name="ui_clipboard">"Iškarpinė"</string>
     <string name="ui_close">"Uždaryti"</string>
     <string name="ui_close_1_s">"Uždaryti %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Silpnas"</string>
     <string name="ui_light_switch_recording">"Šviesos jungiklio įrašymas"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Tikėtini klavišai didėja, raidės lieka vietoje. Rašymo duomenys nesaugomi."</string>
-    <string name="ui_linear">"Linijiniai klaviatūros klavišų jungikliai"</string>
+    <string name="ui_linear">"Linijinis"</string>
     <string name="ui_listening">"Klausymas"</string>
     <string name="ui_load_a_voice_model_first">"Pirmiausia įkelkite balso modelį"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C išvadų API ir kalbos adapteriai."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Greičio testas"</string>
     <string name="ui_stop">"Stabdyti"</string>
     <string name="ui_stop_recording">"Sustabdykite įrašymą"</string>
-    <string name="ui_strong_tactile">"Stiprus lytėjimas"</string>
+    <string name="ui_strong_tactile">"Ryškiai taktilinis"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Įveskite pirmąjį ir paskutinį simbolio Cangjie kodus. Erdvė priima; rodyklė rodo daugiau kandidatų."</string>
     <string name="ui_suggested">"Siūloma"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Siūloma jūsų kalbai ir įrenginiui. Atsisiuntimai lieka jūsų įrenginyje. Qwen ASR turi savo garso kodavimo įrenginį."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Perjungti į šviesos režimą"</string>
     <string name="ui_symbols_tools">"Simboliai / įrankiai"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboliai, jaustukai arba tekstas. Brūkštelėkite aukštyn, kad pasirinktumėte pirmąjį pasirinkimą."</string>
-    <string name="ui_tactile">"Lytėjimo klaviatūros klavišų jungikliai"</string>
+    <string name="ui_tactile">"Taktilinis"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Palieskite klavišą, kad pakeistumėte jo spalvą. Pagal numatytąsias nuostatas Enter ir aktyvus Shift naudoja paryškinimo spalvą."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Bakstelėkite klaviatūros klavišą, kad pakeistumėte jo tekstą, veiksmą ar antrinius pasirinkimus. Laikykite ir vilkite, kad perkeltumėte, įskaitant tarp eilučių."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Bakstelėkite jungiklį, kad pasirinktumėte ir išgirstumėte."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Kūrėjas"</string>
     <string name="ui_contributors">"Prisidėję asmenys"</string>
     <string name="ui_download_suggested_model">"Atsisiųsti siūlomą modelį"</string>
+    <string name="ui_adjust">"Reguliuoti"</string>
+    <string name="ui_sounds">"Garsai"</string>
+    <string name="ui_typing_summary">"Braukimas, automatinis taisymas, tarpo klavišas"</string>
+    <string name="ui_tools_summary">"Iškarpinė, vertimas, programų nuorodos"</string>
 </resources>

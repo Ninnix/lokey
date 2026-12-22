@@ -37,48 +37,68 @@ object LocaleChecks {
             for(code in locales) {
                 manager.applicationLocales=LocaleList.forLanguageTags(code)
                 val activity=test.startActivitySync(Intent(context,MainActivity::class.java).putExtra("page","feel").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                try { test.runOnMainSync {
+                fun verify() {
                     check(activity.getString(R.string.ui_language_tag)==code) { "Feel did not open in $code" }
                     fun views(view:View):Sequence<View> = sequence {
                         yield(view)
                         if(view is ViewGroup) for(i in 0 until view.childCount) yieldAll(views(view.getChildAt(i)))
                     }
-                    val controls=views(activity.window.decorView).filterIsInstance<Switch>().toList()
-                    fun control(name:String)=controls.single { it.text.toString()==activity.tr(name) }
-                    val features=labels.map(::control)
-                    val card=features.first().parent as View
-                    val sound=control("Recorded switch sounds")
-                    val returned=control("Haptic return on release")
-                    val master=control("Haptics")
-                    val soundCard=sound.parent as View
-                    val hapticsCard=returned.parent as View
+                    val root=activity.window.decorView
+                    fun control(name:String)=views(root).filterIsInstance<Switch>().single { it.text.toString()==activity.tr(name) }
                     fun label(group:View,name:String)=views(group).filterIsInstance<TextView>().single { it.text.toString()==activity.tr(name) }
-                    val iconLabels=features+listOf(sound,returned,label(soundCard,"Sound volume"),label(soundCard,"Release sound volume"),master)
-                    val width=(272*activity.resources.displayMetrics.density).toInt()
-                    for(group in listOf(card,soundCard,hapticsCard)) {
+                    val density=activity.resources.displayMetrics.density
+                    fun measure(group:View,dp:Int) {
+                        val width=(dp*density).toInt()
                         group.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED))
                         group.layout(0,0,width,group.measuredHeight)
                     }
-                    for(control in iconLabels) {
-                        check(control.compoundDrawablesRelative[0]!=null)
+                    fun checkLabel(control:TextView) {
                         val textLayout=checkNotNull(control.layout)
                         check(textLayout.height<=control.height-control.totalPaddingTop-control.totalPaddingBottom &&
                             (0 until textLayout.lineCount).all { textLayout.getEllipsisCount(it)==0 && textLayout.getLineMax(it)<=textLayout.width+1f }) {
                             "Clipped Feel label in $code: ${control.text}"
                         }
                     }
+                    val row=root.findViewWithTag<ViewGroup>("switch-strip")
+                    val strip=row.parent as android.widget.HorizontalScrollView
+                    val overview=strip.parent as View
+                    measure(overview,320)
+                    val quickSound=control(activity.getString(R.string.ui_sounds))
+                    val quickHaptics=control("Haptics")
+                    check(!quickSound.isChecked && quickHaptics.isChecked)
+                    for(item in views(overview).filterIsInstance<TextView>()) checkLabel(item)
+                    if(code=="en") {
+                        quickSound.performClick()
+                        check(prefs.soundEnabled)
+                        quickSound.performClick()
+                        quickHaptics.performClick()
+                        check(!prefs.soundEnabled && prefs.vibration==0 && prefs.returnHaptics)
+                        quickHaptics.performClick()
+                        check(prefs.vibration==45)
+                    }
+                    check(views(root).single { it.contentDescription==activity.tr("Typing features") }.performClick())
+                    val features=labels.map(::control)
+                    val card=features.first().parent as View
+                    check(views(root).filterIsInstance<BackButton>().single().performClick())
+                    check(label(root,activity.getString(R.string.ui_adjust)).performClick())
+                    val sound=control("Recorded switch sounds")
+                    val returned=control("Haptic return on release")
+                    val master=control("Haptics")
+                    val soundCard=sound.parent as View
+                    val hapticsCard=returned.parent as View
+                    val iconLabels=features+listOf(sound,returned,label(soundCard,"Sound volume"),label(soundCard,"Release sound volume"),master)
+                    for(group in listOf(card,soundCard,hapticsCard)) measure(group,272)
+                    for(control in iconLabels) {
+                        check(control.compoundDrawablesRelative[0]!=null)
+                        checkLabel(control)
+                    }
                     if(code in listOf("en","ar")) {
-                        val row=activity.window.decorView.findViewWithTag<ViewGroup>("switch-strip")
-                        val strip=row.parent as android.widget.HorizontalScrollView
-                        val density=activity.resources.displayMetrics.density
                         fun visible(index:Int):Int {
                             val item=row.getChildAt(index)
                             return minOf(item.right,strip.scrollX+strip.width)-maxOf(item.left,strip.scrollX)
                         }
                         for(dp in listOf(320,364,412,600,800)) {
-                            val pixels=(dp*density).toInt()
-                            strip.measure(View.MeasureSpec.makeMeasureSpec(pixels,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED))
-                            strip.layout(0,0,pixels,strip.measuredHeight)
+                            measure(strip,dp)
                             val rtl=code=="ar"
                             strip.scrollTo(if(rtl) row.width else 0,0)
                             val cardWidth=row.getChildAt(0).width
@@ -114,7 +134,13 @@ object LocaleChecks {
                         check(slider==null || slider.isEnabled && slider.progress==selected)
                     }
                     rows.put(code)
-                } } finally { test.runOnMainSync { activity.finish() } }
+                }
+                var failure:Throwable?=null
+                test.runOnMainSync {
+                    try { verify() } catch(error:Throwable) { failure=error }
+                    finally { activity.finish() }
+                }
+                failure?.let { throw it }
             }
         } finally {
             manager.applicationLocales=original
@@ -127,6 +153,7 @@ object LocaleChecks {
         val codes=ModelLanguages.all(context).map { it.code }+"zh-Hant"
         check(codes.size==40 && codes.distinct().size==40)
         val rows=JSONArray();val prefs=Prefs(context);val original=if(prefs.automaticLayout) "auto" else prefs.layout
+        val shortcuts=prefs.quickLayouts
         fun locale(code:String):Context {
             val config=Configuration(context.resources.configuration)
             config.setLocales(LocaleList.forLanguageTags(code));config.setLayoutDirection(Locale.forLanguageTag(code))
@@ -193,7 +220,7 @@ object LocaleChecks {
                 File(context.filesDir,"localization-details.json").writeText(rows.toString(2))
             }
             check(locale("sw").getString(R.string.ui_language_tag)=="en")
-        } finally { prefs.layout=original }
+        } finally { prefs.layout=original;prefs.quickLayouts=shortcuts }
         return JSONObject().put("languages",39).put("locales",rows).put("english_fallback",true).put("formatted_strings_valid",true)
             .put("keyboard_geometry_preserved",true).put("user_text_preserved",true)
     }

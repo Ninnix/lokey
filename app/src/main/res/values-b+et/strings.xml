@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Valige oma mudelid."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Valib teie keele jaoks teksti- ja kõnemudelid."</string>
     <string name="ui_clear_recent_clips">"Kustutage hiljutised klipid"</string>
-    <string name="ui_click_bar">"Klõpsake riba"</string>
-    <string name="ui_clicky">"Klõpsatavad võtmega lülitid"</string>
+    <string name="ui_click_bar">"Klõpsuriba"</string>
+    <string name="ui_clicky">"Klõpsuv"</string>
     <string name="ui_clipboard">"Lõikelaud"</string>
     <string name="ui_close">"Sule"</string>
     <string name="ui_close_1_s">"Sulgege %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Nõrk"</string>
     <string name="ui_light_switch_recording">"Valguslülitiga salvestamine"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Tõenäolised klahvid suurenevad, tähed püsivad paigal. Tippimisandmeid ei salvestata."</string>
-    <string name="ui_linear">"Lineaarsed võtmega lülitid"</string>
+    <string name="ui_linear">"Lineaarne"</string>
     <string name="ui_listening">"Kuulamine"</string>
     <string name="ui_load_a_voice_model_first">"Laadige esmalt kõnemudel"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C järeldus API ja kõneadapterid."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Kiiruskatse"</string>
     <string name="ui_stop">"Peata"</string>
     <string name="ui_stop_recording">"Lõpetage salvestamine"</string>
-    <string name="ui_strong_tactile">"Tugev puutetundlik"</string>
+    <string name="ui_strong_tactile">"Tugevalt taktiilne"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Sisestage märgi esimene ja viimane Cangjie kood. Ruum aktsepteerib; nool näitab rohkem kandidaate."</string>
     <string name="ui_suggested">"Soovitatav"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Soovitatud teie keele ja seadme jaoks. Allalaadimised jäävad teie seadmesse. Qwen ASR sisaldab oma helikodeerijat."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Lülitage valgusrežiimile"</string>
     <string name="ui_symbols_tools">"Sümbolid/tööriistad"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Sümbolid, emotikonid või tekst. Esimese valiku jaoks nipsake üles."</string>
-    <string name="ui_tactile">"Puutetundlikud võtmega lülitid"</string>
+    <string name="ui_tactile">"Taktiilne"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Värvi muutmiseks puuduta klahvi. Enter ja aktiivne Shift kasutavad vaikimisi aktsentvärvi."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Puudutage klaviatuuri klahvi, et muuta selle teksti, tegevust või teiseseid valikuid. Hoidke ja lohistage selle liigutamiseks, sealhulgas ridade vahel."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Puudutage lülitit selle valimiseks ja kuulamiseks."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Arendaja"</string>
     <string name="ui_contributors">"Panustajad"</string>
     <string name="ui_download_suggested_model">"Laadi soovitatud mudel alla"</string>
+    <string name="ui_adjust">"Kohanda"</string>
+    <string name="ui_sounds">"Helid"</string>
+    <string name="ui_typing_summary">"Libistamine, automaatparandus, tühikuklahv"</string>
+    <string name="ui_tools_summary">"Lõikelaud, tõlkimine, rakenduste otseteed"</string>
 </resources>

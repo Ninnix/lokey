@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Изберете вашите модели."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Избира текстови и речеви модели за вашия език."</string>
     <string name="ui_clear_recent_clips">"Изчистване на последните клипове"</string>
-    <string name="ui_click_bar">"Лента за щракване"</string>
-    <string name="ui_clicky">"Ключови превключватели с щракване"</string>
+    <string name="ui_click_bar">"Щракаща лента"</string>
+    <string name="ui_clicky">"Щракащ"</string>
     <string name="ui_clipboard">"Клипборд"</string>
     <string name="ui_close">"Затвори"</string>
     <string name="ui_close_1_s">"Затворете %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Слаба"</string>
     <string name="ui_light_switch_recording">"Запис с превключвател на светлината"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Вероятните клавиши се уголемяват, буквите остават на място. Данни за писането не се запазват."</string>
-    <string name="ui_linear">"Линейни ключови превключватели"</string>
+    <string name="ui_linear">"Линеен"</string>
     <string name="ui_listening">"Слушане"</string>
     <string name="ui_load_a_voice_model_first">"Първо заредете гласов модел"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API и адаптери за реч."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Тест за скорост"</string>
     <string name="ui_stop">"Стоп"</string>
     <string name="ui_stop_recording">"Спрете записа"</string>
-    <string name="ui_strong_tactile">"Силен тактилен"</string>
+    <string name="ui_strong_tactile">"Силно тактилен"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Въведете първия и последния Cangjie код на символ. Пространството приема; стрелката показва повече кандидати."</string>
     <string name="ui_suggested">"Предложено"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Предложено за вашия език и устройство. Изтеглянията остават на вашето устройство. Qwen ASR включва своя аудио енкодер."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Превключване към светъл режим"</string>
     <string name="ui_symbols_tools">"Символи / инструменти"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символи, емотикони или текст. Превъртете нагоре за първия избор."</string>
-    <string name="ui_tactile">"Тактилни клавишни превключватели"</string>
+    <string name="ui_tactile">"Тактилен"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Докоснете клавиш, за да промените цвета му. По подразбиране Enter и активният Shift използват акцентния цвят."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Докоснете клавиш на клавиатурата, за да промените неговия текст, действие или вторични избори. Задръжте и плъзнете, за да го преместите, включително между редовете."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Докоснете превключвател, за да го изберете и чуете."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Разработчик"</string>
     <string name="ui_contributors">"Сътрудници"</string>
     <string name="ui_download_suggested_model">"Изтегляне на предложения модел"</string>
+    <string name="ui_adjust">"Настройка"</string>
+    <string name="ui_sounds">"Звуци"</string>
+    <string name="ui_typing_summary">"Плъзгане, автокорекция, интервал"</string>
+    <string name="ui_tools_summary">"Клипборд, превод, преки пътища за приложения"</string>
 </resources>

@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"เลือกรูปแบบข้อความและคำพูดสำหรับภาษาของคุณ"</string>
     <string name="ui_clear_recent_clips">"ล้างคลิปล่าสุด"</string>
     <string name="ui_click_bar">"แถบคลิก"</string>
-    <string name="ui_clicky">"สวิตช์ปุ่มคีย์บอร์ด Clicky"</string>
+    <string name="ui_clicky">"มีเสียงคลิก"</string>
     <string name="ui_clipboard">"คลิปบอร์ด"</string>
     <string name="ui_close">"ปิด"</string>
     <string name="ui_close_1_s">"ปิด %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"เบา"</string>
     <string name="ui_light_switch_recording">"การบันทึกด้วยสวิตช์ไฟ"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"ปุ่มที่มีแนวโน้มจะใช้จะกว้างขึ้น ตำแหน่งตัวอักษรคงเดิม ไม่บันทึกข้อมูลการพิมพ์"</string>
-    <string name="ui_linear">"สวิตช์แป้นคีย์บอร์ดเชิงเส้น"</string>
+    <string name="ui_linear">"เชิงเส้น"</string>
     <string name="ui_listening">"การฟัง"</string>
     <string name="ui_load_a_voice_model_first">"โหลดโมเดลเสียงก่อน"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"API การอนุมาน Loina AI · C และอะแดปเตอร์คำพูด"</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"ทดสอบความเร็ว"</string>
     <string name="ui_stop">"หยุด"</string>
     <string name="ui_stop_recording">"หยุดการบันทึก"</string>
-    <string name="ui_strong_tactile">"สัมผัสที่แข็งแกร่ง"</string>
+    <string name="ui_strong_tactile">"สะดุดชัดเจน"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · พิมพ์รหัส Cangjie ตัวแรกและตัวสุดท้ายของอักขระ พื้นที่ยอมรับ; ลูกศรแสดงผู้สมัครเพิ่มเติม"</string>
     <string name="ui_suggested">"แนะนำ"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"แนะนำสำหรับภาษาและอุปกรณ์ของคุณ การดาวน์โหลดจะยังคงอยู่ในอุปกรณ์ของคุณ Qwen ASR มีตัวเข้ารหัสเสียงด้วย"</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"สลับไปที่โหมดสว่าง"</string>
     <string name="ui_symbols_tools">"สัญลักษณ์/เครื่องมือ"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"สัญลักษณ์ อีโมจิ หรือข้อความ ปัดขึ้นสำหรับตัวเลือกแรก"</string>
-    <string name="ui_tactile">"สวิตช์ปุ่มคีย์บอร์ดแบบสัมผัส"</string>
+    <string name="ui_tactile">"มีจังหวะสะดุด"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"แตะปุ่มเพื่อเปลี่ยนสี ตามค่าเริ่มต้น ปุ่ม Enter และปุ่ม Shift ที่เปิดใช้งานจะใช้สีเน้น"</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"แตะแป้นคีย์บอร์ดเพื่อเปลี่ยนข้อความ การกระทำ หรือตัวเลือกรอง กดค้างไว้แล้วลากเพื่อย้าย รวมถึงระหว่างแถวด้วย"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"แตะสวิตช์เพื่อเลือกและฟัง"</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"นักพัฒนา"</string>
     <string name="ui_contributors">"ผู้ร่วมพัฒนา"</string>
     <string name="ui_download_suggested_model">"ดาวน์โหลดโมเดลที่แนะนำ"</string>
+    <string name="ui_adjust">"ปรับ"</string>
+    <string name="ui_sounds">"เสียง"</string>
+    <string name="ui_typing_summary">"การปัดพิมพ์ การแก้ไขอัตโนมัติ สเปซบาร์"</string>
+    <string name="ui_tools_summary">"คลิปบอร์ด การแปล ทางลัดแอป"</string>
 </resources>

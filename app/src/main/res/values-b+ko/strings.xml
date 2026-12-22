@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"귀하의 언어에 맞는 텍스트 및 음성 모델을 선택합니다."</string>
     <string name="ui_clear_recent_clips">"최근 클립 지우기"</string>
     <string name="ui_click_bar">"클릭 바"</string>
-    <string name="ui_clicky">"Clicky 키보드 키 스위치"</string>
+    <string name="ui_clicky">"클릭"</string>
     <string name="ui_clipboard">"클립보드"</string>
     <string name="ui_close">"닫다"</string>
     <string name="ui_close_1_s">"%1$s 닫기"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"약하게"</string>
     <string name="ui_light_switch_recording">"전등 스위치 녹음"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"다음에 누를 가능성이 높은 키가 커지고 글자 위치는 고정됩니다. 입력 데이터는 저장되지 않습니다."</string>
-    <string name="ui_linear">"선형 키보드 키 스위치"</string>
+    <string name="ui_linear">"리니어"</string>
     <string name="ui_listening">"청취"</string>
     <string name="ui_load_a_voice_model_first">"먼저 음성 모델을 로드하세요."</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C 추론 API 및 음성 어댑터."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"속도 테스트"</string>
     <string name="ui_stop">"중지"</string>
     <string name="ui_stop_recording">"녹음 중지"</string>
-    <string name="ui_strong_tactile">"강한 촉감"</string>
+    <string name="ui_strong_tactile">"강한 택타일"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · 문자의 첫 번째와 마지막 Cangjie 코드를 입력합니다. 공간은 받아들입니다. 화살표는 더 많은 후보자를 보여줍니다."</string>
     <string name="ui_suggested">"제안"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"귀하의 언어와 장치에 대해 제안됩니다. 다운로드는 기기에 유지됩니다. Qwen ASR에는 오디오 인코더가 포함되어 있습니다."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"조명 모드로 전환"</string>
     <string name="ui_symbols_tools">"기호/도구"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"기호, 이모티콘, 텍스트. 첫 번째 선택을 보려면 위로 플릭하세요."</string>
-    <string name="ui_tactile">"촉각 키보드 키 스위치"</string>
+    <string name="ui_tactile">"택타일"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"키를 눌러 색상을 변경하세요. 기본적으로 엔터 키와 활성화된 Shift 키에는 강조 색상이 적용됩니다."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"텍스트, 동작 또는 보조 선택 사항을 변경하려면 키보드 키를 탭하세요. 행 사이를 포함하여 이동하려면 길게 누른 채 드래그하세요."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"스위치를 탭하여 선택하고 들어보세요."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"개발자"</string>
     <string name="ui_contributors">"기여자"</string>
     <string name="ui_download_suggested_model">"추천 모델 다운로드"</string>
+    <string name="ui_adjust">"조절"</string>
+    <string name="ui_sounds">"소리"</string>
+    <string name="ui_typing_summary">"스와이프, 자동 수정, 스페이스바"</string>
+    <string name="ui_tools_summary">"클립보드, 번역, 앱 단축키"</string>
 </resources>

@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Pumipili ng mga modelo ng teksto at pananalita para sa iyong wika."</string>
     <string name="ui_clear_recent_clips">"I-clear ang mga kamakailang clip"</string>
     <string name="ui_click_bar">"Click bar"</string>
-    <string name="ui_clicky">"Mga clicky key switch"</string>
+    <string name="ui_clicky">"May klik"</string>
     <string name="ui_clipboard">"Clipboard"</string>
     <string name="ui_close">"Isara"</string>
     <string name="ui_close_1_s">"Isara %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Mahina"</string>
     <string name="ui_light_switch_recording">"Pagre-record ng light-switch"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Lumalaki ang malamang na key; hindi gumagalaw ang mga titik. Walang datos ng pag-type na sine-save."</string>
-    <string name="ui_linear">"Linear key switch"</string>
+    <string name="ui_linear">"Linear"</string>
     <string name="ui_listening">"Nakikinig"</string>
     <string name="ui_load_a_voice_model_first">"Mag-load muna ng voice model"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API at speech adapters."</string>
@@ -378,7 +378,7 @@
     <string name="ui_skip_model_downloads">"Laktawan ang pag-download ng modelo"</string>
     <string name="ui_slide_across_letters_to_write_a_word">"Mag-slide sa mga titik para magsulat ng salita."</string>
     <string name="ui_small_models_close_to_you">"Maliit na mga modelo.\nMalapit sa iyo."</string>
-    <string name="ui_soft_dome">"Malambot na simboryo"</string>
+    <string name="ui_soft_dome">"Malambot na dome"</string>
     <string name="ui_some_characters_missing">"Nawawala ang ilang character"</string>
     <string name="ui_sound_feedback">"Tunog at feedback"</string>
     <string name="ui_sound_volume">"Dami ng tunog"</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Pagsubok sa bilis"</string>
     <string name="ui_stop">"Ihinto"</string>
     <string name="ui_stop_recording">"Ihinto ang pagre-record"</string>
-    <string name="ui_strong_tactile">"Malakas na pandamdam"</string>
+    <string name="ui_strong_tactile">"Malakas na pitik"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · I-type ang una at huling Cangjie code ng isang character. Tumatanggap ang espasyo; ang arrow ay nagpapakita ng higit pang mga kandidato."</string>
     <string name="ui_suggested">"Iminungkahi"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Iminungkahi para sa iyong wika at device. Mananatili ang mga download sa iyong device. Kasama sa Qwen ASR ang audio encoder nito."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Lumipat sa light mode"</string>
     <string name="ui_symbols_tools">"Mga simbolo / tool"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Mga simbolo, emoji, o text. I-flick up para sa unang pagpipilian."</string>
-    <string name="ui_tactile">"Mga tactile key switch"</string>
+    <string name="ui_tactile">"Tactile"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"I-tap ang key para baguhin ang kulay nito. Ginagamit ng Enter at aktibong Shift ang kulay ng accent bilang default."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Mag-tap ng keyboard key para baguhin ang text, aksyon, o pangalawang pagpipilian nito. I-hold at i-drag upang ilipat ito, kasama ang pagitan ng mga row."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Mag-tap ng switch para piliin at marinig ito."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Developer"</string>
     <string name="ui_contributors">"Mga nag-ambag"</string>
     <string name="ui_download_suggested_model">"I-download ang iminungkahing modelo"</string>
+    <string name="ui_adjust">"Isaayos"</string>
+    <string name="ui_sounds">"Mga tunog"</string>
+    <string name="ui_typing_summary">"Pag-swipe, autocorrect, spacebar"</string>
+    <string name="ui_tools_summary">"Clipboard, pagsasalin, mga shortcut ng app"</string>
 </resources>

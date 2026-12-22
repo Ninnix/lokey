@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Väljer text- och talmodeller för ditt språk."</string>
     <string name="ui_clear_recent_clips">"Rensa de senaste klippen"</string>
     <string name="ui_click_bar">"Klickfält"</string>
-    <string name="ui_clicky">"Klickknappar på tangentbordet"</string>
+    <string name="ui_clicky">"Klickande"</string>
     <string name="ui_clipboard">"Urklipp"</string>
     <string name="ui_close">"Stäng"</string>
     <string name="ui_close_1_s">"Stäng %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Lätt"</string>
     <string name="ui_light_switch_recording">"Ljusomkopplarinspelning"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Troliga tangenter blir större; bokstäverna ligger stilla. Inga skrivdata sparas."</string>
-    <string name="ui_linear">"Linjära tangentbordsknappar"</string>
+    <string name="ui_linear">"Linjär"</string>
     <string name="ui_listening">"Lyssna"</string>
     <string name="ui_load_a_voice_model_first">"Ladda först en röstmodell"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inferens API och taladaptrar."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Hastighetstest"</string>
     <string name="ui_stop">"Stopp"</string>
     <string name="ui_stop_recording">"Stoppa inspelningen"</string>
-    <string name="ui_strong_tactile">"Stark taktil"</string>
+    <string name="ui_strong_tactile">"Tydligt taktil"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Skriv den första och sista Cangjie-koden för ett tecken. Space accepterar; pilen visar fler kandidater."</string>
     <string name="ui_suggested">"Föreslagen"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Föreslagen för ditt språk och din enhet. Nedladdningar stannar på din enhet. Qwen ASR inkluderar sin ljudkodare."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Växla till ljusläge"</string>
     <string name="ui_symbols_tools">"Symboler / verktyg"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboler, emoji eller text. Dra uppåt för förstahandsvalet."</string>
-    <string name="ui_tactile">"Taktila tangentbordsknappar"</string>
+    <string name="ui_tactile">"Taktil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tryck på en tangent för att byta färg. Enter och aktiv Skift använder accentfärgen som standard."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tryck på en tangentbordstangent för att ändra dess text, åtgärd eller sekundära val. Håll och dra för att flytta den, inklusive mellan rader."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tryck på en knapp för att välja och höra den."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Utvecklare"</string>
     <string name="ui_contributors">"Medverkande"</string>
     <string name="ui_download_suggested_model">"Ladda ned föreslagen modell"</string>
+    <string name="ui_adjust">"Justera"</string>
+    <string name="ui_sounds">"Ljud"</string>
+    <string name="ui_typing_summary">"Svep, autokorrigering, mellanslag"</string>
+    <string name="ui_tools_summary">"Urklipp, översättning, appgenvägar"</string>
 </resources>

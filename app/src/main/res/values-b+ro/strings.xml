@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Alegeți modelele dvs."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Alege modele de text și vorbire pentru limba dvs."</string>
     <string name="ui_clear_recent_clips">"Ștergeți clipurile recente"</string>
-    <string name="ui_click_bar">"Bara de clic"</string>
-    <string name="ui_clicky">"Tastatura Clicky comută"</string>
+    <string name="ui_click_bar">"Bară de clic"</string>
+    <string name="ui_clicky">"Cu clic"</string>
     <string name="ui_clipboard">"Clipboard"</string>
     <string name="ui_close">"Închidere"</string>
     <string name="ui_close_1_s">"Închideţi %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Ușoară"</string>
     <string name="ui_light_switch_recording">"Înregistrare cu comutator de lumină"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Tastele probabile cresc, literele rămân fixe. Nu se salvează date de tastare."</string>
-    <string name="ui_linear">"Comutatoare liniare de la tastatură"</string>
+    <string name="ui_linear">"Liniar"</string>
     <string name="ui_listening">"Ascultare"</string>
     <string name="ui_load_a_voice_model_first">"Încărcați mai întâi un model de voce"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API și adaptoare de vorbire."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Comutați în modul de lumină"</string>
     <string name="ui_symbols_tools">"Simboluri / instrumente"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboluri, emoji sau text. Trage în sus pentru prima alegere."</string>
-    <string name="ui_tactile">"Comutatoare tactile de la tastatură"</string>
+    <string name="ui_tactile">"Tactil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Atinge o tastă pentru a-i schimba culoarea. În mod implicit, Enter și Shift activ folosesc culoarea de accent."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Atingeți o tastă de la tastatură pentru a-i modifica textul, acțiunea sau opțiunile secundare. Țineți apăsat și trageți pentru ao muta, inclusiv între rânduri."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Atingeți un comutator pentru a-l selecta și auzi."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Dezvoltator"</string>
     <string name="ui_contributors">"Colaboratori"</string>
     <string name="ui_download_suggested_model">"Descarcă modelul sugerat"</string>
+    <string name="ui_adjust">"Reglează"</string>
+    <string name="ui_sounds">"Sunete"</string>
+    <string name="ui_typing_summary">"Glisare, corectare automată, spațiu"</string>
+    <string name="ui_tools_summary">"Clipboard, traducere, comenzi rapide pentru aplicații"</string>
 </resources>

@@ -179,7 +179,10 @@ object StatisticsChecks {
             await("Feel window") { feel.hasWindowFocus() }
             test.runOnMainSync {
                 val root=feel.window.decorView
-                checkButtonIcons(root,"Input & design credits","Erase learned data")
+                check(find(root,context.tr("Input & design credits"))!!.isClickable)
+                val typing=find(root,context.tr("Typing features"))!!
+                check(generateSequence<View>(typing) { it.parent as? View }.first { it.isClickable }.performClick())
+                checkButtonIcons(root,"Erase learned data")
                 check(find(root,context.tr("Spacebar action"))!=null && find(root,context.tr("Prediction"))!!.isSelected)
                 check(find(root,context.tr("Dictation"))!!.performClick())
                 check(Prefs(context).spacebarAction==SpacebarAction.Dictation && find(root,context.tr(SpacebarAction.Dictation.help))!=null)

@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Odaberite svoje modele."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Odabire modele teksta i govora za vaš jezik."</string>
     <string name="ui_clear_recent_clips">"Očisti nedavne isječke"</string>
-    <string name="ui_click_bar">"Klika traka"</string>
-    <string name="ui_clicky">"Klikasti prekidači"</string>
+    <string name="ui_click_bar">"Klik šipka"</string>
+    <string name="ui_clicky">"Klikajući"</string>
     <string name="ui_clipboard">"Međuspremnik"</string>
     <string name="ui_close">"Zatvori"</string>
     <string name="ui_close_1_s">"Zatvori %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Slabo"</string>
     <string name="ui_light_switch_recording">"Snimanje prekidača za svjetlo"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Vjerojatne tipke rastu, slova ostaju na mjestu. Podaci o tipkanju ne spremaju se."</string>
-    <string name="ui_linear">"Linearni prekidači s ključem"</string>
+    <string name="ui_linear">"Linearni"</string>
     <string name="ui_listening">"Slušanje"</string>
     <string name="ui_load_a_voice_model_first">"Prvo učitajte glasovni model"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API i govorni adapteri."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Test brzine"</string>
     <string name="ui_stop">"Zaustavi"</string>
     <string name="ui_stop_recording">"Zaustavi snimanje"</string>
-    <string name="ui_strong_tactile">"Snažan dodir"</string>
+    <string name="ui_strong_tactile">"Izrazito taktilni"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Upišite prvi i zadnji Cangjie kod znaka. Prostor prihvaća; strelica pokazuje više kandidata."</string>
     <string name="ui_suggested">"Predloženo"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Predloženo za vaš jezik i uređaj. Preuzimanja ostaju na vašem uređaju. Qwen ASR uključuje svoj audio koder."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Prebacite se na svjetlosni način rada"</string>
     <string name="ui_symbols_tools">"Simboli / alati"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emoji ili tekst. Pokrenite gore za prvi izbor."</string>
-    <string name="ui_tactile">"Taktilni prekidači s tipkama"</string>
+    <string name="ui_tactile">"Taktilni"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Dodirnite tipku za promjenu boje. Enter i aktivni Shift prema zadanim postavkama koriste boju isticanja."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Dodirnite tipku tipkovnice za promjenu teksta, akcije ili sekundarnih izbora. Držite i povucite da biste ga premjestili, uključujući između redaka."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Dodirnite prekidač da biste ga odabrali i čuli."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Razvojni programer"</string>
     <string name="ui_contributors">"Suradnici"</string>
     <string name="ui_download_suggested_model">"Preuzmi predloženi model"</string>
+    <string name="ui_adjust">"Prilagodi"</string>
+    <string name="ui_sounds">"Zvukovi"</string>
+    <string name="ui_typing_summary">"Klizanje, automatski ispravak, razmaknica"</string>
+    <string name="ui_tools_summary">"Međuspremnik, prijevod, prečaci aplikacija"</string>
 </resources>

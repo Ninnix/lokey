@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"अपने मॉडल चुनें।"</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"आपकी भाषा के लिए पाठ और भाषण मॉडल चुनता है।"</string>
     <string name="ui_clear_recent_clips">"हाल की क्लिप साफ़ करें"</string>
-    <string name="ui_click_bar">"बार पर क्लिक करें"</string>
-    <string name="ui_clicky">"क्लिकी कुंजी स्विच"</string>
+    <string name="ui_click_bar">"क्लिक बार"</string>
+    <string name="ui_clicky">"क्लिक वाला"</string>
     <string name="ui_clipboard">"क्लिपबोर्ड"</string>
     <string name="ui_close">"बंद करें"</string>
     <string name="ui_close_1_s">"%1$s बंद करें"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"हल्का"</string>
     <string name="ui_light_switch_recording">"लाइट-स्विच रिकॉर्डिंग"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"संभावित कुंजियाँ बड़ी होती हैं; अक्षर स्थिर रहते हैं। टाइपिंग डेटा सहेजा नहीं जाता।"</string>
-    <string name="ui_linear">"रैखिक कुंजी स्विच"</string>
+    <string name="ui_linear">"लीनियर"</string>
     <string name="ui_listening">"सुनना"</string>
     <string name="ui_load_a_voice_model_first">"पहले एक वॉयस मॉडल लोड करें"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"लोइना एआई · सी अनुमान एपीआई और भाषण एडाप्टर।"</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"गति परीक्षण"</string>
     <string name="ui_stop">"रोकें"</string>
     <string name="ui_stop_recording">"रिकॉर्डिंग रोकें"</string>
-    <string name="ui_strong_tactile">"मजबूत स्पर्श"</string>
+    <string name="ui_strong_tactile">"तेज़ टैक्टाइल"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · किसी कैरेक्टर का पहला और आखिरी Cangjie कोड टाइप करें। अंतरिक्ष स्वीकार करता है; तीर अधिक उम्मीदवारों को दर्शाता है।"</string>
     <string name="ui_suggested">"सुझाव दिया गया"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"आपकी भाषा और डिवाइस के लिए सुझाव दिया गया है। डाउनलोड आपके डिवाइस पर रहते हैं. Qwen ASR में इसका ऑडियो एनकोडर शामिल है।"</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"लाइट मोड पर स्विच करें"</string>
     <string name="ui_symbols_tools">"प्रतीक/उपकरण"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"प्रतीक, इमोजी, या पाठ। पहली पसंद के लिए फ़्लिक करें."</string>
-    <string name="ui_tactile">"स्पर्शनीय कुंजी स्विच"</string>
+    <string name="ui_tactile">"टैक्टाइल"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"रंग बदलने के लिए कुंजी पर टैप करें। डिफ़ॉल्ट रूप से एंटर और सक्रिय Shift पर हाइलाइट का रंग दिखता है।"</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"किसी कीबोर्ड कुंजी का टेक्स्ट, क्रिया या द्वितीयक विकल्प बदलने के लिए उस पर टैप करें। पंक्तियों के बीच सहित, इसे स्थानांतरित करने के लिए पकड़ें और खींचें।"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"किसी स्विच को चुनने और सुनने के लिए उस पर टैप करें।"</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"डेवलपर"</string>
     <string name="ui_contributors">"योगदानकर्ता"</string>
     <string name="ui_download_suggested_model">"सुझाया गया मॉडल डाउनलोड करें"</string>
+    <string name="ui_adjust">"बदलें"</string>
+    <string name="ui_sounds">"ध्वनि"</string>
+    <string name="ui_typing_summary">"स्वाइप, अपने आप सुधार, स्पेसबार"</string>
+    <string name="ui_tools_summary">"क्लिपबोर्ड, अनुवाद, ऐप शॉर्टकट"</string>
 </resources>

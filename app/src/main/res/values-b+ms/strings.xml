@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Memilih model teks dan pertuturan untuk bahasa anda."</string>
     <string name="ui_clear_recent_clips">"Kosongkan klip terbaru"</string>
     <string name="ui_click_bar">"Bar klik"</string>
-    <string name="ui_clicky">"Suis kekunci papan kekunci klik"</string>
+    <string name="ui_clicky">"Berbunyi klik"</string>
     <string name="ui_clipboard">"Papan klip"</string>
     <string name="ui_close">"Tutup"</string>
     <string name="ui_close_1_s">"Tutup %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Ringan"</string>
     <string name="ui_light_switch_recording">"Rakaman suis lampu"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Kekunci yang mungkin digunakan membesar; huruf kekal di tempatnya. Tiada data menaip disimpan."</string>
-    <string name="ui_linear">"Suis kekunci papan kekunci linear"</string>
+    <string name="ui_linear">"Linear"</string>
     <string name="ui_listening">"Mendengar"</string>
     <string name="ui_load_a_voice_model_first">"Muatkan model suara dahulu"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inferens API dan penyesuai pertuturan."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Ujian kelajuan"</string>
     <string name="ui_stop">"Henti"</string>
     <string name="ui_stop_recording">"Hentikan rakaman"</string>
-    <string name="ui_strong_tactile">"Sentuhan yang kuat"</string>
+    <string name="ui_strong_tactile">"Taktil kuat"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Taip kod Cangjie yang pertama dan terakhir bagi aksara. Ruang menerima; anak panah menunjukkan lebih ramai calon."</string>
     <string name="ui_suggested">"Dicadangkan"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Dicadangkan untuk bahasa dan peranti anda. Muat turun kekal pada peranti anda. Qwen ASR termasuk pengekod audionya."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Tukar kepada mod cahaya"</string>
     <string name="ui_symbols_tools">"Simbol / alatan"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simbol, emoji atau teks. Kuis ke atas untuk pilihan pertama."</string>
-    <string name="ui_tactile">"Suis kekunci papan kekunci sentuhan"</string>
+    <string name="ui_tactile">"Taktil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ketik kekunci untuk menukar warnanya. Secara lalai, Enter dan Shift yang aktif menggunakan warna aksen."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Ketik kekunci papan kekunci untuk menukar teks, tindakan atau pilihan kedua. Tahan dan seret untuk mengalihkannya, termasuk antara baris."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Ketik suis untuk memilih dan mendengarnya."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Pembangun"</string>
     <string name="ui_contributors">"Penyumbang"</string>
     <string name="ui_download_suggested_model">"Muat turun model yang dicadangkan"</string>
+    <string name="ui_adjust">"Laras"</string>
+    <string name="ui_sounds">"Bunyi"</string>
+    <string name="ui_typing_summary">"Leret, autopembetulan, bar ruang"</string>
+    <string name="ui_tools_summary">"Papan klip, terjemahan, pintasan aplikasi"</string>
 </resources>

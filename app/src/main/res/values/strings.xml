@@ -563,4 +563,8 @@
     <string name="ui_developer">"Developer"</string>
     <string name="ui_contributors">"Contributors"</string>
     <string name="ui_download_suggested_model">"Download suggested model"</string>
+    <string name="ui_adjust">"Adjust"</string>
+    <string name="ui_sounds">"Sounds"</string>
+    <string name="ui_typing_summary">"Swipe, autocorrect, spacebar"</string>
+    <string name="ui_tools_summary">"Clipboard, translate, app shortcuts"</string>
 </resources>

@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Valitse mallisi."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Valitsee teksti- ja puhemallit kielellesi."</string>
     <string name="ui_clear_recent_clips">"Tyhjennä viimeisimmät leikkeet"</string>
-    <string name="ui_click_bar">"Napsauta palkkia"</string>
-    <string name="ui_clicky">"Näppäinkytkimet"</string>
+    <string name="ui_click_bar">"Napsautustanko"</string>
+    <string name="ui_clicky">"Napsahtava"</string>
     <string name="ui_clipboard">"Leikepöytä"</string>
     <string name="ui_close">"Sulje"</string>
     <string name="ui_close_1_s">"Sulje %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Heikko"</string>
     <string name="ui_light_switch_recording">"Valokytkimen tallennus"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Todennäköiset näppäimet kasvavat; kirjaimet pysyvät paikoillaan. Kirjoitustietoja ei tallenneta."</string>
-    <string name="ui_linear">"Lineaariset avainkytkimet"</string>
+    <string name="ui_linear">"Lineaarinen"</string>
     <string name="ui_listening">"Kuuntelee"</string>
     <string name="ui_load_a_voice_model_first">"Lataa ensin puhemalli"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C päättely API ja puhesovittimet."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Nopeustesti"</string>
     <string name="ui_stop">"Pysäytä"</string>
     <string name="ui_stop_recording">"Lopeta tallennus"</string>
-    <string name="ui_strong_tactile">"Vahva tunto"</string>
+    <string name="ui_strong_tactile">"Selvä tuntopiste"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Kirjoita merkin ensimmäinen ja viimeinen Cangjie-koodi. Space hyväksyy; nuoli näyttää enemmän ehdokkaita."</string>
     <string name="ui_suggested">"Ehdotettu"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Suositeltu kielellesi ja laitteellesi. Lataukset pysyvät laitteellasi. Qwen ASR sisältää äänikooderin."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Vaihda valotilaan"</string>
     <string name="ui_symbols_tools">"Symbolit/työkalut"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbolit, hymiöt tai teksti. Pyyhkäise ylös valitaksesi ensimmäinen vaihtoehto."</string>
-    <string name="ui_tactile">"Koskettavat avainkytkimet"</string>
+    <string name="ui_tactile">"Taktiilinen"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Vaihda väriä napauttamalla näppäintä. Enter ja aktiivinen vaihtonäppäin käyttävät oletuksena korostusväriä."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Napauta näppäimistön näppäintä muuttaaksesi sen tekstiä, toimintaa tai toissijaisia ​​valintoja. Pidä painettuna ja vedä siirtääksesi sitä, myös rivien välillä."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Napauta kytkintä valitaksesi ja kuullaksesi sen."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Kehittäjä"</string>
     <string name="ui_contributors">"Muut tekijät"</string>
     <string name="ui_download_suggested_model">"Lataa suositeltu malli"</string>
+    <string name="ui_adjust">"Säädä"</string>
+    <string name="ui_sounds">"Äänet"</string>
+    <string name="ui_typing_summary">"Pyyhkäisy, automaattikorjaus, välilyönti"</string>
+    <string name="ui_tools_summary">"Leikepöytä, käännös, sovellusten pikakuvakkeet"</string>
 </resources>

@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Izvēlas teksta un runas modeļus jūsu valodai."</string>
     <string name="ui_clear_recent_clips">"Notīrīt pēdējos klipus"</string>
     <string name="ui_click_bar">"Klikšķu josla"</string>
-    <string name="ui_clicky">"Tastatūras taustiņu slēdži ar klikšķiem"</string>
+    <string name="ui_clicky">"Klikšķošs"</string>
     <string name="ui_clipboard">"Starpliktuve"</string>
     <string name="ui_close">"Aizvērt"</string>
     <string name="ui_close_1_s">"Aizvērt %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Viegla"</string>
     <string name="ui_light_switch_recording">"Gaismas slēdža ierakstīšana"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Iespējamie taustiņi palielinās, burti paliek vietā. Rakstīšanas dati netiek saglabāti."</string>
-    <string name="ui_linear">"Lineārie tastatūras taustiņu slēdži"</string>
+    <string name="ui_linear">"Lineārs"</string>
     <string name="ui_listening">"Klausīšanās"</string>
     <string name="ui_load_a_voice_model_first">"Vispirms ielādējiet balss modeli"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C secinājumu API un runas adapteri."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Ātruma pārbaude"</string>
     <string name="ui_stop">"Apturēt"</string>
     <string name="ui_stop_recording">"Pārtraukt ierakstīšanu"</string>
-    <string name="ui_strong_tactile">"Spēcīga tauste"</string>
+    <string name="ui_strong_tactile">"Izteikti taktils"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Ievadiet rakstzīmes pirmo un pēdējo Cangjie kodu. Kosmoss pieņem; bultiņa parāda vairāk kandidātu."</string>
     <string name="ui_suggested">"Ieteikts"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Ieteicams jūsu valodai un ierīcei. Lejupielādes paliek jūsu ierīcē. Qwen ASR ietver savu audio kodētāju."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Pārslēgties uz gaismas režīmu"</string>
     <string name="ui_symbols_tools">"Simboli/rīki"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emocijzīmes vai teksts. Pavelciet uz augšu, lai izvēlētos pirmo izvēli."</string>
-    <string name="ui_tactile">"Sataustāmi tastatūras taustiņu slēdži"</string>
+    <string name="ui_tactile">"Taktils"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Pieskarieties taustiņam, lai mainītu tā krāsu. Pēc noklusējuma Enter un aktīvais Shift izmanto akcenta krāsu."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Pieskarieties tastatūras taustiņam, lai mainītu tā tekstu, darbību vai sekundārās izvēles. Turiet un velciet, lai to pārvietotu, tostarp starp rindām."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Pieskarieties slēdzim, lai to atlasītu un dzirdētu."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Izstrādātājs"</string>
     <string name="ui_contributors">"Līdzautori"</string>
     <string name="ui_download_suggested_model">"Lejupielādēt ieteikto modeli"</string>
+    <string name="ui_adjust">"Pielāgot"</string>
+    <string name="ui_sounds">"Skaņas"</string>
+    <string name="ui_typing_summary">"Vilkšana, automātiskā labošana, atstarpes taustiņš"</string>
+    <string name="ui_tools_summary">"Starpliktuve, tulkošana, lietotņu saīsnes"</string>
 </resources>

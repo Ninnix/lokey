@@ -15,7 +15,8 @@ internal fun TextView.setFeelIcon(kind:FeelIcon.Kind,color:Int) {
 }
 
 internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Drawable() {
-    enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Characters, Trash, Globe, Statistics, Shield }
+    enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Characters, Trash, Globe, Statistics, Shield,
+        Keyboard, Palette, Height, Tools, Adjust, Next, Check }
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color=color
         style=Paint.Style.STROKE;strokeWidth=1.5f;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
@@ -39,6 +40,33 @@ internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Dr
             canvas.drawPath(path,paint)
         }
         when(kind) {
+            Kind.Keyboard -> {
+                canvas.drawRoundRect(2f,5f,22f,19f,2f,2f,paint)
+                for(y in 9..12 step 3) for(x in 6..18 step 4) canvas.drawPoint(x.toFloat(),y.toFloat(),paint)
+                line(8f,15f,16f,15f)
+            }
+            Kind.Palette -> {
+                path.rewind();path.moveTo(12f,21f)
+                path.cubicTo(0f,21f,0f,3f,12f,3f)
+                path.cubicTo(21f,3f,25f,16f,16f,15f)
+                path.cubicTo(10f,14f,18f,21f,12f,21f)
+                canvas.drawPath(path,paint)
+                line(7f,12f,7.4f,12f);line(9f,8f,9.4f,8f);line(13f,7f,13.4f,7f);line(17f,10f,17.4f,10f)
+            }
+            Kind.Height -> {
+                line(4f,3f,20f,3f);line(4f,21f,20f,21f);line(12f,6f,12f,18f)
+                line(8f,10f,12f,6f,16f,10f);line(8f,14f,12f,18f,16f,14f)
+            }
+            Kind.Tools -> {
+                canvas.drawRect(4f,4f,10f,10f,paint);canvas.drawRect(14f,4f,20f,10f,paint)
+                canvas.drawRect(4f,14f,10f,20f,paint);line(17f,14f,17f,20f);line(14f,17f,20f,17f)
+            }
+            Kind.Adjust -> {
+                line(3f,7f,6f,7f);canvas.drawCircle(8.5f,7f,2.5f,paint);line(11f,7f,21f,7f)
+                line(3f,17f,13f,17f);canvas.drawCircle(15.5f,17f,2.5f,paint);line(18f,17f,21f,17f)
+            }
+            Kind.Next -> line(9f,5f,16f,12f,9f,19f)
+            Kind.Check -> line(5f,12f,10f,17f,20f,6f)
             Kind.Swipe -> {
                 canvas.drawCircle(5f,17f,2f,paint)
                 path.rewind();path.moveTo(7f,17f);path.cubicTo(16f,17f,9f,7f,20f,7f)

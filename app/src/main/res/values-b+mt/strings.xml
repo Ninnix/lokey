@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Agħżel il-mudelli tiegħek."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Jagħżel mudelli ta\' test u ta\' diskors għal-lingwa tiegħek."</string>
     <string name="ui_clear_recent_clips">"Ċara clips reċenti"</string>
-    <string name="ui_click_bar">"Ikklikkja bar"</string>
-    <string name="ui_clicky">"Swiċċijiet taċ-ċavetta tat-tastiera Clicky"</string>
+    <string name="ui_click_bar">"Virga tal-klikk"</string>
+    <string name="ui_clicky">"Bi klikk"</string>
     <string name="ui_clipboard">"Clipboard"</string>
     <string name="ui_close">"Agħlaq"</string>
     <string name="ui_close_1_s">"Agħlaq %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Ħafifa"</string>
     <string name="ui_light_switch_recording">"Reġistrazzjoni ta\' swiċċ tad-dawl"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"It-tasti probabbli jikbru; l-ittri jibqgħu fissi. Ma tiġi salvata ebda dejta tat-tajping."</string>
-    <string name="ui_linear">"Swiċċijiet lineari tat-tastiera"</string>
+    <string name="ui_linear">"Lineari"</string>
     <string name="ui_listening">"Smigħ"</string>
     <string name="ui_load_a_voice_model_first">"L-ewwel tagħbija mudell tal-vuċi"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inferenza API u adapters tad-diskors."</string>
@@ -378,7 +378,7 @@
     <string name="ui_skip_model_downloads">"Aqbeż it-tniżżil tal-mudelli"</string>
     <string name="ui_slide_across_letters_to_write_a_word">"Żerżaq fuq ittri biex tikteb kelma."</string>
     <string name="ui_small_models_close_to_you">"Mudelli żgħar.\nQrib lilek."</string>
-    <string name="ui_soft_dome">"Koppla artab"</string>
+    <string name="ui_soft_dome">"Koppla ratba"</string>
     <string name="ui_some_characters_missing">"Xi karattri neqsin"</string>
     <string name="ui_sound_feedback">"Ħoss u feedback"</string>
     <string name="ui_sound_volume">"Volum tal-ħoss"</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Test tal-veloċità"</string>
     <string name="ui_stop">"Waqqaf"</string>
     <string name="ui_stop_recording">"Waqqaf ir-reġistrazzjoni"</string>
-    <string name="ui_strong_tactile">"Mess qawwi"</string>
+    <string name="ui_strong_tactile">"Tattili qawwi"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Ittajpja l-ewwel u l-aħħar kodiċi Cangjie ta’ karattru. L-ispazju jaċċetta; il-vleġġa turi aktar kandidati."</string>
     <string name="ui_suggested">"Issuġġerit"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Issuġġerit għal-lingwa u l-apparat tiegħek. It-tniżżil jibqa\' fuq it-tagħmir tiegħek. Qwen ASR jinkludi l-encoder tal-awdjo tiegħu."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Aqleb għall-modalità tad-dawl"</string>
     <string name="ui_symbols_tools">"Simboli / għodda"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emoji, jew test. Flick up għall-ewwel għażla."</string>
-    <string name="ui_tactile">"Swiċċijiet taċ-ċwievet tat-tastiera li jintmess"</string>
+    <string name="ui_tactile">"Tattili"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Mess tast biex tibdel il-kulur tiegħu. B’mod awtomatiku, Enter u Shift meta jkun attiv jużaw il-kulur tal-aċċent."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tektek ċavetta tat-tastiera biex tibdel it-test, l-azzjoni jew l-għażliet sekondarji tagħha. Żomm u drag biex iċċaqlaqha, inkluż bejn ir-ringieli."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tektek swiċċ biex tagħżel u tismagħha."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Żviluppatur"</string>
     <string name="ui_contributors">"Kontributuri"</string>
     <string name="ui_download_suggested_model">"Niżżel il-mudell issuġġerit"</string>
+    <string name="ui_adjust">"Aġġusta"</string>
+    <string name="ui_sounds">"Ħsejjes"</string>
+    <string name="ui_typing_summary">"Kitba bit-tkaxkir, korrezzjoni awtomatika, spazju"</string>
+    <string name="ui_tools_summary">"Klibbord, traduzzjoni, shortcuts tal-apps"</string>
 </resources>

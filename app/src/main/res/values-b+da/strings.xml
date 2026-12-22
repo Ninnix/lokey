@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Vælger tekst- og talemodeller til dit sprog."</string>
     <string name="ui_clear_recent_clips">"Ryd de seneste klip"</string>
     <string name="ui_click_bar">"Klikbjælke"</string>
-    <string name="ui_clicky">"Klikknapper"</string>
+    <string name="ui_clicky">"Klikkende"</string>
     <string name="ui_clipboard">"Udklipsholder"</string>
     <string name="ui_close">"Luk"</string>
     <string name="ui_close_1_s">"Luk %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Let"</string>
     <string name="ui_light_switch_recording">"Lyskontakt optagelse"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Sandsynlige taster bliver større; bogstaverne står stille. Ingen skrivedata gemmes."</string>
-    <string name="ui_linear">"Lineære nøgleafbrydere"</string>
+    <string name="ui_linear">"Lineær"</string>
     <string name="ui_listening">"At lytte"</string>
     <string name="ui_load_a_voice_model_first">"Indlæs først en stemmemodel"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API og taleadaptere."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Hastighedstest"</string>
     <string name="ui_stop">"Stop"</string>
     <string name="ui_stop_recording">"Stop optagelsen"</string>
-    <string name="ui_strong_tactile">"Stærk taktil"</string>
+    <string name="ui_strong_tactile">"Tydeligt taktil"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Indtast den første og sidste Cangjie-kode for et tegn. Plads accepterer; pilen viser flere kandidater."</string>
     <string name="ui_suggested">"Foreslået"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Foreslået til dit sprog og din enhed. Downloads bliver på din enhed. Qwen ASR inkluderer sin audio-encoder."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Skift til lystilstand"</string>
     <string name="ui_symbols_tools">"Symboler/værktøjer"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboler, emoji eller tekst. Svirp op for det første valg."</string>
-    <string name="ui_tactile">"Taktile nøglekontakter"</string>
+    <string name="ui_tactile">"Taktil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tryk på en tast for at ændre farven. Enter og aktiv Skift bruger som standard accentfarven."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tryk på en tastaturtast for at ændre dens tekst, handling eller sekundære valg. Hold og træk for at flytte den, også mellem rækker."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tryk på en kontakt for at vælge og høre den."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Udvikler"</string>
     <string name="ui_contributors">"Bidragydere"</string>
     <string name="ui_download_suggested_model">"Download den foreslåede model"</string>
+    <string name="ui_adjust">"Juster"</string>
+    <string name="ui_sounds">"Lyde"</string>
+    <string name="ui_typing_summary">"Strygning, autokorrektur, mellemrum"</string>
+    <string name="ui_tools_summary">"Udklipsholder, oversættelse, appgenveje"</string>
 </resources>

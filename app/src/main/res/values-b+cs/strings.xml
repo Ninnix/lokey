@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"Vyberte si své modely."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Vybírá textové a řečové modely pro váš jazyk."</string>
     <string name="ui_clear_recent_clips">"Vymazat poslední klipy"</string>
-    <string name="ui_click_bar">"Lišta kliknutí"</string>
-    <string name="ui_clicky">"Klíčové spínače Clicky"</string>
+    <string name="ui_click_bar">"Klikací lišta"</string>
+    <string name="ui_clicky">"Klikací"</string>
     <string name="ui_clipboard">"Schránka"</string>
     <string name="ui_close">"Zavřít"</string>
     <string name="ui_close_1_s">"Zavřete %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Slabé"</string>
     <string name="ui_light_switch_recording">"Nahrávání pomocí světelného spínače"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Pravděpodobné klávesy se zvětší; písmena zůstanou na místě. Údaje o psaní se neukládají."</string>
-    <string name="ui_linear">"Lineární klíčové spínače"</string>
+    <string name="ui_linear">"Lineární"</string>
     <string name="ui_listening">"Poslech"</string>
     <string name="ui_load_a_voice_model_first">"Nejprve načtěte hlasový model"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API a řečové adaptéry."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Test rychlosti"</string>
     <string name="ui_stop">"Stop"</string>
     <string name="ui_stop_recording">"Zastavit záznam"</string>
-    <string name="ui_strong_tactile">"Silný hmat"</string>
+    <string name="ui_strong_tactile">"Výrazně taktilní"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Zadejte první a poslední kód Cangjie znaku. Prostor přijímá; šipka ukazuje více kandidátů."</string>
     <string name="ui_suggested">"Navrhováno"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Doporučeno pro váš jazyk a zařízení. Stažené soubory zůstanou ve vašem zařízení. Qwen ASR obsahuje zvukový kodér."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Přepnout do světelného režimu"</string>
     <string name="ui_symbols_tools">"Symboly / nástroje"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboly, emotikony nebo text. Švihnutím nahoru zobrazíte první volbu."</string>
-    <string name="ui_tactile">"Dotykové klíčové spínače"</string>
+    <string name="ui_tactile">"Taktilní"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Klepnutím na klávesu změníte její barvu. Enter a aktivní Shift mají ve výchozím nastavení barvu zvýraznění."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Klepnutím na klávesu klávesnice změníte její text, akci nebo sekundární volby. Podržením a přetažením jej přesunete, a to i mezi řádky."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Klepnutím na přepínač jej vyberete a uslyšíte."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Vývojář"</string>
     <string name="ui_contributors">"Přispěvatelé"</string>
     <string name="ui_download_suggested_model">"Stáhnout doporučený model"</string>
+    <string name="ui_adjust">"Upravit"</string>
+    <string name="ui_sounds">"Zvuky"</string>
+    <string name="ui_typing_summary">"Psaní tahem, automatické opravy, mezerník"</string>
+    <string name="ui_tools_summary">"Schránka, překlad, zkratky aplikací"</string>
 </resources>

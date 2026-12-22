@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Wählt Text- und Sprachmodelle für Ihre Sprache."</string>
     <string name="ui_clear_recent_clips">"Letzte Clips löschen"</string>
     <string name="ui_click_bar">"Klickleiste"</string>
-    <string name="ui_clicky">"Clicky-Tastenschalter"</string>
+    <string name="ui_clicky">"Klickend"</string>
     <string name="ui_clipboard">"Zwischenablage"</string>
     <string name="ui_close">"Schließen"</string>
     <string name="ui_close_1_s">"Schließen Sie %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Leicht"</string>
     <string name="ui_light_switch_recording">"Lichtschalteraufnahme"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Wahrscheinliche Tasten werden größer; Buchstaben bleiben an Ort und Stelle. Keine Tippdaten werden gespeichert."</string>
-    <string name="ui_linear">"Lineare Schlüsselschalter"</string>
+    <string name="ui_linear">"Linear"</string>
     <string name="ui_listening">"Zuhören"</string>
     <string name="ui_load_a_voice_model_first">"Laden Sie zuerst ein Sprachmodell"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C-Inferenz-API und Sprachadapter."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Geschwindigkeitstest"</string>
     <string name="ui_stop">"Stopp"</string>
     <string name="ui_stop_recording">"Aufnahme stoppen"</string>
-    <string name="ui_strong_tactile">"Starke Haptik"</string>
+    <string name="ui_strong_tactile">"Stark taktil"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Geben Sie den ersten und letzten Cangjie-Code eines Zeichens ein. Der Raum akzeptiert; Der Pfeil zeigt weitere Kandidaten."</string>
     <string name="ui_suggested">"Vorgeschlagen"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Empfohlen für Ihre Sprache und Ihr Gerät. Downloads bleiben auf Ihrem Gerät. Qwen ASR enthält seinen Audio-Encoder."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Wechseln Sie in den Lichtmodus"</string>
     <string name="ui_symbols_tools">"Symbole/Werkzeuge"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbole, Emojis oder Text. Für die erste Auswahl nach oben blättern."</string>
-    <string name="ui_tactile">"Taktile Tastenschalter"</string>
+    <string name="ui_tactile">"Taktil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tippen Sie auf eine Taste, um ihre Farbe zu ändern. Enter und die aktive Umschalttaste verwenden standardmäßig die Akzentfarbe."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tippen Sie auf eine Tastaturtaste, um deren Text, Aktion oder sekundäre Auswahlmöglichkeiten zu ändern. Halten und ziehen Sie, um es zu verschieben, auch zwischen Zeilen."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tippen Sie auf einen Schalter, um ihn auszuwählen und anzuhören."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Entwickler"</string>
     <string name="ui_contributors">"Mitwirkende"</string>
     <string name="ui_download_suggested_model">"Empfohlenes Modell herunterladen"</string>
+    <string name="ui_adjust">"Anpassen"</string>
+    <string name="ui_sounds">"Töne"</string>
+    <string name="ui_typing_summary">"Wischen, Autokorrektur, Leertaste"</string>
+    <string name="ui_tools_summary">"Zwischenablage, Übersetzung, App-Kürzel"</string>
 </resources>

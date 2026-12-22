@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Elige modelos de texto y voz para tu idioma."</string>
     <string name="ui_clear_recent_clips">"Borrar clips recientes"</string>
     <string name="ui_click_bar">"Barra de clic"</string>
-    <string name="ui_clicky">"Interruptores de teclas del teclado en los que se puede hacer clic"</string>
+    <string name="ui_clicky">"Con clic"</string>
     <string name="ui_clipboard">"Portapapeles"</string>
     <string name="ui_close">"Cerrar"</string>
     <string name="ui_close_1_s">"Cerrar %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Suave"</string>
     <string name="ui_light_switch_recording">"Grabación de interruptor de luz"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"Las teclas probables crecen; las letras no se mueven. No se guardan datos de escritura."</string>
-    <string name="ui_linear">"Conmutadores de teclas del teclado lineal"</string>
+    <string name="ui_linear">"Lineal"</string>
     <string name="ui_listening">"Escuchando"</string>
     <string name="ui_load_a_voice_model_first">"Cargue un modelo de voz primero"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"API de inferencia Loina AI · C y adaptadores de voz."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Cambiar al modo de luz"</string>
     <string name="ui_symbols_tools">"Símbolos/herramientas"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Símbolos, emoji o texto. Mueve hacia arriba para ver la primera opción."</string>
-    <string name="ui_tactile">"Conmutadores de teclas del teclado táctil"</string>
+    <string name="ui_tactile">"Táctil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Toca una tecla para cambiar su color. Por defecto, Intro y Mayús activa usan el color de acento."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Toque una tecla del teclado para cambiar su texto, acción u opciones secundarias. Mantén presionado y arrastra para moverlo, incluso entre filas."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Toque un interruptor para seleccionarlo y escucharlo."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Desarrollador"</string>
     <string name="ui_contributors">"Colaboradores"</string>
     <string name="ui_download_suggested_model">"Descargar el modelo sugerido"</string>
+    <string name="ui_adjust">"Ajustar"</string>
+    <string name="ui_sounds">"Sonidos"</string>
+    <string name="ui_typing_summary">"Deslizar, autocorrección, barra espaciadora"</string>
+    <string name="ui_tools_summary">"Portapapeles, traducción, atajos de aplicaciones"</string>
 </resources>

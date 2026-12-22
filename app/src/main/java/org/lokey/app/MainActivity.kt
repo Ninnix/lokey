@@ -28,7 +28,7 @@ class MainActivity : Activity() {
     private lateinit var content: LinearLayout
     private var page = "home"
     private val parentPage get()=when(page) {
-        "theme","layout" -> "feel"
+        "theme","layout","size","sound","typing","tools" -> "feel"
         "statistics" -> "models"
         else -> null
     }
@@ -85,6 +85,16 @@ class MainActivity : Activity() {
         isSoundEffectsEnabled = false; isHapticFeedbackEnabled = false
     }
     private fun navigateUp() { parentPage?.let { show(it) } }
+    private fun pageTitle(id:String)=when(id) {
+        "layout" -> tr("Keyboard layout")
+        "theme" -> tr("Appearance")
+        "size" -> tr("Keyboard size")
+        "sound" -> tr("Sound & feedback")
+        "typing" -> tr("Typing features")
+        "tools" -> tr("tools").replaceFirstChar { it.titlecase(uiLocale()) }
+        "statistics" -> tr("Statistics for nerds")
+        else -> error("Unknown settings page $id")
+    }
     @Deprecated("Uses the activity back callback")
     @android.annotation.SuppressLint("GestureBackNavigation")
     @Suppress("DEPRECATION")
@@ -109,26 +119,41 @@ class MainActivity : Activity() {
             val back=BackButton(this,ink,::navigateUp)
             if(destination=="statistics") back.contentDescription=tr("Back")
             header.addView(back,LinearLayout.LayoutParams(dp(40),dp(40)))
-            val title=when(destination) { "layout" -> "Keyboard layout";"statistics" -> "Statistics for nerds";else -> "Appearance" }
-            header.addView(text(tr(title),22f,bold=true),LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(8) })
+            header.addView(text(pageTitle(destination),22f,bold=true),LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(8) })
         } else {
             val logo=ImageView(this).apply { setImageResource(R.drawable.lokey_logo);clipToOutline=true;background=shape(bg,12) }
             header.addView(logo,LinearLayout.LayoutParams(dp(40),dp(40)))
-            header.addView(text("Lokey",24f,bold=true),LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(10) })
+            header.addView(text("Lokey",24f,bold=true).apply { textAlignment=View.TEXT_ALIGNMENT_VIEW_START },
+                LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(10) })
         }
         header.addView(ThemeToggle(this,prefs.appLight) { themeSound?.click(!prefs.appLight);prefs.appLight=!prefs.appLight;applyAppTheme();show(page) },LinearLayout.LayoutParams(dp(44),dp(40)))
         body.addView(header)
         val scroll = ScrollView(this).apply { isFillViewport = true; clipToPadding = false }
         content = vertical().apply { setPadding(dp(24), dp(16), dp(24), dp(20)) }
         scroll.addView(content); body.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-        when (destination) { "home" -> home(); "feel" -> feel(); "models" -> models(scroll,suggestSpeech); "statistics" -> statistics(); "lab" -> lab(); "theme" -> { heading(tr("Make it yours."),tr("Customize your keyboard’s theme, colors, and keycaps."));content.addView(ThemeEditor(this,prefs)) }; "layout" -> {
+        when (destination) {
+            "home" -> home()
+            "feel" -> feel()
+            "size" -> sizeSettings()
+            "sound" -> soundSettings()
+            "typing" -> typingSettings()
+            "tools" -> toolSettings()
+            "models" -> models(scroll,suggestSpeech)
+            "statistics" -> statistics()
+            "lab" -> lab()
+            "theme" -> {
+                heading(tr("Make it yours."),tr("Customize your keyboard’s theme, colors, and keycaps."))
+                content.addView(ThemeEditor(this,prefs))
+            }
+            "layout" -> {
                 heading(tr("Make it familiar."),tr("Follow your device language, or choose the keys you know."))
                 card().apply {
                     addView(setting(tr("Show language switch key"),prefs.languageSwitchKey,FeelIcon.Kind.Globe) { prefs.languageSwitchKey=it })
                     addView(text(tr("Tap the globe to cycle through layout shortcuts. Hold it to open the layout picker."),13f,muted))
                 }
                 content.addView(LayoutPicker(this,prefs))
-            } }
+            }
+        }
         val tabs = LinearLayout(this).apply { setPadding(dp(12), dp(8), dp(12), dp(16)); background = shape(bg, 0) }
         listOf("home" to tr("Keyboard"), "feel" to tr("Feel"), "models" to tr("Models"), "lab" to tr("Try it")).forEach { (id, label) ->
             val selected=id==(parent ?: page)
@@ -190,28 +215,90 @@ class MainActivity : Activity() {
             }
         }
     }
-    private fun feel() {
-        val layout=card()
-        layout.addView(text(tr("Keyboard layout"),20f,bold=true))
-        val selectedLayout=prefs.currentLayout
-        layout.addView(text((if(prefs.automaticLayout) tr("Automatic · ") else "")+layoutName(selectedLayout),13f,muted).apply { setPadding(0,dp(5),0,dp(10)) })
-        val layoutPreview=LayoutPreview(this,prefs) { selectedLayout }
-        layout.addView(layoutPreview,LinearLayout.LayoutParams(-1,dp(76)))
-        layout.addView(text(tr("Choose layout  →"),14f,accent,true).apply { setPadding(0,dp(10),0,0) })
-        layout.isClickable=true;layout.isFocusable=true;layout.contentDescription=tr("Keyboard layout settings")
-        layout.setOnClickListener { show("layout") }
-        val appearance=card()
-        appearance.addView(text(tr("Appearance"),20f,bold=true))
-        appearance.addView(text(tr("Keyboard themes, images, and colors."),13f,muted))
-        val swatches=LinearLayout(this)
-        listOf(Triple(tr("Dark"),Color.rgb(23,24,25),Color.rgb(245,240,231)),Triple(tr("Light"),Color.rgb(248,248,245),Color.rgb(28,29,30)),Triple(tr("Great Wave"),Color.rgb(24,58,91),Color.rgb(240,231,202))).forEach { (name,fill,color) ->
-            swatches.addView(text(name,12f,color,true).apply { gravity=Gravity.CENTER;background=shape(fill,10);setPadding(0,dp(12),0,dp(12)) },LinearLayout.LayoutParams(0,dp(48),1f).apply { setMargins(0,dp(14),dp(6),dp(14)) })
+    private val feelSurface get()=if(prefs.appLight) Color.WHITE else surface
+
+    private fun feelRow(group:LinearLayout,id:String,icon:FeelIcon.Kind,summary:String="",value:String="") {
+        val title=pageTitle(id)
+        if(group.childCount>0) group.addView(View(this).apply { setBackgroundColor(if(prefs.appLight) surface else control) },
+            LinearLayout.LayoutParams(-1,dp(1)).apply { marginStart=dp(47);marginEnd=dp(14) })
+        val row=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(54)
+            setPaddingRelative(dp(14),dp(8),dp(12),dp(8))
+            background=RippleDrawable(android.content.res.ColorStateList.valueOf(control),null,shape(Color.WHITE,16))
+            isFocusable=true
+            contentDescription=when(id) {
+                "layout" -> tr("Keyboard layout settings")
+                "theme" -> tr("Appearance and keyboard themes")
+                else -> title
+            }
+            if(Build.VERSION.SDK_INT>=30 && value.isNotEmpty()) stateDescription=value
+            setOnClickListener { show(id) }
         }
-        appearance.addView(swatches);appearance.addView(text(tr("Customize appearance  →"),14f,accent,true))
-        appearance.isClickable=true;appearance.isFocusable=true;appearance.contentDescription=tr("Appearance and keyboard themes")
-        appearance.setOnClickListener { show("theme") }
-        section(tr("Sound & feedback"))
-        content.addView(text(tr("Tap a switch to select and hear it."),13f,muted));gap(14)
+        row.addView(ImageView(this).apply { setImageDrawable(FeelIcon(icon,dp(21),accent)) },
+            LinearLayout.LayoutParams(dp(21),dp(21)).apply { marginEnd=dp(12) })
+        row.addView(vertical().apply {
+            addView(text(title,15f,bold=true))
+            if(summary.isNotEmpty()) addView(text(summary,12f,muted).apply { setPadding(0,dp(2),0,0) })
+        },LinearLayout.LayoutParams(0,-2,1f))
+        if(id=="theme") {
+            val colors=KeyboardTheme.colors(prefs)
+            for(color in listOf(colors.background,colors.keys,colors.accent)) {
+                row.addView(View(this).apply { background=shape(color,11,feelSurface) },
+                    LinearLayout.LayoutParams(dp(20),dp(20)).apply { marginStart=-dp(4) })
+            }
+        } else if(value.isNotEmpty()) row.addView(text(value,13f,muted).apply {
+            maxWidth=dp(108);gravity=Gravity.END
+        },LinearLayout.LayoutParams(-2,-2).apply { marginStart=dp(8) })
+        row.addView(ImageView(this).apply {
+            setImageDrawable(FeelIcon(FeelIcon.Kind.Next,dp(17),muted))
+            if(resources.configuration.layoutDirection==View.LAYOUT_DIRECTION_RTL) scaleX=-1f
+        },LinearLayout.LayoutParams(dp(17),dp(17)).apply { marginStart=dp(6) })
+        group.addView(row)
+    }
+
+    private fun feel() {
+        content.setPadding(dp(20),dp(6),dp(20),0)
+        fun group()=vertical().apply { background=shape(feelSurface);content.addView(this) }
+        val appearance=group()
+        val layout=prefs.currentLayout
+        feelRow(appearance,"layout",FeelIcon.Kind.Keyboard,value=if(layout.id=="qwerty") "QWERTY" else layoutName(layout))
+        feelRow(appearance,"theme",FeelIcon.Kind.Palette)
+        val height=NumberFormat.getPercentInstance(uiLocale()).format(prefs.height/100.0)
+        feelRow(appearance,"size",FeelIcon.Kind.Height,value=height)
+
+        gap(6)
+        val tint=if(prefs.appLight) Color.rgb(193,67,0) else accent
+        val header=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
+        header.addView(text(pageTitle("sound"),19f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+        header.addView(text(getString(R.string.ui_adjust),14f,tint,true).apply {
+            setFeelIcon(FeelIcon.Kind.Adjust,tint);compoundDrawablePadding=dp(5)
+            minHeight=dp(48);gravity=Gravity.CENTER;maxWidth=dp(120);isFocusable=true
+            setOnClickListener { show("sound") }
+        },LinearLayout.LayoutParams(-2,-2).apply { marginStart=dp(8) })
+        content.addView(header)
+        gap(2)
+        switchPicker()
+        val quick=LinearLayout(this).apply { background=shape(feelSurface);gravity=Gravity.CENTER_VERTICAL }
+        val sounds=setting(getString(R.string.ui_sounds),prefs.soundEnabled) { prefs.soundEnabled=it }
+        val haptics=setting(tr("Haptics"),prefs.vibration>0) { enableHaptics(it) }
+        for(toggle in listOf(sounds,haptics)) {
+            if(toggle===haptics) quick.addView(View(this).apply { setBackgroundColor(if(prefs.appLight) surface else control) },dp(1),dp(26))
+            toggle.setPaddingRelative(dp(12),dp(8),dp(12),dp(8));toggle.textSize=14f
+            quick.addView(toggle,LinearLayout.LayoutParams(0,-2,1f))
+        }
+        content.addView(quick)
+        updates.add { sounds.isChecked=prefs.soundEnabled }
+        gap(14)
+        val features=group()
+        feelRow(features,"typing",FeelIcon.Kind.Characters,getString(R.string.ui_typing_summary))
+        feelRow(features,"tools",FeelIcon.Kind.Tools,getString(R.string.ui_tools_summary))
+        content.addView(text(tr("Input & design credits"),13f,muted).apply {
+            gravity=Gravity.CENTER;minHeight=dp(48);isFocusable=true
+            setOnClickListener { startActivity(Intent(this@MainActivity,CreditsActivity::class.java).putExtra("section","input")) }
+        },LinearLayout.LayoutParams(-1,-2))
+    }
+
+    private fun switchPicker() {
         val inset=content.paddingStart
         val spacing=dp(10)
         content.clipToPadding=false
@@ -226,8 +313,8 @@ class MainActivity : Activity() {
                 val width=MeasureSpec.getSize(widthSpec)
                 val count=(width/(dp(148)+spacing)).coerceIn(2,switchRow.childCount)
                 // Leave part of the next switch visible at the screen edge.
-                val end=if(count==switchRow.childCount) inset else spacing+dp(48)
-                val cardWidth=((width-inset-end-(count-1)*spacing)/count).coerceAtLeast(dp(122))
+                val cardWidth=if(count==switchRow.childCount) (width-2*inset-(count-1)*spacing)/count
+                    else ((width-inset-count*spacing)/(count+.45f)).toInt().coerceAtLeast(dp(110))
                 for(i in 0 until switchRow.childCount) switchRow.getChildAt(i).layoutParams.width=cardWidth
                 super.onMeasure(widthSpec,heightSpec)
             }
@@ -239,10 +326,10 @@ class MainActivity : Activity() {
                 scrollTo(if(layoutDirection==LAYOUT_DIRECTION_RTL) card.right+inset-width else card.left-inset,0)
             }
         }
-        content.addView(switchScroll,LinearLayout.LayoutParams(-1,-2).apply { setMargins(-inset,0,-inset,dp(12)) })
+        content.addView(switchScroll,LinearLayout.LayoutParams(-1,-2).apply { setMargins(-inset,0,-inset,dp(10)) })
         for(profile in Switches.profiles) {
             val box=vertical().apply {
-                gravity=Gravity.CENTER_HORIZONTAL;minimumHeight=dp(188);setPadding(dp(7),dp(22),dp(7),dp(12))
+                gravity=Gravity.CENTER_HORIZONTAL;minimumHeight=dp(134);setPadding(dp(4),dp(13),dp(4),dp(10))
                 isClickable=true;isFocusable=true
                 setOnClickListener {
                     selectSwitch(profile)
@@ -251,22 +338,40 @@ class MainActivity : Activity() {
                 }
             }
             val icon=SwitchIcon(this,profile.id,prefs.appLight)
-            box.addView(icon,LinearLayout.LayoutParams(dp(72),dp(72)))
-            box.addView(text(profile.name,14f,bold=true).apply { gravity=Gravity.CENTER;maxLines=2 })
-            box.addView(text(tr(profile.kind)+"\n"+tr(profile.feel),11f,muted).apply { gravity=Gravity.CENTER;minHeight=dp(52) })
+            box.addView(icon,LinearLayout.LayoutParams(dp(66),dp(66)).apply { bottomMargin=dp(6) })
+            box.addView(text(profile.name,13f,bold=true).apply { gravity=Gravity.CENTER })
+            box.addView(text(tr(profile.kind),12f,muted).apply { gravity=Gravity.CENTER })
+            box.foregroundGravity=Gravity.TOP or Gravity.END
             var wasSelected:Boolean?=null
             updates.add {
                 val selected=prefs.switchId==profile.id
                 if(wasSelected!=selected) {
-                    box.background=shape(if(selected) KeyboardTheme.blend(surface,accent,.13f) else surface,border=if(selected) accent else 0)
+                    box.background=shape(if(selected) KeyboardTheme.blend(feelSurface,accent,.13f) else feelSurface,border=if(selected) accent else 0)
+                    box.foreground=if(selected) android.graphics.drawable.InsetDrawable(FeelIcon(FeelIcon.Kind.Check,dp(16),accent),dp(7)) else null
                     box.isSelected=selected;wasSelected=selected
+                    box.contentDescription=profile.name+", "+tr(profile.kind)+if(selected) tr(", selected") else ""
                 }
-                box.contentDescription=profile.name+", "+tr(profile.kind)+if(selected) tr(", selected") else ""
             }
             switchRow.addView(box,LinearLayout.LayoutParams(0,-1).apply { if(switchRow.childCount>0) marginStart=spacing })
         }
+    }
+
+    private fun enableHaptics(enabled:Boolean) {
+        prefs.vibration=if(!enabled) 0 else if(feedback?.usesSystemTaps==true) prefs.hapticWeight else prefs.hapticStrength
+        if(enabled) feedback?.preview()
+    }
+
+    private fun soundSettings() {
+        val profile=Switches.profiles.firstOrNull { it.id==prefs.switchId } ?: Switches.profiles.first()
         val tryBox = card()
-        tryBox.addView(text(tr("Try a few taps"), 15f, bold = true))
+        val selected=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
+        selected.addView(SwitchIcon(this,profile.id,prefs.appLight),LinearLayout.LayoutParams(dp(54),dp(54)).apply { marginEnd=dp(12) })
+        selected.addView(vertical().apply {
+            addView(text(profile.name,16f,bold=true))
+            addView(text(tr(profile.feel),13f,muted))
+        })
+        tryBox.addView(selected)
+        tryBox.addView(text(tr("Try a few taps"), 15f, bold = true).apply { setPadding(0,dp(16),0,0) })
         tryBox.addView(text(tr("Touch the keys to compare press and return."), 12f, muted))
         val pads = LinearLayout(this)
         listOf("A" to "a", "S" to "s", tr("Space") to "space", "↵" to "enter").forEach { (label, key) ->
@@ -317,9 +422,8 @@ class MainActivity : Activity() {
             strengthSlider?.let { it.isEnabled=enabled;it.alpha=if(enabled) 1f else .5f }
         }
         haptics.addView(setting(tr("Haptics"),prefs.vibration>0,FeelIcon.Kind.Haptics) { enabled ->
-            prefs.vibration=if(!enabled) 0 else if(systemTaps) prefs.hapticWeight else prefs.hapticStrength
+            enableHaptics(enabled)
             syncHaptics()
-            if(enabled) feedback?.preview()
         })
         if(systemTaps) {
             val values=listOf(15,45,85)
@@ -334,19 +438,26 @@ class MainActivity : Activity() {
         }
         syncHaptics()
         haptics.addView(returnToggle)
-        content.addView(button(tr("Input & design credits"),icon=FeelIcon.Kind.Learn) {
-            startActivity(Intent(this,CreditsActivity::class.java).putExtra("section","input"))
-        },LinearLayout.LayoutParams(-1,-2))
-        section(tr("Keyboard size"))
+    }
+
+    private fun sizeSettings() {
+        val layout=prefs.currentLayout
+        val layoutPreview=LayoutPreview(this,prefs) { layout }
+        content.addView(layoutPreview,LinearLayout.LayoutParams(-1,dp(prefs.height)).apply { bottomMargin=dp(16) })
         card().apply {
-            slider(this,tr("Keyboard height"),prefs.height,85,120) { prefs.height=it }
+            slider(this,tr("Keyboard height"),prefs.height,85,120) {
+                prefs.height=it
+                layoutPreview.layoutParams=layoutPreview.layoutParams.apply { height=dp(it) }
+            }
             addView(text(tr("Hold the top edge of the keyboard and drag to resize while typing."),13f,muted))
             addView(setting(tr("Show number row"),prefs.numberRow,FeelIcon.Kind.NumberRow) { prefs.numberRow=it;layoutPreview.invalidate() })
             addView(setting("Neovim",prefs.neovim,FeelIcon.Kind.NumberRow) { prefs.neovim=it })
             addView(text("Esc    Ctrl    Tab    ←    ↓    ↑    →",13f,muted).apply { typeface=android.graphics.Typeface.MONOSPACE })
             addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
         }
-        section(tr("Typing features"))
+    }
+
+    private fun typingSettings() {
         card().apply {
             addView(setting(tr("Swipe to type"),prefs.flow && prefs.currentLayout.flow,FeelIcon.Kind.Swipe) { prefs.flow=it }.apply { isEnabled=prefs.currentLayout.flow })
             addView(text(if(prefs.currentLayout.flow) tr("Slide across letters to write a word.") else tr("Swipe typing is available on Latin layouts without composition."),13f,muted))
@@ -379,10 +490,8 @@ class MainActivity : Activity() {
                 Toast.makeText(this@MainActivity,tr("Learned data erased"),Toast.LENGTH_SHORT).show()
             },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(16) })
         }
-        toolSettings()
     }
     private fun toolSettings() {
-        section(tr("tools").replaceFirstChar { it.titlecase(uiLocale()) })
         val shortcuts=vertical()
         card().apply {
             addView(text(tr("hold").replaceFirstChar { it.titlecase(uiLocale()) }+" ?123",14f,muted))
@@ -741,7 +850,7 @@ class MainActivity : Activity() {
     }
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)
-        if(request==13) { show("feel");return }
+        if(request==13) { show("typing");return }
         if(request==12 && result==RESULT_OK) {
             data?.getStringExtra("language")?.takeIf { it in LanguageLayouts.all }?.let { prefs.setupLanguage=it;refresh() }
             return

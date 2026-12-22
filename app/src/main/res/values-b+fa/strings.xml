@@ -96,8 +96,8 @@
     <string name="ui_choose_your_models">"مدل های خود را انتخاب کنید."</string>
     <string name="ui_chooses_text_and_speech_models_for_your_language">"مدل های متن و گفتار را برای زبان شما انتخاب می کند."</string>
     <string name="ui_clear_recent_clips">"کلیپ های اخیر را پاک کنید"</string>
-    <string name="ui_click_bar">"نوار کلیک کنید"</string>
-    <string name="ui_clicky">"کلیدهای صفحه کلید کلیکی"</string>
+    <string name="ui_click_bar">"میلهٔ کلیک"</string>
+    <string name="ui_clicky">"کلیکی"</string>
     <string name="ui_clipboard">"کلیپ بورد"</string>
     <string name="ui_close">"بستن"</string>
     <string name="ui_close_1_s">"%1$s را ببندید"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"ملایم"</string>
     <string name="ui_light_switch_recording">"ضبط سوئیچ نور"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"کلیدهای محتمل بزرگ‌تر می‌شوند؛ حروف ثابت می‌مانند. داده‌های تایپ ذخیره نمی‌شوند."</string>
-    <string name="ui_linear">"کلیدهای صفحه کلید خطی"</string>
+    <string name="ui_linear">"خطی"</string>
     <string name="ui_listening">"گوش دادن"</string>
     <string name="ui_load_a_voice_model_first">"ابتدا یک مدل صوتی را بارگیری کنید"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · C inference API و آداپتورهای گفتار."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"به حالت نور تغییر دهید"</string>
     <string name="ui_symbols_tools">"نمادها / ابزار"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"نمادها، شکلک‌ها یا متن. برای انتخاب اول به بالا تلنگر بزنید."</string>
-    <string name="ui_tactile">"کلیدهای صفحه کلید لمسی"</string>
+    <string name="ui_tactile">"لمسی"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"برای تغییر رنگ، روی کلید بزنید. اینتر و Shift فعال به‌طور پیش‌فرض از رنگ تأکیدی استفاده می‌کنند."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"روی یک کلید صفحه کلید ضربه بزنید تا متن، عملکرد یا گزینه های ثانویه آن را تغییر دهید. برای جابجایی آن، از جمله بین ردیف‌ها، نگه دارید و بکشید."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"روی یک کلید برای انتخاب و شنیدن آن ضربه بزنید."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"توسعه‌دهنده"</string>
     <string name="ui_contributors">"مشارکت‌کنندگان"</string>
     <string name="ui_download_suggested_model">"دانلود مدل پیشنهادی"</string>
+    <string name="ui_adjust">"تنظیم"</string>
+    <string name="ui_sounds">"صداها"</string>
+    <string name="ui_typing_summary">"تایپ کشیدنی، اصلاح خودکار، کلید فاصله"</string>
+    <string name="ui_tools_summary">"حافظهٔ موقت، ترجمه، میان‌برهای برنامه‌ها"</string>
 </resources>

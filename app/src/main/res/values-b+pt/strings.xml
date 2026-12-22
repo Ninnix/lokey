@@ -97,7 +97,7 @@
     <string name="ui_chooses_text_and_speech_models_for_your_language">"Escolhe modelos de texto e fala para seu idioma."</string>
     <string name="ui_clear_recent_clips">"Limpar clipes recentes"</string>
     <string name="ui_click_bar">"Barra de cliques"</string>
-    <string name="ui_clicky">"Chaves de teclado clicáveis"</string>
+    <string name="ui_clicky">"Com clique"</string>
     <string name="ui_clipboard">"Prancheta"</string>
     <string name="ui_close">"Fechar"</string>
     <string name="ui_close_1_s">"Fechar %1$s"</string>
@@ -251,7 +251,7 @@
     <string name="ui_light_feedback">"Leve"</string>
     <string name="ui_light_switch_recording">"Gravação de interruptor de luz"</string>
     <string name="ui_likely_next_letters_get_a_little_more_room">"As teclas prováveis crescem; as letras ficam fixas. Nenhum dado de digitação é guardado."</string>
-    <string name="ui_linear">"Chaves de teclado lineares"</string>
+    <string name="ui_linear">"Linear"</string>
     <string name="ui_listening">"Ouvir"</string>
     <string name="ui_load_a_voice_model_first">"Carregue primeiro um modelo de voz"</string>
     <string name="ui_loina_ai_c_inference_api_and_speech_adapters">"Loina AI · API de inferência C e adaptadores de fala."</string>
@@ -392,7 +392,7 @@
     <string name="ui_speed_test">"Teste de velocidade"</string>
     <string name="ui_stop">"Parar"</string>
     <string name="ui_stop_recording">"Parar a gravação"</string>
-    <string name="ui_strong_tactile">"Forte tátil"</string>
+    <string name="ui_strong_tactile">"Tátil forte"</string>
     <string name="ui_sucheng_type_the_first_and_last_cangjie_codes_of_a_character_spac">"Sucheng · Digitar o primeiro e o último código Cangjie de um caracter. O espaço aceita; a seta mostra mais candidatos."</string>
     <string name="ui_suggested">"Sugerido"</string>
     <string name="ui_suggested_for_your_language_and_device_downloads_stay_on_your_dev">"Sugerido para seu idioma e dispositivo. Os downloads permanecem no seu dispositivo. Qwen ASR inclui seu codificador de áudio."</string>
@@ -407,7 +407,7 @@
     <string name="ui_switch_to_light_theme">"Mudar para modo claro"</string>
     <string name="ui_symbols_tools">"Símbolos/ferramentas"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Símbolos, emoji ou texto. Clique para ver a primeira escolha."</string>
-    <string name="ui_tactile">"Chaves táteis do teclado"</string>
+    <string name="ui_tactile">"Tátil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Toque em uma tecla para mudar a cor. Por padrão, Enter e Shift ativo usam a cor de destaque."</string>
     <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Toque em uma tecla do teclado para alterar seu texto, ação ou escolhas secundárias. Segure e arraste para movê-lo, inclusive entre linhas."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Toque em um botão para selecioná-lo e ouvi-lo."</string>
@@ -563,4 +563,8 @@
     <string name="ui_developer">"Desenvolvedor"</string>
     <string name="ui_contributors">"Colaboradores"</string>
     <string name="ui_download_suggested_model">"Baixar modelo sugerido"</string>
+    <string name="ui_adjust">"Ajustar"</string>
+    <string name="ui_sounds">"Sons"</string>
+    <string name="ui_typing_summary">"Deslizar, correção automática, barra de espaço"</string>
+    <string name="ui_tools_summary">"Área de transferência, tradução, atalhos de apps"</string>
 </resources>
