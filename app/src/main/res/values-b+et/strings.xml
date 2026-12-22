@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Otsi rakendusi"</string>
     <string name="ui_no_matches">"Vasteid pole"</string>
+    <string name="ui_developer">"Arendaja"</string>
+    <string name="ui_contributors">"Panustajad"</string>
+    <string name="ui_download_suggested_model">"Laadi soovitatud mudel alla"</string>
 </resources>

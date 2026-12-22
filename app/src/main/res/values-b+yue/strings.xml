@@ -560,4 +560,7 @@
     <string name="ui_terminal">"終端機"</string>
     <string name="ui_search_apps">"搜尋應用程式"</string>
     <string name="ui_no_matches">"搵唔到結果"</string>
+    <string name="ui_developer">"開發者"</string>
+    <string name="ui_contributors">"貢獻者"</string>
+    <string name="ui_download_suggested_model">"下載建議嘅模型"</string>
 </resources>

@@ -560,4 +560,7 @@
     <string name="ui_terminal">"الطرفية"</string>
     <string name="ui_search_apps">"البحث عن تطبيقات"</string>
     <string name="ui_no_matches">"لا توجد نتائج"</string>
+    <string name="ui_developer">"المطوّر"</string>
+    <string name="ui_contributors">"المساهمون"</string>
+    <string name="ui_download_suggested_model">"تنزيل النموذج المقترح"</string>
 </resources>

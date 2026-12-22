@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminalas"</string>
     <string name="ui_search_apps">"Ieškoti programų"</string>
     <string name="ui_no_matches">"Nieko nerasta"</string>
+    <string name="ui_developer">"Kūrėjas"</string>
+    <string name="ui_contributors">"Prisidėję asmenys"</string>
+    <string name="ui_download_suggested_model">"Atsisiųsti siūlomą modelį"</string>
 </resources>

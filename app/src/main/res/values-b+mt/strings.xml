@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Fittex apps"</string>
     <string name="ui_no_matches">"Ebda riżultat"</string>
+    <string name="ui_developer">"Żviluppatur"</string>
+    <string name="ui_contributors">"Kontributuri"</string>
+    <string name="ui_download_suggested_model">"Niżżel il-mudell issuġġerit"</string>
 </resources>

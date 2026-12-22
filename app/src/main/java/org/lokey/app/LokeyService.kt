@@ -905,13 +905,18 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         }
         if (recording || processing || toolMode=="languages" || toolMode=="apps") return false
         if (privateField) { message(tr("Voice is disabled in private fields")); return false }
+        val language=ModelLanguages.dictationLanguage(this,prefs)
+        val model=Models.selectedVoice(this,prefs,language)
+        if(!Models.ready(this,model)) {
+            startActivity(Intent(this,MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra("page","models").putExtra("suggestSpeech",true))
+            return false
+        }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("microphone", true)); return false
         }
-        val language=ModelLanguages.dictationLanguage(this,prefs)
-        val model=Models.selectedVoice(this,prefs,language)
         val wordSpaces=inputLayout().wordSpaces
-        if(!Models.ready(this,model)) { message(tr("Add %1\$s in Lokey → Models",model.title));settings();return false }
         if(composeDraft.isNotEmpty()) chooseComposition(compositionChoice())
         clearGlide(); correction.clear()
         if (currentInputEditorInfo?.privateImeOptions == "org.lokey.app.speedtest")
@@ -950,7 +955,6 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(!recording || !voice.pause(paused)) return false
         keyboard?.pauseRecording(paused);updateFloatingSpeech();return true
     }
-    private fun settings() { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     override fun nextKeyboard() { switchToNextInputMethod(false) }
     override fun switchLayout() {
         if(recording || processing || !prefs.cycleLayout()) tool("layout")

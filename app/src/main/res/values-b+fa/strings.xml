@@ -560,4 +560,7 @@
     <string name="ui_terminal">"پایانه"</string>
     <string name="ui_search_apps">"جستجوی برنامه‌ها"</string>
     <string name="ui_no_matches">"نتیجه‌ای یافت نشد"</string>
+    <string name="ui_developer">"توسعه‌دهنده"</string>
+    <string name="ui_contributors">"مشارکت‌کنندگان"</string>
+    <string name="ui_download_suggested_model">"دانلود مدل پیشنهادی"</string>
 </resources>

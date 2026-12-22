@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminál"</string>
     <string name="ui_search_apps">"Alkalmazások keresése"</string>
     <string name="ui_no_matches">"Nincs találat"</string>
+    <string name="ui_developer">"Fejlesztő"</string>
+    <string name="ui_contributors">"Közreműködők"</string>
+    <string name="ui_download_suggested_model">"Javasolt modell letöltése"</string>
 </resources>

@@ -560,4 +560,7 @@
     <string name="ui_terminal">"终端"</string>
     <string name="ui_search_apps">"搜索应用"</string>
     <string name="ui_no_matches">"无匹配结果"</string>
+    <string name="ui_developer">"开发者"</string>
+    <string name="ui_contributors">"贡献者"</string>
+    <string name="ui_download_suggested_model">"下载推荐模型"</string>
 </resources>

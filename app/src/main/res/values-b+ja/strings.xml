@@ -560,4 +560,7 @@
     <string name="ui_terminal">"ターミナル"</string>
     <string name="ui_search_apps">"アプリを検索"</string>
     <string name="ui_no_matches">"該当なし"</string>
+    <string name="ui_developer">"開発者"</string>
+    <string name="ui_contributors">"貢献者"</string>
+    <string name="ui_download_suggested_model">"おすすめのモデルをダウンロード"</string>
 </resources>

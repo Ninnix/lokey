@@ -560,4 +560,7 @@
     <string name="ui_terminal">"टर्मिनल"</string>
     <string name="ui_search_apps">"ऐप्लिकेशन खोजें"</string>
     <string name="ui_no_matches">"कोई नतीजा नहीं"</string>
+    <string name="ui_developer">"डेवलपर"</string>
+    <string name="ui_contributors">"योगदानकर्ता"</string>
+    <string name="ui_download_suggested_model">"सुझाया गया मॉडल डाउनलोड करें"</string>
 </resources>

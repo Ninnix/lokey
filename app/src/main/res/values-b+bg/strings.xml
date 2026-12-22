@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Терминал"</string>
     <string name="ui_search_apps">"Търсене на приложения"</string>
     <string name="ui_no_matches">"Няма резултати"</string>
+    <string name="ui_developer">"Разработчик"</string>
+    <string name="ui_contributors">"Сътрудници"</string>
+    <string name="ui_download_suggested_model">"Изтегляне на предложения модел"</string>
 </resources>

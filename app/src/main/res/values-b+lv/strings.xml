@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminālis"</string>
     <string name="ui_search_apps">"Meklēt lietotnes"</string>
     <string name="ui_no_matches">"Nav rezultātu"</string>
+    <string name="ui_developer">"Izstrādātājs"</string>
+    <string name="ui_contributors">"Līdzautori"</string>
+    <string name="ui_download_suggested_model">"Lejupielādēt ieteikto modeli"</string>
 </resources>

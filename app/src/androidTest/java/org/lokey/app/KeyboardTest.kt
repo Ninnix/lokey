@@ -126,11 +126,11 @@ class KeyboardTest : Instrumentation() {
             if(mode=="translationmodels") report.put("translationmodels",TranslationModelChecks.run(this,targetContext))
             if(mode=="translationui") report.put("translationui",translationUiTest())
             if(mode=="tools") report.put("tools",toolsTest())
-            if (mode == "themes") {
+            if(mode=="themes" || mode=="navigation") {
                 val prefs=Prefs(targetContext)
                 val setup=prefs.setupComplete
                 prefs.setupComplete=true
-                try { report.put("themes",themeTest()) } finally { prefs.setupComplete=setup }
+                try { report.put(mode,if(mode=="themes") themeTest() else navigationTest()) } finally { prefs.setupComplete=setup }
             }
             if(mode=="images") report.put("images",CustomizationChecks.images(targetContext))
             if(mode=="customization") report.put("customization",CustomizationChecks.run(this,targetContext))
@@ -155,16 +155,48 @@ class KeyboardTest : Instrumentation() {
             finish(RESULT_CANCELED, Bundle().apply { putString("results", report.toString()) })
         }
     }
-    private fun awaitFocus(activity:android.app.Activity) {
+    private fun awaitFocus(activity:android.app.Activity,screen:String="Lokey",matches:()->Boolean={true}) {
         runOnMainSync { activity.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
         val deadline=SystemClock.uptimeMillis()+8000
         while(SystemClock.uptimeMillis()<deadline) {
             var ready=false
-            runOnMainSync { ready=activity.hasWindowFocus() && activity.window.decorView.isShown && !activity.isFinishing }
+            runOnMainSync { ready=activity.hasWindowFocus() && activity.window.decorView.isShown && !activity.isFinishing && matches() }
             if(ready) return
             SystemClock.sleep(50)
         }
-        error("Lokey screen did not become ready")
+        error("$screen screen did not become ready")
+    }
+    private fun all(root:View):List<View> {
+        val out=ArrayList<View>();out.add(root)
+        if(root is android.view.ViewGroup) for(i in 0 until root.childCount) out.addAll(all(root.getChildAt(i)))
+        return out
+    }
+    private fun navigationTest():JSONObject {
+        val activity=startActivitySync(android.content.Intent().setClass(targetContext,MainActivity::class.java).putExtra("page","feel")
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        fun views()=all(activity.window.decorView)
+        fun button(label:String):View? {
+            val name=activity.tr(label)
+            return views().firstOrNull { it.isClickable && (it.contentDescription==name || it is android.widget.TextView && it.text.toString()==name) }
+        }
+        fun checkBack(label:String) {
+            runOnMainSync {
+                check(button(label)?.performClick()==true) { "Missing $label" }
+                check(views().any { it is BackButton })
+            }
+            waitForIdleSync()
+            awaitFocus(activity)
+            check(uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK))
+            awaitFocus(activity,"Parent of $label") { views().none { it is BackButton } && button(label)!=null }
+        }
+        try {
+            awaitFocus(activity)
+            checkBack("Keyboard layout settings")
+            checkBack("Appearance and keyboard themes")
+            runOnMainSync { check(button("Models")?.performClick()==true) }
+            checkBack("Statistics for nerds")
+            return JSONObject().put("layout_to_feel",true).put("theme_to_feel",true).put("statistics_to_models",true)
+        } finally { runOnMainSync { activity.finish() } }
     }
     private fun launchTest(): JSONObject {
         val activity = startActivitySync(android.content.Intent(android.content.Intent.ACTION_MAIN)
@@ -760,11 +792,6 @@ class KeyboardTest : Instrumentation() {
             awaitFocus(activity)
             runOnMainSync { check(!activity.isFinishing && activity.window.decorView.isShown) }
             result.put("theme_editor_opens",true)
-            fun all(root:View):List<View> {
-                val out=ArrayList<View>();out.add(root)
-                if(root is android.view.ViewGroup) for(i in 0 until root.childCount) out.addAll(all(root.getChildAt(i)))
-                return out
-            }
             runOnMainSync { all(activity.window.decorView).filterIsInstance<BackButton>().first().performClick() }
             SystemClock.sleep(100);waitForIdleSync()
             var scrollPosition=0

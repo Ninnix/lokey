@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Τερματικό"</string>
     <string name="ui_search_apps">"Αναζήτηση εφαρμογών"</string>
     <string name="ui_no_matches">"Χωρίς αποτελέσματα"</string>
+    <string name="ui_developer">"Προγραμματιστής"</string>
+    <string name="ui_contributors">"Συντελεστές"</string>
+    <string name="ui_download_suggested_model">"Λήψη προτεινόμενου μοντέλου"</string>
 </resources>

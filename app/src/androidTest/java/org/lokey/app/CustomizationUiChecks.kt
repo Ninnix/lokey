@@ -14,6 +14,7 @@ import org.json.JSONObject
 import java.io.File
 
 object CustomizationUiChecks {
+    private fun views(view:View):List<View> = listOf(view)+if(view is ViewGroup) (0 until view.childCount).flatMap { views(view.getChildAt(it)) } else emptyList()
     fun run(test:Instrumentation,context:Context):JSONObject {
         val prefs=Prefs(context);val settings=prefs.designSettings();val original=if(prefs.automaticLayout) "auto" else prefs.layout
         val designs=prefs.designs;val layouts=prefs.customLayouts;val active=prefs.activeDesign;val dirty=prefs.designDirty;val light=prefs.appLight
@@ -24,7 +25,6 @@ object CustomizationUiChecks {
         info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
         test.uiAutomation.serviceInfo=info
         val main=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","theme").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        fun views(view:View):List<View> = listOf(view)+if(view is ViewGroup) (0 until view.childCount).flatMap { views(view.getChildAt(it)) } else emptyList()
         fun press(value:String?=null,desc:String?=null) { test.runOnMainSync {
             val matches=views(main.window.decorView).filter { (value==null || it is TextView && it.text.toString()==value) && (desc==null || it.contentDescription==desc) }
             (matches.firstOrNull { it.isClickable } ?: error("Missing $value / $desc")).performClick()
@@ -165,25 +165,53 @@ object CustomizationUiChecks {
         return report
     }
     fun models(test:Instrumentation,context:Context):JSONObject {
+        Acceleration.await()
         val activity=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","models").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        val labels=ArrayList<String>();val actions=ArrayList<String>();val views=ArrayList<View>()
-        fun walk(view:View) {
-            views.add(view)
-            if(view is TextView) labels.add(view.text.toString())
-            view.contentDescription?.toString()?.takeIf { it.startsWith("Model action: ") }?.let { actions.add(it.removePrefix("Model action: ")) }
-            if(view is ViewGroup) for(i in 0 until view.childCount) walk(view.getChildAt(i))
-        }
+        fun page()=views(activity.window.decorView)
         try {
-            test.waitForIdleSync();test.runOnMainSync { walk(activity.window.decorView) }
+            lateinit var views:List<View>
+            test.waitForIdleSync();test.runOnMainSync { views=page() }
+            val labels=views.filterIsInstance<TextView>().map { it.text.toString() }
+            val buttons=views.filterIsInstance<TextView>().filter { it.contentDescription?.startsWith("Model action: ")==true }
+            val actions=buttons.map { it.contentDescription.toString().removePrefix("Model action: ") }
             check(actions.toSet()==setOf("lfm","qwen","parakeet","qwen_asr","cohere") && actions.size==5)
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
             check(labels.containsAll(listOf("Prediction","Speak","Models & inference credits")))
             check(views.filter { it.contentDescription?.toString()?.endsWith(" logo")==true }.size==5)
             check(views.any { it.contentDescription=="Cohere Labs logo" })
-            val buttons=views.filterIsInstance<TextView>().filter { it.contentDescription?.toString()?.startsWith("Model action: ")==true }
-            val selected=buttons.first { it.isSelected };val available=buttons.first { !it.isSelected }
-            check(selected.currentTextColor!=available.currentTextColor)
+            val models=Models.text+Models.voices
+            val installed=models.filter { Models.ready(context,it) }
+            val prefs=Prefs(context)
+            if(installed.isEmpty()) {
+                check(buttons.none { it.isSelected } && labels.none { it.endsWith("●") })
+                val id=Models.recommended(ModelLanguages.selected(context,prefs)).first
+                val model=Models.text.first { it.id==id }
+                check(model.title+" · text model · "+Models.downloadSize(model) in labels)
+                val download=views.filterIsInstance<TextView>().single { it.text.toString()=="Download suggested model" }
+                check(!download.isSelected && download.contentDescription==download.text)
+                val previous=prefs.model
+                test.runOnMainSync {
+                    check(models.none { Models.downloading(context,it) })
+                    // Cancel before the main thread can dispatch the download job.
+                    try {
+                        download.performClick()
+                        check(models.filter { Models.downloading(context,it) }==listOf(model))
+                        check(download.text.toString()=="Cancel download" && !download.isSelected)
+                        download.performClick()
+                        check(models.none { Models.downloading(context,it) } && download.text.toString()=="Download suggested model")
+                    } finally {
+                        for(entry in models) if(Models.downloading(context,entry)) Downloads.cancel(context,"model:${entry.id}")
+                        prefs.model=previous
+                    }
+                }
+            } else {
+                val automatic=views.single { it.contentDescription=="Select automatic model" }
+                check(automatic.isSelected==(prefs.model=="auto"))
+                check("Download suggested model" !in labels)
+                val selected=buttons.first { it.isSelected };val available=buttons.first { !it.isSelected }
+                check(selected.currentTextColor!=available.currentTextColor)
+            }
             val ranks=views.filterIsInstance<TextView>().filter { it.text.toString() in listOf("Prediction","Speak") }
             check(ranks.all { it.textSize>=19*context.resources.displayMetrics.density })
             val credits=views.filterIsInstance<TextView>().first { it.text.toString()=="Models & inference credits" }
@@ -193,7 +221,7 @@ object CustomizationUiChecks {
             val bitmap=test.uiAutomation.takeScreenshot() ?: error("Cannot capture model page")
             File(context.filesDir,"models-clean.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
             val pins=JSONObject(context.assets.open("runtimes.json").bufferedReader().use { it.readText() })
-            check(pins.length()==4)
+            check(pins.keys().asSequence().toSet()==setOf("loina-core","llama.cpp","whisper.cpp"))
             for(name in pins.keys()) check(pins.getJSONObject(name).getString("revision").matches(Regex("[a-f0-9]{40}")))
             for(model in ModelCredits.all) check(context.assets.open("licenses/${model.file}").use { it.readBytes() }.size>1000)
             val creditsActivity=test.startActivitySync(Intent().setClass(context,CreditsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -204,6 +232,8 @@ object CustomizationUiChecks {
                 if(view is ViewGroup) for(i in 0 until view.childCount) collect(view.getChildAt(i),labels)
             }
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
+            val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)")
+            check(providerLabels.windowed(people.size).contains(people))
             check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp")))
             check("Mechanical switch recordings" !in providerLabels)
             val bitmapCredits=test.uiAutomation.takeScreenshot() ?: error("Cannot capture credits")
@@ -218,9 +248,31 @@ object CustomizationUiChecks {
             val bitmapInput=test.uiAutomation.takeScreenshot() ?: error("Cannot capture input credits")
             File(context.filesDir,"input-credits.png").outputStream().use { bitmapInput.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmapInput.recycle()
             test.runOnMainSync { inputActivity.finish() }
-            return JSONObject().put("four_curated_models",true).put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)
-                .put("selected_and_available_colors_differ",true).put("provider_logos",4).put("large_section_titles",true).put("credits_below_microphone",true)
-                .put("pinned_runtime_sources",3).put("model_licenses_available_offline",4).put("input_and_design_credits_separate",true)
+            if(installed.none { it in Models.voices }) {
+                test.runOnMainSync { views.filterIsInstance<TextView>().single { it.text=="Keyboard" }.performClick() }
+                test.waitForIdleSync()
+                test.runOnMainSync {
+                    val keys=page().filterIsInstance<KeyboardView>().single().accessibilityNodeProvider
+                    val enter=(0 until keys.createAccessibilityNodeInfo(View.NO_ID)!!.childCount).first {
+                        keys.createAccessibilityNodeInfo(it)?.contentDescription?.startsWith("Enter, hold to record")==true
+                    }
+                    check(keys.performAction(enter,AccessibilityNodeInfo.ACTION_LONG_CLICK,null))
+                }
+                test.waitForIdleSync()
+                test.runOnMainSync {
+                    val id=Models.recommended(ModelLanguages.dictationLanguage(context,prefs)).second
+                    val action=page().single { it.contentDescription=="Model action: $id" }
+                    val box=action.parent as View
+                    val visible=android.graphics.Rect()
+                    check(box.isActivated && !action.isSelected)
+                    check(action.getLocalVisibleRect(visible) && visible.height()==action.height)
+                }
+            }
+            return JSONObject().put("curated_models",actions.size).put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)
+                .put(if(installed.isEmpty()) "suggested_text_only" else "selected_and_available_colors_differ",true)
+                .put("provider_logos",actions.size).put("large_section_titles",true).put("credits_below_microphone",true)
+                .put("pinned_runtime_sources",pins.length()).put("model_licenses_available_offline",ModelCredits.all.size)
+                .put("developer_and_contributors_separate",true).put("input_and_design_credits_separate",true)
         } finally { test.runOnMainSync { activity.finish() } }
     }
 }

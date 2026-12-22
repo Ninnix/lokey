@@ -49,7 +49,10 @@ class CreditsActivity:AppScreen() {
             }
             return
         }
-        body.addView(text(tr("The people behind Lokey."),26f,bold=true).apply { setPadding(0,0,0,dp(12)) })
+        body.addView(text(tr("The people behind Lokey."),26f,bold=true))
+        heading(tr("Developer"))
+        card().link("Ninnix","https://github.com/Ninnix")
+        heading(tr("Contributors"))
         card().link("Federico (@federicoguastella0)","https://github.com/federicoguastella0")
         body.addView(text(tr("Model weights and inference code have separate licenses. Their notices are available here offline."),13f,muted).apply { setPadding(0,dp(10),0,0);setLineSpacing(dp(3).toFloat(),1f) })
         heading(tr("Models"))

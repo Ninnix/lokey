@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminál"</string>
     <string name="ui_search_apps">"Hľadať aplikácie"</string>
     <string name="ui_no_matches">"Žiadne výsledky"</string>
+    <string name="ui_developer">"Vývojár"</string>
+    <string name="ui_contributors">"Prispievatelia"</string>
+    <string name="ui_download_suggested_model">"Stiahnuť odporúčaný model"</string>
 </resources>

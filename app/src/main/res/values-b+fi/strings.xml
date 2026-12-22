@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Pääte"</string>
     <string name="ui_search_apps">"Hae sovelluksia"</string>
     <string name="ui_no_matches">"Ei osumia"</string>
+    <string name="ui_developer">"Kehittäjä"</string>
+    <string name="ui_contributors">"Muut tekijät"</string>
+    <string name="ui_download_suggested_model">"Lataa suositeltu malli"</string>
 </resources>

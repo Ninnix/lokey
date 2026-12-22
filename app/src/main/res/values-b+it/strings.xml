@@ -560,4 +560,7 @@
     <string name="ui_terminal">"Terminale"</string>
     <string name="ui_search_apps">"Cerca app"</string>
     <string name="ui_no_matches">"Nessun risultato"</string>
+    <string name="ui_developer">"Sviluppatore"</string>
+    <string name="ui_contributors">"Collaboratori"</string>
+    <string name="ui_download_suggested_model">"Scarica il modello consigliato"</string>
 </resources>
