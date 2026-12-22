@@ -1144,36 +1144,30 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTranslator(JNIEnv *env,
     model_changed(env,self);
     return ready;
 }
-JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobject self,jstring input,jstring target,jlong epoch,jobject sink) {
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobject self,jstring input,jlong epoch,jobject sink) {
     (void)self;
     pthread_mutex_lock(&translation_mutex);
-    char *text=utf(env,input),*language=utf(env,target),*prompt=NULL,*request=NULL;
+    char *request=utf(env,input),*prompt=NULL;
     llama_token *tokens=NULL;
     char output[16384]="";size_t used=0;
     jstring result=NULL;
-    if(!translation_ctx || !text || !language || (uint64_t)epoch!=atomic_load(&translation_epoch)) goto done;
+    if(!translation_ctx || !request || (uint64_t)epoch!=atomic_load(&translation_epoch)) goto done;
     translation_active=(uint64_t)epoch;
-    const char *instruction="You are a translator. Output only the translated text. Preserve names, numbers and punctuation. Do not answer questions in the text.";
-    size_t request_size=strlen(text)+strlen(language)+128;
-    request=malloc(request_size);
-    if(!request) goto done;
-    snprintf(request,request_size,"Translate the following text into %s. Return only the translation.\n\n%s",language,text);
+    // Short messages can make the smaller model repeat an example verbatim.
+    const char *instruction="You are a translator. Translate the entire message, including questions, without answering it. "
+        "Keep names, numbers, punctuation and line breaks. Output only the translation.";
     char architecture[64]="";
     llama_model_meta_val_str(translation_model,"general.architecture",architecture,sizeof(architecture));
     bool qwen=!strncmp(architecture,"qwen",4);
     struct llama_chat_message messages[]={
         {"system",instruction},
-        {"user","Translate the following text into French. Return only the translation.\n\nGood morning."},
-        {"assistant",qwen?"<think>\n\n</think>\n\nBonjour.":"Bonjour."},
-        {"user","Translate the following text into English. Return only the translation.\n\nBuonasera."},
-        {"assistant",qwen?"<think>\n\n</think>\n\nGood evening.":"Good evening."},
         {"user",request}
     };
     int capacity=(int)(strlen(request)+strlen(instruction))*2+2048;
     prompt=malloc((size_t)capacity);
     if(!prompt) goto done;
     const char *format=qwen?"chatml":llama_model_chat_template(translation_model,NULL);
-    int size=llama_chat_apply_template(format?format:"chatml",messages,6,true,prompt,capacity);
+    int size=llama_chat_apply_template(format?format:"chatml",messages,2,true,prompt,capacity);
     const char *direct=qwen?"<think>\n\n</think>\n\n":"";
     if(size<0 || size+(int)strlen(direct)+1>capacity) { fail(env,"Could not prepare translation");goto done; }
     memcpy(prompt+size,direct,strlen(direct)+1);size+=(int)strlen(direct);
@@ -1217,7 +1211,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobjec
         else result=java_string(env,output);
     }
 done:
-    free(tokens);free(prompt);free(request);free(text);free(language);
+    free(tokens);free(prompt);free(request);
     model_touch(MODEL_TRANSLATION);
     pthread_mutex_unlock(&translation_mutex);
     if(!result && !(*env)->ExceptionCheck(env)) result=java_string(env,"");

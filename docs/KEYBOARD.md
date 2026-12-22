@@ -121,7 +121,9 @@ Translate provides a source editor above predictions. Type, use suggestions, swi
 
 Selected external text becomes the initial source and only that selection is replaced. Without a selection, translation starts with an empty draft at the current caret. Moving the external cursor pauses insertion until Retry, so subsequent results cannot replace unrelated text. Closing the mode keeps the current translated text.
 
-Choose a target with Auto → language; the searchable picker lists Lokey’s 39 supported speech-model languages. It hides the suggestion row to give the language list more space, and its search field has a blinking cursor. Input language is detected by the model. Either LFM 2.5 or Qwen 3.5 must be installed. Prediction, autocorrection and translation use the same resolved text model; an LFM-only installation does not require Qwen. Translation runs locally after a short typing pause. The catalog follows the voice models; character availability and model quality are shown separately. Device fixtures check English, Italian, Spanish, French and Japanese, plus cancellation and guarded editor updates.
+Choose a target with Auto → language. The searchable picker lists Lokey’s 39 supported speech-model languages. Lokey uses its offline dictionaries to identify the source language when it can. For ambiguous text or languages outside those dictionaries, the model infers the source.
+
+Translation runs locally after a short typing pause. Prediction, autocorrection and translation share the selected text model. Either LFM 2.5 or Qwen 3.5 must be installed. Translation quality varies by model and language. Check the result before sending, especially for short questions.
 
 ## Keyboard layouts
 

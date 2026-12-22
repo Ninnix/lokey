@@ -46,7 +46,11 @@ class Translation(private val context:Context) {
                         loadedGeneration=Native.modelGeneration(ModelMemory.TRANSLATION)
                     }
                     if(ticket!=version.get()) return@execute
-                    val text=Native.translate(source,target,epoch,Sink { partial -> deliver(Result(source,target,partial,busy=true)) }).trim()
+                    val from=Languages.shared(context).translationLanguage(source)
+                    val request=if(from==null || from==target) "Translate to $target:\n\n$source"
+                        else "Translate from $from into $target:\n$source"
+                    if(ticket!=version.get()) return@execute
+                    val text=Native.translate(request,epoch,Sink { partial -> deliver(Result(source,target,partial,busy=true)) }).trim()
                     if(ticket!=version.get()) return@execute
                     check(text.isNotEmpty()) { context.tr("Could not translate this passage. Try again.") }
                     main.post {

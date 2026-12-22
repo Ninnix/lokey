@@ -399,7 +399,7 @@ editor windows and stale-result rejection. `probabilitylanguages` uses 20
 hand-picked fixtures across nine languages. Those reference hits are fixture
 results, not a language-quality benchmark.
 
-`translationmodels` isolates model availability in a test-only directory, exercises LFM-only translation, and switches between LFM and Qwen to check cache identity. It does not remove or replace the user’s installed model files.
+`translationmodels` isolates model availability in a test-only directory, exercises LFM-only translation, and switches between LFM and Qwen to check cache identity. It checks source-language hints, ambiguous input, Italian greetings and preservation of a name and a number. It does not remove or replace the user’s installed model files.
 
 `correction` checks real replacements and undo as well as words that should
 remain unchanged. `translation` and `translationui` cover generated output,

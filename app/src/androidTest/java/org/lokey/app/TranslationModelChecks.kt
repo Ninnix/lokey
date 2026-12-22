@@ -41,6 +41,14 @@ object TranslationModelChecks {
             check(if(cached) busy==0 else busy>0) { "Translation cache ignored model identity" }
         }
         try {
+            val languages=Languages.shared(context)
+            check(languages.translationLanguage("Ciao, come stai?")=="Italian")
+            check(languages.translationLanguage("Hello, how are you?")=="English")
+            check(languages.translationLanguage("¿Cómo estás?")=="Spanish")
+            check(languages.translationLanguage("No")==null)
+            check(languages.translationLanguage("👋 18:45")==null)
+            check(languages.translationLanguage("こんにちは")==null)
+            check(languages.translationLanguage("Meeting at the station 明天")==null)
             check(!Models.ready(sandbox,Models.selectedText(sandbox,prefs)))
             install(qwen);prefs.model="lfm"
             check(Models.selectedText(sandbox,prefs).id=="qwen")
@@ -48,13 +56,22 @@ object TranslationModelChecks {
             check(Models.selectedText(sandbox,prefs).id=="lfm")
             translate("Good morning.","French","lfm","bonjour|bonne matinée")
             translate("Good morning.","French","lfm","bonjour|bonne matinée",cached=true)
+            translate("Buonasera.","English","lfm","good evening")
+            translate("Ciao, come stai?","English","lfm","how are you")
+            translate("Ciao, come va?","English","lfm","how.*[?]")
+            translate("Ciao!","English","lfm","hello|hi\\b")
+            translate("Ci vediamo alle 8, Luca.","English","lfm","8.*Luca")
             install(qwen)
+            translate("Ciao, come stai?","English","qwen","how are you")
+            translate("Buonasera.","English","qwen","good evening")
+            translate("Ti va un caffè?","English","qwen","(want|need|like|fancy).*coffee.*[?]")
             translate("Good morning.","French","qwen","bonjour|bonne matinée")
             prefs.model="lfm"
             translate("Good morning.","French","lfm","bonjour|bonne matinée")
             translate("Good morning.","Spanish","lfm","buen(?:os)? d[ií]as?")
             translate("Thank you.","French","lfm","merci")
-            return JSONObject().put("lfm_only_uses_lfm",true).put("qwen_only_uses_qwen",true)
+            return JSONObject().put("source_language_hints",true).put("distinct_greetings",true)
+                .put("lfm_only_uses_lfm",true).put("qwen_only_uses_qwen",true)
                 .put("shared_text_selection",true).put("manual_model_respected",true).put("cache_tracks_model",true).put("cases",rows)
         } finally {
             test.runOnMainSync { engine.close() }

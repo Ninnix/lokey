@@ -67,7 +67,23 @@ class Languages(private val context: Context) {
             return all.first { it.code=="it" }
         val tokens = raw.map { lower(it) }.filter { token -> token in englishAliases || token in italianAliases || all.any { it.words.containsKey(token) } }
         if (tokens.isEmpty()) return all.first { it.code == previous }
-        val scores = all.map { language ->
+        return ranked(tokens,previous).first().first
+    }
+    // Prediction can fall back to the keyboard language. A translation may be pasted
+    // from anywhere, so leave the source unspecified when the evidence is weak.
+    internal fun translationLanguage(text:String):String? {
+        if(text.any { it.isLetter() && Character.UnicodeScript.of(it.code)!=Character.UnicodeScript.LATIN }) return null
+        val sample=tokens(text).takeLast(9).map(::lower).distinct()
+        val known=sample.filter { token -> all.any { token in it.words } }
+        if(known.size*2<=sample.size) return null
+        val scores=ranked(known,null)
+        val (language,score)=scores.first()
+        // Require a fivefold lead in the word-frequency estimate, plus majority coverage.
+        if(score-scores[1].second<ln(5.0) || known.count { it in language.words }*2<=sample.size) return null
+        return language.name
+    }
+    private fun ranked(tokens:List<String>,previous:String?):List<Pair<Language,Double>> {
+        return all.map { language ->
             var score = if (language.code == previous) 0.65 else 0.0
             tokens.forEachIndexed { index, token ->
                 val form=when(language.code) { "en" -> englishAliases[token];"it" -> italianAliases[token];else -> null }
@@ -77,7 +93,6 @@ class Languages(private val context: Context) {
             }
             language to score
         }.sortedByDescending { it.second }
-        return scores.first().first
     }
     fun choices(language: Language, context: String, prefix: String,limit:Int=0): List<Choice> {
         val key = fold(prefix)
