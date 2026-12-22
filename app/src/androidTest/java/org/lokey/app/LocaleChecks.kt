@@ -68,6 +68,26 @@ object LocaleChecks {
                         }
                     }
                     if(code in listOf("en","ar")) {
+                        val row=activity.window.decorView.findViewWithTag<ViewGroup>("switch-strip")
+                        val strip=row.parent as android.widget.HorizontalScrollView
+                        val density=activity.resources.displayMetrics.density
+                        fun visible(index:Int):Int {
+                            val item=row.getChildAt(index)
+                            return minOf(item.right,strip.scrollX+strip.width)-maxOf(item.left,strip.scrollX)
+                        }
+                        for(dp in listOf(320,364,412,600,800)) {
+                            val pixels=(dp*density).toInt()
+                            strip.measure(View.MeasureSpec.makeMeasureSpec(pixels,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED))
+                            strip.layout(0,0,pixels,strip.measuredHeight)
+                            val rtl=code=="ar"
+                            strip.scrollTo(if(rtl) row.width else 0,0)
+                            val cardWidth=row.getChildAt(0).width
+                            check(visible(0)==cardWidth && visible(1)==cardWidth)
+                            val next=(2 until row.childCount).first { visible(it)<cardWidth }
+                            check(visible(next)>=density*28 && visible(next)<cardWidth/2) { "No clear switch preview at $dp dp ($code)" }
+                            strip.scrollTo(if(rtl) 0 else row.width,0)
+                            check(visible(row.childCount-1)==cardWidth)
+                        }
                         val bitmap=Bitmap.createBitmap(card.width,card.height,Bitmap.Config.ARGB_8888);card.draw(Canvas(bitmap))
                         File(context.filesDir,"feel-$code.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
                     }

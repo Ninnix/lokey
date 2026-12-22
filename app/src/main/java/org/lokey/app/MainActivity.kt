@@ -212,21 +212,48 @@ class MainActivity : Activity() {
         appearance.setOnClickListener { show("theme") }
         section(tr("Sound & feedback"))
         content.addView(text(tr("Tap a switch to select and hear it."),13f,muted));gap(14)
-        val switchRow=LinearLayout(this).apply { tag="switch-strip" }
-        val switchScroll=HorizontalScrollView(this).apply {
-            isHorizontalScrollBarEnabled=false;clipToPadding=false;addView(switchRow)
-            contentDescription=tr("Mechanical switches")
+        val inset=content.paddingStart
+        val spacing=dp(10)
+        content.clipToPadding=false
+        val switchRow=LinearLayout(this).apply { tag="switch-strip";setPadding(inset,0,inset,0) }
+        val switchScroll=object:HorizontalScrollView(this) {
+            init {
+                isHorizontalScrollBarEnabled=false
+                contentDescription=tr("Mechanical switches")
+                addView(switchRow)
+            }
+            override fun onMeasure(widthSpec:Int,heightSpec:Int) {
+                val width=MeasureSpec.getSize(widthSpec)
+                val count=(width/(dp(148)+spacing)).coerceIn(2,switchRow.childCount)
+                // Leave part of the next switch visible at the screen edge.
+                val end=if(count==switchRow.childCount) inset else spacing+dp(48)
+                val cardWidth=((width-inset-end-(count-1)*spacing)/count).coerceAtLeast(dp(122))
+                for(i in 0 until switchRow.childCount) switchRow.getChildAt(i).layoutParams.width=cardWidth
+                super.onMeasure(widthSpec,heightSpec)
+            }
+            override fun onLayout(changed:Boolean,l:Int,t:Int,r:Int,b:Int) {
+                super.onLayout(changed,l,t,r,b)
+                if(!changed) return
+                val index=Switches.profiles.indexOfFirst { it.id==prefs.switchId }.coerceAtLeast(0)
+                val card=switchRow.getChildAt(index)
+                scrollTo(if(layoutDirection==LAYOUT_DIRECTION_RTL) card.right+inset-width else card.left-inset,0)
+            }
         }
-        content.addView(switchScroll,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
+        content.addView(switchScroll,LinearLayout.LayoutParams(-1,-2).apply { setMargins(-inset,0,-inset,dp(12)) })
         for(profile in Switches.profiles) {
             val box=vertical().apply {
-                gravity=Gravity.CENTER;setPadding(dp(10),dp(12),dp(10),dp(12))
-                isClickable=true;isFocusable=true;setOnClickListener { selectSwitch(profile) }
+                gravity=Gravity.CENTER_HORIZONTAL;minimumHeight=dp(188);setPadding(dp(7),dp(22),dp(7),dp(12))
+                isClickable=true;isFocusable=true
+                setOnClickListener {
+                    selectSwitch(profile)
+                    if(left<switchScroll.scrollX) switchScroll.smoothScrollTo(left-inset,0)
+                    else if(right>switchScroll.scrollX+switchScroll.width) switchScroll.smoothScrollTo(right+inset-switchScroll.width,0)
+                }
             }
             val icon=SwitchIcon(this,profile.id,prefs.appLight)
             box.addView(icon,LinearLayout.LayoutParams(dp(72),dp(72)))
             box.addView(text(profile.name,14f,bold=true).apply { gravity=Gravity.CENTER;maxLines=2 })
-            box.addView(text(tr(profile.kind)+"\n"+tr(profile.feel),11f,muted).apply { gravity=Gravity.CENTER;maxLines=3 },LinearLayout.LayoutParams(-1,dp(52)))
+            box.addView(text(tr(profile.kind)+"\n"+tr(profile.feel),11f,muted).apply { gravity=Gravity.CENTER;minHeight=dp(52) })
             var wasSelected:Boolean?=null
             updates.add {
                 val selected=prefs.switchId==profile.id
@@ -236,11 +263,7 @@ class MainActivity : Activity() {
                 }
                 box.contentDescription=profile.name+", "+tr(profile.kind)+if(selected) tr(", selected") else ""
             }
-            switchRow.addView(box,LinearLayout.LayoutParams(dp(148),dp(188)).apply { marginEnd=dp(10) })
-        }
-        switchScroll.post {
-            val index=Switches.profiles.indexOfFirst { it.id==prefs.switchId }.coerceAtLeast(0)
-            switchScroll.scrollTo(index*dp(158),0)
+            switchRow.addView(box,LinearLayout.LayoutParams(0,-1).apply { if(switchRow.childCount>0) marginStart=spacing })
         }
         val tryBox = card()
         tryBox.addView(text(tr("Try a few taps"), 15f, bold = true))
@@ -323,7 +346,6 @@ class MainActivity : Activity() {
             addView(text("Esc    Ctrl    Tab    ←    ↓    ↑    →",13f,muted).apply { typeface=android.graphics.Typeface.MONOSPACE })
             addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
         }
-        toolSettings()
         section(tr("Typing features"))
         card().apply {
             addView(setting(tr("Swipe to type"),prefs.flow && prefs.currentLayout.flow,FeelIcon.Kind.Swipe) { prefs.flow=it }.apply { isEnabled=prefs.currentLayout.flow })
@@ -357,6 +379,7 @@ class MainActivity : Activity() {
                 Toast.makeText(this@MainActivity,tr("Learned data erased"),Toast.LENGTH_SHORT).show()
             },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(16) })
         }
+        toolSettings()
     }
     private fun toolSettings() {
         section(tr("tools").replaceFirstChar { it.titlecase(uiLocale()) })

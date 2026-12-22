@@ -817,6 +817,7 @@ class KeyboardTest : Instrumentation() {
             runOnMainSync {
                 val labels=all(activity.window.decorView).filterIsInstance<android.widget.TextView>().map { it.text.toString() }
                 check(labels.containsAll(listOf("Appearance","Sound & feedback","Typing features","Keyboard size")))
+                check(labels.indexOf("Typing features")<labels.indexOf("Tools"))
                 val toggles=all(activity.window.decorView).filterIsInstance<android.widget.Switch>()
                 val numberRow=toggles.single { it.text=="Show number row" }
                 val split=toggles.single { it.text=="Split keyboard in landscape" }
