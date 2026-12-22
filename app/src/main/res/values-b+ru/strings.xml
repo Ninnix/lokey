@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · Точность %2$.0f%% · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"Преобразование %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"Канал %1$s"</string>
-    <string name="ui_1_s_characters">"Символы %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s символов"</string>
     <string name="ui_1_s_input_rules">"Правила ввода %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Тема клавиатуры %1$s"</string>
     <string name="ui_1_s_languages">"Языки %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Не удалось начать загрузку."</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Не удалось перевести этот отрывок. Попробуйте еще раз."</string>
     <string name="ui_coverage_sources">"Источники покрытия"</string>
-    <string name="ui_create_blank">"Создание пустой раскладки клавиатуры."</string>
+    <string name="ui_create_blank">"С нуля"</string>
     <string name="ui_credits">"Кредиты"</string>
     <string name="ui_custom">"Пользовательский"</string>
     <string name="ui_custom_color">"Пользовательский цвет"</string>
     <string name="ui_custom_layout_1_s">"Пользовательский макет: %1$s"</string>
     <string name="ui_customize_appearance">"Настройка внешнего вида →"</string>
-    <string name="ui_customize_current">"Настройка текущей клавиатуры"</string>
+    <string name="ui_customize_current">"Текущая"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Настройте тему, цвета и колпачки клавиатуры."</string>
     <string name="ui_cyrillic">"Кириллица"</string>
     <string name="ui_dante_inferno_i">"ДАНТЕ / ИНФЕРНО I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символы, эмодзи или текст. Пролистните вверх, чтобы выбрать первый вариант."</string>
     <string name="ui_tactile">"Тактильный"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Нажмите на клавишу, чтобы изменить её цвет. По умолчанию для клавиши «Ввод» и активной клавиши Shift используется акцентный цвет."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Нажмите клавишу клавиатуры, чтобы изменить ее текст, действие или дополнительные варианты выбора. Удерживайте и перетаскивайте, чтобы переместить его, в том числе между строками."</string>
+    <string name="ui_layout_tip">"Нажмите на клавишу, чтобы изменить её. Удерживайте и перетаскивайте, чтобы переместить."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Нажмите переключатель, чтобы выбрать и услышать его."</string>
     <string name="ui_teal">"Бирюзовый"</string>
     <string name="ui_text_1_s">"Текст · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Звуки"</string>
     <string name="ui_typing_summary">"Скольжение, автокоррекция, пробел"</string>
     <string name="ui_tools_summary">"Буфер обмена, перевод, ярлыки приложений"</string>
+    <string name="ui_new_layout">"Новая раскладка"</string>
+    <string name="ui_layout_start">"Скопируйте текущую раскладку или начните с нуля"</string>
+    <string name="ui_fill_row">"Заполнить ряд"</string>
+    <string name="ui_fill_row_hint">"Каждый символ станет клавишей."</string>
+    <string name="ui_delete_row">"Удалить ряд"</string>
 </resources>

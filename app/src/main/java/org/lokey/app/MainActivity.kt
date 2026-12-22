@@ -27,8 +27,10 @@ class MainActivity : Activity() {
     private lateinit var body: LinearLayout
     private lateinit var content: LinearLayout
     private var page = "home"
+    private var layoutParent = "feel"
     private val parentPage get()=when(page) {
-        "theme","layout","size","sound","typing","tools" -> "feel"
+        "layout" -> layoutParent
+        "theme","size","sound","typing","tools" -> "feel"
         "statistics" -> "models"
         else -> null
     }
@@ -61,6 +63,7 @@ class MainActivity : Activity() {
     private fun openPage(intent:Intent) {
         if (intent.getBooleanExtra("microphone", false)) permission()
         val destination = intent.getStringExtra("page").takeIf { it in listOf("home", "feel", "models", "lab", "theme", "layout") } ?: "home"
+        if(destination=="layout") layoutParent="feel"
         show(destination,intent.getBooleanExtra("suggestSpeech",false))
     }
     private fun shape(color: Int, radius: Int = 20, border: Int = 0) = GradientDrawable().apply {
@@ -117,7 +120,7 @@ class MainActivity : Activity() {
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(24), dp(14), dp(24), dp(14)) }
         if(parent!=null) {
             val back=BackButton(this,ink,::navigateUp)
-            if(destination=="statistics") back.contentDescription=tr("Back")
+            if(parent!="feel") back.contentDescription=tr("Back")
             header.addView(back,LinearLayout.LayoutParams(dp(40),dp(40)))
             header.addView(text(pageTitle(destination),22f,bold=true),LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(8) })
         } else {
@@ -146,11 +149,24 @@ class MainActivity : Activity() {
                 content.addView(ThemeEditor(this,prefs))
             }
             "layout" -> {
-                heading(tr("Make it familiar."),tr("Follow your device language, or choose the keys you know."))
-                card().apply {
-                    addView(setting(tr("Show language switch key"),prefs.languageSwitchKey,FeelIcon.Kind.Globe) { prefs.languageSwitchKey=it })
-                    addView(text(tr("Tap the globe to cycle through layout shortcuts. Hold it to open the layout picker."),13f,muted))
+                content.setPadding(dp(20),dp(6),dp(20),dp(12))
+                val actions=settingsGroup()
+                settingsRow(actions,getString(R.string.ui_new_layout),FeelIcon.Kind.Add,getString(R.string.ui_layout_start)) {
+                    startActivity(Intent(this,LayoutEditorActivity::class.java))
                 }
+                val language=vertical().apply { setPadding(dp(14),0,dp(14),0) }
+                val hint=text(tr("Tap the globe to cycle through layout shortcuts. Hold it to open the layout picker."),13f,muted).apply {
+                    setPaddingRelative(dp(31),0,0,dp(14))
+                    visibility=if(prefs.languageSwitchKey) View.VISIBLE else View.GONE
+                }
+                language.addView(setting(tr("Show language switch key"),prefs.languageSwitchKey,FeelIcon.Kind.Globe) {
+                    prefs.languageSwitchKey=it
+                    hint.visibility=if(it) View.VISIBLE else View.GONE
+                })
+                language.addView(hint)
+                settingsDivider(actions)
+                actions.addView(language)
+                gap(12)
                 content.addView(LayoutPicker(this,prefs))
             }
         }
@@ -169,9 +185,12 @@ class MainActivity : Activity() {
     private fun refresh() { updates.forEach { it() } }
     private fun applyAppTheme() { setTheme(if(prefs.appLight) R.style.AppTheme_Light else R.style.AppTheme) }
     private fun home() {
-        heading(tr("Type. Speak.\nOne flow."),tr("Intelligent typing. Private by design."))
-        val preview = card()
-        preview.setPadding(dp(9), dp(6), dp(9), dp(10))
+        content.setPadding(dp(20),dp(10),dp(20),dp(12))
+        content.addView(text(tr("Type. Speak.\nOne flow.").replace('\n',' '),23f,bold=true))
+        gap(4)
+        content.addView(text(tr("Intelligent typing. Private by design."),14f,muted))
+        gap(18)
+        val preview=settingsGroup()
         val keyboard = KeyboardView(this, prefs, object : KeyboardView.Listener {
             override fun text(text: String) { feedback?.tap() }
             override fun delete() { }
@@ -188,11 +207,14 @@ class MainActivity : Activity() {
             override fun candidate(word: String) { show("lab") }
             override fun feedback(key: String, down: Boolean) { feedback?.tap(key, down) }
         })
-        preview.addView(keyboard, LinearLayout.LayoutParams(-1, dp(300)))
+        keyboard.background=shape(KeyboardTheme.colors(prefs).background,14)
+        keyboard.clipToOutline=true
+        preview.addView(keyboard,LinearLayout.LayoutParams(-1,dp(282)).apply { setMargins(dp(6),dp(6),dp(6),0) })
         keyboard.prediction(listOf("you", "your", "you're"), FloatArray(26), false)
-        gap(12)
+        layoutRow(preview)
+        gap(18)
         val enabled = getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName == packageName }
-        val enableButton=button(if (enabled) tr("1   Lokey is enabled  ✓") else tr("1   Enable Lokey"), true) {
+        val enableButton=button(if (enabled) tr("1   Lokey is enabled  ✓") else tr("1   Enable Lokey"), !enabled) {
             startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
         }.apply { contentDescription=tr("Enable Lokey") }
         content.addView(enableButton,LinearLayout.LayoutParams(-1,-2))
@@ -200,6 +222,11 @@ class MainActivity : Activity() {
             val enabled=getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName==packageName }
             val label=if(enabled) tr("1   Lokey is enabled  ✓") else tr("1   Enable Lokey")
             if(enableButton.text.toString()!=label) enableButton.text=label
+            if(enableButton.tag!=enabled) {
+                enableButton.tag=enabled;enableButton.isSelected=enabled
+                enableButton.background=shape(if(enabled) feelSurface else accent,15)
+                enableButton.setTextColor(if(enabled) ink else KeyboardTheme.ink(accent))
+            }
         }
         gap(10)
         val choose=button(tr("2   Choose Lokey")) { getSystemService(InputMethodManager::class.java).showInputMethodPicker() }.apply { contentDescription=tr("Choose Lokey") }
@@ -209,30 +236,32 @@ class MainActivity : Activity() {
             val active=id?.let { android.content.ComponentName.unflattenFromString(it)?.packageName }==packageName
             val label=if(active) tr("2   Lokey is selected  ✓") else tr("2   Choose Lokey")
             if(choose.text.toString()!=label) choose.text=label
-            if(choose.tag!=active) {
-                choose.tag=active;choose.isSelected=active;choose.background=shape(if(active) accent else control,13)
-                choose.setTextColor(if(active) bg else ink)
+            val next=enableButton.isSelected && !active
+            if(choose.tag!=next || choose.isSelected!=active) {
+                choose.tag=next;choose.isSelected=active;choose.background=shape(if(next) accent else feelSurface,15)
+                choose.setTextColor(if(next) KeyboardTheme.ink(accent) else ink)
             }
         }
     }
     private val feelSurface get()=if(prefs.appLight) Color.WHITE else surface
 
-    private fun feelRow(group:LinearLayout,id:String,icon:FeelIcon.Kind,summary:String="",value:String="") {
-        val title=pageTitle(id)
-        if(group.childCount>0) group.addView(View(this).apply { setBackgroundColor(if(prefs.appLight) surface else control) },
+    private fun settingsGroup()=vertical().apply { background=shape(feelSurface);content.addView(this) }
+
+    private fun settingsDivider(group:LinearLayout) {
+        group.addView(View(this).apply { setBackgroundColor(if(prefs.appLight) surface else control) },
             LinearLayout.LayoutParams(-1,dp(1)).apply { marginStart=dp(47);marginEnd=dp(14) })
+    }
+
+    private fun settingsRow(group:LinearLayout,title:String,icon:FeelIcon.Kind,summary:String="",value:String="",description:String=title,open:()->Unit) {
+        if(group.childCount>0 && group.getChildAt(0) !is KeyboardView) settingsDivider(group)
         val row=LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(54)
             setPaddingRelative(dp(14),dp(8),dp(12),dp(8))
             background=RippleDrawable(android.content.res.ColorStateList.valueOf(control),null,shape(Color.WHITE,16))
             isFocusable=true
-            contentDescription=when(id) {
-                "layout" -> tr("Keyboard layout settings")
-                "theme" -> tr("Appearance and keyboard themes")
-                else -> title
-            }
+            contentDescription=description
             if(Build.VERSION.SDK_INT>=30 && value.isNotEmpty()) stateDescription=value
-            setOnClickListener { show(id) }
+            setOnClickListener { open() }
         }
         row.addView(ImageView(this).apply { setImageDrawable(FeelIcon(icon,dp(21),accent)) },
             LinearLayout.LayoutParams(dp(21),dp(21)).apply { marginEnd=dp(12) })
@@ -240,14 +269,14 @@ class MainActivity : Activity() {
             addView(text(title,15f,bold=true))
             if(summary.isNotEmpty()) addView(text(summary,12f,muted).apply { setPadding(0,dp(2),0,0) })
         },LinearLayout.LayoutParams(0,-2,1f))
-        if(id=="theme") {
+        if(icon==FeelIcon.Kind.Palette) {
             val colors=KeyboardTheme.colors(prefs)
             for(color in listOf(colors.background,colors.keys,colors.accent)) {
                 row.addView(View(this).apply { background=shape(color,11,feelSurface) },
                     LinearLayout.LayoutParams(dp(20),dp(20)).apply { marginStart=-dp(4) })
             }
         } else if(value.isNotEmpty()) row.addView(text(value,13f,muted).apply {
-            maxWidth=dp(108);gravity=Gravity.END
+            maxWidth=dp(108);maxLines=2;ellipsize=android.text.TextUtils.TruncateAt.END;gravity=Gravity.END
         },LinearLayout.LayoutParams(-2,-2).apply { marginStart=dp(8) })
         row.addView(ImageView(this).apply {
             setImageDrawable(FeelIcon(FeelIcon.Kind.Next,dp(17),muted))
@@ -256,15 +285,21 @@ class MainActivity : Activity() {
         group.addView(row)
     }
 
+    private fun layoutRow(group:LinearLayout) {
+        val layout=prefs.currentLayout
+        settingsRow(group,pageTitle("layout"),FeelIcon.Kind.Keyboard,value=if(layout.id=="qwerty") "QWERTY" else layoutName(layout),
+            description=tr("Keyboard layout settings")) {
+            layoutParent=page;show("layout")
+        }
+    }
+
     private fun feel() {
         content.setPadding(dp(20),dp(6),dp(20),0)
-        fun group()=vertical().apply { background=shape(feelSurface);content.addView(this) }
-        val appearance=group()
-        val layout=prefs.currentLayout
-        feelRow(appearance,"layout",FeelIcon.Kind.Keyboard,value=if(layout.id=="qwerty") "QWERTY" else layoutName(layout))
-        feelRow(appearance,"theme",FeelIcon.Kind.Palette)
+        val appearance=settingsGroup()
+        layoutRow(appearance)
+        settingsRow(appearance,pageTitle("theme"),FeelIcon.Kind.Palette,description=tr("Appearance and keyboard themes")) { show("theme") }
         val height=NumberFormat.getPercentInstance(uiLocale()).format(prefs.height/100.0)
-        feelRow(appearance,"size",FeelIcon.Kind.Height,value=height)
+        settingsRow(appearance,pageTitle("size"),FeelIcon.Kind.Height,value=height) { show("size") }
 
         gap(6)
         val tint=if(prefs.appLight) Color.rgb(193,67,0) else accent
@@ -289,9 +324,9 @@ class MainActivity : Activity() {
         content.addView(quick)
         updates.add { sounds.isChecked=prefs.soundEnabled }
         gap(14)
-        val features=group()
-        feelRow(features,"typing",FeelIcon.Kind.Characters,getString(R.string.ui_typing_summary))
-        feelRow(features,"tools",FeelIcon.Kind.Tools,getString(R.string.ui_tools_summary))
+        val features=settingsGroup()
+        settingsRow(features,pageTitle("typing"),FeelIcon.Kind.Characters,getString(R.string.ui_typing_summary)) { show("typing") }
+        settingsRow(features,pageTitle("tools"),FeelIcon.Kind.Tools,getString(R.string.ui_tools_summary)) { show("tools") }
         content.addView(text(tr("Input & design credits"),13f,muted).apply {
             gravity=Gravity.CENTER;minHeight=dp(48);isFocusable=true
             setOnClickListener { startActivity(Intent(this@MainActivity,CreditsActivity::class.java).putExtra("section","input")) }

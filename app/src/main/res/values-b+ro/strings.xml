@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Nu s-a putut începe descărcarea"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Nu s-a putut traduce acest pasaj. Încearcă din nou."</string>
     <string name="ui_coverage_sources">"Surse de acoperire"</string>
-    <string name="ui_create_blank">"Creați un aspect al tastaturii goale"</string>
+    <string name="ui_create_blank">"De la zero"</string>
     <string name="ui_credits">"Credite"</string>
     <string name="ui_custom">"Personalizat"</string>
     <string name="ui_custom_color">"Culoare personalizată"</string>
     <string name="ui_custom_layout_1_s">"Aspect personalizat: %1$s"</string>
     <string name="ui_customize_appearance">"Personalizare aspect →"</string>
-    <string name="ui_customize_current">"Personalizați tastatura curentă"</string>
+    <string name="ui_customize_current">"Aspect actual"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Personalizați tema tastaturii, culorile și tastaturile."</string>
     <string name="ui_cyrillic">"chirilic"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboluri, emoji sau text. Trage în sus pentru prima alegere."</string>
     <string name="ui_tactile">"Tactil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Atinge o tastă pentru a-i schimba culoarea. În mod implicit, Enter și Shift activ folosesc culoarea de accent."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Atingeți o tastă de la tastatură pentru a-i modifica textul, acțiunea sau opțiunile secundare. Țineți apăsat și trageți pentru ao muta, inclusiv între rânduri."</string>
+    <string name="ui_layout_tip">"Atinge o tastă pentru a o edita. Ține apăsat și trage pentru a o muta."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Atingeți un comutator pentru a-l selecta și auzi."</string>
     <string name="ui_teal">"Teal"</string>
     <string name="ui_text_1_s">"Text · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Sunete"</string>
     <string name="ui_typing_summary">"Glisare, corectare automată, spațiu"</string>
     <string name="ui_tools_summary">"Clipboard, traducere, comenzi rapide pentru aplicații"</string>
+    <string name="ui_new_layout">"Aspect nou"</string>
+    <string name="ui_layout_start">"Copiază aspectul actual sau începe de la zero"</string>
+    <string name="ui_fill_row">"Umple rândul"</string>
+    <string name="ui_fill_row_hint">"Fiecare caracter devine o tastă."</string>
+    <string name="ui_delete_row">"Șterge rândul"</string>
 </resources>

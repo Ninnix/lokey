@@ -2,7 +2,6 @@ package org.lokey.app
 
 import android.content.Context
 import android.content.Intent
-import android.app.AlertDialog
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -45,7 +44,7 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
     private val ink=if(prefs.appLight) 0xff1c1d1e.toInt() else 0xfff5f0e7.toInt()
     private val muted=if(prefs.appLight) 0xff6e6f6c.toInt() else 0xffa0a19e.toInt()
     private val accent=if(prefs.appLight) 0xffff5a00.toInt() else 0xfff05c5e.toInt()
-    private val surface=if(prefs.appLight) 0xffededE9.toInt() else 0xff232425.toInt()
+    private val surface=if(prefs.appLight) android.graphics.Color.WHITE else 0xff232425.toInt()
     private val choices=ArrayList<Pair<String,LinearLayout>>()
     private val checkmarks=HashMap<String,TextView>()
     private val variants=LinearLayout(context).apply { orientation=VERTICAL }
@@ -69,14 +68,6 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
         automatic.addView(autoCheck)
         if(automaticChoice) addView(automatic,LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
         addView(custom)
-        if(automaticChoice) {
-            val actions=LinearLayout(context)
-            for((title,blank) in listOf(context.tr("Customize current") to false,context.tr("Create blank") to true)) actions.addView(text(title,13f,accent).apply {
-                gravity=Gravity.CENTER;setPadding(dp(8),dp(14),dp(8),dp(14));background=shape(false);isClickable=true;isFocusable=true
-                setOnClickListener { context.startActivity(Intent(context,LayoutEditorActivity::class.java).putExtra("blank",blank)) }
-            },LayoutParams(0,-2,1f).apply { marginEnd=dp(6) })
-            addView(actions,LayoutParams(-1,-2).apply { bottomMargin=dp(14) })
-        }
         addView(variants)
         for(pair in KeyboardLayouts.families.chunked(2)) {
             val row=LinearLayout(context)
@@ -97,8 +88,9 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
                 val title=LinearLayout(context).apply { gravity=Gravity.CENTER_VERTICAL;setPadding(0,dp(7),0,0) }
                 title.addView(text(context.tr(family.title),14f),LayoutParams(0,-2,1f))
                 val check=text("✓",15f,accent);checkmarks[family.id]=check;title.addView(check);box.addView(title)
-                box.addView(text(context.tr(family.note),11f,muted).apply { maxLines=2 })
-                row.addView(box,LayoutParams(0,dp(128),1f).apply { if(index==0) marginEnd=dp(8) })
+                box.addView(text(context.tr(family.note),11f,muted))
+                box.minimumHeight=dp(128)
+                row.addView(box,LayoutParams(0,-1,1f).apply { if(index==0) marginEnd=dp(8) })
                 choices.add(family.id to box)
             }
             if(pair.size==1) row.addView(View(context),LayoutParams(0,1,1f))
@@ -129,9 +121,9 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
                     setPadding(dp(12),dp(12),dp(12),dp(12));isClickable=true;isFocusable=true;contentDescription=context.tr("%1\$s layout: %2\$s",context.tr(title),saved.name)
                     setOnClickListener {
                         if(title=="Edit") context.startActivity(Intent(context,LayoutEditorActivity::class.java).putExtra("layout",saved.id))
-                        else AlertDialog.Builder(context).setTitle(context.tr("Delete %1\$s?",saved.name)).setNegativeButton(context.tr("Cancel"),null).setPositiveButton(context.tr("Delete")) { _,_ ->
+                        else EditorSheet(context,prefs,context.tr("Delete %1\$s?",saved.name)).confirm(context.tr("Delete")) {
                             CustomLayouts.delete(prefs,saved.id);refresh();selected()
-                        }.show()
+                        }
                     }
                 })
             }

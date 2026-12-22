@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% precisión · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"Conversión %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"Canal %1$s"</string>
-    <string name="ui_1_s_characters">"Caracteres %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s caracteres"</string>
     <string name="ui_1_s_input_rules">"Reglas de entrada %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Tema del teclado %1$s"</string>
     <string name="ui_1_s_languages">"Idiomas %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"No se pudo iniciar la descarga"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"No se pudo traducir este pasaje. Intentar otra vez."</string>
     <string name="ui_coverage_sources">"Fuentes de cobertura"</string>
-    <string name="ui_create_blank">"Crear una distribución de teclado en blanco"</string>
+    <string name="ui_create_blank">"Desde cero"</string>
     <string name="ui_credits">"Créditos"</string>
     <string name="ui_custom">"Personalizado"</string>
     <string name="ui_custom_color">"Color personalizado"</string>
     <string name="ui_custom_layout_1_s">"Diseño personalizado: %1$s"</string>
     <string name="ui_customize_appearance">"Personalizar apariencia →"</string>
-    <string name="ui_customize_current">"Personalizar el teclado actual"</string>
+    <string name="ui_customize_current">"Diseño actual"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Personaliza el tema, los colores y las teclas de tu teclado."</string>
     <string name="ui_cyrillic">"Cirílico"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Símbolos, emoji o texto. Mueve hacia arriba para ver la primera opción."</string>
     <string name="ui_tactile">"Táctil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Toca una tecla para cambiar su color. Por defecto, Intro y Mayús activa usan el color de acento."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Toque una tecla del teclado para cambiar su texto, acción u opciones secundarias. Mantén presionado y arrastra para moverlo, incluso entre filas."</string>
+    <string name="ui_layout_tip">"Toca una tecla para editarla. Mantén pulsada y arrastra para moverla."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Toque un interruptor para seleccionarlo y escucharlo."</string>
     <string name="ui_teal">"Verde azulado"</string>
     <string name="ui_text_1_s">"Texto · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Sonidos"</string>
     <string name="ui_typing_summary">"Deslizar, autocorrección, barra espaciadora"</string>
     <string name="ui_tools_summary">"Portapapeles, traducción, atajos de aplicaciones"</string>
+    <string name="ui_new_layout">"Nuevo diseño"</string>
+    <string name="ui_layout_start">"Copia el diseño actual o empieza de cero"</string>
+    <string name="ui_fill_row">"Rellenar fila"</string>
+    <string name="ui_fill_row_hint">"Cada carácter se convierte en una tecla."</string>
+    <string name="ui_delete_row">"Eliminar fila"</string>
 </resources>

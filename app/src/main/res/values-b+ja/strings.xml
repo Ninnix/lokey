@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"ダウンロードを開始できませんでした"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"この一節を翻訳できませんでした。もう一度やり直してください。"</string>
     <string name="ui_coverage_sources">"報道ソース"</string>
-    <string name="ui_create_blank">"空白のキーボードレイアウトを作成する"</string>
+    <string name="ui_create_blank">"空の配列"</string>
     <string name="ui_credits">"クレジット"</string>
     <string name="ui_custom">"カスタム"</string>
     <string name="ui_custom_color">"カスタムカラー"</string>
     <string name="ui_custom_layout_1_s">"カスタムレイアウト: %1$s"</string>
     <string name="ui_customize_appearance">"外観のカスタマイズ →"</string>
-    <string name="ui_customize_current">"現在のキーボードをカスタマイズする"</string>
+    <string name="ui_customize_current">"現在の配列"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"キーボードのテーマ、色、およびキーキャップをカスタマイズします。"</string>
     <string name="ui_cyrillic">"キリル文字"</string>
     <string name="ui_dante_inferno_i">"ダンテ / インフェルノ I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"記号、絵文字、またはテキスト。上にフリックして最初の選択肢を選択します。"</string>
     <string name="ui_tactile">"タクタイル"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"キーをタップして色を変更します。初期設定では改行キーと有効な Shift キーにアクセントカラーが使われます。"</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"キーボードのキーをタップして、そのテキスト、アクション、または二次的な選択肢を変更する。押したままドラッグして、行間を含めて移動します。"</string>
+    <string name="ui_layout_tip">"キーをタップして編集します。長押ししてドラッグすると移動できます。"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"スイッチをタップして選択し、聞く。"</string>
     <string name="ui_teal">"ティール"</string>
     <string name="ui_text_1_s">"テキスト・%1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"操作音"</string>
     <string name="ui_typing_summary">"スワイプ、自動修正、スペースキー"</string>
     <string name="ui_tools_summary">"クリップボード、翻訳、アプリのショートカット"</string>
+    <string name="ui_new_layout">"新しい配列"</string>
+    <string name="ui_layout_start">"現在の配列をコピーするか、空の配列から作成します"</string>
+    <string name="ui_fill_row">"行を入力"</string>
+    <string name="ui_fill_row_hint">"1文字ずつ別のキーになります。"</string>
+    <string name="ui_delete_row">"行を削除"</string>
 </resources>

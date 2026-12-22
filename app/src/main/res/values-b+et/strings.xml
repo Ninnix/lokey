@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Allalaadimist ei saanud alustada"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Seda lõiku ei õnnestunud tõlkida. Proovi uuesti."</string>
     <string name="ui_coverage_sources">"Katvuse allikad"</string>
-    <string name="ui_create_blank">"Looge tühi klaviatuuripaigutus"</string>
+    <string name="ui_create_blank">"Alusta tühjalt"</string>
     <string name="ui_credits">"Krediidid"</string>
     <string name="ui_custom">"Kohandatud"</string>
     <string name="ui_custom_color">"Kohandatud värv"</string>
     <string name="ui_custom_layout_1_s">"Kohandatud paigutus: %1$s"</string>
     <string name="ui_customize_appearance">"Kohanda välimust →"</string>
-    <string name="ui_customize_current">"Kohanda praegust klaviatuuri"</string>
+    <string name="ui_customize_current">"Praegune"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Kohandage oma klaviatuuri teemat, värve ja klahviotsi."</string>
     <string name="ui_cyrillic">"Kirillitsa"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Sümbolid, emotikonid või tekst. Esimese valiku jaoks nipsake üles."</string>
     <string name="ui_tactile">"Taktiilne"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Värvi muutmiseks puuduta klahvi. Enter ja aktiivne Shift kasutavad vaikimisi aktsentvärvi."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Puudutage klaviatuuri klahvi, et muuta selle teksti, tegevust või teiseseid valikuid. Hoidke ja lohistage selle liigutamiseks, sealhulgas ridade vahel."</string>
+    <string name="ui_layout_tip">"Klahvi muutmiseks puuduta seda. Liigutamiseks hoia all ja lohista."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Puudutage lülitit selle valimiseks ja kuulamiseks."</string>
     <string name="ui_teal">"Sinine"</string>
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Helid"</string>
     <string name="ui_typing_summary">"Libistamine, automaatparandus, tühikuklahv"</string>
     <string name="ui_tools_summary">"Lõikelaud, tõlkimine, rakenduste otseteed"</string>
+    <string name="ui_new_layout">"Uus paigutus"</string>
+    <string name="ui_layout_start">"Kopeeri praegune paigutus või alusta tühjalt"</string>
+    <string name="ui_fill_row">"Täida rida"</string>
+    <string name="ui_fill_row_hint">"Igast märgist saab klahv."</string>
+    <string name="ui_delete_row">"Kustuta rida"</string>
 </resources>

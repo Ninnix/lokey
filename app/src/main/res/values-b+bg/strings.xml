@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Изтеглянето не може да започне"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Не може да се преведе този пасаж. Опитайте отново."</string>
     <string name="ui_coverage_sources">"Източници на покритие"</string>
-    <string name="ui_create_blank">"Създайте празна клавиатурна подредба"</string>
+    <string name="ui_create_blank">"Празна"</string>
     <string name="ui_credits">"Кредити"</string>
     <string name="ui_custom">"По поръчка"</string>
     <string name="ui_custom_color">"Персонализиран цвят"</string>
     <string name="ui_custom_layout_1_s">"Персонализирано оформление: %1$s"</string>
     <string name="ui_customize_appearance">"Персонализиране на външния вид →"</string>
-    <string name="ui_customize_current">"Персонализиране на текущата клавиатура"</string>
+    <string name="ui_customize_current">"Текуща"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Персонализирайте темата, цветовете и клавишите на вашата клавиатура."</string>
     <string name="ui_cyrillic">"Кирилица"</string>
     <string name="ui_dante_inferno_i">"ДАНТЕ / АД I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символи, емотикони или текст. Превъртете нагоре за първия избор."</string>
     <string name="ui_tactile">"Тактилен"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Докоснете клавиш, за да промените цвета му. По подразбиране Enter и активният Shift използват акцентния цвят."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Докоснете клавиш на клавиатурата, за да промените неговия текст, действие или вторични избори. Задръжте и плъзнете, за да го преместите, включително между редовете."</string>
+    <string name="ui_layout_tip">"Докоснете клавиш за редакция. Задръжте и плъзнете за преместване."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Докоснете превключвател, за да го изберете и чуете."</string>
     <string name="ui_teal">"Синьозелен"</string>
     <string name="ui_text_1_s">"Текст · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Звуци"</string>
     <string name="ui_typing_summary">"Плъзгане, автокорекция, интервал"</string>
     <string name="ui_tools_summary">"Клипборд, превод, преки пътища за приложения"</string>
+    <string name="ui_new_layout">"Нова подредба"</string>
+    <string name="ui_layout_start">"Копирайте текущата подредба или започнете от нулата"</string>
+    <string name="ui_fill_row">"Попълване на ред"</string>
+    <string name="ui_fill_row_hint">"Всеки знак става клавиш."</string>
+    <string name="ui_delete_row">"Изтриване на ред"</string>
 </resources>

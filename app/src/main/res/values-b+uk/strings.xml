@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% точність · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"Перетворення %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"Канал %1$s"</string>
-    <string name="ui_1_s_characters">"Символи %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s символи"</string>
     <string name="ui_1_s_input_rules">"Правила введення %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Тема клавіатури %1$s"</string>
     <string name="ui_1_s_languages">"Мови %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Не вдалося почати завантаження"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Не вдалося перекласти цей уривок. Спробуйте знову."</string>
     <string name="ui_coverage_sources">"Джерела покриття"</string>
-    <string name="ui_create_blank">"Створіть порожню розкладку клавіатури"</string>
+    <string name="ui_create_blank">"З нуля"</string>
     <string name="ui_credits">"Кредити"</string>
     <string name="ui_custom">"Custom"</string>
     <string name="ui_custom_color">"Нестандартний колір"</string>
     <string name="ui_custom_layout_1_s">"Нестандартний макет: %1$s"</string>
     <string name="ui_customize_appearance">"Налаштувати зовнішній вигляд →"</string>
-    <string name="ui_customize_current">"Налаштувати поточну клавіатуру"</string>
+    <string name="ui_customize_current">"Поточна"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Налаштуйте тему, кольори та клавіші вашої клавіатури."</string>
     <string name="ui_cyrillic">"Кирилиця"</string>
     <string name="ui_dante_inferno_i">"ДАНТЕ / ПЕКЛО І"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символи, емодзі або текст. Гортайте вгору, щоб вибрати перший."</string>
     <string name="ui_tactile">"Тактильний"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Торкніться клавіші, щоб змінити її колір. За замовчуванням клавіша «Ввід» й активна клавіша Shift мають акцентний колір."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Торкніться клавіші клавіатури, щоб змінити її текст, дію або додаткові параметри. Утримуйте та перетягуйте, щоб перемістити його, зокрема між рядками."</string>
+    <string name="ui_layout_tip">"Торкніться клавіші, щоб змінити її. Утримуйте й перетягуйте, щоб перемістити."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Торкніться перемикача, щоб вибрати та почути його."</string>
     <string name="ui_teal">"Бірюзовий"</string>
     <string name="ui_text_1_s">"Текст · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Звуки"</string>
     <string name="ui_typing_summary">"Введення ковзанням, автовиправлення, пробіл"</string>
     <string name="ui_tools_summary">"Буфер обміну, переклад, ярлики застосунків"</string>
+    <string name="ui_new_layout">"Нова розкладка"</string>
+    <string name="ui_layout_start">"Скопіюйте поточну розкладку або почніть з нуля"</string>
+    <string name="ui_fill_row">"Заповнити ряд"</string>
+    <string name="ui_fill_row_hint">"Кожен символ стане клавішею."</string>
+    <string name="ui_delete_row">"Видалити ряд"</string>
 </resources>

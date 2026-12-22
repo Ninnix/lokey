@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Nepodarilo sa spustiť sťahovanie"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Túto pasáž sa nepodarilo preložiť. Skúste to znova."</string>
     <string name="ui_coverage_sources">"Zdroje pokrytia"</string>
-    <string name="ui_create_blank">"Vytvorte prázdne rozloženie klávesnice"</string>
+    <string name="ui_create_blank">"Od nuly"</string>
     <string name="ui_credits">"Kredity"</string>
     <string name="ui_custom">"Vlastné"</string>
     <string name="ui_custom_color">"Vlastná farba"</string>
     <string name="ui_custom_layout_1_s">"Vlastné usporiadanie: %1$s"</string>
     <string name="ui_customize_appearance">"Prispôsobenie vzhľadu →"</string>
-    <string name="ui_customize_current">"Prispôsobte aktuálnu klávesnicu"</string>
+    <string name="ui_customize_current">"Aktuálne"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Prispôsobte si tému, farby a klávesy klávesnice."</string>
     <string name="ui_cyrillic">"Cyrilika"</string>
     <string name="ui_dante_inferno_i">"DANTE/INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboly, emoji alebo text. Rýchlym pohybom nahor zobrazíte prvú voľbu."</string>
     <string name="ui_tactile">"Taktilný"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ťuknutím na kláves zmeníte jeho farbu. Enter a aktívny Shift predvolene používajú farbu zvýraznenia."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Klepnutím na kláves klávesnice zmeníte jeho text, akciu alebo sekundárne voľby. Podržaním a potiahnutím ho presuniete, a to aj medzi riadkami."</string>
+    <string name="ui_layout_tip">"Ťuknutím kláves upravíte. Podržaním a potiahnutím ho presuniete."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Klepnutím na prepínač ho vyberiete a vypočujete."</string>
     <string name="ui_teal">"Teal"</string>
     <string name="ui_text_1_s">"Text · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Zvuky"</string>
     <string name="ui_typing_summary">"Písanie ťahom, automatické opravy, medzerník"</string>
     <string name="ui_tools_summary">"Schránka, preklad, skratky aplikácií"</string>
+    <string name="ui_new_layout">"Nové rozloženie"</string>
+    <string name="ui_layout_start">"Skopírujte aktuálne rozloženie alebo začnite od nuly"</string>
+    <string name="ui_fill_row">"Vyplniť riadok"</string>
+    <string name="ui_fill_row_hint">"Každý znak vytvorí jeden kláves."</string>
+    <string name="ui_delete_row">"Odstrániť riadok"</string>
 </resources>

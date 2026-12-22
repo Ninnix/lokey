@@ -45,8 +45,8 @@
     <string name="ui_adaptive_letter_sizes">"Dimensioni delle lettere adattative"</string>
     <string name="ui_add_1_s_in_lokey_models">"Aggiungere %1$s in Lokey → Modelli"</string>
     <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Per tradurre, aggiungi un modello di testo in Lokey → Modelli."</string>
-    <string name="ui_add_key">"Aggiungi tasto della tastiera"</string>
-    <string name="ui_add_key_to_row_1_s">"Aggiungere il tasto della tastiera alla riga %1$s"</string>
+    <string name="ui_add_key">"Aggiungi tasto"</string>
+    <string name="ui_add_key_to_row_1_s">"Aggiungi tasto alla riga %1$s"</string>
     <string name="ui_add_row">"Aggiungi riga"</string>
     <string name="ui_allow_microphone">"Consenti microfono"</string>
     <string name="ui_alternative">"Alternativa"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Impossibile avviare il download"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Impossibile tradurre questo passaggio. Riprova."</string>
     <string name="ui_coverage_sources">"Fonti di copertura"</string>
-    <string name="ui_create_blank">"Creare un layout di tastiera vuoto"</string>
+    <string name="ui_create_blank">"Da zero"</string>
     <string name="ui_credits">"Crediti"</string>
     <string name="ui_custom">"Personalizzato"</string>
     <string name="ui_custom_color">"Colore personalizzato"</string>
     <string name="ui_custom_layout_1_s">"Layout personalizzato: %1$s"</string>
     <string name="ui_customize_appearance">"Personalizza l\'aspetto →"</string>
-    <string name="ui_customize_current">"Personalizza la tastiera attuale"</string>
+    <string name="ui_customize_current">"Layout attuale"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Personalizza il tema, i colori e i tasti della tastiera."</string>
     <string name="ui_cyrillic">"Cirillico"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -136,12 +136,12 @@
     <string name="ui_delete_1_s">"Cancellare %1$s?"</string>
     <string name="ui_delete_clip">"Elimina clip"</string>
     <string name="ui_delete_design_1_s">"Cancella disegno: %1$s"</string>
-    <string name="ui_delete_key">"Cancella il tasto della tastiera"</string>
-    <string name="ui_delete_row_1_s">"Cancella la riga %1$s"</string>
-    <string name="ui_delete_row_1_s_573689b">"Cancellare la riga %1$s?"</string>
+    <string name="ui_delete_key">"Elimina tasto"</string>
+    <string name="ui_delete_row_1_s">"Elimina la riga %1$s"</string>
+    <string name="ui_delete_row_1_s_573689b">"Eliminare la riga %1$s?"</string>
     <string name="ui_devanagari_inscript">"Devanagari InScript"</string>
-    <string name="ui_discard">"Scartare"</string>
-    <string name="ui_discard_layout_changes">"Scartare le modifiche al layout?"</string>
+    <string name="ui_discard">"Scarta"</string>
+    <string name="ui_discard_layout_changes">"Scartare le modifiche?"</string>
     <string name="ui_done">"Fatto"</string>
     <string name="ui_download">"Scarica"</string>
     <string name="ui_download_68fbb1d">"Scarica "</string>
@@ -157,7 +157,7 @@
     <string name="ui_edit">"Modifica"</string>
     <string name="ui_edit_1_s">"Modifica %1$s"</string>
     <string name="ui_edit_key_1_s">"Modifica tasto tastiera: %1$s"</string>
-    <string name="ui_edit_layout">"Modifica disposizione"</string>
+    <string name="ui_edit_layout">"Modifica layout"</string>
     <string name="ui_enable_lokey">"Abilita Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Traduzione inglese · Previsione assistita"</string>
     <string name="ui_enter">"Invio"</string>
@@ -215,11 +215,11 @@
     <string name="ui_invalid_resumed_response">"Risposta ripresa non valida"</string>
     <string name="ui_japanese_romaji">"Romaji giapponese"</string>
     <string name="ui_jyutping_cangjie_sucheng">"Jyutping / Cangjie / Sucheng"</string>
-    <string name="ui_keep_editing">"Continua a modificare"</string>
+    <string name="ui_keep_editing">"Torna all’editor"</string>
     <string name="ui_key">"Tasto della tastiera"</string>
     <string name="ui_key_action">"tastiera Azione del tasto"</string>
     <string name="ui_key_action_1_s">"tastiera Azione tasto: %1$s"</string>
-    <string name="ui_key_width">"larghezza del tasto della tastiera"</string>
+    <string name="ui_key_width">"Larghezza del tasto"</string>
     <string name="ui_key_1_s">"Tasto della tastiera: %1$s"</string>
     <string name="ui_keyboard">"Tastiera"</string>
     <string name="ui_keyboard_language_data">"Dati relativi alla tastiera e alla lingua"</string>
@@ -277,7 +277,7 @@
     <string name="ui_models">"Modelli"</string>
     <string name="ui_models_inference_credits">"Modelli e crediti di inferenza"</string>
     <string name="ui_more_candidates">"Più candidati"</string>
-    <string name="ui_move_key">"Sposta il tasto della tastiera"</string>
+    <string name="ui_move_key">"Sposta tasto"</string>
     <string name="ui_move_key_1_s">"Sposta il tasto %1$s della tastiera"</string>
     <string name="ui_multilingual_latin">"Latino multilingue"</string>
     <string name="ui_muted_by_silent_do_not_disturb">"Audio disattivato da Silenzioso o Non disturbare"</string>
@@ -318,7 +318,7 @@
     <string name="ui_preparing_keycap_image">"Preparazione dell\'immagine del keycap…"</string>
     <string name="ui_preset_name">"Nome preimpostato"</string>
     <string name="ui_primary_function">"Funzione primaria"</string>
-    <string name="ui_primary_text">"Testo primario"</string>
+    <string name="ui_primary_text">"Testo principale"</string>
     <string name="ui_privacy_policy">"Informativa sulla privacy"</string>
     <string name="ui_provider_logo_sources">"Fonti del logo del fornitore"</string>
     <string name="ui_purple">"Viola"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emoji o testo. Scorri verso l\'alto per la prima scelta."</string>
     <string name="ui_tactile">"Tattile"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tocca un tasto per cambiarne il colore. Per impostazione predefinita, Invio e Maiusc attivo usano il colore di accento."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Toccare un tasto della tastiera per modificarne il testo, l\'azione o le scelte secondarie. Tieni premuto e trascina per spostarlo, anche tra le righe."</string>
+    <string name="ui_layout_tip">"Tocca un tasto per modificarlo. Tieni premuto e trascina per spostarlo."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Toccare un interruttore per selezionarlo e ascoltarlo."</string>
     <string name="ui_teal">"Verde acqua"</string>
     <string name="ui_text_1_s">"Testo · %1$s"</string>
@@ -417,7 +417,7 @@
     <string name="ui_the_people_behind_lokey">"Le persone dietro Lokey."</string>
     <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Il modello di testo selezionato gestisce la previsione, la correzione automatica e la traduzione."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Questa app non supporta la modifica della traduzione"</string>
-    <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Ciò rimuove tutti i suoi tasti della tastiera. Le modifiche vengono applicate quando salvi."</string>
+    <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Quando salvi, verranno eliminati tutti i tasti della riga."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamita"</string>
     <string name="ui_top_letters">"Lettere superiori"</string>
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Premi e rilascia i tasti per confrontare i due suoni."</string>
@@ -545,7 +545,7 @@
     <string name="ui_spacebar_dictation_help">"Tieni premuto per dettare. Rilascia per trascrivere."</string>
     <string name="ui_spacebar_prediction_hint">"Tocca per il suggerimento"</string>
     <string name="ui_spacebar_dictation_hint">"Tieni premuto per dettare"</string>
-    <string name="ui_language_switch_key">"Mostra il tasto di cambio lingua"</string>
+    <string name="ui_language_switch_key">"Mostra tasto lingua"</string>
     <string name="ui_switch_language">"Cambia lingua"</string>
     <string name="ui_language_switch_help">"Tocca il globo per passare da un layout salvato all’altro. Tienilo premuto per aprire il selettore dei layout."</string>
     <string name="ui_emoji">"Emoji"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Suoni"</string>
     <string name="ui_typing_summary">"Gesti, correzione, barra spaziatrice"</string>
     <string name="ui_tools_summary">"Appunti, traduzione, scorciatoie app"</string>
+    <string name="ui_new_layout">"Nuovo layout"</string>
+    <string name="ui_layout_start">"Copia il layout attuale o parti da zero"</string>
+    <string name="ui_fill_row">"Riempi riga"</string>
+    <string name="ui_fill_row_hint">"Ogni carattere diventa un tasto."</string>
+    <string name="ui_delete_row">"Elimina riga"</string>
 </resources>

@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"डाउनलोड प्रारंभ नहीं हो सका"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"इस परिच्छेद का अनुवाद नहीं किया जा सका। पुनः प्रयास करें।"</string>
     <string name="ui_coverage_sources">"कवरेज स्रोत"</string>
-    <string name="ui_create_blank">"एक खाली कीबोर्ड लेआउट बनाएं"</string>
+    <string name="ui_create_blank">"खाली लेआउट"</string>
     <string name="ui_credits">"श्रेय"</string>
     <string name="ui_custom">"कस्टम"</string>
     <string name="ui_custom_color">"कस्टम रंग"</string>
     <string name="ui_custom_layout_1_s">"कस्टम लेआउट: %1$s"</string>
     <string name="ui_customize_appearance">"उपस्थिति को अनुकूलित करें →"</string>
-    <string name="ui_customize_current">"वर्तमान कीबोर्ड को अनुकूलित करें"</string>
+    <string name="ui_customize_current">"मौजूदा लेआउट"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"अपने कीबोर्ड की थीम, रंग और कीकैप्स को अनुकूलित करें।"</string>
     <string name="ui_cyrillic">"सिरिलिक"</string>
     <string name="ui_dante_inferno_i">"दांते/इन्फर्नो आई"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"प्रतीक, इमोजी, या पाठ। पहली पसंद के लिए फ़्लिक करें."</string>
     <string name="ui_tactile">"टैक्टाइल"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"रंग बदलने के लिए कुंजी पर टैप करें। डिफ़ॉल्ट रूप से एंटर और सक्रिय Shift पर हाइलाइट का रंग दिखता है।"</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"किसी कीबोर्ड कुंजी का टेक्स्ट, क्रिया या द्वितीयक विकल्प बदलने के लिए उस पर टैप करें। पंक्तियों के बीच सहित, इसे स्थानांतरित करने के लिए पकड़ें और खींचें।"</string>
+    <string name="ui_layout_tip">"बदलने के लिए कुंजी पर टैप करें। खिसकाने के लिए दबाकर खींचें।"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"किसी स्विच को चुनने और सुनने के लिए उस पर टैप करें।"</string>
     <string name="ui_teal">"चैती"</string>
     <string name="ui_text_1_s">"टेक्स्ट · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"ध्वनि"</string>
     <string name="ui_typing_summary">"स्वाइप, अपने आप सुधार, स्पेसबार"</string>
     <string name="ui_tools_summary">"क्लिपबोर्ड, अनुवाद, ऐप शॉर्टकट"</string>
+    <string name="ui_new_layout">"नया लेआउट"</string>
+    <string name="ui_layout_start">"मौजूदा लेआउट कॉपी करें या शुरुआत से बनाएँ"</string>
+    <string name="ui_fill_row">"पंक्ति भरें"</string>
+    <string name="ui_fill_row_hint">"हर अक्षर के लिए एक कुंजी बनेगी।"</string>
+    <string name="ui_delete_row">"पंक्ति हटाएँ"</string>
 </resources>

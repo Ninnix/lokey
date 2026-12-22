@@ -15,8 +15,9 @@ import java.io.File
 
 object CustomizationUiChecks {
     private fun views(view:View):List<View> = listOf(view)+if(view is ViewGroup) (0 until view.childCount).flatMap { views(view.getChildAt(it)) } else emptyList()
-    fun run(test:Instrumentation,context:Context):JSONObject {
+    fun run(test:Instrumentation,context:Context,editorOnly:Boolean):JSONObject {
         val prefs=Prefs(context);val settings=prefs.designSettings();val original=if(prefs.automaticLayout) "auto" else prefs.layout
+        val shortcuts=prefs.quickLayouts
         val designs=prefs.designs;val layouts=prefs.customLayouts;val active=prefs.activeDesign;val dirty=prefs.designDirty;val light=prefs.appLight
         val report=JSONObject();val created=ArrayList<String>()
         val suffix=SystemClock.uptimeMillis().toString(36)
@@ -24,7 +25,7 @@ object CustomizationUiChecks {
         val info=test.uiAutomation.serviceInfo
         info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
         test.uiAutomation.serviceInfo=info
-        val main=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","theme").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        val main=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page",if(editorOnly) "layout" else "theme").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         fun press(value:String?=null,desc:String?=null) { test.runOnMainSync {
             val matches=views(main.window.decorView).filter { (value==null || it is TextView && it.text.toString()==value) && (desc==null || it.contentDescription==desc) }
             (matches.firstOrNull { it.isClickable } ?: error("Missing $value / $desc")).performClick()
@@ -82,8 +83,7 @@ object CustomizationUiChecks {
             }
             bitmap.recycle()
         } }
-        try {
-            prefs.layout="qwerty"
+        fun checkDesigns() {
             if(prefs.appLight) press(desc="Switch to dark theme")
             press(desc="Light keyboard theme")
             keyColor(20);click(desc="Pink");click("Apply")
@@ -114,7 +114,31 @@ object CustomizationUiChecks {
             if(!prefs.appLight) press(desc="Switch to light theme")
             press("Background");shot("color-light");click("Cancel")
             report.put("color_panels_in_both_appearances",true)
-            val editor=test.startActivitySync(Intent().setClass(context,LayoutEditorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+        fun openEditor(action:String):android.app.Activity {
+            val monitor=test.addMonitor(LayoutEditorActivity::class.java.name,null,false)
+            press(desc=action)
+            val editor=checkNotNull(test.waitForMonitorWithTimeout(monitor,5000))
+            test.waitForIdleSync()
+            return editor
+        }
+        fun waitForMenu() {
+            await { var focused=false;test.runOnMainSync { focused=main.hasWindowFocus() };focused }
+        }
+        fun deleteLayout(name:String,confirm:Boolean) {
+            press(desc="Delete layout: $name")
+            // Wait for the sheet. The layout list also contains a Delete button.
+            node("Delete $name?")
+            click(if(confirm) "Delete" else "Cancel")
+            waitForMenu()
+        }
+        try {
+            prefs.layout="qwerty"
+            if(!editorOnly) {
+                checkDesigns()
+                press("Feel");press(desc="Keyboard layout settings")
+            }
+            val editor=openEditor("New layout")
             set("Layout name",layoutName)
             click(desc="Add key to row 2");shot("add-key");set("Primary text","§");set("Secondary choices · one per line","😅\n😭");click("Add key")
             click(desc="Edit key: 1");shot("edit-key");set("Primary text","x");set("Secondary choices · one per line","😅\n😭");click(desc="Move key →")
@@ -141,7 +165,62 @@ object CustomizationUiChecks {
             check(saved.rows[1].first().secondary==listOf("😅","😭") && saved.rows[1].any { it.primary=="§" })
             check(prefs.layout==saved.id)
             report.put("visible_add_remap_secondary_move_drag_and_save",true)
-            await { var focused=false;test.runOnMainSync { focused=main.hasWindowFocus() };focused }
+            waitForMenu()
+            if(editorOnly) {
+                val copy=openEditor("New layout")
+                node(desc="Edit key: §")
+                val name="Blank $suffix"
+                click(desc="Save custom layout")
+                val warning="Give your layout a name"
+                node(warning)
+                set("Layout name","  ");node(warning)
+                set("Layout name",name)
+                var cleared=false
+                test.runOnMainSync {
+                    val fields=views(copy.window.decorView).filterIsInstance<TextView>()
+                    val field=fields.single { it.contentDescription=="Layout name" }
+                    cleared=field.hasFocus() && field.error==null && fields.none { it.text==warning && it.isShown }
+                    copy.getSystemService(android.view.inputmethod.InputMethodManager::class.java).hideSoftInputFromWindow(field.windowToken,0)
+                }
+                check(cleared && prefs.layout==saved.id)
+                report.put("inline_name_validation_and_recovery",true)
+                click("Start blank")
+                click(desc="Save custom layout");node("Add key to row 1")
+                click("Add row");click("Delete row");click(desc="Delete row 2")
+                click("Fill row");set("Fill row","q".repeat(25));click("Apply");node("1–24 characters")
+                set("Fill row","qA👩‍💻e\u0301");click("Apply")
+                click("Current layout");node(desc="Edit key: §")
+                click("Start blank");node(desc="Edit key: 👩‍💻");node(name)
+                click(desc="Save custom layout");waitForMenu()
+                val blank=prefs.layouts().single { it.name==name }
+                check(blank.rows.size==3 && blank.rows.first().map { it.primary }==listOf("q","A","👩‍💻","e\u0301"))
+                check(prefs.layout==blank.id && prefs.layouts().single { it.id==saved.id }==saved)
+                report.put("switch_drafts_fill_unicode_row_and_save_copy",true)
+                val edit=openEditor("Edit layout: $name")
+                var hasTabs=false
+                test.runOnMainSync { hasTabs=views(edit.window.decorView).filterIsInstance<TextView>().any { it.text=="Start blank" } }
+                check(!hasTabs)
+                click(desc="Edit key: q");set("Primary text","a");click("Apply")
+                click(desc="Save custom layout");waitForMenu()
+                check(prefs.layouts().single { it.name==name }.let { it.id==blank.id && it.rows.first().first().primary=="a" })
+                report.put("edit_saved_layout_in_place",true)
+                openEditor("Edit layout: $name")
+                click("Delete row");click(desc="Delete row 1");click("Cancel")
+                node(desc="Edit key: a")
+                click("Delete row");click(desc="Delete row 1");click("Delete")
+                click(desc="Back");click("Keep editing")
+                node(desc="Edit key: Caps")
+                check(test.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK))
+                click("Discard");waitForMenu()
+                check(prefs.layouts().single { it.id==blank.id }.rows.first().first().primary=="a")
+                deleteLayout(name,false)
+                check(prefs.layout==blank.id)
+                deleteLayout(name,true)
+                await { prefs.layouts().none { it.id==blank.id } }
+                check(prefs.automaticLayout)
+                report.put("keep_editing_discard_and_confirm_delete",true)
+                return report
+            }
             press("Try it")
             val primary=node(desc="x, hold for 😅 😭",ignoreCase=true)
             val expected=primary.contentDescription.toString().substringBefore(',')+"😅"
@@ -154,11 +233,11 @@ object CustomizationUiChecks {
             }
             report.put("custom_layout_types_into_live_android_editor",true)
             press("Feel");press(desc="Keyboard layout settings")
-            press(desc="Delete layout: ${saved.name}");click("Delete",viewId="android:id/button1");await { prefs.layouts().none { it.id==saved.id } }
+            deleteLayout(saved.name,true);await { prefs.layouts().none { it.id==saved.id } }
             check(prefs.automaticLayout);report.put("layout_delete_restores_automatic",true)
         } finally {
             for(id in created) DesignPresets.delete(prefs,id)
-            prefs.designs=designs;prefs.customLayouts=layouts;prefs.layout=original;prefs.applyDesign(settings)
+            prefs.designs=designs;prefs.customLayouts=layouts;prefs.layout=original;prefs.quickLayouts=shortcuts;prefs.applyDesign(settings)
             prefs.activeDesign=active;prefs.designDirty=dirty;prefs.appLight=light
             test.runOnMainSync { main.finish() }
         }

@@ -45,21 +45,22 @@ object HomeSpeedChecks {
         val home=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","home").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         try {
             await { var ready=false;test.runOnMainSync { ready=home.hasWindowFocus() };ready }
-            var labels=emptyList<String>();var selected=false;var primaryColor=0;var chooseColor=0
+            var labels=emptyList<String>();var selected=false;var enabled=false;var hasLayout=false
             test.runOnMainSync {
                 val all=views(home.window.decorView)
                 labels=all.filterIsInstance<TextView>().map { it.text.toString() }
                 val choose=all.filterIsInstance<TextView>().first { it.contentDescription=="Choose Lokey" }
-                val enabled=all.filterIsInstance<TextView>().first { it.contentDescription=="Enable Lokey" }
-                selected=choose.isSelected;primaryColor=enabled.currentTextColor;chooseColor=choose.currentTextColor
+                enabled=all.first { it.contentDescription=="Enable Lokey" }.isSelected
+                selected=choose.isSelected
+                hasLayout=all.any { it.contentDescription=="Keyboard layout settings" && it.isClickable }
             }
             val id=android.provider.Settings.Secure.getString(context.contentResolver,android.provider.Settings.Secure.DEFAULT_INPUT_METHOD)
             val active=id?.let { android.content.ComponentName.unflattenFromString(it)?.packageName }==context.packageName
-            check(selected==active && (!active || chooseColor==primaryColor))
-            check(labels.any { it.contains("Private by design.") } && labels.any { it=="Type. Speak.\nOne flow." })
+            check(selected==active && (!active || enabled) && hasLayout)
+            check(labels.any { it.contains("Private by design.") } && labels.any { it=="Type. Speak. One flow." })
             check(labels.none { it.startsWith("A little intelligence") || it.startsWith("Hold Enter to speak") || it.startsWith("Text and audio stay") })
             shot("home-clean")
-            report.put("choose_lokey_reflects_system_selection",true).put("selected_button_uses_accent",active).put("intelligence_and_privacy_header",true).put("footer_copy_removed",true)
+            report.put("choose_lokey_reflects_system_selection",true).put("home_layout_shortcut",true).put("intelligence_and_privacy_header",true).put("footer_copy_removed",true)
         } finally { test.runOnMainSync { home.finish() } }
         try {
             for((id,name) in listOf("pinyin" to "Chinese","persian" to "Persian","cyrillic" to "Russian")) {

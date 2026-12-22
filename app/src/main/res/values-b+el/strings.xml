@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% ακρίβεια · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"Μετατροπή %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"Κανάλι %1$s"</string>
-    <string name="ui_1_s_characters">"Χαρακτήρες %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s χαρακτήρες"</string>
     <string name="ui_1_s_input_rules">"Κανόνες εισαγωγής %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Θέμα πληκτρολογίου %1$s"</string>
     <string name="ui_1_s_languages">"Γλώσσες %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Δεν ήταν δυνατή η έναρξη της λήψης"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Δεν ήταν δυνατή η μετάφραση αυτού του αποσπάσματος. Προσπαθήστε ξανά."</string>
     <string name="ui_coverage_sources">"Πηγές κάλυψης"</string>
-    <string name="ui_create_blank">"Δημιουργήστε μια κενή διάταξη πληκτρολογίου"</string>
+    <string name="ui_create_blank">"Κενή"</string>
     <string name="ui_credits">"Πιστώσεις"</string>
     <string name="ui_custom">"Προσαρμογή"</string>
     <string name="ui_custom_color">"Προσαρμοσμένο χρώμα"</string>
     <string name="ui_custom_layout_1_s">"Προσαρμοσμένη διάταξη: %1$s"</string>
     <string name="ui_customize_appearance">"Προσαρμογή εμφάνισης →"</string>
-    <string name="ui_customize_current">"Προσαρμόστε το τρέχον πληκτρολόγιο"</string>
+    <string name="ui_customize_current">"Τρέχουσα"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Προσαρμόστε το θέμα, τα χρώματα και τα πλήκτρα του πληκτρολογίου σας."</string>
     <string name="ui_cyrillic">"Κυριλλικό"</string>
     <string name="ui_dante_inferno_i">"ΔΑΝΤΗΣ / ΚΟΛΑΣΗ Ι"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Σύμβολα, emoji ή κείμενο. Γυρίστε προς τα πάνω για την πρώτη επιλογή."</string>
     <string name="ui_tactile">"Απτικός"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Πατήστε ένα πλήκτρο για να αλλάξετε το χρώμα του. Από προεπιλογή, το Enter και το ενεργό Shift έχουν το χρώμα έμφασης."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Πατήστε ένα πλήκτρο πληκτρολογίου για να αλλάξετε τις επιλογές κειμένου, δράσης ή δευτερεύουσες επιλογές. Κρατήστε πατημένο και σύρετε για να το μετακινήσετε, μεταξύ των σειρών."</string>
+    <string name="ui_layout_tip">"Πατήστε ένα πλήκτρο για επεξεργασία. Κρατήστε πατημένο και σύρετε για μετακίνηση."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Πατήστε έναν διακόπτη για να τον επιλέξετε και να τον ακούσετε."</string>
     <string name="ui_teal">"Κιρκίρι"</string>
     <string name="ui_text_1_s">"Κείμενο · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Ήχοι"</string>
     <string name="ui_typing_summary">"Σύρσιμο, αυτόματη διόρθωση, διάστημα"</string>
     <string name="ui_tools_summary">"Πρόχειρο, μετάφραση, συντομεύσεις εφαρμογών"</string>
+    <string name="ui_new_layout">"Νέα διάταξη"</string>
+    <string name="ui_layout_start">"Αντιγράψτε την τρέχουσα διάταξη ή ξεκινήστε από την αρχή"</string>
+    <string name="ui_fill_row">"Γέμισμα σειράς"</string>
+    <string name="ui_fill_row_hint">"Κάθε χαρακτήρας γίνεται πλήκτρο."</string>
+    <string name="ui_delete_row">"Διαγραφή σειράς"</string>
 </resources>

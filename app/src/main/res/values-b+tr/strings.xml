@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% doğruluğu · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"%1$s\nGGUF dönüşümü: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"%1$s kanalı"</string>
-    <string name="ui_1_s_characters">"%1$s karakterler"</string>
+    <string name="ui_1_s_characters">"%1$s karakter"</string>
     <string name="ui_1_s_input_rules">"%1$s giriş kuralları"</string>
     <string name="ui_1_s_keyboard_theme">"%1$s klavye teması"</string>
     <string name="ui_1_s_languages">"%1$s dilleri"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"İndirme başlatılamadı"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Bu pasaj tercüme edilemedi. Tekrar deneyin."</string>
     <string name="ui_coverage_sources">"Kapsama kaynakları"</string>
-    <string name="ui_create_blank">"Boş bir klavye düzeni oluşturun"</string>
+    <string name="ui_create_blank">"Sıfırdan başla"</string>
     <string name="ui_credits">"Kredi"</string>
     <string name="ui_custom">"Özel"</string>
     <string name="ui_custom_color">"Özel renk"</string>
     <string name="ui_custom_layout_1_s">"Özel düzen: %1$s"</string>
     <string name="ui_customize_appearance">"Görünümü özelleştir →"</string>
-    <string name="ui_customize_current">"Geçerli klavyeyi özelleştirin"</string>
+    <string name="ui_customize_current">"Geçerli düzen"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Klavyenizin temasını, renklerini ve klavye tuşlarını özelleştirin."</string>
     <string name="ui_cyrillic">"Kiril"</string>
     <string name="ui_dante_inferno_i">"DANTE / CEHENNEM I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Semboller, emojiler veya metinler. İlk seçenek için yukarı kaydırın."</string>
     <string name="ui_tactile">"Dokunsal"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Rengini değiştirmek için bir tuşa dokunun. Varsayılan olarak Enter ve etkin Shift tuşları vurgu rengini kullanır."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Metnini, eylemini veya ikincil seçeneklerini değiştirmek için bir klavye tuşuna dokunun. Satırlar arasında da dahil olmak üzere taşımak için basılı tutun ve sürükleyin."</string>
+    <string name="ui_layout_tip">"Düzenlemek için tuşa dokunun. Taşımak için basılı tutup sürükleyin."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Seçmek ve duymak için bir anahtara dokunun."</string>
     <string name="ui_teal">"deniz mavisi"</string>
     <string name="ui_text_1_s">"Metin · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Sesler"</string>
     <string name="ui_typing_summary">"Kaydırma, otomatik düzeltme, boşluk tuşu"</string>
     <string name="ui_tools_summary">"Pano, çeviri, uygulama kısayolları"</string>
+    <string name="ui_new_layout">"Yeni düzen"</string>
+    <string name="ui_layout_start">"Geçerli düzeni kopyalayın veya sıfırdan başlayın"</string>
+    <string name="ui_fill_row">"Satırı doldur"</string>
+    <string name="ui_fill_row_hint">"Her karakter bir tuşa dönüşür."</string>
+    <string name="ui_delete_row">"Satırı sil"</string>
 </resources>

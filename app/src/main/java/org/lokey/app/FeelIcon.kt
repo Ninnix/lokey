@@ -16,7 +16,7 @@ internal fun TextView.setFeelIcon(kind:FeelIcon.Kind,color:Int) {
 
 internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Drawable() {
     enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Characters, Trash, Globe, Statistics, Shield,
-        Keyboard, Palette, Height, Tools, Adjust, Next, Check }
+        Keyboard, Palette, Height, Tools, Adjust, Next, Check, Edit, Add }
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color=color
         style=Paint.Style.STROKE;strokeWidth=1.5f;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
@@ -67,6 +67,11 @@ internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Dr
             }
             Kind.Next -> line(9f,5f,16f,12f,9f,19f)
             Kind.Check -> line(5f,12f,10f,17f,20f,6f)
+            Kind.Add -> { line(5f,12f,19f,12f);line(12f,5f,12f,19f) }
+            Kind.Edit -> {
+                line(4f,20f,5f,15f,17f,3f,21f,7f,9f,19f,4f,20f)
+                line(14f,6f,18f,10f)
+            }
             Kind.Swipe -> {
                 canvas.drawCircle(5f,17f,2f,paint)
                 path.rewind();path.moveTo(7f,17f);path.cubicTo(16f,17f,9f,7f,20f,7f)

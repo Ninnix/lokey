@@ -5,6 +5,8 @@ import org.json.JSONObject
 import java.util.UUID
 
 object CustomLayouts {
+    const val maxRows=8
+    const val maxKeys=24
     val actions=linkedMapOf("" to "Type text","shift" to "Caps","delete" to "Delete","space" to "Space / cursor","enter" to "Enter / microphone","symbols" to "Symbols / tools")
     data class Key(val id:String=UUID.randomUUID().toString(),val primary:String="",val secondary:List<String> = emptyList(),val action:String="",val width:Float=1f) {
         val label get()=if(action.isEmpty()) primary else actions[action].orEmpty().substringBefore(" /")
@@ -31,6 +33,20 @@ object CustomLayouts {
         val array=JSONArray(raw)
         return (0 until array.length()).map { decode(array.getJSONObject(it)) }
     }
+    // Keep combining marks, flags and joined emoji on the same key.
+    fun textRow(value:String):List<Key> {
+        val breaks=android.icu.text.BreakIterator.getCharacterInstance()
+        breaks.setText(value)
+        val keys=ArrayList<Key>()
+        var start=breaks.first()
+        while(keys.size<=maxKeys) {
+            val end=breaks.next()
+            if(end==android.icu.text.BreakIterator.DONE) break
+            keys.add(Key(primary=value.substring(start,end)))
+            start=end
+        }
+        return keys
+    }
     fun create(prefs:Prefs,blank:Boolean=false):Saved {
         val source=prefs.currentLayout
         fun key(value:String):Key {
@@ -52,7 +68,7 @@ object CustomLayouts {
     }
     fun save(prefs:Prefs,saved:Saved) {
         require(saved.id.startsWith("custom_") && saved.name.isNotBlank()) { "Give your layout a name" }
-        require(saved.rows.size in 1..8 && saved.rows.all { it.size in 1..24 }) { "Use 1–8 rows, with 1–24 keys per row" }
+        require(saved.rows.size in 1..maxRows && saved.rows.all { it.size in 1..maxKeys }) { "Use 1–8 rows, with 1–24 keys per row" }
         val keys=saved.rows.flatten()
         require(keys.map { it.id }.distinct().size==keys.size)
         require(keys.all { it.action in actions && (it.action.isNotEmpty() || it.primary.isNotEmpty()) && it.width in .5f..8f && it.secondary.size<=32 }) { "Each key needs text or an action" }

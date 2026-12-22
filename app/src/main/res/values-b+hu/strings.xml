@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% pontosság · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"%1$s\nGGUF átalakítás: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"%1$s csatorna"</string>
-    <string name="ui_1_s_characters">"%1$s karakterek"</string>
+    <string name="ui_1_s_characters">"%1$s karakter"</string>
     <string name="ui_1_s_input_rules">"%1$s beviteli szabályok"</string>
     <string name="ui_1_s_keyboard_theme">"%1$s billentyűzet téma"</string>
     <string name="ui_1_s_languages">"%1$s nyelvek"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Nem sikerült elindítani a letöltést"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Nem sikerült lefordítani ezt a részt. Próbáld újra."</string>
     <string name="ui_coverage_sources">"Lefedettségi források"</string>
-    <string name="ui_create_blank">"Hozzon létre egy üres billentyűzetkiosztást"</string>
+    <string name="ui_create_blank">"Üres"</string>
     <string name="ui_credits">"Kredit"</string>
     <string name="ui_custom">"Szokás"</string>
     <string name="ui_custom_color">"Egyedi szín"</string>
     <string name="ui_custom_layout_1_s">"Egyedi elrendezés: %1$s"</string>
     <string name="ui_customize_appearance">"Megjelenés testreszabása →"</string>
-    <string name="ui_customize_current">"Az aktuális billentyűzet testreszabása"</string>
+    <string name="ui_customize_current">"Jelenlegi"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Szabja testre a billentyűzet témáját, színeit és billentyűkombinációit."</string>
     <string name="ui_cyrillic">"cirill betűs"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Szimbólumok, hangulatjelek vagy szöveg. Pöccintsen felfelé az első választáshoz."</string>
     <string name="ui_tactile">"Taktilis"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"A szín módosításához koppintson egy billentyűre. Az Enter és az aktív Shift alapértelmezés szerint a kiemelőszínt használja."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Koppintson a billentyűzet egyik billentyűjére a szöveg, a művelet vagy a másodlagos opciók módosításához. Tartsa lenyomva és húzza a mozgatásához, beleértve a sorok közötti mozgatást is."</string>
+    <string name="ui_layout_tip">"A szerkesztéshez koppints a billentyűre. A mozgatáshoz tartsd lenyomva és húzd el."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Érintsen meg egy kapcsolót a kiválasztásához és meghallgatásához."</string>
     <string name="ui_teal">"Böjti réce"</string>
     <string name="ui_text_1_s">"Szöveg · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Hangok"</string>
     <string name="ui_typing_summary">"Csúsztatás, automatikus javítás, szóköz"</string>
     <string name="ui_tools_summary">"Vágólap, fordítás, alkalmazásparancsok"</string>
+    <string name="ui_new_layout">"Új kiosztás"</string>
+    <string name="ui_layout_start">"Másold a jelenlegi kiosztást, vagy kezdj üressel"</string>
+    <string name="ui_fill_row">"Sor kitöltése"</string>
+    <string name="ui_fill_row_hint">"Minden karakter külön billentyű lesz."</string>
+    <string name="ui_delete_row">"Sor törlése"</string>
 </resources>

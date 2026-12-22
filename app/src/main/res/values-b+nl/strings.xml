@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% nauwkeurigheid · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"%1$s\nGGUF-conversie: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"%1$s-kanaal"</string>
-    <string name="ui_1_s_characters">"%1$s-tekens"</string>
+    <string name="ui_1_s_characters">"%1$s tekens"</string>
     <string name="ui_1_s_input_rules">"%1$s-invoerregels"</string>
     <string name="ui_1_s_keyboard_theme">"%1$s-toetsenbordthema"</string>
     <string name="ui_1_s_languages">"%1$s-talen"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Kan het downloaden niet starten"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Kon deze passage niet vertalen. Probeer het opnieuw."</string>
     <string name="ui_coverage_sources">"Dekkingsbronnen"</string>
-    <string name="ui_create_blank">"Creëer een lege toetsenbordindeling"</string>
+    <string name="ui_create_blank">"Leeg beginnen"</string>
     <string name="ui_credits">"Kredieten"</string>
     <string name="ui_custom">"Aangepast"</string>
     <string name="ui_custom_color">"Aangepaste kleur"</string>
     <string name="ui_custom_layout_1_s">"Aangepaste lay-out: %1$s"</string>
     <string name="ui_customize_appearance">"Uiterlijk aanpassen →"</string>
-    <string name="ui_customize_current">"Pas het huidige toetsenbord aan"</string>
+    <string name="ui_customize_current">"Huidige indeling"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Pas het thema, de kleuren en de toetskappen van je toetsenbord aan."</string>
     <string name="ui_cyrillic">"Cyrillisch"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbolen, emoji of tekst. Veeg omhoog voor de eerste keuze."</string>
     <string name="ui_tactile">"Tactiel"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tik op een toets om de kleur te wijzigen. Enter en de actieve Shift-toets gebruiken standaard de accentkleur."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tik op een toetsenbordtoets om de tekst, actie of secundaire keuzes ervan te wijzigen. Houd ingedrukt en sleep om het te verplaatsen, ook tussen rijen."</string>
+    <string name="ui_layout_tip">"Tik op een toets om die te bewerken. Houd vast en sleep om te verplaatsen."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tik op een schakelaar om deze te selecteren en te horen."</string>
     <string name="ui_teal">"Wintertaling"</string>
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Geluiden"</string>
     <string name="ui_typing_summary">"Swipen, autocorrectie, spatiebalk"</string>
     <string name="ui_tools_summary">"Klembord, vertalen, app-snelkoppelingen"</string>
+    <string name="ui_new_layout">"Nieuwe indeling"</string>
+    <string name="ui_layout_start">"Kopieer de huidige indeling of begin leeg"</string>
+    <string name="ui_fill_row">"Rij vullen"</string>
+    <string name="ui_fill_row_hint">"Elk teken wordt een toets."</string>
+    <string name="ui_delete_row">"Rij verwijderen"</string>
 </resources>

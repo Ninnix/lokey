@@ -66,7 +66,7 @@ abstract class AppScreen:Activity() {
     protected val surface get()=if(prefs.appLight) 0xffedede9.toInt() else 0xff232425.toInt()
     protected fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
     protected fun vertical()=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
-    protected fun shape(color:Int=surface,selected:Boolean=false)=GradientDrawable().apply { setColor(color);cornerRadius=dp(16).toFloat();if(selected) setStroke(dp(1),accent) }
+    protected fun shape(color:Int=surface,selected:Boolean=false,radius:Int=16)=GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat();if(selected) setStroke(dp(1),accent) }
     protected fun text(value:String,size:Float=14f,color:Int=ink,bold:Boolean=false)=TextView(this).apply {
         text=value;textSize=size;setTextColor(color);if(bold) typeface=Typeface.create("sans-serif",Typeface.BOLD)
     }

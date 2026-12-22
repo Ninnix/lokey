@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · Akurasi %2$.0f%% · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"Konversi %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"saluran %1$s"</string>
-    <string name="ui_1_s_characters">"karakter %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s karakter"</string>
     <string name="ui_1_s_input_rules">"Aturan masukan %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Tema papan ketik %1$s"</string>
     <string name="ui_1_s_languages">"bahasa %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Tidak dapat memulai pengunduhan"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Tidak dapat menerjemahkan bagian ini. Coba lagi."</string>
     <string name="ui_coverage_sources">"Sumber liputan"</string>
-    <string name="ui_create_blank">"Membuat tata letak keyboard kosong"</string>
+    <string name="ui_create_blank">"Mulai kosong"</string>
     <string name="ui_credits">"Kredit"</string>
     <string name="ui_custom">"Adat"</string>
     <string name="ui_custom_color">"Warna khusus"</string>
     <string name="ui_custom_layout_1_s">"Tata letak khusus: %1$s"</string>
     <string name="ui_customize_appearance">"Sesuaikan tampilan →"</string>
-    <string name="ui_customize_current">"Sesuaikan keyboard saat ini"</string>
+    <string name="ui_customize_current">"Saat ini"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Sesuaikan tema, warna, dan tombol keyboard Anda."</string>
     <string name="ui_cyrillic">"Sirilik"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simbol, emoji, atau teks. Jentik ke atas untuk pilihan pertama."</string>
     <string name="ui_tactile">"Taktil"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ketuk tombol untuk mengubah warnanya. Secara default, Enter dan Shift yang aktif menggunakan warna aksen."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Ketuk tombol keyboard untuk mengubah teks, tindakan, atau pilihan sekundernya. Tahan dan seret untuk memindahkannya, termasuk antar baris."</string>
+    <string name="ui_layout_tip">"Ketuk tombol untuk mengedit. Tekan lama dan seret untuk memindahkannya."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Ketuk tombol untuk memilih dan mendengarnya."</string>
     <string name="ui_teal">"Teal"</string>
     <string name="ui_text_1_s">"Teks · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Suara"</string>
     <string name="ui_typing_summary">"Geser, koreksi otomatis, spasi"</string>
     <string name="ui_tools_summary">"Papan klip, terjemahan, pintasan aplikasi"</string>
+    <string name="ui_new_layout">"Tata letak baru"</string>
+    <string name="ui_layout_start">"Salin tata letak saat ini atau mulai dari nol"</string>
+    <string name="ui_fill_row">"Isi baris"</string>
+    <string name="ui_fill_row_hint">"Setiap karakter menjadi satu tombol."</string>
+    <string name="ui_delete_row">"Hapus baris"</string>
 </resources>

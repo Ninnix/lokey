@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · Độ chính xác của %2$.0f%% · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"Chuyển đổi %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"Kênh %1$s"</string>
-    <string name="ui_1_s_characters">"Ký tự %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s ký tự"</string>
     <string name="ui_1_s_input_rules">"Quy tắc nhập %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Chủ đề bàn phím %1$s"</string>
     <string name="ui_1_s_languages">"Ngôn ngữ %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Không thể bắt đầu tải xuống"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Không thể dịch được đoạn văn này. Hãy thử lại."</string>
     <string name="ui_coverage_sources">"Nguồn tin tức"</string>
-    <string name="ui_create_blank">"Tạo bố cục bàn phím trống"</string>
+    <string name="ui_create_blank">"Bố cục trống"</string>
     <string name="ui_credits">"Tín dụng"</string>
     <string name="ui_custom">"Tùy chỉnh"</string>
     <string name="ui_custom_color">"Màu tùy chỉnh"</string>
     <string name="ui_custom_layout_1_s">"Bố cục tùy chỉnh: %1$s"</string>
     <string name="ui_customize_appearance">"Tùy chỉnh ngoại hình →"</string>
-    <string name="ui_customize_current">"Tùy chỉnh bàn phím hiện tại"</string>
+    <string name="ui_customize_current">"Bố cục hiện tại"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Tùy chỉnh chủ đề, màu sắc và keycaps của bàn phím."</string>
     <string name="ui_cyrillic">"Chữ Cyrillic"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Biểu tượng, biểu tượng cảm xúc hoặc văn bản. Vuốt lên để có lựa chọn đầu tiên."</string>
     <string name="ui_tactile">"Có khấc"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Nhấn vào phím để đổi màu. Theo mặc định, Enter và Shift khi bật sẽ dùng màu nhấn."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Nhấn vào một phím trên bàn phím để thay đổi văn bản, hành động hoặc lựa chọn phụ của nó. Giữ và kéo để di chuyển nó, kể cả giữa các hàng."</string>
+    <string name="ui_layout_tip">"Chạm vào phím để sửa. Nhấn giữ và kéo để di chuyển."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Nhấn vào công tắc để chọn và nghe."</string>
     <string name="ui_teal">"Màu xanh mòng két"</string>
     <string name="ui_text_1_s">"Văn bản · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Âm thanh"</string>
     <string name="ui_typing_summary">"Vuốt, tự động sửa, phím cách"</string>
     <string name="ui_tools_summary">"Bảng nhớ tạm, dịch, phím tắt ứng dụng"</string>
+    <string name="ui_new_layout">"Bố cục mới"</string>
+    <string name="ui_layout_start">"Sao chép bố cục hiện tại hoặc bắt đầu từ đầu"</string>
+    <string name="ui_fill_row">"Điền hàng"</string>
+    <string name="ui_fill_row_hint">"Mỗi ký tự sẽ trở thành một phím."</string>
+    <string name="ui_delete_row">"Xóa hàng"</string>
 </resources>

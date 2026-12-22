@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Could not start download"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Could not translate this passage. Try again."</string>
     <string name="ui_coverage_sources">"Coverage sources"</string>
-    <string name="ui_create_blank">"Create blank"</string>
+    <string name="ui_create_blank">"Start blank"</string>
     <string name="ui_credits">"Credits"</string>
     <string name="ui_custom">"Custom"</string>
     <string name="ui_custom_color">"Custom color"</string>
     <string name="ui_custom_layout_1_s">"Custom layout: %1$s"</string>
     <string name="ui_customize_appearance">"Customize appearance  →"</string>
-    <string name="ui_customize_current">"Customize current"</string>
+    <string name="ui_customize_current">"Current layout"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Customize your keyboard’s theme, colors, and keycaps."</string>
     <string name="ui_cyrillic">"Cyrillic"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -410,7 +410,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbols, emoji, or text. Flick up for the first choice."</string>
     <string name="ui_tactile">"Tactile"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tap a key below to set its color. Enter and active Caps use the accent unless you override them."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Tap a key to change its text, action, or secondary choices. Hold and drag to move it, including between rows."</string>
+    <string name="ui_layout_tip">"Tap a key to edit it. Hold and drag to move it."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tap a switch to select and hear it."</string>
     <string name="ui_teal">"Teal"</string>
     <string name="ui_text_1_s">"Text · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Sounds"</string>
     <string name="ui_typing_summary">"Swipe, autocorrect, spacebar"</string>
     <string name="ui_tools_summary">"Clipboard, translate, app shortcuts"</string>
+    <string name="ui_new_layout">"New layout"</string>
+    <string name="ui_layout_start">"Copy the current layout or start blank"</string>
+    <string name="ui_fill_row">"Fill row"</string>
+    <string name="ui_fill_row_hint">"Each character becomes a key."</string>
+    <string name="ui_delete_row">"Delete row"</string>
 </resources>

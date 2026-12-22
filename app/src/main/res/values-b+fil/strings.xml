@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Hindi masimulan ang pag-download"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Hindi maisalin ang talatang ito. Subukan muli."</string>
     <string name="ui_coverage_sources">"Mga mapagkukunan ng saklaw"</string>
-    <string name="ui_create_blank">"Lumikha ng isang blangkong layout ng keyboard"</string>
+    <string name="ui_create_blank">"Blangko"</string>
     <string name="ui_credits">"Mga Kredito"</string>
     <string name="ui_custom">"Custom"</string>
     <string name="ui_custom_color">"Pasadyang kulay"</string>
     <string name="ui_custom_layout_1_s">"Custom na layout: %1$s"</string>
     <string name="ui_customize_appearance">"I-customize ang hitsura →"</string>
-    <string name="ui_customize_current">"I-customize ang kasalukuyang keyboard"</string>
+    <string name="ui_customize_current">"Kasalukuyan"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"I-customize ang tema, kulay, at keycap ng iyong keyboard."</string>
     <string name="ui_cyrillic">"Cyrillic"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Mga simbolo, emoji, o text. I-flick up para sa unang pagpipilian."</string>
     <string name="ui_tactile">"Tactile"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"I-tap ang key para baguhin ang kulay nito. Ginagamit ng Enter at aktibong Shift ang kulay ng accent bilang default."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Mag-tap ng keyboard key para baguhin ang text, aksyon, o pangalawang pagpipilian nito. I-hold at i-drag upang ilipat ito, kasama ang pagitan ng mga row."</string>
+    <string name="ui_layout_tip">"I-tap ang key para i-edit. Pindutin nang matagal at i-drag para ilipat."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Mag-tap ng switch para piliin at marinig ito."</string>
     <string name="ui_teal">"Teal"</string>
     <string name="ui_text_1_s">"Teksto · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Mga tunog"</string>
     <string name="ui_typing_summary">"Pag-swipe, autocorrect, spacebar"</string>
     <string name="ui_tools_summary">"Clipboard, pagsasalin, mga shortcut ng app"</string>
+    <string name="ui_new_layout">"Bagong layout"</string>
+    <string name="ui_layout_start">"Kopyahin ang kasalukuyang layout o magsimula sa blangko"</string>
+    <string name="ui_fill_row">"Punan ang hilera"</string>
+    <string name="ui_fill_row_hint">"Bawat character ay magiging isang key."</string>
+    <string name="ui_delete_row">"Burahin ang hilera"</string>
 </resources>

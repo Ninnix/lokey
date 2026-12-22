@@ -64,7 +64,7 @@ object CustomizationChecks {
     fun run(test:Instrumentation,context:Context):JSONObject {
         val prefs=Prefs(context);val report=JSONObject()
         val settings=prefs.designSettings();val designs=prefs.designs;val layouts=prefs.customLayouts
-        val layout=if(prefs.automaticLayout) "auto" else prefs.layout
+        val layout=prefs.layoutSelection;val shortcuts=prefs.quickLayouts
         val dirty=prefs.designDirty;val active=prefs.activeDesign;val chosen=prefs.userImageChosen;val version=prefs.themeImageVersion
         val file=KeyboardTheme.imageFile(context);val image=if(file.exists()) file.readBytes() else null
         val created=ArrayList<String>()
@@ -97,6 +97,10 @@ object CustomizationChecks {
                 check(CustomLayouts.delete(prefs,clone.id))
             }
             report.put("all_default_layouts_can_be_cloned",KeyboardLayouts.all.size)
+            check(CustomLayouts.textRow("").isEmpty())
+            check(CustomLayouts.textRow("1234567890".repeat(4)).size>CustomLayouts.maxKeys)
+            check(CustomLayouts.textRow("🇮🇹e\u0301👩‍💻").map { it.primary }==listOf("🇮🇹","e\u0301","👩‍💻"))
+            report.put("fill_row_preserves_graphemes",true)
             prefs.layout="intl"
             val source=CustomLayouts.create(prefs)
             check(source.base=="intl" && source.rows[1][8].primary=="o")
@@ -177,7 +181,7 @@ object CustomizationChecks {
             report.put("default_emoji_order",true).put("custom_layout_deletion",true)
         } finally {
             for(id in created) DesignPresets.delete(prefs,id)
-            prefs.designs=designs;prefs.customLayouts=layouts;prefs.layout=layout;prefs.applyDesign(settings)
+            prefs.designs=designs;prefs.customLayouts=layouts;prefs.layout=layout;prefs.quickLayouts=shortcuts;prefs.applyDesign(settings)
             prefs.designDirty=dirty;prefs.activeDesign=active;prefs.userImageChosen=chosen;prefs.themeImageVersion=version+10
             if(image==null) file.delete() else file.writeBytes(image)
             test.runOnMainSync { activity.finish() }

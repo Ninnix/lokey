@@ -134,7 +134,7 @@ class KeyboardTest : Instrumentation() {
             }
             if(mode=="images") report.put("images",CustomizationChecks.images(targetContext))
             if(mode=="customization") report.put("customization",CustomizationChecks.run(this,targetContext))
-            if(mode=="customizationui") report.put("customizationui",CustomizationUiChecks.run(this,targetContext))
+            if(mode=="customizationui" || mode=="layouteditor") report.put(mode,CustomizationUiChecks.run(this,targetContext,mode=="layouteditor"))
             if(mode=="modelui") report.put("modelui",CustomizationUiChecks.models(this,targetContext))
             if(mode=="homespeed") report.put("homespeed",HomeSpeedChecks.run(this,targetContext))
             if(mode=="automatic") report.put("automatic",AutomaticChecks.run(this,targetContext))
@@ -197,9 +197,13 @@ class KeyboardTest : Instrumentation() {
             checkBack(activity.getString(R.string.ui_adjust))
             checkBack("Typing features")
             checkBack(activity.tr("tools").replaceFirstChar { it.titlecase(activity.uiLocale()) })
+            runOnMainSync { check(button("Keyboard")?.performClick()==true) }
+            checkBack("Keyboard layout settings")
+            runOnMainSync { check(button("Enable Lokey")!=null && button("Choose Lokey")!=null) }
             runOnMainSync { check(button("Models")?.performClick()==true) }
             checkBack("Statistics for nerds")
-            return JSONObject().put("layout_to_feel",true).put("theme_to_feel",true).put("compact_settings_to_feel",true).put("statistics_to_models",true)
+            return JSONObject().put("layout_to_feel",true).put("layout_to_keyboard",true).put("theme_to_feel",true)
+                .put("compact_settings_to_feel",true).put("statistics_to_models",true)
         } finally { runOnMainSync { activity.finish() } }
     }
     private fun launchTest(): JSONObject {

@@ -28,8 +28,14 @@ class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):D
     }
     fun action(label:String,primary:Boolean=false,run:()->Unit):TextView {
         val view=button(label,primary,run)
-        footer.addView(view,LinearLayout.LayoutParams(0,-2,1f).apply { if(footer.childCount>0) marginStart=dp(8) })
+        footer.addView(view,LinearLayout.LayoutParams(0,-1,1f).apply { if(footer.childCount>0) marginStart=dp(8) })
         return view
+    }
+    fun confirm(label:String,cancel:String=context.tr("Cancel"),message:String?=null,run:()->Unit) {
+        if(message!=null) body.addView(text(message,14f,muted))
+        action(cancel) { dismiss() }
+        action(label,true) { dismiss();run() }
+        show()
     }
     init {
         val panel=LinearLayout(context).apply { orientation=LinearLayout.VERTICAL;background=shape(bg,24);setPadding(dp(20),dp(10),dp(20),dp(16)) }

@@ -127,7 +127,11 @@ Translation runs locally after a short typing pause. Prediction, autocorrection 
 
 ## Keyboard layouts
 
-Feel → Keyboard layout shows miniature keyboard previews in eleven families. Automatic follows the device language until a manual variant is selected; it can be restored at any time.
+Open **Keyboard layout** below the keyboard preview or from **Feel**. Choose a keyboard family and variant, or select **Automatic** to follow the device language.
+
+Choose **New layout** to make a copy of the current keyboard or **Start blank** to begin with the control keys. You can switch between both drafts while editing. They share a name, and **Save layout** saves and activates only the visible draft. To change a saved layout in place, tap **Edit** beside its name.
+
+On an empty row, **Fill row** turns a sequence like `qwertyuiop` into individual keys. Use **Add key** or the **+** beside a row for a single key. Tap a key to edit its text, action, secondary choices or width. Hold and drag to rearrange keys, including between rows. A layout can have up to eight rows with 1–24 keys each.
 
 Turn on **Show language switch key** in **Feel → Keyboard layout** or **hold ?123 → Layout** to add a globe beside the spacebar. Tap it to cycle through your layout shortcuts, or hold it to open the layout picker. Use **Add layout** in the picker to pair layouts such as Russian and English. If you only have one layout, tapping the globe opens the picker.
 

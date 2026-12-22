@@ -6,7 +6,7 @@
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · دقت %2$.0f%% · %3$d/%4$d"</string>
     <string name="ui_1_s_gguf_conversion_2_s_3_s">"تبدیل %1$s\nGGUF: %2$s\n%3$s"</string>
     <string name="ui_1_s_channel">"کانال %1$s"</string>
-    <string name="ui_1_s_characters">"کاراکترهای %1$s"</string>
+    <string name="ui_1_s_characters">"%1$s نویسه"</string>
     <string name="ui_1_s_input_rules">"قوانین ورودی %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"تم صفحه کلید %1$s"</string>
     <string name="ui_1_s_languages">"زبان های %1$s"</string>
@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"دانلود شروع نشد"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"نمی توان این قسمت را ترجمه کرد. دوباره امتحان کنید."</string>
     <string name="ui_coverage_sources">"منابع پوشش"</string>
-    <string name="ui_create_blank">"یک طرح بندی صفحه کلید خالی ایجاد کنید"</string>
+    <string name="ui_create_blank">"از ابتدا"</string>
     <string name="ui_credits">"اعتبارات"</string>
     <string name="ui_custom">"سفارشی"</string>
     <string name="ui_custom_color">"رنگ سفارشی"</string>
     <string name="ui_custom_layout_1_s">"طرح سفارشی: %1$s"</string>
     <string name="ui_customize_appearance">"سفارشی کردن ظاهر →"</string>
-    <string name="ui_customize_current">"صفحه کلید فعلی را سفارشی کنید"</string>
+    <string name="ui_customize_current">"چیدمان فعلی"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"تم، رنگ‌ها و کلیدهای صفحه‌کلید خود را سفارشی کنید."</string>
     <string name="ui_cyrillic">"سیریلیک"</string>
     <string name="ui_dante_inferno_i">"DANTE / INFERNO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"نمادها، شکلک‌ها یا متن. برای انتخاب اول به بالا تلنگر بزنید."</string>
     <string name="ui_tactile">"لمسی"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"برای تغییر رنگ، روی کلید بزنید. اینتر و Shift فعال به‌طور پیش‌فرض از رنگ تأکیدی استفاده می‌کنند."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"روی یک کلید صفحه کلید ضربه بزنید تا متن، عملکرد یا گزینه های ثانویه آن را تغییر دهید. برای جابجایی آن، از جمله بین ردیف‌ها، نگه دارید و بکشید."</string>
+    <string name="ui_layout_tip">"برای ویرایش روی کلید بزنید. برای جابه‌جایی، آن را نگه دارید و بکشید."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"روی یک کلید برای انتخاب و شنیدن آن ضربه بزنید."</string>
     <string name="ui_teal">"سبزه"</string>
     <string name="ui_text_1_s">"متن · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"صداها"</string>
     <string name="ui_typing_summary">"تایپ کشیدنی، اصلاح خودکار، کلید فاصله"</string>
     <string name="ui_tools_summary">"حافظهٔ موقت، ترجمه، میان‌برهای برنامه‌ها"</string>
+    <string name="ui_new_layout">"چیدمان جدید"</string>
+    <string name="ui_layout_start">"چیدمان فعلی را کپی کنید یا از ابتدا شروع کنید"</string>
+    <string name="ui_fill_row">"پر کردن ردیف"</string>
+    <string name="ui_fill_row_hint">"هر نویسه به یک کلید تبدیل می‌شود."</string>
+    <string name="ui_delete_row">"حذف ردیف"</string>
 </resources>

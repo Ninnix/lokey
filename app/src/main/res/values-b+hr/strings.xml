@@ -120,13 +120,13 @@
     <string name="ui_could_not_start_download">"Nije moguće pokrenuti preuzimanje"</string>
     <string name="ui_could_not_translate_this_passage_try_again">"Nije moguće prevesti ovaj odlomak. Pokušajte ponovno."</string>
     <string name="ui_coverage_sources">"Izvori pokrivenosti"</string>
-    <string name="ui_create_blank">"Napravite prazni raspored tipkovnice"</string>
+    <string name="ui_create_blank">"Od nule"</string>
     <string name="ui_credits">"Zasluge"</string>
     <string name="ui_custom">"Prilagođeno"</string>
     <string name="ui_custom_color">"Prilagođena boja"</string>
     <string name="ui_custom_layout_1_s">"Prilagođeni izgled: %1$s"</string>
     <string name="ui_customize_appearance">"Prilagodite izgled →"</string>
-    <string name="ui_customize_current">"Prilagodite trenutnu tipkovnicu"</string>
+    <string name="ui_customize_current">"Trenutačni"</string>
     <string name="ui_customize_your_keyboard_s_theme_colors_and_keycaps">"Prilagodite temu, boje i tipkovnice svoje tipkovnice."</string>
     <string name="ui_cyrillic">"Ćirilica"</string>
     <string name="ui_dante_inferno_i">"DANTE / PAKAO I"</string>
@@ -409,7 +409,7 @@
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emoji ili tekst. Pokrenite gore za prvi izbor."</string>
     <string name="ui_tactile">"Taktilni"</string>
     <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Dodirnite tipku za promjenu boje. Enter i aktivni Shift prema zadanim postavkama koriste boju isticanja."</string>
-    <string name="ui_tap_a_key_to_change_its_text_action_or_secondary_choices_hold_and">"Dodirnite tipku tipkovnice za promjenu teksta, akcije ili sekundarnih izbora. Držite i povucite da biste ga premjestili, uključujući između redaka."</string>
+    <string name="ui_layout_tip">"Dodirni tipku za uređivanje. Za premještanje je zadrži i povuci."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Dodirnite prekidač da biste ga odabrali i čuli."</string>
     <string name="ui_teal">"Teal"</string>
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
@@ -567,4 +567,9 @@
     <string name="ui_sounds">"Zvukovi"</string>
     <string name="ui_typing_summary">"Klizanje, automatski ispravak, razmaknica"</string>
     <string name="ui_tools_summary">"Međuspremnik, prijevod, prečaci aplikacija"</string>
+    <string name="ui_new_layout">"Novi raspored"</string>
+    <string name="ui_layout_start">"Kopiraj trenutačni raspored ili počni od nule"</string>
+    <string name="ui_fill_row">"Ispuni redak"</string>
+    <string name="ui_fill_row_hint">"Svaki znak postaje tipka."</string>
+    <string name="ui_delete_row">"Izbriši redak"</string>
 </resources>
