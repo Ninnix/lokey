@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Tryk på globussen for at skifte mellem gemte tastaturlayouts. Hold den nede for at åbne layoutvælgeren."</string>
     <string name="ui_emoji">"Emoji"</string>
     <string name="ui_apps">"Apps"</string>
+    <string name="ui_app_shortcuts">"Appgenveje"</string>
+    <string name="ui_browser">"Browser"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Filer"</string>
+    <string name="ui_calendar">"Kalender"</string>
+    <string name="ui_maps">"Kort"</string>
+    <string name="ui_messages">"Beskeder"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Søg efter apps"</string>
     <string name="ui_no_matches">"Ingen resultater"</string>
 </resources>

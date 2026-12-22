@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Touchez le globe pour passer d’une disposition enregistrée à l’autre. Maintenez-le enfoncé pour ouvrir le sélecteur de dispositions."</string>
     <string name="ui_emoji">"Emojis"</string>
     <string name="ui_apps">"Applis"</string>
+    <string name="ui_app_shortcuts">"Raccourcis d’applications"</string>
+    <string name="ui_browser">"Navigateur"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Fichiers"</string>
+    <string name="ui_calendar">"Agenda"</string>
+    <string name="ui_maps">"Cartes"</string>
+    <string name="ui_messages">"Messages"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Rechercher une appli"</string>
     <string name="ui_no_matches">"Aucun résultat"</string>
 </resources>

@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"A földgömb megérintésével válthat a mentett kiosztások között. A kiosztásválasztó megnyitásához tartsa lenyomva."</string>
     <string name="ui_emoji">"Emodzsik"</string>
     <string name="ui_apps">"Appok"</string>
+    <string name="ui_app_shortcuts">"Alkalmazásbillentyűk"</string>
+    <string name="ui_browser">"Böngésző"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Fájlok"</string>
+    <string name="ui_calendar">"Naptár"</string>
+    <string name="ui_maps">"Térképek"</string>
+    <string name="ui_messages">"Üzenetek"</string>
+    <string name="ui_terminal">"Terminál"</string>
     <string name="ui_search_apps">"Alkalmazások keresése"</string>
     <string name="ui_no_matches">"Nincs találat"</string>
 </resources>

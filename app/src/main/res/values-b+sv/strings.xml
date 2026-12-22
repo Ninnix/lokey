@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Tryck på jordgloben för att växla mellan sparade layouter. Håll den nedtryckt för att öppna layoutväljaren."</string>
     <string name="ui_emoji">"Emojier"</string>
     <string name="ui_apps">"Appar"</string>
+    <string name="ui_app_shortcuts">"Appgenvägar"</string>
+    <string name="ui_browser">"Webbläsare"</string>
+    <string name="ui_email">"E-post"</string>
+    <string name="ui_files">"Filer"</string>
+    <string name="ui_calendar">"Kalender"</string>
+    <string name="ui_maps">"Kartor"</string>
+    <string name="ui_messages">"Meddelanden"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Sök appar"</string>
     <string name="ui_no_matches">"Inga träffar"</string>
 </resources>

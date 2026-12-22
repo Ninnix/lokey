@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Нажимайте на глобус, чтобы переключаться между сохранёнными раскладками. Удерживайте его, чтобы открыть выбор раскладки."</string>
     <string name="ui_emoji">"Эмодзи"</string>
     <string name="ui_apps">"Приложения"</string>
+    <string name="ui_app_shortcuts">"Сочетания клавиш для приложений"</string>
+    <string name="ui_browser">"Браузер"</string>
+    <string name="ui_email">"Почта"</string>
+    <string name="ui_files">"Файлы"</string>
+    <string name="ui_calendar">"Календарь"</string>
+    <string name="ui_maps">"Карты"</string>
+    <string name="ui_messages">"Сообщения"</string>
+    <string name="ui_terminal">"Терминал"</string>
     <string name="ui_search_apps">"Поиск приложений"</string>
     <string name="ui_no_matches">"Ничего не найдено"</string>
 </resources>

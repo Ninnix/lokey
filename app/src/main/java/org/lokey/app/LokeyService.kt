@@ -105,7 +105,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(key=="split_landscape") {
             keyboard?.updateGeometry();keyboardBackground();refresh()
         }
-        if(key=="launcher" || key=="tool_super_space") {
+        if(key=="launcher" || key=="tool_super_space" || key=="app_shortcuts") {
             if(!prefs.launcher && toolMode=="apps") endTool()
             keyboard?.cancelTouches()
         }
@@ -307,9 +307,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val height=dp((if(resources.configuration.screenWidthDp>resources.configuration.screenHeightDp) 260 else 325)*prefs.height/100)
         when(toolMode) {
             "apps" -> {
-                val panel=AppLauncher(this,prefs) {
-                    if(!launchApp(it)) { message(tr("No matches"));renderTool() }
-                }
+                val panel=AppLauncher(this,prefs) { launchApp(Intent.makeMainActivity(it),it) }
                 launcher=panel;root.addView(panel)
                 keyboard?.let { root.addView(it,LinearLayout.LayoutParams(-1,-2)) }
                 root.addView(panel.recentStrip)
@@ -366,17 +364,26 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         main.removeCallbacks(localRefresh);clearGlide();correction.reset()
         renderTool();if(update) refresh()
     }
-    private fun launchApp(id:android.content.ComponentName):Boolean {
-        try {
-            startActivity(Intent.makeMainActivity(id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
-        } catch(_:android.content.ActivityNotFoundException) {
-            return false
-        } catch(_:SecurityException) {
-            return false
+    private fun launchApp(intent:Intent,recent:android.content.ComponentName?=null) {
+        val token=session
+        val launch=Runnable {
+            if(!inputVisible || session!=token || !prefs.launcher) return@Runnable
+            try {
+                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
+                if(recent!=null) prefs.launched(recent)
+            } catch(_:android.content.ActivityNotFoundException) {
+                message(tr("No matches"))
+            } catch(_:SecurityException) {
+                message(tr("No matches"))
+            }
         }
-        prefs.launched(id)
+        if(toolMode!="apps") { launch.run();return }
+        // Submit a frame without the search panel before Android snapshots this task.
         endTool()
-        return true
+        if(android.os.Build.VERSION.SDK_INT>=29 && root.isHardwareAccelerated) {
+            root.viewTreeObserver.registerFrameCommitCallback(launch)
+            root.invalidate()
+        } else root.postOnAnimation { root.post(launch) }
     }
     override fun tool(name:String) {
         if(privateField && name!="layout" && name!="emoji") { message(tr("Unavailable in private fields"));return }
@@ -405,6 +412,13 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
             }
             toolMode="translate";translationSource=null;renderTool();refresh()
         }
+        else if(prefs.launcher && prefs.appShortcuts && toolMode.isEmpty()) {
+            val app=AppShortcut.entries.firstOrNull { it.command==name } ?: return
+            if(app==AppShortcut.Terminal && currentInputEditorInfo?.packageName==AppShortcut.oma) {
+                // OmaLauncher's terminal is private. Let its focused activity handle Super+T.
+                editingKey(KeyEvent.KEYCODE_T,KeyEvent.META_META_ON or KeyEvent.META_META_LEFT_ON)
+            } else app.intent(packageManager)?.let { launchApp(it) } ?: message(tr("No matches"))
+        }
     }
     private fun captureClipboard() {
         if(privateField || !::history.isInitialized) return
@@ -430,7 +444,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val host=currentInputConnection ?: return
         val source=sourceEditor?.text?.toString() ?: return
         if(translationSource==source && translationLanguage==prefs.translationTarget) return
-        translationSource=source;translationLanguage=prefs.translationTarget
+        translationSource=source;translationLanguage=prefs.translationTarget;translationResult=null
         val token=session
         translation.request(source,prefs.translationTarget) { result ->
             if(token!=session || toolMode!="translate" || host!==currentInputConnection || source!=sourceEditor?.text?.toString()) return@request
@@ -654,6 +668,16 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         input.sendKeyEvent(KeyEvent.changeAction(down,KeyEvent.ACTION_UP))
         scheduleRefresh()
     }
+    private fun finishTranslation():Boolean {
+        val result=translationResult ?: return false
+        if(toolMode!="translate" || result.busy || result.error!=null || result.text.isBlank() || outputPaused ||
+            recording || processing || result.target!=prefs.translationTarget || result.source!=translationSource ||
+            result.source!=sourceEditor?.text?.toString()) return false
+        // The live translation is already in the host. Don't send Enter or insert it again.
+        editorConnection?.invalidate()
+        endTool()
+        return true
+    }
     override fun enter() {
         if(toolMode=="apps") { launcher?.choose();return }
         resetLearning()
@@ -668,7 +692,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         clearGlide()
         if(rawEditor()) { sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER);return }
         if(toolMode=="languages") { languagePicker?.chooseFirst();return }
-        if(sourceEditor!=null) { text("\n");return }
+        if(sourceEditor!=null) { if(!finishTranslation()) text("\n");return }
         val info = currentInputEditorInfo ?: return
         val action = enterAction(info)
         if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED)
@@ -933,7 +957,28 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     }
     override fun feedback(key: String, down: Boolean) { feedback.tap(key, down, !recording) }
     private fun message(text: String) { Toast.makeText(this, tr(text), Toast.LENGTH_LONG).show() }
+    private var handledDown=-1L
     override fun onKeyDown(keyCode:Int,event:KeyEvent):Boolean {
+        if(event.downTime==handledDown && event.repeatCount>0) return true
+        val enter=keyCode==KeyEvent.KEYCODE_ENTER || keyCode==KeyEvent.KEYCODE_NUMPAD_ENTER
+        if(inputVisible && enter && event.hasNoModifiers() && finishTranslation()) {
+            handledDown=event.downTime
+            return true
+        }
+        if(inputVisible && event.hasModifiers(KeyEvent.META_META_ON) && prefs.launcher && toolMode.isEmpty()) {
+            val command=when {
+                keyCode==KeyEvent.KEYCODE_SPACE && prefs.toolEnabled("super_space") -> "apps"
+                !prefs.appShortcuts -> null
+                enter -> AppShortcut.Terminal.command
+                keyCode in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z -> AppShortcut.action(('a'+(keyCode-KeyEvent.KEYCODE_A)).toString())
+                else -> null
+            }
+            if(command!=null) {
+                handledDown=event.downTime
+                if(event.repeatCount==0) tool(command)
+                return true
+            }
+        }
         if(toolMode=="apps" && keyCode!=KeyEvent.KEYCODE_BACK && !event.isSystem) {
             when(keyCode) {
                 KeyEvent.KEYCODE_DEL -> delete()
@@ -952,7 +997,15 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         }
         return super.onKeyDown(keyCode,event)
     }
-    override fun onWindowHidden() { inputVisible=false;keyboard?.removeCallbacks(inputRefresh);editorConnection?.invalidate();resetLearning();cancelVoice();floatingSpeech.hide();stats.flush();super.onWindowHidden() }
+    override fun onKeyUp(keyCode:Int,event:KeyEvent):Boolean {
+        if(event.downTime==handledDown) { handledDown=-1L;return true }
+        return super.onKeyUp(keyCode,event)
+    }
+    override fun onWindowHidden() {
+        inputVisible=false
+        if(toolMode=="apps") endTool(false)
+        keyboard?.removeCallbacks(inputRefresh);editorConnection?.invalidate();resetLearning();cancelVoice();floatingSpeech.hide();stats.flush();super.onWindowHidden()
+    }
     override fun onFinishInputView(finishingInput: Boolean) { inputVisible=false;session++; clearGlide(); cancelVoice(); clearPrediction(); correction.reset(); keyboard?.cancelTouches();endTool(false); super.onFinishInputView(finishingInput) }
     override fun onDestroy() { floatingSpeech.hide();getSharedPreferences("lokey",MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(layoutListener);getSystemService(ClipboardManager::class.java).removePrimaryClipChangedListener(clipboardListener);translation.close();voice.close(); prediction.close(); feedback.close(); super.onDestroy() }
 }

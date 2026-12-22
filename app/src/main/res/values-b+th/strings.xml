@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"แตะรูปโลกเพื่อสลับระหว่างผังแป้นพิมพ์ที่บันทึกไว้ กดค้างเพื่อเปิดตัวเลือกผังแป้นพิมพ์"</string>
     <string name="ui_emoji">"อีโมจิ"</string>
     <string name="ui_apps">"แอป"</string>
+    <string name="ui_app_shortcuts">"แป้นลัดเปิดแอป"</string>
+    <string name="ui_browser">"เบราว์เซอร์"</string>
+    <string name="ui_email">"อีเมล"</string>
+    <string name="ui_files">"ไฟล์"</string>
+    <string name="ui_calendar">"ปฏิทิน"</string>
+    <string name="ui_maps">"แผนที่"</string>
+    <string name="ui_messages">"ข้อความ"</string>
+    <string name="ui_terminal">"เทอร์มินัล"</string>
     <string name="ui_search_apps">"ค้นหาแอป"</string>
     <string name="ui_no_matches">"ไม่พบผลลัพธ์"</string>
 </resources>

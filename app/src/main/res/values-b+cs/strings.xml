@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Klepnutím na glóbus přepínáte mezi uloženými rozloženími. Podržením otevřete výběr rozložení."</string>
     <string name="ui_emoji">"Emodži"</string>
     <string name="ui_apps">"Aplikace"</string>
+    <string name="ui_app_shortcuts">"Zkratky aplikací"</string>
+    <string name="ui_browser">"Prohlížeč"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Soubory"</string>
+    <string name="ui_calendar">"Kalendář"</string>
+    <string name="ui_maps">"Mapy"</string>
+    <string name="ui_messages">"Zprávy"</string>
+    <string name="ui_terminal">"Terminál"</string>
     <string name="ui_search_apps">"Hledat aplikace"</string>
     <string name="ui_no_matches">"Žádné výsledky"</string>
 </resources>

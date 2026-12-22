@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Puuduta maakera ikooni, et vahetada salvestatud paigutusi. Paigutuse valimiseks hoia ikooni all."</string>
     <string name="ui_emoji">"Emotikonid"</string>
     <string name="ui_apps">"Rakendused"</string>
+    <string name="ui_app_shortcuts">"Rakenduste kiirklahvid"</string>
+    <string name="ui_browser">"Brauser"</string>
+    <string name="ui_email">"E-post"</string>
+    <string name="ui_files">"Failid"</string>
+    <string name="ui_calendar">"Kalender"</string>
+    <string name="ui_maps">"Kaardid"</string>
+    <string name="ui_messages">"Sõnumid"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Otsi rakendusi"</string>
     <string name="ui_no_matches">"Vasteid pole"</string>
 </resources>

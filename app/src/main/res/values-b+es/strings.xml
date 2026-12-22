@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Toca el globo para alternar entre las distribuciones guardadas. Mantenlo pulsado para abrir el selector de distribuciones."</string>
     <string name="ui_emoji">"Emojis"</string>
     <string name="ui_apps">"Apps"</string>
+    <string name="ui_app_shortcuts">"Atajos de aplicaciones"</string>
+    <string name="ui_browser">"Navegador"</string>
+    <string name="ui_email">"Correo"</string>
+    <string name="ui_files">"Archivos"</string>
+    <string name="ui_calendar">"Calendario"</string>
+    <string name="ui_maps">"Mapas"</string>
+    <string name="ui_messages">"Mensajes"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Buscar apps"</string>
     <string name="ui_no_matches">"Sin resultados"</string>
 </resources>

@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Tapnite globus za preklapljanje med shranjenimi razporeditvami. Pridržite ga, da odprete izbiro razporeditve."</string>
     <string name="ui_emoji">"Emodžiji"</string>
     <string name="ui_apps">"Aplikacije"</string>
+    <string name="ui_app_shortcuts">"Bližnjice za aplikacije"</string>
+    <string name="ui_browser">"Brskalnik"</string>
+    <string name="ui_email">"E-pošta"</string>
+    <string name="ui_files">"Datoteke"</string>
+    <string name="ui_calendar">"Koledar"</string>
+    <string name="ui_maps">"Zemljevidi"</string>
+    <string name="ui_messages">"Sporočila"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Poišči aplikacije"</string>
     <string name="ui_no_matches">"Ni zadetkov"</string>
 </resources>

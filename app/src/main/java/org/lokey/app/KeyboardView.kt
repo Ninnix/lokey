@@ -83,6 +83,9 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     private var toolsOpen=false
     var superEnabled=true
     private val superSpace get()=superEnabled && prefs.launcher && prefs.toolEnabled("super_space")
+    private val superApps get()=superEnabled && prefs.launcher && prefs.appShortcuts && !searchingApps
+    private var toolsAtTop=false
+    private val toolPanel=RectF()
     var searchingApps=false
     private var tools=keyboardTools
     private val toolBounds=Array(keyboardTools.size) { RectF() }
@@ -149,7 +152,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         return if(layout.latin && !layout.phonetic) code.singleOrNull()?.let { LatinAccents.options(it,accentLanguage ?: prefs.setupLanguage) }.orEmpty() else emptyList()
     }
     private fun secondaryLabel(key:Key):String {
-        if(key.code=="symbols") return if(superSpace) "tools/super" else "tools"
+        if(key.code=="symbols") return if(superSpace || superApps) "tools/super" else "tools"
         key.custom?.let { return it.secondary.joinToString(" ") }
         if(layout.composer=="dead" && !numeric && !symbols) return layout.variants(key.code).joinToString(" ").ifEmpty { key.alternate }
         return key.alternate
@@ -378,7 +381,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     private fun unit()=height/(units()-(if(suggestionsVisible) 0 else 48))
     private fun layoutKeys() {
         keysDirty=true
-        if (width == 0 || height == 0 || touches.isNotEmpty()) return
+        // A held Shift is already committed. Redraw the letters before the next thumb lands.
+        if (width == 0 || height == 0 || touches.values.any { !it.held || it.key.code!="shift" }) return
         val previous=frameLayout;frameLayout=layout
         try { buildKeys() } finally { frameLayout=previous }
     }
@@ -607,7 +611,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         drawBackground(canvas,u)
         val leftPanel=if(splitEdge>0f) splitEdge else width.toFloat()
         speechRects()
-        if(suggestionsVisible && !toolsOpen) {
+        if(suggestionsVisible && !(toolsOpen && toolsAtTop)) {
             if (resize?.held == true) {
                 val caption=context.tr("Drag to resize · %1\$s%%",resizeHeight ?: prefs.height)
                 label(canvas,caption,leftPanel/2,29*u,fitSize(caption,14f,leftPanel-dp(16f)),ink)
@@ -819,27 +823,59 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             }
         }
         if(toolsOpen) {
+            if(!toolsAtTop) {
+                paint.color=palette.special
+                canvas.drawRoundRect(toolPanel,dp(14f),dp(14f),paint)
+            }
             tools.forEachIndexed { i,(icon,name) ->
                 val bounds=toolBounds[i]
                 val h=bounds.height()
-                ToolIcons.draw(canvas,icon,bounds.centerX(),h*.32f,min(dp(22f),h*.48f),ink)
+                if(!toolsAtTop) {
+                    paint.color=KeyboardTheme.blend(palette.special,ink,.07f)
+                    canvas.drawRoundRect(bounds,dp(10f),dp(10f),paint)
+                }
+                ToolIcons.draw(canvas,icon,bounds.centerX(),bounds.top+h*.34f,min(dp(23f),h*.46f),ink)
                 val title=context.tr(name)
-                label(canvas,title,bounds.centerX(),h*.87f,fitSize(title,11f,bounds.width()-dp(6f)),ink)
+                label(canvas,title,bounds.centerX(),bounds.top+h*.85f,fitSize(title,11f,bounds.width()-dp(6f)),ink)
             }
         }
     }
-    private fun openTools() {
+    private fun openTools(key:Key) {
         if(!suggestionsVisible || voiceState.isNotEmpty()) return
         tools=keyboardTools.filter { (code,_) -> if(code=="apps") superEnabled && prefs.launcher else prefs.toolEnabled(code) }
         if(tools.isEmpty()) return
-        val cell=min(dp(90f),width.toFloat()/tools.size)
-        val left=(width-cell*tools.size)/2
-        for(i in tools.indices) toolBounds[i].set(left+i*cell,0f,left+(i+1)*cell,48*unit())
+        toolsAtTop=superApps
+        if(toolsAtTop) {
+            val cell=min(dp(90f),width.toFloat()/tools.size)
+            val left=(width-cell*tools.size)/2
+            for(i in tools.indices) toolBounds[i].set(left+i*cell,0f,left+(i+1)*cell,48*unit())
+        } else {
+            val cols=min(3,tools.size)
+            val rows=(tools.size+cols-1)/cols
+            val gap=dp(4f)
+            val available=if(split) splitEdge else width.toFloat()
+            val cell=min(dp(70f),(available-3*gap)/cols)
+            val h=min(dp(54f),(key.rect.top-3*gap)/rows)
+            if(cell<=gap || h<=gap) return
+            val left=key.rect.left.coerceIn(gap,(width-cols*cell-2*gap).coerceAtLeast(gap))
+            val top=key.rect.top-rows*h-2*gap
+            toolPanel.set(left,top,left+cols*cell+gap,top+rows*h+gap)
+            for(i in tools.indices) {
+                val count=min(cols,tools.size-i/cols*cols)
+                val x=left+gap+(i%cols+(cols-count)/2f)*cell
+                val y=top+gap+i/cols*h
+                toolBounds[i].set(x,y,x+cell-gap,y+h-gap)
+            }
+        }
         toolsOpen=true;invalidate();sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
     }
     private fun shortcut(key:Key):Boolean {
-        if(key.code!="space" || !superSpace) return false
-        cancelTouches();listener.feedback("hold");listener.tool("apps")
+        val code=when {
+            key.code=="space" && superSpace -> "apps"
+            superApps -> AppShortcut.action(key.code) ?: return false
+            else -> return false
+        }
+        cancelTouches();listener.feedback("hold");listener.tool(code)
         return true
     }
     private fun selectTool(index:Int) {
@@ -925,6 +961,10 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         if (listening) { listener.voice(false); if (listening) voiceState = context.tr("Transcribing on device…") }
     }
     private fun cancelRecording() { listener.cancelVoice(); voiceState = "" }
+    private fun lockCaps() {
+        caps=true;shift=true;layoutKeys();invalidate()
+        sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
+    }
     private fun hold(id: Int) {
         callbacks.remove(id)?.let { main.removeCallbacks(it) }
         val touch = touches[id] ?: return
@@ -941,8 +981,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             }
             "enter" -> touch.recording = startRecording()
             "delete" -> { listener.delete(); repeatDelete(id) }
-            "shift" -> { caps=true;shift=true }
-            "symbols" -> openTools()
+            "shift" -> lockCaps()
+            "symbols" -> openTools(touch.key)
             layoutSwitchCode -> listener.tool("layout")
             else -> touch.choice = if(period(touch.key)) 2 else 0
         }
@@ -985,7 +1025,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             val delta = ((x - touch.x) / dp(9f)).toInt()
             if (delta != 0) { listener.cursor(delta); touch.x += delta * dp(9f) }
         } else if(touch.key.code=="space" && touch.choice<0) return
-        else if (!touch.held && (period(touch.key) || touch.key.alternate.isNotBlank()) && (touch.key.custom==null || touch.key.custom.action.isEmpty() && touch.key.custom.secondary.isNotEmpty())) {
+        else if (!touch.held && touch.key.code!="shift" && touch.key.code!="symbols" && (period(touch.key) || touch.key.alternate.isNotBlank()) && (touch.key.custom==null || touch.key.custom.action.isEmpty() && touch.key.custom.secondary.isNotEmpty())) {
             val horizontal=abs(dx)>abs(dy)*1.35f && abs(dx)>=dp(14f)
             val value = when {
                 horizontal && dx<0 && (!symbols && !numeric && layout.composer=="dead" || touch.key.custom!=null) && reverseOptions(touch.key) -> options(touch.key).last()
@@ -1042,11 +1082,12 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             val x=event.getX(event.actionIndex);val y=event.getY(event.actionIndex)
             val selected=tools.indices.firstOrNull { toolBounds[it].contains(x,y) }
             if(selected!=null) { selectTool(selected);return true }
+            if(!toolsAtTop && toolPanel.contains(x,y) && event.actionMasked==MotionEvent.ACTION_POINTER_DOWN) return true
             if(event.actionMasked==MotionEvent.ACTION_UP && hit(x,y)?.let(::shortcut)==true) return true
             // Keep Super active for a one-handed shortcut after releasing ?123.
             if(event.actionMasked==MotionEvent.ACTION_DOWN) {
                 toolsOpen=false;invalidate()
-                if(hit(x,y)?.let(::shortcut)==true || y<48*unit()) return true
+                if(hit(x,y)?.let(::shortcut)==true || y<48*unit() || !toolsAtTop && toolPanel.contains(x,y)) return true
             }
         }
         if (resize != null) return resize(event)
@@ -1092,7 +1133,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                     period(key) || key.custom?.secondary?.isNotEmpty()==true || ((key.native || key.code.length==1) && key.alternate.isNotBlank())
                 if (hasHold && !touch.stopping && (!ctrl || key.code=="symbols")) {
                     val task = Runnable { hold(id) }; callbacks[id] = task
-                    main.postDelayed(task, when (key.code) { "shift", "symbols" -> 250L; else -> 320L })
+                    if(key.code=="shift") main.postAtTime(task,event.eventTime+160L)
+                    else main.postDelayed(task,if(key.code=="symbols") 250L else 320L)
                 }
                 invalidate()
             }
@@ -1344,7 +1386,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                     }
                     invalidate();return true
                 }
-                keys.getOrNull(id)?.let { if(it.custom?.secondary?.isNotEmpty()==true) emit(options(it).first()) else if(it.code=="symbols") openTools() else if(it.code=="shift") { caps=true;shift=true;layoutKeys();invalidate() } else if (it.code == "enter" && startRecording()) recordingLocked = true else if ((it.native || it.code.length==1) && it.alternate.isNotEmpty()) emit(options(it).first()) }
+                keys.getOrNull(id)?.let { if(it.custom?.secondary?.isNotEmpty()==true) emit(options(it).first()) else if(it.code=="symbols") openTools(it) else if(it.code=="shift") lockCaps() else if (it.code == "enter" && startRecording()) recordingLocked = true else if ((it.native || it.code.length==1) && it.alternate.isNotEmpty()) emit(options(it).first()) }
                 return true
             }
             return false

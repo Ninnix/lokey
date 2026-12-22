@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Toque no globo para alternar entre os layouts salvos. Mantenha pressionado para abrir o seletor de layouts."</string>
     <string name="ui_emoji">"Emojis"</string>
     <string name="ui_apps">"Apps"</string>
+    <string name="ui_app_shortcuts">"Atalhos de apps"</string>
+    <string name="ui_browser">"Navegador"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Arquivos"</string>
+    <string name="ui_calendar">"Calendário"</string>
+    <string name="ui_maps">"Mapas"</string>
+    <string name="ui_messages">"Mensagens"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Pesquisar apps"</string>
     <string name="ui_no_matches">"Sem resultados"</string>
 </resources>

@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Ketik ikon glob untuk bertukar antara reka letak yang disimpan. Tekan lama untuk membuka pemilih reka letak."</string>
     <string name="ui_emoji">"Emoji"</string>
     <string name="ui_apps">"Aplikasi"</string>
+    <string name="ui_app_shortcuts">"Pintasan apl"</string>
+    <string name="ui_browser">"Pelayar"</string>
+    <string name="ui_email">"E-mel"</string>
+    <string name="ui_files">"Fail"</string>
+    <string name="ui_calendar">"Kalendar"</string>
+    <string name="ui_maps">"Peta"</string>
+    <string name="ui_messages">"Mesej"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Cari aplikasi"</string>
     <string name="ui_no_matches">"Tiada hasil"</string>
 </resources>

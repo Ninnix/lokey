@@ -349,6 +349,19 @@ class MainActivity : Activity() {
             visibility=if(prefs.launcher) View.VISIBLE else View.GONE
             addView(setting("Super + "+tr("Space"),prefs.toolEnabled("super_space")) { prefs.enableTool("super_space",it) })
             addView(text(tr("Search apps")+"  ·  "+tr("hold")+" ?123 + "+tr("Space"),14f,muted))
+            val keys=vertical()
+            fun showKeys(enabled:Boolean) {
+                keys.removeAllViews()
+                if(!enabled) return
+                for(app in AppShortcut.entries) {
+                    if(app==AppShortcut.Terminal && app.intent(packageManager)==null && packageManager.getLaunchIntentForPackage(AppShortcut.oma)==null) continue
+                    val key=if(app==AppShortcut.Terminal) "T / "+tr("Enter") else app.key.uppercase()
+                    keys.addView(text("Super + $key  ·  "+getString(app.label),14f,muted).apply { minHeight=dp(28) })
+                }
+            }
+            addView(setting(getString(R.string.ui_app_shortcuts),prefs.appShortcuts) { prefs.appShortcuts=it;showKeys(it) })
+            addView(keys)
+            showKeys(prefs.appShortcuts)
         }
         content.addView(shortcuts,LinearLayout.LayoutParams(-1,-2))
     }

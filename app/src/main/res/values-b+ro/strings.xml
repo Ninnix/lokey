@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Atinge globul pentru a comuta între dispunerile salvate. Ține apăsat pentru a deschide selectorul de dispuneri."</string>
     <string name="ui_emoji">"Emojiuri"</string>
     <string name="ui_apps">"Aplicații"</string>
+    <string name="ui_app_shortcuts">"Comenzi rapide pentru aplicații"</string>
+    <string name="ui_browser">"Browser"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Fișiere"</string>
+    <string name="ui_calendar">"Calendar"</string>
+    <string name="ui_maps">"Hărți"</string>
+    <string name="ui_messages">"Mesaje"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Caută aplicații"</string>
     <string name="ui_no_matches">"Niciun rezultat"</string>
 </resources>

@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Vaihda tallennettujen asettelujen välillä napauttamalla maapalloa. Avaa asetteluvalitsin pitämällä sitä painettuna."</string>
     <string name="ui_emoji">"Emojit"</string>
     <string name="ui_apps">"Sovellukset"</string>
+    <string name="ui_app_shortcuts">"Sovellusten pikanäppäimet"</string>
+    <string name="ui_browser">"Selain"</string>
+    <string name="ui_email">"Sähköposti"</string>
+    <string name="ui_files">"Tiedostot"</string>
+    <string name="ui_calendar">"Kalenteri"</string>
+    <string name="ui_maps">"Kartat"</string>
+    <string name="ui_messages">"Viestit"</string>
+    <string name="ui_terminal">"Pääte"</string>
     <string name="ui_search_apps">"Hae sovelluksia"</string>
     <string name="ui_no_matches">"Ei osumia"</string>
 </resources>

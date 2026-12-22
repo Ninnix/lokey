@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"지구본을 탭하면 저장된 배열을 순서대로 전환합니다. 길게 누르면 배열 선택 화면이 열립니다."</string>
     <string name="ui_emoji">"이모지"</string>
     <string name="ui_apps">"앱"</string>
+    <string name="ui_app_shortcuts">"앱 단축키"</string>
+    <string name="ui_browser">"브라우저"</string>
+    <string name="ui_email">"이메일"</string>
+    <string name="ui_files">"파일"</string>
+    <string name="ui_calendar">"캘린더"</string>
+    <string name="ui_maps">"지도"</string>
+    <string name="ui_messages">"메시지"</string>
+    <string name="ui_terminal">"터미널"</string>
     <string name="ui_search_apps">"앱 검색"</string>
     <string name="ui_no_matches">"검색 결과 없음"</string>
 </resources>

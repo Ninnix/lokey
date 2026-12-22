@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"برای جابه‌جایی بین چیدمان‌های ذخیره‌شده، روی نماد کرهٔ زمین بزنید. برای باز کردن فهرست چیدمان‌ها، آن را نگه دارید."</string>
     <string name="ui_emoji">"ایموجی"</string>
     <string name="ui_apps">"برنامه‌ها"</string>
+    <string name="ui_app_shortcuts">"میان‌برهای برنامه‌ها"</string>
+    <string name="ui_browser">"مرورگر"</string>
+    <string name="ui_email">"ایمیل"</string>
+    <string name="ui_files">"فایل‌ها"</string>
+    <string name="ui_calendar">"تقویم"</string>
+    <string name="ui_maps">"نقشه‌ها"</string>
+    <string name="ui_messages">"پیام‌ها"</string>
+    <string name="ui_terminal">"پایانه"</string>
     <string name="ui_search_apps">"جستجوی برنامه‌ها"</string>
     <string name="ui_no_matches">"نتیجه‌ای یافت نشد"</string>
 </resources>

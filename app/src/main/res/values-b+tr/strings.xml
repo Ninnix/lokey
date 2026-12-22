@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Kayıtlı düzenler arasında geçiş yapmak için küreye dokunun. Düzen seçiciyi açmak için basılı tutun."</string>
     <string name="ui_emoji">"Emojiler"</string>
     <string name="ui_apps">"Uygulamalar"</string>
+    <string name="ui_app_shortcuts">"Uygulama kısayolları"</string>
+    <string name="ui_browser">"Tarayıcı"</string>
+    <string name="ui_email">"E-posta"</string>
+    <string name="ui_files">"Dosyalar"</string>
+    <string name="ui_calendar">"Takvim"</string>
+    <string name="ui_maps">"Haritalar"</string>
+    <string name="ui_messages">"Mesajlar"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Uygulama ara"</string>
     <string name="ui_no_matches">"Sonuç yok"</string>
 </resources>

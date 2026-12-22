@@ -1233,6 +1233,13 @@ class KeyboardTest : Instrumentation() {
             waitFor { node("Translation source")?.let { it.isShowingHintText || it.text.isNullOrEmpty() }==true }
             set("Translation source","Buonasera.");waitFor { value().contains("evening",true) && node("Translation status")?.text?.toString()=="Translation appears in your app" }
             check(value().startsWith("Keep this. "));result.put("new_draft_inserts_at_caret",true)
+            val translated=value()
+            action("Enter")
+            waitFor { node("Translation source")==null && node("?123")!=null }
+            check(value()==translated)
+            action("x")
+            waitFor { value().equals(translated+"x",true) }
+            result.put("enter_keeps_translation_and_keyboard",true)
         } finally { prefs.translationTarget=original;runOnMainSync { activity.finish() } }
         return result
     }
@@ -1346,6 +1353,22 @@ class KeyboardTest : Instrumentation() {
             SystemClock.sleep(550)
             event(MotionEvent.ACTION_UP,intArrayOf(0),listOf(android.graphics.Rect(view.width-3,comma.top,view.width-1,comma.bottom)))
             check(tools.last()=="emoji" && typed.toString()=="He");result.put("comma_more_opens_emoji_picker",true)
+            val shift=rect(29)
+            event(MotionEvent.ACTION_DOWN,intArrayOf(0),listOf(shift))
+            SystemClock.sleep(210)
+            runOnMainSync {
+                val nodes=view.accessibilityNodeProvider
+                check(nodes.createAccessibilityNodeInfo(29)!!.contentDescription=="Caps lock on")
+                check(nodes.createAccessibilityNodeInfo(20)!!.contentDescription.startsWith("A"))
+            }
+            event(MotionEvent.ACTION_UP,intArrayOf(0),listOf(shift))
+            for(key in listOf(20,20,29,20)) {
+                val position=listOf(rect(key))
+                event(MotionEvent.ACTION_DOWN,intArrayOf(0),position)
+                event(MotionEvent.ACTION_UP,intArrayOf(0),position)
+            }
+            check(typed.toString()=="HeAAa") { "Caps lock produced $typed" }
+            result.put("caps_visible_while_held_and_persists",true)
             runOnMainSync {
                 val store=targetContext.getSharedPreferences("clipboard-test",android.content.Context.MODE_PRIVATE);store.edit().clear().commit()
                 val history=ClipboardHistory(targetContext,"clipboard-test")

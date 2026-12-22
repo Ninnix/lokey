@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Dotknij globusa, aby przełączać zapisane układy. Przytrzymaj go, aby otworzyć wybór układu."</string>
     <string name="ui_emoji">"Emoji"</string>
     <string name="ui_apps">"Aplikacje"</string>
+    <string name="ui_app_shortcuts">"Skróty do aplikacji"</string>
+    <string name="ui_browser">"Przeglądarka"</string>
+    <string name="ui_email">"Poczta"</string>
+    <string name="ui_files">"Pliki"</string>
+    <string name="ui_calendar">"Kalendarz"</string>
+    <string name="ui_maps">"Mapy"</string>
+    <string name="ui_messages">"Wiadomości"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Szukaj aplikacji"</string>
     <string name="ui_no_matches">"Brak wyników"</string>
 </resources>

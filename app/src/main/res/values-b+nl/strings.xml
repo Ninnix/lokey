@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Tik op de wereldbol om tussen opgeslagen indelingen te wisselen. Houd hem ingedrukt om de indelingskiezer te openen."</string>
     <string name="ui_emoji">"Emoji’s"</string>
     <string name="ui_apps">"Apps"</string>
+    <string name="ui_app_shortcuts">"Sneltoetsen voor apps"</string>
+    <string name="ui_browser">"Browser"</string>
+    <string name="ui_email">"E-mail"</string>
+    <string name="ui_files">"Bestanden"</string>
+    <string name="ui_calendar">"Agenda"</string>
+    <string name="ui_maps">"Kaarten"</string>
+    <string name="ui_messages">"Berichten"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Apps zoeken"</string>
     <string name="ui_no_matches">"Geen resultaten"</string>
 </resources>

@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Докоснете глобуса, за да превключвате между запазените подредби. Задръжте го, за да отворите списъка с подредби."</string>
     <string name="ui_emoji">"Емоджита"</string>
     <string name="ui_apps">"Приложения"</string>
+    <string name="ui_app_shortcuts">"Преки пътища за приложения"</string>
+    <string name="ui_browser">"Браузър"</string>
+    <string name="ui_email">"Имейл"</string>
+    <string name="ui_files">"Файлове"</string>
+    <string name="ui_calendar">"Календар"</string>
+    <string name="ui_maps">"Карти"</string>
+    <string name="ui_messages">"Съобщения"</string>
+    <string name="ui_terminal">"Терминал"</string>
     <string name="ui_search_apps">"Търсене на приложения"</string>
     <string name="ui_no_matches">"Няма резултати"</string>
 </resources>

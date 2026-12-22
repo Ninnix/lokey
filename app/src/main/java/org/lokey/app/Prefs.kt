@@ -199,6 +199,9 @@ class Prefs(context: Context) {
         set(value) { store.edit().putInt("height", value).apply() }
     fun toolEnabled(code:String)=store.getBoolean("tool_$code",true)
     fun enableTool(code:String,enabled:Boolean) { store.edit().putBoolean("tool_$code",enabled).apply() }
+    var appShortcuts:Boolean
+        get()=store.getBoolean("app_shortcuts",false)
+        set(value) { store.edit().putBoolean("app_shortcuts",value).apply() }
     var launcher:Boolean
         get()=store.getBoolean("launcher",true)
         set(value) {

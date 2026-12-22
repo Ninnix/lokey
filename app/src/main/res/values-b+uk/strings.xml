@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Торкайтеся глобуса, щоб перемикатися між збереженими розкладками. Утримуйте його, щоб відкрити вибір розкладки."</string>
     <string name="ui_emoji">"Емодзі"</string>
     <string name="ui_apps">"Програми"</string>
+    <string name="ui_app_shortcuts">"Сполучення клавіш для програм"</string>
+    <string name="ui_browser">"Браузер"</string>
+    <string name="ui_email">"Пошта"</string>
+    <string name="ui_files">"Файли"</string>
+    <string name="ui_calendar">"Календар"</string>
+    <string name="ui_maps">"Карти"</string>
+    <string name="ui_messages">"Повідомлення"</string>
+    <string name="ui_terminal">"Термінал"</string>
     <string name="ui_search_apps">"Пошук програм"</string>
     <string name="ui_no_matches">"Нічого не знайдено"</string>
 </resources>

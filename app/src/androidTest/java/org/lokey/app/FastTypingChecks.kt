@@ -134,7 +134,8 @@ object FastTypingChecks {
                     check(typed.toString()=="${first}b".repeat(100)) { "Space or punctuation arrived after the next letter: $typed" }
                 }
                 typed.clear()
-                for(ch in " #bfnv.") {
+                check(!prefs.appShortcuts)
+                for(ch in " #p.") {
                     event(MotionEvent.ACTION_DOWN,'?')
                     KeyboardView::class.java.getDeclaredMethod("hold",Int::class.javaPrimitiveType).apply {
                         isAccessible=true;invoke(view,28)
@@ -143,8 +144,8 @@ object FastTypingChecks {
                     event(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'?',ch)
                     event(MotionEvent.ACTION_UP,'?')
                 }
-                check(commands==listOf("apps"))
-                check(typed.toString()=="bfnv.")
+                check(commands==listOf("apps")) { "Unexpected tools: $commands" }
+                check(typed.toString()=="p.")
                 typed.clear()
                 check(appRank("telegram","telegram")==0 && appRank("telegram","tel")==1 && appRank("telegram","gram")==2)
                 check(appRank("telegram","tgm")==3 && appRank("telegram","gmt")==-1)
@@ -165,26 +166,45 @@ object FastTypingChecks {
                 check(menu.contentDescription==context.tr("Translate"))
                 val menuBounds=android.graphics.Rect()
                 menu.getBoundsInParent(menuBounds)
-                check(menuBounds.bottom<=keys.minOf { it.rect.top }+1)
+                val secondRow=android.graphics.Rect()
+                view.accessibilityNodeProvider.createAccessibilityNodeInfo(2003)!!.getBoundsInParent(secondRow)
+                val tools=keys.first { it.code=="symbols" }.rect
+                check(menuBounds.left<tools.right && menuBounds.bottom<secondRow.top && secondRow.bottom<=tools.top)
                 event(MotionEvent.ACTION_DOWN,' ');event(MotionEvent.ACTION_UP,' ')
                 check(commands==listOf("apps","apps"))
-                openTools();event(MotionEvent.ACTION_DOWN,'b');event(MotionEvent.ACTION_UP,'b')
-                check(commands.size==2 && typed.toString()=="b")
+                openTools();event(MotionEvent.ACTION_DOWN,'p');event(MotionEvent.ACTION_UP,'p')
+                check(commands.size==2 && typed.toString()=="p")
                 val symbols=keys.indexOfFirst { it.code=="symbols" }
                 fun hint()=view.accessibilityNodeProvider.createAccessibilityNodeInfo(symbols)!!.contentDescription.toString()
                 check("tools/super" in hint())
                 prefs.enableTool("super_space",false)
                 check("tools/super" !in hint())
                 openTools();event(MotionEvent.ACTION_DOWN,' ');event(MotionEvent.ACTION_UP,' ')
-                check(commands.size==2 && typed.toString()=="b ")
+                check(commands.size==2 && typed.toString()=="p ")
                 report.put("tools_visibility_and_one_handed_super",true)
+                prefs.appShortcuts=true
+                check("tools/super" in hint())
+                commands.clear()
+                for(ch in "dbefcmst#") {
+                    openTools()
+                    view.accessibilityNodeProvider.createAccessibilityNodeInfo(2000)!!.getBoundsInParent(menuBounds)
+                    check(menuBounds.bottom<=keys.minOf { it.rect.top }+1)
+                    event(MotionEvent.ACTION_DOWN,ch);event(MotionEvent.ACTION_UP,ch)
+                }
+                check(commands==listOf("apps","browser","email","files","calendar","maps","messages","terminal","terminal"))
+                event(MotionEvent.ACTION_DOWN,'?')
+                event(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'?','b')
+                event(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'?','b')
+                event(MotionEvent.ACTION_UP,'?')
+                check(commands.size==10 && commands.last()=="browser" && typed.toString()=="p ")
+                report.put("app_shortcuts_opt_in_and_top_row",true)
                 val app=android.content.ComponentName(context,MainActivity::class.java)
                 prefs.launched(app);prefs.launched(app)
                 check(prefs.recentApps==listOf(app.flattenToString()))
                 prefs.enableTool("super_space",true)
                 prefs.launcher=false
                 check("tools/super" !in hint() && prefs.recentApps.isEmpty())
-                report.put("only_super_space",true)
+                report.put("apps_off_disables_super",true)
                 view.cancelTouches();report.put("overlapping_thumb_pairs",100).put("overlapping_space_pairs",100).put("overlapping_punctuation_pairs",100)
             } finally { store.edit().clear().commit() }
         }

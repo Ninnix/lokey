@@ -3,13 +3,49 @@ package org.lokey.app
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Typeface
+import android.net.Uri
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import java.util.concurrent.Executors
+
+internal enum class AppShortcut(val key:String,val command:String,val label:Int,val category:String?=null) {
+    Search("d","apps",R.string.ui_search_apps),
+    Browser("b","browser",R.string.ui_browser,Intent.CATEGORY_APP_BROWSER),
+    Email("e","email",R.string.ui_email,Intent.CATEGORY_APP_EMAIL),
+    Files("f","files",R.string.ui_files,Intent.CATEGORY_APP_FILES),
+    Calendar("c","calendar",R.string.ui_calendar,Intent.CATEGORY_APP_CALENDAR),
+    Maps("m","maps",R.string.ui_maps,Intent.CATEGORY_APP_MAPS),
+    Messages("s","messages",R.string.ui_messages,Intent.CATEGORY_APP_MESSAGING),
+    Terminal("t","terminal",R.string.ui_terminal);
+
+    fun intent(pm:PackageManager):Intent? {
+        if(this==Terminal) {
+            val query=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(oma)
+            val activity=pm.queryIntentActivities(query,0).firstOrNull {
+                it.activityInfo.exported && it.activityInfo.name.substringAfterLast('.') in listOf("TerminalWindow","OmaterminalWindow")
+            }?.activityInfo
+            if(activity!=null) return Intent.makeMainActivity(ComponentName(oma,activity.name))
+            return pm.getLaunchIntentForPackage("com.termux")
+        }
+        if(this==Browser) {
+            // Ask Android for the default browser without opening a page.
+            val web=Intent(Intent.ACTION_VIEW,Uri.parse("https://example.org"))
+            val pkg=pm.resolveActivity(web,PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+            if(pkg!=null && pkg!="android") pm.getLaunchIntentForPackage(pkg)?.let { return it }
+        }
+        return category?.let { Intent.makeMainSelectorActivity(Intent.ACTION_MAIN,it) }
+    }
+
+    companion object {
+        const val oma="dev.omalauncher"
+        fun action(key:String)=if(key=="enter") Terminal.command else entries.firstOrNull { it.key==key }?.command
+    }
+}
 
 internal fun appRank(name:String,query:String):Int {
     if(query.isEmpty() || name==query) return 0

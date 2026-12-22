@@ -8,11 +8,26 @@ Tap the bottom-right key for the action shown. **Enter** sends Return in a termi
 
 ## Apps and Super shortcuts
 
-Hold **?123** as **Super** and tap **Space** with another finger to open Apps. For one-handed use, release **?123** when Tools replaces the suggestions, then tap **Space** or **Apps**. You can also slide from **?123** to **Space** and release.
+Hold **?123** to open the Tools grid next to the key. Slide to a tool or release and tap one. To search installed apps, hold **?123** as **Super** and tap **Space** with another finger. You can also slide to **Space** and release or tap **Space** while Tools is open.
 
 The search panel floats below the status bar and shows up to five results. You can still tap the app between the panel and keyboard. Type part of a name, such as `tgm` for Telegram. The row above the keys has ↑, ↓ and Esc on the right. On the left, tap an icon to reopen an app you recently launched through Lokey. Swipe across the icons to see more. Use ↑ or ↓ to select a result and Enter to open it. Tap a result to open it directly. Esc or Back cancels the search. Search stays inside Lokey.
 
-In **Feel → Tools**, choose which menu items appear. Turn off **Super + Space** to keep Apps available from Tools alone. Turning off **Apps** disables both ways to open the launcher and clears its recent apps. Private fields, dictation and other open tools restrict availability.
+In **Feel → Tools**, turn on **App shortcuts** to move Tools into the suggestion row and leave the letter keys free. This option starts off. Hold **?123** and tap a key, or release **?123** when the row appears and then tap the key.
+
+| Key | Action |
+| --- | --- |
+| D | Search apps |
+| B | Browser |
+| E | Email |
+| F | Files |
+| C | Calendar |
+| M | Maps |
+| S | Messages |
+| T or Enter | Terminal |
+
+D and T follow [OmaLauncher](https://github.com/SimonSchubert/omalauncher#keyboard-and-gamepad). Inside OmaLauncher, Lokey forwards Super+T to the launcher. From other apps, the terminal shortcut needs a launchable OmaLauncher terminal or Termux. Android chooses the handler for common apps.
+
+You can turn **Super + Space** on or off separately. Turning off **Apps** disables app shortcuts and search, restores the grid and clears recent apps. Private fields, dictation and other open tools restrict availability.
 
 ## Neovim
 
@@ -25,7 +40,7 @@ Enable **Feel → Keyboard size → Neovim** for an extra row above the text key
 - Tap period for `.`. Flick it right for `?`, left for `!`, or up for `,`, without waiting. Holding it opens only `! , ?`. Swipe up on a letter or digit for its printed alternate; hold and slide for the complete accent list.
 - Slide across the spacebar to move the cursor inside the active text field. It stops at the beginning and end, including in empty fields, without moving focus to other controls. Hold Enter to record and release to transcribe.
 - While holding Enter, slide up to lock recording. Release your finger and keep talking; the same Enter key becomes Stop. Tap it to stop and transcribe. Slide left while holding, or tap Cancel in the waveform row, to discard audio. The suggestion row shows live microphone levels and a timer while recording.
-- Tap Shift to cycle off → one uppercase letter → caps lock → off. Active Shift and caps lock use the theme’s accent color. Hold Delete for repeat. Hold ?123 for Clipboard, Translate, Layout, Emoji and Apps. Android’s system keyboard switcher remains available.
+- Hold Shift to turn on Caps Lock and tap it once to turn it off. Tapping Shift cycles off → one uppercase letter → Caps Lock → off. Active Shift and Caps Lock use the theme’s accent color. Hold Delete for repeat. Hold ?123 for Clipboard, Translate, Layout, Emoji and Apps. Android’s system keyboard switcher remains available.
 - Hold comma for quick emojis and slide to **…** to open the emoji picker. You can also hold **?123** and choose **Emoji**.
 - Quick emojis show your six most used with **Learn from typing** on, or your six most recent with it off. Starter emojis fill any empty slots.
 - Hold the thin handle above predictions for 400 ms, then drag up/down to change keyboard height live between 85% and 120%. Release to save; a cancelled drag restores the prior height.
@@ -102,7 +117,9 @@ Keyboard themes are shown as miniature keyboard previews for Dark, Light, Termin
 
 Hold ?123 and choose Clipboard or Translate. Clipboard shows copied text directly: tap to paste, pin to keep, or delete a clip. Recent clips expire after one hour; pinned clips persist. Android copy actions populate history while Lokey can access the clipboard. Sensitive clips and private fields are excluded.
 
-Translate provides a source editor above predictions. Type, use suggestions, swipe, or dictate into that box; the active text model translates automatically into the external app’s text field. Selected external text becomes the initial source and only that selection is replaced. Without a selection, translation starts with an empty draft at the current caret. Moving the external cursor pauses insertion until Retry, so subsequent results cannot replace unrelated text. Closing the mode keeps the current translated text.
+Translate provides a source editor above predictions. Type, use suggestions, swipe, or dictate into that box. The active text model translates automatically into the external app’s text field. Once translation finishes, press **Enter** to keep the result and continue typing in the app with the keyboard open. This does not submit the field or add a new line.
+
+Selected external text becomes the initial source and only that selection is replaced. Without a selection, translation starts with an empty draft at the current caret. Moving the external cursor pauses insertion until Retry, so subsequent results cannot replace unrelated text. Closing the mode keeps the current translated text.
 
 Choose a target with Auto → language; the searchable picker lists Lokey’s 39 supported speech-model languages. It hides the suggestion row to give the language list more space, and its search field has a blinking cursor. Input language is detected by the model. Either LFM 2.5 or Qwen 3.5 must be installed. Prediction, autocorrection and translation use the same resolved text model; an LFM-only installation does not require Qwen. Translation runs locally after a short typing pause. The catalog follows the voice models; character availability and model quality are shown separately. Device fixtures check English, Italian, Spanish, French and Japanese, plus cancellation and guarded editor updates.
 

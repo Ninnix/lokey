@@ -30,7 +30,9 @@ and a few small models chosen for work that belongs on a phone.
   pause/resume controls. Grant overlay permission to drag it outside the
   keyboard, or keep it beside predictions without that permission.
 * Translate into another app's text field with LFM or Qwen, using the same
-  text model that supplies prediction and autocorrection.
+  text model that supplies prediction and autocorrection. Once translation
+  finishes, press Enter to keep the result and continue typing in the app.
+* Hold Shift for Caps Lock. Tap Shift once to turn it off.
 * Use native script layouts, accent menus and bundled input converters.
 * Change key colors, save designs, create layouts, and choose recorded switch
   sounds and haptic feedback.
@@ -42,6 +44,10 @@ bundled offline suggestions as well as installed models, with encrypted local
 word counts and confirmed corrections. Turning it off erases the profile.
 Keyboard height starts at 100%. Settings you have already chosen are preserved.
 Recorded switch sounds start on; you can turn them off in Feel.
+
+Hold **?123** to open the Tools grid beside the key. Tap **Space** while
+holding it to search installed apps. Turn on **Feel → Tools → App shortcuts**
+to move Tools into the suggestion row and [launch apps with letter keys](docs/KEYBOARD.md#apps-and-super-shortcuts).
 
 ## Start here
 

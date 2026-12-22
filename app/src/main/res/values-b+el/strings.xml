@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Πατήστε την υδρόγειο για εναλλαγή μεταξύ αποθηκευμένων διατάξεων. Κρατήστε την πατημένη για να ανοίξετε την επιλογή διάταξης."</string>
     <string name="ui_emoji">"Emoji"</string>
     <string name="ui_apps">"Εφαρμογές"</string>
+    <string name="ui_app_shortcuts">"Συντομεύσεις εφαρμογών"</string>
+    <string name="ui_browser">"Πρόγραμμα περιήγησης"</string>
+    <string name="ui_email">"Ηλεκτρονικό ταχυδρομείο"</string>
+    <string name="ui_files">"Αρχεία"</string>
+    <string name="ui_calendar">"Ημερολόγιο"</string>
+    <string name="ui_maps">"Χάρτες"</string>
+    <string name="ui_messages">"Μηνύματα"</string>
+    <string name="ui_terminal">"Τερματικό"</string>
     <string name="ui_search_apps">"Αναζήτηση εφαρμογών"</string>
     <string name="ui_no_matches">"Χωρίς αποτελέσματα"</string>
 </resources>

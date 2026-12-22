@@ -111,7 +111,11 @@ when you close the panel and keeps it out of the active text field, predictions
 and typing history. Lokey does not upload the app list or your searches.
 
 Lokey saves the Android component names of up to eight apps you most recently
-opened through Lokey. In Feel → Tools, turn off Apps to clear recent apps.
+opened through app search. In Feel → Tools, turn off Apps to clear recent apps.
+
+Optional app shortcuts ask Android which apps can handle each action and
+whether OmaLauncher or Termux is available. The shortcuts do not send your
+draft or search query to the launched app.
 Opening an app from the launcher sends it a launch request
 without your search text.
 

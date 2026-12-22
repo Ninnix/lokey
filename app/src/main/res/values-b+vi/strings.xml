@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Nhấn biểu tượng quả địa cầu để chuyển giữa các bố cục đã lưu. Nhấn giữ để mở bộ chọn bố cục."</string>
     <string name="ui_emoji">"Biểu tượng cảm xúc"</string>
     <string name="ui_apps">"Ứng dụng"</string>
+    <string name="ui_app_shortcuts">"Phím tắt ứng dụng"</string>
+    <string name="ui_browser">"Trình duyệt"</string>
+    <string name="ui_email">"Email"</string>
+    <string name="ui_files">"Tệp"</string>
+    <string name="ui_calendar">"Lịch"</string>
+    <string name="ui_maps">"Bản đồ"</string>
+    <string name="ui_messages">"Tin nhắn"</string>
+    <string name="ui_terminal">"Thiết bị đầu cuối"</string>
     <string name="ui_search_apps">"Tìm ứng dụng"</string>
     <string name="ui_no_matches">"Không có kết quả"</string>
 </resources>

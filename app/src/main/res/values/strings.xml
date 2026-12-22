@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"Tap the globe to cycle through layout shortcuts. Hold it to open the layout picker."</string>
     <string name="ui_emoji">"Emoji"</string>
     <string name="ui_apps">"Apps"</string>
+    <string name="ui_app_shortcuts">"App shortcuts"</string>
+    <string name="ui_browser">"Browser"</string>
+    <string name="ui_email">"Email"</string>
+    <string name="ui_files">"Files"</string>
+    <string name="ui_calendar">"Calendar"</string>
+    <string name="ui_maps">"Maps"</string>
+    <string name="ui_messages">"Messages"</string>
+    <string name="ui_terminal">"Terminal"</string>
     <string name="ui_search_apps">"Search apps"</string>
     <string name="ui_no_matches">"No matches"</string>
 </resources>

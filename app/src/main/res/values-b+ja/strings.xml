@@ -550,6 +550,14 @@
     <string name="ui_language_switch_help">"地球儀をタップすると、保存した配列を順に切り替えられます。長押しすると配列の選択画面が開きます。"</string>
     <string name="ui_emoji">"絵文字"</string>
     <string name="ui_apps">"アプリ"</string>
+    <string name="ui_app_shortcuts">"アプリのショートカット"</string>
+    <string name="ui_browser">"ブラウザ"</string>
+    <string name="ui_email">"メール"</string>
+    <string name="ui_files">"ファイル"</string>
+    <string name="ui_calendar">"カレンダー"</string>
+    <string name="ui_maps">"地図"</string>
+    <string name="ui_messages">"メッセージ"</string>
+    <string name="ui_terminal">"ターミナル"</string>
     <string name="ui_search_apps">"アプリを検索"</string>
     <string name="ui_no_matches">"該当なし"</string>
 </resources>
