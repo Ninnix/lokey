@@ -4,10 +4,7 @@ import android.content.Context
 import android.view.View
 import android.widget.FrameLayout
 
-class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,selected:()->Unit):FrameLayout(context) {
-    private val fullWidth=resources.displayMetrics.widthPixels
-    private val fullHeight=(325*resources.displayMetrics.density).toInt()
-    private val keyboard=KeyboardView(context,prefs,object:KeyboardView.Listener {
+internal fun previewKeyboard(context:Context,prefs:Prefs)=KeyboardView(context,prefs,object:KeyboardView.Listener {
         override fun text(text:String) { }
         override fun delete() { }
         override fun enter() { }
@@ -17,13 +14,21 @@ class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeig
         override fun nextKeyboard() { }
         override fun candidate(word:String) { }
         override fun feedback(key:String,down:Boolean) { }
-    }).apply {
+    }).apply { editor(false,"↵",false) }
+
+class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,thumbnail:Boolean=false,selected:()->Unit):FrameLayout(context) {
+    private val fullWidth=resources.displayMetrics.widthPixels
+    private val fullHeight=if(thumbnail) thumbnailHeight(fullWidth) else (325*resources.displayMetrics.density).toInt()
+    private val keyboard=previewKeyboard(context,prefs).apply {
         neovim=prefs.neovim
         previewTheme=theme;previewDesign=design;selectPreview=selected;pivotX=0f;pivotY=0f
         importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        editor(false,"↵",false)
+        suggestionsVisible=!thumbnail
     }
     init { clipChildren=true;addView(keyboard,LayoutParams(fullWidth,fullHeight)) }
+    companion object {
+        fun thumbnailHeight(width:Int)=width*2/3
+    }
     fun showTheme(theme:String) { keyboard.previewTheme=theme;keyboard.invalidate() }
     fun refresh() { keyboard.editor(false,"↵",false);requestLayout();invalidate() }
     override fun onMeasure(widthMeasureSpec:Int,heightMeasureSpec:Int) {

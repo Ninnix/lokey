@@ -16,7 +16,7 @@ internal fun TextView.setFeelIcon(kind:FeelIcon.Kind,color:Int) {
 
 internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Drawable() {
     enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Characters, Trash, Globe, Statistics, Shield,
-        Keyboard, Palette, Height, Tools, Adjust, Next, Check, Edit, Add }
+        Keyboard, Palette, Height, Tools, Adjust, Next, Check, Edit, Add, Spacebar, Command, Search, Shortcut, Reset }
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color=color
         style=Paint.Style.STROKE;strokeWidth=1.5f;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
@@ -68,6 +68,26 @@ internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Dr
             Kind.Next -> line(9f,5f,16f,12f,9f,19f)
             Kind.Check -> line(5f,12f,10f,17f,20f,6f)
             Kind.Add -> { line(5f,12f,19f,12f);line(12f,5f,12f,19f) }
+            Kind.Spacebar -> {
+                canvas.drawRoundRect(2f,7f,22f,17f,2f,2f,paint)
+                line(7f,11f,7f,13f,17f,13f,17f,11f)
+            }
+            Kind.Reset -> {
+                canvas.drawArc(4f,4f,20f,20f,210f,300f,false,paint)
+                line(4f,3.5f,4f,9f,9.5f,9f)
+            }
+            Kind.Command -> {
+                canvas.drawRoundRect(3f,4f,21f,20f,2f,2f,paint)
+                line(7f,9f,10f,12f,7f,15f);line(12f,15f,17f,15f)
+            }
+            Kind.Search -> {
+                canvas.drawCircle(10f,10f,6.5f,paint)
+                line(15f,15f,21f,21f)
+            }
+            Kind.Shortcut -> {
+                line(11f,5f,5f,5f,3f,7f,3f,19f,5f,21f,17f,21f,19f,19f,19f,13f)
+                line(10f,14f,21f,3f,14f,3f);line(21f,3f,21f,10f)
+            }
             Kind.Edit -> {
                 line(4f,20f,5f,15f,17f,3f,21f,7f,9f,19f,4f,20f)
                 line(14f,6f,18f,10f)

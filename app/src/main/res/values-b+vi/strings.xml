@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Ký hiệu/công cụ"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Biểu tượng, biểu tượng cảm xúc hoặc văn bản. Vuốt lên để có lựa chọn đầu tiên."</string>
     <string name="ui_tactile">"Có khấc"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Nhấn vào phím để đổi màu. Theo mặc định, Enter và Shift khi bật sẽ dùng màu nhấn."</string>
+    <string name="ui_tap_key_color">"Nhấn vào một phím để đổi màu."</string>
+    <string name="ui_super_help">"Giữ ?123 để di chuyển công cụ lên trên bàn phím và dùng các phím tắt này."</string>
     <string name="ui_layout_tip">"Chạm vào phím để sửa. Nhấn giữ và kéo để di chuyển."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Nhấn vào công tắc để chọn và nghe."</string>
     <string name="ui_teal">"Màu xanh mòng két"</string>

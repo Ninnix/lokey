@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Symbole/Werkzeuge"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbole, Emojis oder Text. Für die erste Auswahl nach oben blättern."</string>
     <string name="ui_tactile">"Taktil"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Tippen Sie auf eine Taste, um ihre Farbe zu ändern. Enter und die aktive Umschalttaste verwenden standardmäßig die Akzentfarbe."</string>
+    <string name="ui_tap_key_color">"Tippe auf eine Taste, um ihre Farbe zu ändern."</string>
+    <string name="ui_super_help">"Halte ?123 gedrückt, um die Werkzeuge über der Tastatur anzuzeigen und diese Kürzel zu verwenden."</string>
     <string name="ui_layout_tip">"Zum Bearbeiten eine Taste antippen. Zum Verschieben gedrückt halten und ziehen."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tippen Sie auf einen Schalter, um ihn auszuwählen und anzuhören."</string>
     <string name="ui_teal">"Blaugrün"</string>

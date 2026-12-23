@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Symboly/nástroje"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboly, emoji alebo text. Rýchlym pohybom nahor zobrazíte prvú voľbu."</string>
     <string name="ui_tactile">"Taktilný"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ťuknutím na kláves zmeníte jeho farbu. Enter a aktívny Shift predvolene používajú farbu zvýraznenia."</string>
+    <string name="ui_tap_key_color">"Ťuknutím na kláves zmeníte jeho farbu."</string>
+    <string name="ui_super_help">"Podržaním ?123 presuniete nástroje nad klávesnicu a môžete použiť tieto skratky."</string>
     <string name="ui_layout_tip">"Ťuknutím kláves upravíte. Podržaním a potiahnutím ho presuniete."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Klepnutím na prepínač ho vyberiete a vypočujete."</string>
     <string name="ui_teal">"Teal"</string>

@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Символи / инструменти"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символи, емотикони или текст. Превъртете нагоре за първия избор."</string>
     <string name="ui_tactile">"Тактилен"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Докоснете клавиш, за да промените цвета му. По подразбиране Enter и активният Shift използват акцентния цвят."</string>
+    <string name="ui_tap_key_color">"Докоснете клавиш, за да промените цвета му."</string>
+    <string name="ui_super_help">"Задръжте ?123, за да преместите инструментите над клавиатурата и да използвате тези комбинации."</string>
     <string name="ui_layout_tip">"Докоснете клавиш за редакция. Задръжте и плъзнете за преместване."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Докоснете превключвател, за да го изберете и чуете."</string>
     <string name="ui_teal">"Синьозелен"</string>

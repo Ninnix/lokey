@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"符號/工具"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"符號、表情符號或文字。向上滑動即可找到第一個選擇。"</string>
     <string name="ui_tactile">"段落感"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"點按按鍵即可更改顏色。「換行」鍵和已啟用的 Shift 鍵預設使用強調色。"</string>
+    <string name="ui_tap_key_color">"輕觸按鍵即可更改顏色。"</string>
+    <string name="ui_super_help">"長按 ?123 將工具移到鍵盤上方，即可使用以下快速鍵。"</string>
     <string name="ui_layout_tip">"輕點按鍵即可編輯，按住並拖曳即可移動。"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"輕擊開關以選擇並聽到它。"</string>
     <string name="ui_teal">"青色"</string>

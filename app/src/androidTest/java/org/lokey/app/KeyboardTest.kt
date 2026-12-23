@@ -134,7 +134,7 @@ class KeyboardTest : Instrumentation() {
             }
             if(mode=="images") report.put("images",CustomizationChecks.images(targetContext))
             if(mode=="customization") report.put("customization",CustomizationChecks.run(this,targetContext))
-            if(mode=="customizationui" || mode=="layouteditor") report.put(mode,CustomizationUiChecks.run(this,targetContext,mode=="layouteditor"))
+            if(mode in listOf("customizationui","layouteditor","appearance")) report.put(mode,CustomizationUiChecks.run(this,targetContext,mode))
             if(mode=="modelui") report.put("modelui",CustomizationUiChecks.models(this,targetContext))
             if(mode=="homespeed") report.put("homespeed",HomeSpeedChecks.run(this,targetContext))
             if(mode=="automatic") report.put("automatic",AutomaticChecks.run(this,targetContext))
@@ -999,8 +999,16 @@ class KeyboardTest : Instrumentation() {
             }
             for(action in listOf("Cancel","Apply")) {
                 runOnMainSync { all(activity.window.decorView).first { it.contentDescription=="Terminal keyboard theme" }.performClick() }
+                val selection=rootWith { it.contentDescription=="Tokyo Night" && it.isSelected && it.isVisibleToUser }
+                check(find(selection) { it.text=="Terminal · Tokyo Night" }!=null)
+                val list=find(selection) { it.isScrollable }
+                if(list!=null) {
+                    list.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                    SystemClock.sleep(400)
+                }
                 tap("Catppuccin")
                 rootWith { it.contentDescription=="Catppuccin" && it.isSelected }
+                rootWith { it.text=="Terminal · Catppuccin" }
                 check(prefs.keyboardTheme==KeyboardTheme.TERMINAL)
                 if(action=="Apply") {
                     val picker=rootWith { it.isScrollable }
@@ -1024,6 +1032,7 @@ class KeyboardTest : Instrumentation() {
                 check(Prefs(targetContext).keyboardTheme==KeyboardTheme.HIGH_CONTRAST)
                 result.put("high_contrast_preset_selectable",true)
                 all(activity.window.decorView).first { it.contentDescription=="Dark keyboard theme" }.performClick()
+                all(activity.window.decorView).filterIsInstance<android.widget.TextView>().first { it.text.toString()=="Your palette" }.performClick()
                 all(activity.window.decorView).filterIsInstance<android.widget.TextView>().first { it.text.toString()=="Accent" }.performClick()
             }
             waitForIdleSync()

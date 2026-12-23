@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Mga simbolo / tool"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Mga simbolo, emoji, o text. I-flick up para sa unang pagpipilian."</string>
     <string name="ui_tactile">"Tactile"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"I-tap ang key para baguhin ang kulay nito. Ginagamit ng Enter at aktibong Shift ang kulay ng accent bilang default."</string>
+    <string name="ui_tap_key_color">"I-tap ang key para palitan ang kulay nito."</string>
+    <string name="ui_super_help">"Pindutin nang matagal ang ?123 para ilipat ang mga tool sa itaas ng keyboard at gamitin ang mga shortcut na ito."</string>
     <string name="ui_layout_tip">"I-tap ang key para i-edit. Pindutin nang matagal at i-drag para ilipat."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Mag-tap ng switch para piliin at marinig ito."</string>
     <string name="ui_teal">"Teal"</string>

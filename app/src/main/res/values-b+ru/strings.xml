@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Символы/инструменты"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Символы, эмодзи или текст. Пролистните вверх, чтобы выбрать первый вариант."</string>
     <string name="ui_tactile">"Тактильный"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Нажмите на клавишу, чтобы изменить её цвет. По умолчанию для клавиши «Ввод» и активной клавиши Shift используется акцентный цвет."</string>
+    <string name="ui_tap_key_color">"Коснитесь клавиши, чтобы изменить её цвет."</string>
+    <string name="ui_super_help">"Удерживайте ?123, чтобы переместить инструменты над клавиатурой и использовать эти сочетания клавиш."</string>
     <string name="ui_layout_tip">"Нажмите на клавишу, чтобы изменить её. Удерживайте и перетаскивайте, чтобы переместить."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Нажмите переключатель, чтобы выбрать и услышать его."</string>
     <string name="ui_teal">"Бирюзовый"</string>

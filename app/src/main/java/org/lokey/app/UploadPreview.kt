@@ -16,7 +16,7 @@ class UploadPreview(context:Context,color:Int,upload:()->Unit):View(context) {
     }
     override fun onMeasure(widthMeasureSpec:Int,heightMeasureSpec:Int) {
         val width=MeasureSpec.getSize(widthMeasureSpec)
-        setMeasuredDimension(width,(width*325f/resources.displayMetrics.widthPixels*resources.displayMetrics.density).toInt())
+        setMeasuredDimension(width,PresetPreview.thumbnailHeight(width))
     }
     override fun onDraw(canvas:Canvas) {
         val unit=height/80f;val x=width/2f;val y=height/2f

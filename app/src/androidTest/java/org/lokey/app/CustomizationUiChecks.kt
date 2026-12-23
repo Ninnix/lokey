@@ -15,25 +15,26 @@ import java.io.File
 
 object CustomizationUiChecks {
     private fun views(view:View):List<View> = listOf(view)+if(view is ViewGroup) (0 until view.childCount).flatMap { views(view.getChildAt(it)) } else emptyList()
-    fun run(test:Instrumentation,context:Context,editorOnly:Boolean):JSONObject {
+    fun run(test:Instrumentation,context:Context,mode:String):JSONObject {
+        val editorOnly=mode=="layouteditor"
         val prefs=Prefs(context);val settings=prefs.designSettings();val original=if(prefs.automaticLayout) "auto" else prefs.layout
-        val shortcuts=prefs.quickLayouts
+        val shortcuts=prefs.quickLayouts;val numberRow=prefs.numberRow
         val designs=prefs.designs;val layouts=prefs.customLayouts;val active=prefs.activeDesign;val dirty=prefs.designDirty;val light=prefs.appLight
         val report=JSONObject();val created=ArrayList<String>()
         val suffix=SystemClock.uptimeMillis().toString(36)
         val layoutName="Test layout $suffix"
         val info=test.uiAutomation.serviceInfo
-        info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS
+        info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
         test.uiAutomation.serviceInfo=info
         val main=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page",if(editorOnly) "layout" else "theme").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         fun press(value:String?=null,desc:String?=null) { test.runOnMainSync {
             val matches=views(main.window.decorView).filter { (value==null || it is TextView && it.text.toString()==value) && (desc==null || it.contentDescription==desc) }
             (matches.firstOrNull { it.isClickable } ?: error("Missing $value / $desc")).performClick()
         };test.waitForIdleSync() }
-        fun node(value:String?=null,desc:String?=null,ignoreCase:Boolean=false,viewId:String?=null):AccessibilityNodeInfo {
+        fun node(value:String?=null,desc:String?=null,ignoreCase:Boolean=false):AccessibilityNodeInfo {
             val until=SystemClock.uptimeMillis()+5000
             fun walk(root:AccessibilityNodeInfo,out:MutableList<AccessibilityNodeInfo>) {
-                if((value==null || root.text?.toString()?.equals(value,true)==true) && (desc==null || root.contentDescription?.toString()?.equals(desc,ignoreCase)==true) && (viewId==null || root.viewIdResourceName==viewId)) out.add(root)
+                if((value==null || root.text?.toString()?.equals(value,true)==true) && (desc==null || root.contentDescription?.toString()?.equals(desc,ignoreCase)==true)) out.add(root)
                 for(i in 0 until root.childCount) root.getChild(i)?.let { walk(it,out) }
             }
             while(SystemClock.uptimeMillis()<until) {
@@ -48,7 +49,7 @@ object CustomizationUiChecks {
             }
             error("Missing visible $value / $desc")
         }
-        fun click(value:String?=null,desc:String?=null,viewId:String?=null) { check(node(value,desc,viewId=viewId).performAction(AccessibilityNodeInfo.ACTION_CLICK));test.waitForIdleSync();SystemClock.sleep(80) }
+        fun click(value:String?=null,desc:String?=null) { check(node(value,desc).performAction(AccessibilityNodeInfo.ACTION_CLICK));test.waitForIdleSync();SystemClock.sleep(80) }
         fun set(desc:String,text:String) { check(node(desc=desc).performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,text) }));test.waitForIdleSync() }
         fun await(check:()->Boolean) {
             val until=SystemClock.uptimeMillis()+5000
@@ -72,21 +73,31 @@ object CustomizationUiChecks {
             val event=MotionEvent.obtain(0,0,MotionEvent.ACTION_UP,bounds.exactCenterX(),bounds.exactCenterY(),0)
             view.onTouchEvent(event);event.recycle()
         };test.waitForIdleSync() }
-        fun fills(color:Int) { test.runOnMainSync {
-            val view=keyboard();view.editor(false,"Done",false)
-            val bitmap=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
-            view.draw(android.graphics.Canvas(bitmap))
-            for(index in listOf(0,10,20,29,37,38,40,42)) {
-                val bounds=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.getBoundsInParent(bounds)
-                val expected=if(index==42) KeyboardTheme.colors(prefs).accent else color
-                check(bitmap.getPixel(bounds.left+bounds.width()/5,bounds.top+bounds.height()/5)==expected) { "Key $index kept its old color" }
+        fun fills(color:Int) {
+            val missed=mutableListOf<Int>()
+            test.runOnMainSync {
+                val view=keyboard();view.editor(false,"Done",false)
+                val bitmap=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
+                view.draw(android.graphics.Canvas(bitmap))
+                for(index in listOf(0,10,20,29,37,38,40,42)) {
+                    val bounds=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.getBoundsInParent(bounds)
+                    val expected=if(index==42) KeyboardTheme.colors(prefs).accent else color
+                    // A single pixel can land on the label or an alternate in a compact preview.
+                    var matches=0
+                    for(x in 1..5) for(y in 1..5)
+                        if(bitmap.getPixel(bounds.left+x*bounds.width()/6,bounds.top+y*bounds.height()/6)==expected) matches++
+                    if(matches<13) missed.add(index)
+                }
+                bitmap.recycle()
             }
-            bitmap.recycle()
-        } }
+            check(missed.isEmpty()) { "Keys $missed kept their old colors" }
+        }
         fun checkDesigns() {
+            prefs.numberRow=true
             if(prefs.appLight) press(desc="Switch to dark theme")
             press(desc="Light keyboard theme")
             keyColor(20);click(desc="Pink");click("Apply")
+            press("Your palette")
             press("Numbers");click(desc="Blue");click("Apply")
             check(prefs.keyColor("a")!=null && prefs.rowColor(0)!=null)
             press("Keys");click(desc="Green");click("Apply")
@@ -95,24 +106,41 @@ object CustomizationUiChecks {
             report.put("global_keys_reset_individual_and_row_colors",true).put("global_keys_include_space_and_controls",true)
             keyColor(37);click(desc="Purple");click("Apply")
             press("Numbers");click(desc="Orange");click("Apply")
+            fun resets():List<Boolean> {
+                var result=listOf<Boolean>()
+                test.runOnMainSync {
+                    result=views(main.window.decorView).filterIsInstance<TextView>()
+                        .filter { it.text=="Reset row colors" || it.text=="Reset individual key colors" }.map { it.isEnabled }
+                }
+                return result
+            }
+            check(resets()==listOf(true,true))
+            press("Reset row colors")
+            check(!prefs.hasRowColors && prefs.hasKeyColors && resets()==listOf(false,true))
+            press("Reset individual key colors")
+            check(!prefs.hasKeyColors && resets()==listOf(false,false))
+            report.put("independent_reset_controls",true)
+            keyColor(37);click(desc="Purple");click("Apply")
+            press("Numbers");click(desc="Orange");click("Apply")
+            press("Keyboard themes")
             press(desc="Light keyboard theme")
             check(prefs.keyColor("delete")==null && prefs.rowColor(0)==null)
             fills(android.graphics.Color.WHITE)
             report.put("light_preset_restores_white_keys_and_clears_overrides",true)
-            press(desc="Light keyboard theme");press("Background");click(desc="Blue");shot("color-dark");click("Apply")
+            press(desc="Light keyboard theme");press("Your palette");press("Background");click(desc="Blue");shot("color-dark");click("Apply")
             val first=save("Test palette alpha $suffix")
             press("Accent");click(desc="Coral");click("Apply");val second=save("Test palette beta $suffix")
             check(first.id!=second.id && DesignPresets.all(prefs).first { it.id==first.id }.settings.toString()==first.settings.toString())
-            press(desc=first.name+" keyboard theme");await { prefs.activeDesign==first.id }
+            press("Keyboard themes");press(desc=first.name+" keyboard theme");await { prefs.activeDesign==first.id }
             test.runOnMainSync {
                 val tiles=views(main.window.decorView).mapNotNull { it.contentDescription?.toString() }.filter { it.endsWith("keyboard theme") }
                 check(tiles.take(6)==listOf("Dark","Light","Terminal","High contrast","Great Wave","Your image").map { "$it keyboard theme" })
             }
             shot("presets")
-            press(desc="Delete design: ${second.name}");click("Delete",viewId="android:id/button1");await { DesignPresets.all(prefs).none { it.id==second.id } }
+            press(desc="Delete design: ${second.name}");node("Delete ${second.name}?");click("Delete");await { DesignPresets.all(prefs).none { it.id==second.id } }
             report.put("preset_save_as_new_apply_delete_and_theme_order",true)
             if(!prefs.appLight) press(desc="Switch to light theme")
-            press("Background");shot("color-light");click("Cancel")
+            press("Your palette");press("Background");shot("color-light");click("Cancel")
             report.put("color_panels_in_both_appearances",true)
         }
         fun openEditor(action:String):android.app.Activity {
@@ -136,6 +164,7 @@ object CustomizationUiChecks {
             prefs.layout="qwerty"
             if(!editorOnly) {
                 checkDesigns()
+                if(mode=="appearance") return report
                 press("Feel");press(desc="Keyboard layout settings")
             }
             val editor=openEditor("New layout")
@@ -238,7 +267,7 @@ object CustomizationUiChecks {
         } finally {
             for(id in created) DesignPresets.delete(prefs,id)
             prefs.designs=designs;prefs.customLayouts=layouts;prefs.layout=original;prefs.quickLayouts=shortcuts;prefs.applyDesign(settings)
-            prefs.activeDesign=active;prefs.designDirty=dirty;prefs.appLight=light
+            prefs.activeDesign=active;prefs.designDirty=dirty;prefs.appLight=light;prefs.numberRow=numberRow
             test.runOnMainSync { main.finish() }
         }
         return report

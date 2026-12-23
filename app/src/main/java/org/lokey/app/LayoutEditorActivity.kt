@@ -2,11 +2,8 @@ package org.lokey.app
 
 import android.content.ClipData
 import android.graphics.Rect
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.text.Editable
 import android.text.InputType
-import android.text.TextWatcher
 import android.view.DragEvent
 import android.view.Gravity
 import android.view.View
@@ -75,7 +72,7 @@ class LayoutEditorActivity:AppScreen() {
             filters=arrayOf(android.text.InputFilter.LengthFilter(80))
         }
         body.addView(name)
-        val validName=validator(name,tr("Give your layout a name"),changed={ draft=draft.copy(name=it);dirty=true }) { it.isNotBlank() }
+        val validName=inputValidator(prefs,name,tr("Give your layout a name"),changed={ draft=draft.copy(name=it);dirty=true }) { it.isNotBlank() }
         val header=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL;setPadding(dp(3),dp(22),dp(3),dp(10)) }
         header.addView(text(tr("Keys"),18f,bold=true))
         header.addView(text(tr("%1\$s input rules",layoutName(KeyboardLayouts.find(draft.base))),12f,muted).apply {
@@ -90,7 +87,7 @@ class LayoutEditorActivity:AppScreen() {
             board.addView(keyRow(index,keys),LinearLayout.LayoutParams(-1,-2).apply { if(index>0) topMargin=dp(5) })
         }
         body.addView(board)
-        val boardError=warning()
+        val boardError=inputWarning(this,prefs)
         body.addView(boardError)
         val actions=LinearLayout(this)
         fun rowButton(title:String,icon:FeelIcon.Kind,enabled:Boolean,run:()->Unit) {
@@ -134,43 +131,6 @@ class LayoutEditorActivity:AppScreen() {
 
     private val paper get()=if(prefs.appLight) android.graphics.Color.WHITE else surface
     private val tint get()=if(prefs.appLight) 0xffc14300.toInt() else accent
-
-    private fun warning()=text("",13f,tint).apply {
-        visibility=View.GONE
-        accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE
-        setPadding(dp(12),dp(6),dp(12),0)
-    }
-
-    private fun validator(input:EditText,message:String,changed:(String)->Unit={},valid:(String)->Boolean):()->Boolean {
-        val note=warning().apply { text=message }
-        (input.parent as LinearLayout).addView(note)
-        fun highlight(show:Boolean) {
-            note.visibility=if(show) View.VISIBLE else View.GONE
-            (input.background as GradientDrawable).setStroke(if(show) dp(1) else 0,accent)
-            input.compoundDrawablesRelative.first()?.setTint(if(show) tint else muted)
-        }
-        input.addTextChangedListener(object:TextWatcher {
-            override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int) { }
-            override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { }
-            override fun afterTextChanged(s:Editable) {
-                val value=s.toString()
-                changed(value)
-                if(note.visibility==View.VISIBLE && valid(value)) highlight(false)
-            }
-        })
-        return {
-            val ok=valid(input.text.toString())
-            if(!ok) {
-                highlight(true)
-                input.requestFocus()
-                input.post {
-                    input.requestRectangleOnScreen(Rect(0,0,input.width,input.height+note.height))
-                    getSystemService(InputMethodManager::class.java).showSoftInput(input,0)
-                }
-            }
-            ok
-        }
-    }
 
     private fun keyLabel(key:CustomLayouts.Key)=when(key.action) {
         "" -> KeyboardLayouts.display(key.primary)
@@ -267,7 +227,7 @@ class LayoutEditorActivity:AppScreen() {
         }
         sheet.body.addView(input,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(12) })
         var keys=emptyList<CustomLayouts.Key>()
-        val validRow=validator(input,tr("%1\$s characters","1–${CustomLayouts.maxKeys}")) {
+        val validRow=inputValidator(prefs,input,tr("%1\$s characters","1–${CustomLayouts.maxKeys}")) {
             keys=CustomLayouts.textRow(it)
             keys.size in 1..CustomLayouts.maxKeys
         }
@@ -343,7 +303,7 @@ class LayoutEditorActivity:AppScreen() {
         }
         box.addView(actionChoice)
         val primary=field(tr("Primary text"),key.primary)
-        val validPrimary=validator(primary,tr("Enter text or choose an action")) { it.isNotEmpty() || action.isNotEmpty() }
+        val validPrimary=inputValidator(prefs,primary,tr("Enter text or choose an action")) { it.isNotEmpty() || action.isNotEmpty() }
         fun updateAction() {
             actionChoice.text=tr(CustomLayouts.actions.getValue(action))
             (primary.parent as View).visibility=if(action.isEmpty()) View.VISIBLE else View.GONE
@@ -359,7 +319,7 @@ class LayoutEditorActivity:AppScreen() {
         val secondary=field(tr("Secondary choices · one per line"),key.secondary.joinToString("\n"),true)
         secondary.maxLines=3
         fun choices(s:String)=s.split('\n').filter { it.isNotEmpty() }
-        val validChoices=validator(secondary,tr("Use up to 32 choices")) { choices(it).size<=32 }
+        val validChoices=inputValidator(prefs,secondary,tr("Use up to 32 choices")) { choices(it).size<=32 }
         box.addView(sheet.text(tr("Symbols, emoji, or text. Flick up for the first choice."),12f,sheet.muted).apply { setPadding(0,dp(6),0,dp(10)) })
         val widthRow=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
         widthRow.addView(sheet.text(tr("Key width"),13f,sheet.muted),LinearLayout.LayoutParams(0,-2,1f))

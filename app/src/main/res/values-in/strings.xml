@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Simbol / alat"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simbol, emoji, atau teks. Jentik ke atas untuk pilihan pertama."</string>
     <string name="ui_tactile">"Taktil"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Ketuk tombol untuk mengubah warnanya. Secara default, Enter dan Shift yang aktif menggunakan warna aksen."</string>
+    <string name="ui_tap_key_color">"Ketuk tombol untuk mengubah warnanya."</string>
+    <string name="ui_super_help">"Tahan ?123 untuk memindahkan alat ke atas keyboard dan menggunakan pintasan ini."</string>
     <string name="ui_layout_tip">"Ketuk tombol untuk mengedit. Tekan lama dan seret untuk memindahkannya."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Ketuk tombol untuk memilih dan mendengarnya."</string>
     <string name="ui_teal">"Teal"</string>

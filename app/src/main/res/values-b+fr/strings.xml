@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Symboles/outils"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symboles, emoji ou texte. Feuilletez pour le premier choix."</string>
     <string name="ui_tactile">"Tactile"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Touchez une touche pour changer sa couleur. Par défaut, Entrée et la touche Maj active utilisent la couleur d’accentuation."</string>
+    <string name="ui_tap_key_color">"Touchez une touche pour changer sa couleur."</string>
+    <string name="ui_super_help">"Maintenez ?123 pour afficher les outils au-dessus du clavier et utiliser ces raccourcis."</string>
     <string name="ui_layout_tip">"Touchez une touche pour la modifier. Maintenez-la et faites-la glisser pour la déplacer."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Appuyez sur un commutateur pour le sélectionner et l\'entendre."</string>
     <string name="ui_teal">"Sarcelle"</string>

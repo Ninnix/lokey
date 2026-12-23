@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"สัญลักษณ์/เครื่องมือ"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"สัญลักษณ์ อีโมจิ หรือข้อความ ปัดขึ้นสำหรับตัวเลือกแรก"</string>
     <string name="ui_tactile">"มีจังหวะสะดุด"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"แตะปุ่มเพื่อเปลี่ยนสี ตามค่าเริ่มต้น ปุ่ม Enter และปุ่ม Shift ที่เปิดใช้งานจะใช้สีเน้น"</string>
+    <string name="ui_tap_key_color">"แตะปุ่มเพื่อเปลี่ยนสี"</string>
+    <string name="ui_super_help">"กด ?123 ค้างไว้เพื่อย้ายเครื่องมือไปไว้เหนือแป้นพิมพ์และใช้ทางลัดเหล่านี้"</string>
     <string name="ui_layout_tip">"แตะปุ่มเพื่อแก้ไข กดค้างแล้วลากเพื่อย้าย"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"แตะสวิตช์เพื่อเลือกและฟัง"</string>
     <string name="ui_teal">"นกเป็ดน้ำ"</string>

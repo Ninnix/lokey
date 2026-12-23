@@ -27,6 +27,7 @@ class MainActivity : Activity() {
     private lateinit var body: LinearLayout
     private lateinit var content: LinearLayout
     private var page = "home"
+    internal var paletteOpen=false
     private var layoutParent = "feel"
     private val parentPage get()=when(page) {
         "layout" -> layoutParent
@@ -53,7 +54,22 @@ class MainActivity : Activity() {
         prefs=Prefs(this);applyAppTheme()
         super.onCreate(state); feedback = Feedback(this, prefs);themeSound=ThemeSound(this)
         if(!prefs.setupComplete) { startActivity(Intent(this,SetupActivity::class.java));finish();return }
-        openPage(intent)
+        val restored=state?.getString("settingsPage")
+        if(restored==null) openPage(intent)
+        else {
+            layoutParent=state.getString("layoutParent","feel")
+            paletteOpen=state.getBoolean("paletteOpen")
+            show(restored)
+        }
+    }
+    override fun onSaveInstanceState(state:Bundle) {
+        super.onSaveInstanceState(state)
+        // Keep the size preview visible when rotating to check the split keyboard.
+        if(parentPage!=null || page=="feel") {
+            state.putString("settingsPage",page)
+            state.putString("layoutParent",layoutParent)
+            state.putBoolean("paletteOpen",paletteOpen)
+        }
     }
     override fun onNewIntent(intent:Intent) {
         super.onNewIntent(intent)
@@ -108,6 +124,7 @@ class MainActivity : Activity() {
         currentFocus?.let { getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken, 0) }
         val previousParent=parentPage
         page = destination
+        if(page!="theme") paletteOpen=false
         val parent=parentPage
         if(Build.VERSION.SDK_INT>=33 && systemBack!=null && parent!=previousParent) {
             if(parent==null) onBackInvokedDispatcher.unregisterOnBackInvokedCallback(systemBack)
@@ -145,7 +162,7 @@ class MainActivity : Activity() {
             "statistics" -> statistics()
             "lab" -> lab()
             "theme" -> {
-                heading(tr("Make it yours."),tr("Customize your keyboard’s theme, colors, and keycaps."))
+                content.setPadding(dp(16),dp(6),dp(16),dp(16))
                 content.addView(ThemeEditor(this,prefs))
             }
             "layout" -> {
@@ -476,21 +493,51 @@ class MainActivity : Activity() {
     }
 
     private fun sizeSettings() {
-        val layout=prefs.currentLayout
-        val layoutPreview=LayoutPreview(this,prefs) { layout }
-        content.addView(layoutPreview,LinearLayout.LayoutParams(-1,dp(prefs.height)).apply { bottomMargin=dp(16) })
-        card().apply {
-            slider(this,tr("Keyboard height"),prefs.height,85,120) {
-                prefs.height=it
-                layoutPreview.layoutParams=layoutPreview.layoutParams.apply { height=dp(it) }
-            }
-            addView(text(tr("Hold the top edge of the keyboard and drag to resize while typing."),13f,muted))
-            addView(setting(tr("Show number row"),prefs.numberRow,FeelIcon.Kind.NumberRow) { prefs.numberRow=it;layoutPreview.invalidate() })
-            addView(setting("Neovim",prefs.neovim,FeelIcon.Kind.NumberRow) { prefs.neovim=it })
-            addView(text("Esc    Ctrl    Tab    ←    ↓    ↑    →",13f,muted).apply { typeface=android.graphics.Typeface.MONOSPACE })
-            addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
+        content.setPadding(dp(20),0,dp(20),dp(16))
+        val preview=previewKeyboard(this,prefs).apply {
+            neovim=prefs.neovim
+            background=shape(KeyboardTheme.colors(prefs).background,14)
+            clipToOutline=true
+            importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            setOnTouchListener { _,_ -> true }
+            prediction(listOf("you","your","you're"),FloatArray(26),false)
         }
+        settingsGroup().apply {
+            setPadding(dp(14),dp(12),dp(14),dp(4))
+            slider(this,tr("Keyboard height"),prefs.height,85,120,FeelIcon.Kind.Height) {
+                prefs.height=it
+                preview.requestLayout()
+            }
+        }
+        gap(8)
+        content.addView(preview,LinearLayout.LayoutParams(-1,-2))
+        gap(8)
+        val rows=settingsGroup()
+        fun toggle(title:CharSequence,enabled:Boolean,icon:FeelIcon.Kind,changed:(Boolean)->Unit) {
+            if(rows.childCount>0) settingsDivider(rows)
+            rows.addView(setting(title,enabled,icon,changed).apply { minHeight=dp(48) },insetRow())
+        }
+        toggle(tr("Show number row"),prefs.numberRow,FeelIcon.Kind.NumberRow) {
+            prefs.numberRow=it;preview.updateGeometry()
+        }
+        val neovim=android.text.SpannableStringBuilder("Neovim   ").apply {
+            val start=length
+            append("Esc  Ctrl  Tab  ← ↓ ↑ →")
+            setSpan(android.text.style.ForegroundColorSpan(muted),start,length,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(android.text.style.RelativeSizeSpan(.78f),start,length,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        toggle(neovim,prefs.neovim,FeelIcon.Kind.Command) {
+            prefs.neovim=it;preview.neovim=it;preview.requestLayout()
+        }
+        toggle(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) {
+            prefs.splitLandscape=it;preview.updateGeometry()
+        }
+        content.addView(text(tr("Hold the top edge of the keyboard and drag to resize while typing."),13f,muted).apply {
+            setPadding(dp(4),dp(12),dp(4),0)
+        })
     }
+
+    private fun insetRow()=LinearLayout.LayoutParams(-1,-2).apply { marginStart=dp(14);marginEnd=dp(14) }
 
     private fun typingSettings() {
         card().apply {
@@ -498,7 +545,9 @@ class MainActivity : Activity() {
             addView(text(if(prefs.currentLayout.flow) tr("Slide across letters to write a word.") else tr("Swipe typing is available on Latin layouts without composition."),13f,muted))
             addView(setting(tr("Autocorrect"),prefs.autocorrect,FeelIcon.Kind.Correct) { prefs.autocorrect=it })
             addView(text(tr("Correct words on space or punctuation. Backspace restores the original."),13f,muted))
-            addView(text(tr("Spacebar action"),15f,bold=true).apply { setPadding(0,dp(16),0,dp(8)) })
+            addView(text(tr("Spacebar action"),15f,bold=true).apply {
+                setFeelIcon(FeelIcon.Kind.Spacebar,accent);setPadding(0,dp(16),0,dp(8))
+            })
             val actions=SpacebarAction.entries
             val spacebarHelp=text(tr(prefs.spacebarAction.help),13f,muted).apply { setPadding(0,dp(8),0,dp(8)) }
             addView(segments(actions.map { tr(it.title) },prefs.spacebarAction.ordinal) { index ->
@@ -527,48 +576,78 @@ class MainActivity : Activity() {
         }
     }
     private fun toolSettings() {
-        val shortcuts=vertical()
-        card().apply {
-            addView(text(tr("hold").replaceFirstChar { it.titlecase(uiLocale()) }+" ?123",14f,muted))
-            for((code,name) in keyboardTools) {
-                val row=LinearLayout(this@MainActivity).apply { gravity=Gravity.CENTER_VERTICAL }
-                row.addView(ToolButton(this@MainActivity,code,tr(name),accent) {}.apply {
-                    isClickable=false;isFocusable=false;importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                },LinearLayout.LayoutParams(dp(26),dp(44)).apply { marginEnd=dp(10) })
-                val enabled=if(code=="apps") prefs.launcher else prefs.toolEnabled(code)
-                row.addView(setting(tr(name),enabled) {
-                    if(code=="apps") {
-                        prefs.launcher=it;shortcuts.visibility=if(it) View.VISIBLE else View.GONE
-                    } else prefs.enableTool(code,it)
-                },LinearLayout.LayoutParams(0,-2,1f))
-                addView(row)
+        content.setPadding(dp(20),dp(6),dp(20),dp(16))
+        val modifier=tr("hold").replaceFirstChar { it.titlecase(uiLocale()) }+" ?123"
+        val shortcuts=vertical().apply { visibility=if(prefs.launcher) View.VISIBLE else View.GONE }
+        content.addView(text(modifier,17f,bold=true).apply { setPaddingRelative(dp(3),dp(4),0,dp(10)) })
+        val tools=settingsGroup()
+        for((code,name) in keyboardTools) {
+            if(tools.childCount>0) settingsDivider(tools)
+            val row=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
+            row.addView(ToolButton(this,code,tr(name),accent) {}.apply {
+                isClickable=false;isFocusable=false;importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            },LinearLayout.LayoutParams(dp(21),dp(44)).apply { marginEnd=dp(12) })
+            val enabled=if(code=="apps") prefs.launcher else prefs.toolEnabled(code)
+            val toggle=setting(tr(name),enabled) {
+                if(code=="apps") {
+                    prefs.launcher=it
+                    shortcuts.visibility=if(it) View.VISIBLE else View.GONE
+                } else prefs.enableTool(code,it)
             }
+            row.addView(toggle,LinearLayout.LayoutParams(0,-2,1f))
+            row.setOnClickListener { toggle.performClick() }
+            row.importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            tools.addView(row,insetRow())
         }
-        shortcuts.apply {
-            background=shape(surface);setPadding(dp(20),dp(12),dp(20),dp(18))
-            visibility=if(prefs.launcher) View.VISIBLE else View.GONE
-            addView(setting("Super + "+tr("Space"),prefs.toolEnabled("super_space")) { prefs.enableTool("super_space",it) })
-            addView(text(tr("Search apps")+"  ·  "+tr("hold")+" ?123 + "+tr("Space"),14f,muted))
-            val keys=vertical()
-            fun showKeys(enabled:Boolean) {
-                keys.removeAllViews()
-                if(!enabled) return
-                for(app in AppShortcut.entries) {
-                    if(app==AppShortcut.Terminal && app.intent(packageManager)==null && packageManager.getLaunchIntentForPackage(AppShortcut.oma)==null) continue
-                    val key=if(app==AppShortcut.Terminal) "T / "+tr("Enter") else app.key.uppercase()
-                    keys.addView(text("Super + $key  ·  "+getString(app.label),14f,muted).apply { minHeight=dp(28) })
+        content.addView(shortcuts)
+        val options=vertical().apply { background=shape(feelSurface) }
+        shortcuts.addView(text("Super",17f,bold=true).apply { setPaddingRelative(dp(3),dp(18),0,dp(10)) })
+        shortcuts.addView(options)
+        options.addView(setting(tr("Search apps"),prefs.toolEnabled("super_space"),FeelIcon.Kind.Search) {
+            prefs.enableTool("super_space",it)
+        },insetRow())
+        options.addView(text(modifier+" + "+tr("Space"),13f,muted).apply { setPaddingRelative(dp(45),0,dp(14),dp(12)) })
+        settingsDivider(options)
+        val keys=vertical()
+        fun showKeys(enabled:Boolean) {
+            keys.removeAllViews()
+            if(!enabled) return
+            keys.addView(text(getString(R.string.ui_super_help),13f,muted).apply { setPadding(0,0,0,dp(14)) })
+            val available=AppShortcut.entries.filter {
+                it!=AppShortcut.Terminal || it.intent(packageManager)!=null || packageManager.getLaunchIntentForPackage(AppShortcut.oma)!=null
+            }
+            val columns=if(resources.configuration.screenWidthDp<350 || resources.configuration.fontScale>1.2f) 1 else 2
+            for(pair in available.chunked(columns)) {
+                val row=LinearLayout(this).apply { isBaselineAligned=false }
+                for(app in pair) {
+                    val key=if(app==AppShortcut.Terminal) "T / ↵" else app.key.uppercase()
+                    val label=getString(app.label)
+                    val shortcut=LinearLayout(this).apply {
+                        gravity=Gravity.CENTER_VERTICAL
+                        contentDescription="Super + "+(if(app==AppShortcut.Terminal) "T / "+tr("Enter") else key)+", "+label
+                        val cap=text(key,13f,ink,true).apply {
+                            background=shape(control,8);gravity=Gravity.CENTER
+                            minWidth=dp(32);setPadding(dp(5),dp(6),dp(5),dp(6))
+                        }
+                        addView(cap)
+                        addView(text(label,13f).apply { setPaddingRelative(dp(8),dp(5),dp(6),dp(5)) })
+                    }
+                    row.addView(shortcut,LinearLayout.LayoutParams(0,-1,1f))
                 }
+                if(pair.size<columns) row.addView(View(this),LinearLayout.LayoutParams(0,1,1f))
+                keys.addView(row,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(10) })
             }
-            addView(setting(getString(R.string.ui_app_shortcuts),prefs.appShortcuts) { prefs.appShortcuts=it;showKeys(it) })
-            addView(keys)
-            showKeys(prefs.appShortcuts)
         }
-        content.addView(shortcuts,LinearLayout.LayoutParams(-1,-2))
+        options.addView(setting(getString(R.string.ui_app_shortcuts),prefs.appShortcuts,FeelIcon.Kind.Shortcut) {
+            prefs.appShortcuts=it;showKeys(it)
+        },insetRow())
+        options.addView(keys,insetRow())
+        showKeys(prefs.appShortcuts)
     }
     private fun section(title:String) {
         gap(20);content.addView(text(title,20f,bold=true));gap(14)
     }
-    private fun setting(title:String,checked:Boolean,icon:FeelIcon.Kind?=null,changed:(Boolean)->Unit)=Switch(this).apply {
+    private fun setting(title:CharSequence,checked:Boolean,icon:FeelIcon.Kind?=null,changed:(Boolean)->Unit)=Switch(this).apply {
         text=title;textSize=15f;isChecked=checked;minHeight=dp(52);switchPadding=dp(10)
         setTextColor(android.content.res.ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled),intArrayOf()),intArrayOf(muted,ink)))
         if(icon!=null) {
@@ -585,7 +664,7 @@ class MainActivity : Activity() {
         if(page=="feel") feedback?.preview(profile.id)
         refresh()
     }
-    private fun segments(labels:List<String>,selected:Int,changed:(Int)->Unit):LinearLayout {
+    internal fun segments(labels:List<String>,selected:Int,changed:(Int)->Unit):LinearLayout {
         val row=LinearLayout(this).apply { background=shape(control,22);setPadding(dp(3),dp(3),dp(3),dp(3)) }
         val ripple=android.content.res.ColorStateList.valueOf(KeyboardTheme.blend(control,accent,.3f))
         fun select(index:Int) {

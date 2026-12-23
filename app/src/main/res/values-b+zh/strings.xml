@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"符号/工具"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"符号、表情符号或文本。向上滑动即可找到第一个选择。"</string>
     <string name="ui_tactile">"段落感"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"点按按键即可更改颜色。“回车”键和已启用的 Shift 键默认使用强调色。"</string>
+    <string name="ui_tap_key_color">"点按按键即可更改颜色。"</string>
+    <string name="ui_super_help">"长按 ?123 将工具移到键盘上方，即可使用以下快捷键。"</string>
     <string name="ui_layout_tip">"点按按键进行编辑，长按并拖动即可移动。"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"轻击开关以选择并听到它。"</string>
     <string name="ui_teal">"青色"</string>

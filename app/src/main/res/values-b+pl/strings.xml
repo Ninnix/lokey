@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Symbole/narzędzia"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Symbole, emoji lub tekst. Przesuń w górę, aby wybrać pierwszy wybór."</string>
     <string name="ui_tactile">"Wyczuwalny"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Dotknij klawisza, aby zmienić jego kolor. Domyślnie Enter i aktywny Shift mają kolor akcentu."</string>
+    <string name="ui_tap_key_color">"Dotknij klawisza, aby zmienić jego kolor."</string>
+    <string name="ui_super_help">"Przytrzymaj ?123, aby przenieść narzędzia nad klawiaturę i użyć tych skrótów."</string>
     <string name="ui_layout_tip">"Dotknij klawisza, aby go edytować. Przytrzymaj i przeciągnij, aby go przenieść."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Naciśnij przełącznik, aby go wybrać i usłyszeć."</string>
     <string name="ui_teal">"Turkusowy"</string>

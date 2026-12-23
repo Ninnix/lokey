@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"シンボル/ツール"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"記号、絵文字、またはテキスト。上にフリックして最初の選択肢を選択します。"</string>
     <string name="ui_tactile">"タクタイル"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"キーをタップして色を変更します。初期設定では改行キーと有効な Shift キーにアクセントカラーが使われます。"</string>
+    <string name="ui_tap_key_color">"キーをタップして色を変更できます。"</string>
+    <string name="ui_super_help">"?123 を長押しするとツールがキーボードの上に移動し、次のショートカットが使えます。"</string>
     <string name="ui_layout_tip">"キーをタップして編集します。長押ししてドラッグすると移動できます。"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"スイッチをタップして選択し、聞く。"</string>
     <string name="ui_teal">"ティール"</string>

@@ -12,7 +12,7 @@ Hold **?123** to open the Tools grid next to the key. Slide to a tool or release
 
 The search panel floats below the status bar and shows up to five results. You can still tap the app between the panel and keyboard. Type part of a name, such as `tgm` for Telegram. The row above the keys has ↑, ↓ and Esc on the right. On the left, tap an icon to reopen an app you recently launched through Lokey. Swipe across the icons to see more. Use ↑ or ↓ to select a result and Enter to open it. Tap a result to open it directly. Esc or Back cancels the search. Search stays inside Lokey.
 
-In **Feel → Tools**, turn on **App shortcuts** to move Tools into the suggestion row and leave the letter keys free. This option starts off. Hold **?123** and tap a key, or release **?123** when the row appears and then tap the key.
+In **Feel → Tools**, choose which tools appear when you hold **?123**. With **Apps** enabled, the **Super** section lets you turn on **Search apps** and **App shortcuts** independently. Enabling **App shortcuts** shows the available key combinations and moves Tools into the suggestion row, leaving the letter keys free. This option starts off. Hold **?123** and tap a key, or release **?123** when the row appears and then tap the key.
 
 | Key | Action |
 | --- | --- |
@@ -59,7 +59,9 @@ Horizontal spacebar swipes move the cursor in all three modes. Prediction accept
 
 Tap `?123` for common punctuation, including the layout’s question mark. Tap `=/<` for more symbols. In International Dead Keys, punctuation on the symbol pages is entered directly.
 
-Turn off **Feel → Keyboard size → Show number row** to make letter keys taller at the same keyboard height. This applies to built-in layouts in portrait and landscape, including the split layout. Both `?123` pages still have digits. Custom layouts use the rows saved in the layout editor.
+In **Feel → Keyboard size**, drag the height slider between 85% and 120%. The preview updates as you adjust the height, number row and Neovim controls. Rotate the phone to see the split keyboard in landscape.
+
+Turn off **Show number row** to make letter keys taller at the same keyboard height. This applies to built-in layouts in portrait and landscape, including the split layout. Both `?123` pages still have digits. Custom layouts use the rows saved in the layout editor.
 
 Numeric fields open a keypad with `123` at the top and `0` at the bottom. Decimal, signed, and phone fields show the keys their field type accepts. The keypad starts with digits immediately at its top edge.
 
@@ -109,7 +111,9 @@ Choose **Feel → Appearance → High contrast** for larger, bold black key lege
 
 Choose **Feel → Appearance → Terminal** for square, outlined keys and monospaced labels. Tap the selected Terminal tile again or use the palette button below the previews. Tap a color scheme to preview it on the keyboard, then choose **Apply** to keep it or **Cancel** to leave your keyboard unchanged. The picker includes [OmaLauncher’s 23 stock palettes](https://github.com/SimonSchubert/omalauncher/tree/HEAD/app/src/main/assets/themes). Lokey uses each palette’s background, bright foreground and accent. Selection is manual. For a community theme, edit Background, Keys and Accent, then save a preset to keep the terminal styling.
 
-Keyboard themes are shown as miniature keyboard previews for Dark, Light, Terminal, High contrast, Great Wave, and Your image. Saved presets follow these six choices. Any starting theme can be edited. Your image always opens the document picker, and cancellation preserves the current theme. Row controls color the number row, each native letter row, and the spacebar row. Individual key overrides take precedence, while Enter and active Caps retain their accent unless explicitly changed. The color picker offers sixteen ready-made swatches before RGB/hex refinement.
+In **Feel → Appearance**, tap any key in the large preview to change its color. **Keyboard themes** shows Dark, Light, Terminal, High contrast, Great Wave, and Your image, followed by saved presets. A checkmark identifies the selected preset. The Terminal picker opens at the current palette and shows its name above the preview. Your image opens the document picker, and cancellation preserves the current theme.
+
+Open **Your palette** to change the background, keys, accent or whole rows. Each color picker offers sixteen swatches, RGB sliders and a hex field. **Reset row colors** keeps individual key overrides. **Reset individual key colors** keeps row colors. Each reset becomes available when the corresponding colors have been customized.
 
 `tools/device-test.sh completion` checks contractions, complete words outside the dictionary, and the reported Costa Azzurra sentence. The correction tests record accepted corrections and unchanged unfamiliar terms separately; incorrect replacements fail. They also check that valid terms, names, and acronyms remain unchanged. Voice cancellation is limited to an active speech job and cannot cancel text prediction. `tools/native-word-test.c` checks UTF-8 and word boundaries without loading a model; it can be compiled as C11 with AddressSanitizer and UndefinedBehaviorSanitizer.
 

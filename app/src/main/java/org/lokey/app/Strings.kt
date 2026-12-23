@@ -455,7 +455,6 @@ object Strings {
         "Symbols / tools" to R.string.ui_symbols_tools,
         "Symbols, emoji, or text. Flick up for the first choice." to R.string.ui_symbols_emoji_or_text_flick_up_for_the_first_choice,
         "Tactile" to R.string.ui_tactile,
-        "Tap a key below to set its color. Enter and active Caps use the accent unless you override them." to R.string.ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac,
         "Tap a key to edit it. Hold and drag to move it." to R.string.ui_layout_tip,
         "Tap a switch to select and hear it." to R.string.ui_tap_a_switch_to_select_and_hear_it,
         "Teal" to R.string.ui_teal,

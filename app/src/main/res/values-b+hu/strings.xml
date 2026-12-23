@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Szimbólumok / eszközök"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Szimbólumok, hangulatjelek vagy szöveg. Pöccintsen felfelé az első választáshoz."</string>
     <string name="ui_tactile">"Taktilis"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"A szín módosításához koppintson egy billentyűre. Az Enter és az aktív Shift alapértelmezés szerint a kiemelőszínt használja."</string>
+    <string name="ui_tap_key_color">"Koppints egy billentyűre a színe módosításához."</string>
+    <string name="ui_super_help">"Tartsd nyomva a ?123 gombot, hogy az eszközök a billentyűzet fölé kerüljenek, és használhasd ezeket a gyorsbillentyűket."</string>
     <string name="ui_layout_tip">"A szerkesztéshez koppints a billentyűre. A mozgatáshoz tartsd lenyomva és húzd el."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Érintsen meg egy kapcsolót a kiválasztásához és meghallgatásához."</string>
     <string name="ui_teal">"Böjti réce"</string>

@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"प्रतीक/उपकरण"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"प्रतीक, इमोजी, या पाठ। पहली पसंद के लिए फ़्लिक करें."</string>
     <string name="ui_tactile">"टैक्टाइल"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"रंग बदलने के लिए कुंजी पर टैप करें। डिफ़ॉल्ट रूप से एंटर और सक्रिय Shift पर हाइलाइट का रंग दिखता है।"</string>
+    <string name="ui_tap_key_color">"रंग बदलने के लिए किसी कुंजी पर टैप करें।"</string>
+    <string name="ui_super_help">"टूल को कीबोर्ड के ऊपर दिखाने और इन शॉर्टकट का उपयोग करने के लिए ?123 दबाकर रखें।"</string>
     <string name="ui_layout_tip">"बदलने के लिए कुंजी पर टैप करें। खिसकाने के लिए दबाकर खींचें।"</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"किसी स्विच को चुनने और सुनने के लिए उस पर टैप करें।"</string>
     <string name="ui_teal">"चैती"</string>

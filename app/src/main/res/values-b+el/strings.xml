@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Σύμβολα / εργαλεία"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Σύμβολα, emoji ή κείμενο. Γυρίστε προς τα πάνω για την πρώτη επιλογή."</string>
     <string name="ui_tactile">"Απτικός"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Πατήστε ένα πλήκτρο για να αλλάξετε το χρώμα του. Από προεπιλογή, το Enter και το ενεργό Shift έχουν το χρώμα έμφασης."</string>
+    <string name="ui_tap_key_color">"Πάτησε ένα πλήκτρο για να αλλάξεις το χρώμα του."</string>
+    <string name="ui_super_help">"Κράτησε πατημένο το ?123 για να εμφανίσεις τα εργαλεία πάνω από το πληκτρολόγιο και να χρησιμοποιήσεις αυτές τις συντομεύσεις."</string>
     <string name="ui_layout_tip">"Πατήστε ένα πλήκτρο για επεξεργασία. Κρατήστε πατημένο και σύρετε για μετακίνηση."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Πατήστε έναν διακόπτη για να τον επιλέξετε και να τον ακούσετε."</string>
     <string name="ui_teal">"Κιρκίρι"</string>

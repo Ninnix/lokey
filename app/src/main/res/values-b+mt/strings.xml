@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Simboli / għodda"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboli, emoji, jew test. Flick up għall-ewwel għażla."</string>
     <string name="ui_tactile">"Tattili"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Mess tast biex tibdel il-kulur tiegħu. B’mod awtomatiku, Enter u Shift meta jkun attiv jużaw il-kulur tal-aċċent."</string>
+    <string name="ui_tap_key_color">"Agħfas tast biex tibdillu l-kulur."</string>
+    <string name="ui_super_help">"Żomm ?123 magħfus biex tmexxi l-għodod fuq it-tastiera u tuża dawn is-shortcuts."</string>
     <string name="ui_layout_tip">"Miss tast biex teditjah. Żommu magħfus u kaxkru biex iċċaqalqu."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Tektek swiċċ biex tagħżel u tismagħha."</string>
     <string name="ui_teal">"Teal"</string>

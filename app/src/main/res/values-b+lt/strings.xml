@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Simboliai / įrankiai"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Simboliai, jaustukai arba tekstas. Brūkštelėkite aukštyn, kad pasirinktumėte pirmąjį pasirinkimą."</string>
     <string name="ui_tactile">"Taktilinis"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Palieskite klavišą, kad pakeistumėte jo spalvą. Pagal numatytąsias nuostatas Enter ir aktyvus Shift naudoja paryškinimo spalvą."</string>
+    <string name="ui_tap_key_color">"Palieskite klavišą, kad pakeistumėte jo spalvą."</string>
+    <string name="ui_super_help">"Palaikykite nuspaudę ?123, kad perkeltumėte įrankius virš klaviatūros ir naudotumėte šiuos sparčiuosius klavišus."</string>
     <string name="ui_layout_tip">"Palieskite klavišą, kad jį redaguotumėte. Norėdami perkelti, palaikykite ir vilkite."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Bakstelėkite jungiklį, kad pasirinktumėte ir išgirstumėte."</string>
     <string name="ui_teal">"Žalioji"</string>

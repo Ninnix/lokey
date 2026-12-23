@@ -4,9 +4,7 @@ import android.app.Activity
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
-import android.text.Editable
 import android.text.InputType
-import android.text.TextWatcher
 import android.view.Gravity
 import android.view.inputmethod.EditorInfo
 import android.widget.*
@@ -84,21 +82,14 @@ object ColorPicker {
                 override fun onStopTrackingTouch(view:SeekBar) { }
             })
         }
-        hex.addTextChangedListener(object:TextWatcher {
-            override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int) { }
-            override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { }
-            override fun afterTextChanged(value:Editable?) {
-                if(updating) return
-                val raw=value.toString().removePrefix("#")
-                if(raw.length==6) raw.toIntOrNull(16)?.let { color=it or (0xff shl 24);refresh(false) }
-            }
-        })
+        fun parse(value:String)=value.removePrefix("#").takeIf { it.length==6 && it.all { c -> c.isDigit() || c.lowercaseChar() in 'a'..'f' } }?.toIntOrNull(16)
+        val validHex=inputValidator(prefs,hex,activity.tr("Use six hex digits"),hexRow,changed={ value ->
+            if(!updating) parse(value)?.let { color=it or (0xff shl 24);refresh(false) }
+        }) { parse(it)!=null }
         sheet.action(activity.tr("Cancel")) { sheet.dismiss() }
         if(reset!=null) sheet.action(activity.tr("Use palette")) { sheet.dismiss();reset() }
         sheet.action(activity.tr("Apply"),true) {
-            val raw=hex.text.toString().removePrefix("#")
-            if(raw.length!=6 || raw.toIntOrNull(16)==null) hex.error=activity.tr("Use six hex digits")
-            else { sheet.dismiss();apply(color) }
+            if(validHex()) { sheet.dismiss();apply(color) }
         }
         refresh();sheet.show()
     }

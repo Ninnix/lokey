@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Sümbolid/tööriistad"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Sümbolid, emotikonid või tekst. Esimese valiku jaoks nipsake üles."</string>
     <string name="ui_tactile">"Taktiilne"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Värvi muutmiseks puuduta klahvi. Enter ja aktiivne Shift kasutavad vaikimisi aktsentvärvi."</string>
+    <string name="ui_tap_key_color">"Värvi muutmiseks puuduta klahvi."</string>
+    <string name="ui_super_help">"Hoia all ?123, et viia tööriistad klaviatuuri kohale ja kasutada neid otseteid."</string>
     <string name="ui_layout_tip">"Klahvi muutmiseks puuduta seda. Liigutamiseks hoia all ja lohista."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Puudutage lülitit selle valimiseks ja kuulamiseks."</string>
     <string name="ui_teal">"Sinine"</string>

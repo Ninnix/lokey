@@ -154,6 +154,8 @@ class Prefs(context: Context) {
     fun rowColor(row:Int):Int? = if(store.contains("row_color.$row")) store.getInt("row_color.$row",0) else null
     fun rowColor(row:Int,color:Int?) { val edit=store.edit();if(color==null) edit.remove("row_color.$row") else edit.putInt("row_color.$row",color);edit.apply() }
     fun clearRowColors() { val edit=store.edit();store.all.keys.filter { it.startsWith("row_color.") }.forEach { edit.remove(it) };edit.apply() }
+    val hasRowColors get()=store.all.keys.any { it.startsWith("row_color.") }
+    val hasKeyColors get()=store.all.keys.any { it.startsWith("key_color.") }
     fun clearKeyColors() { val edit=store.edit();store.all.keys.filter { it.startsWith("key_color.") }.forEach { edit.remove(it) };edit.apply() }
     fun useTheme(theme:String) {
         require(theme in KeyboardTheme.presets || theme in KeyboardTheme.terminalColors)

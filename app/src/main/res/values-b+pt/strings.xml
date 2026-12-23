@@ -408,7 +408,8 @@
     <string name="ui_symbols_tools">"Símbolos/ferramentas"</string>
     <string name="ui_symbols_emoji_or_text_flick_up_for_the_first_choice">"Símbolos, emoji ou texto. Clique para ver a primeira escolha."</string>
     <string name="ui_tactile">"Tátil"</string>
-    <string name="ui_tap_a_key_below_to_set_its_color_enter_and_active_caps_use_the_ac">"Toque em uma tecla para mudar a cor. Por padrão, Enter e Shift ativo usam a cor de destaque."</string>
+    <string name="ui_tap_key_color">"Toque numa tecla para mudar a sua cor."</string>
+    <string name="ui_super_help">"Mantenha ?123 premido para mover as ferramentas para cima do teclado e usar estes atalhos."</string>
     <string name="ui_layout_tip">"Toque numa tecla para editar. Mantenha pressionada e arraste para mover."</string>
     <string name="ui_tap_a_switch_to_select_and_hear_it">"Toque em um botão para selecioná-lo e ouvi-lo."</string>
     <string name="ui_teal">"Azul-petróleo"</string>
