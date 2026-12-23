@@ -181,14 +181,18 @@ class KeyboardTest : Instrumentation() {
             return views().firstOrNull { it.isClickable && (it.contentDescription==name || it is android.widget.TextView && it.text.toString()==name) }
         }
         fun checkBack(label:String) {
+            lateinit var tab:View
+            fun selected()=views().single { it.parent is BottomTabs && it.isSelected }
             runOnMainSync {
+                tab=selected()
                 check(button(label)?.performClick()==true) { "Missing $label" }
-                check(views().any { it is BackButton })
+                check(views().any { it is BackButton } && selected()===tab)
             }
             waitForIdleSync()
             awaitFocus(activity)
             check(uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK))
             awaitFocus(activity,"Parent of $label") { views().none { it is BackButton } && button(label)!=null }
+            runOnMainSync { check(selected()===tab) }
         }
         try {
             awaitFocus(activity)
@@ -203,8 +207,19 @@ class KeyboardTest : Instrumentation() {
             runOnMainSync { check(button("Enable Lokey")!=null && button("Choose Lokey")!=null) }
             runOnMainSync { check(button("Models")?.performClick()==true) }
             checkBack("Statistics for nerds")
+            runOnMainSync {
+                val tabs=views().filterIsInstance<BottomTabs>().single()
+                for(name in listOf("Keyboard","Models","Feel","Try it")) {
+                    val tab=checkNotNull(button(name))
+                    check(tab.parent===tabs && tab.performClick() && tab.isSelected)
+                }
+                val launch=views().filterIsInstance<SpeedGauge>().single().parent as View
+                check(launch.performClick() && !tabs.isShown)
+                views().filterIsInstance<BackButton>().single().performClick()
+                check(tabs.isShown && button("Try it")!!.isSelected)
+            }
             return JSONObject().put("layout_to_feel",true).put("layout_to_keyboard",true).put("theme_to_feel",true)
-                .put("compact_settings_to_feel",true).put("statistics_to_models",true)
+                .put("compact_settings_to_feel",true).put("statistics_to_models",true).put("retained_tabs",true)
         } finally { runOnMainSync { activity.finish() } }
     }
     private fun launchTest(): JSONObject {

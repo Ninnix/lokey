@@ -28,6 +28,7 @@ import java.text.NumberFormat
 class MainActivity : Activity() {
     private lateinit var prefs: Prefs
     private lateinit var body: LinearLayout
+    private lateinit var tabs: BottomTabs
     private lateinit var content: LinearLayout
     private var page = "home"
     internal var paletteOpen=false
@@ -136,9 +137,18 @@ class MainActivity : Activity() {
             else onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT,systemBack)
         }
         updates.clear()
-        body = vertical().apply { setBackgroundColor(bg) }
-        setContentView(body)
-        AppWindow.frame(window,body,prefs.appLight)
+        if(!::body.isInitialized || tabs.light!=prefs.appLight) {
+            body=vertical().apply { setBackgroundColor(bg) }
+            setContentView(body)
+            AppWindow.frame(window,body,prefs.appLight)
+            tabs=BottomTabs(this,prefs.appLight,accent) { show(it) }
+            body.addView(tabs)
+        } else {
+            // Replace the page without interrupting the underline or resetting window insets.
+            body.removeViews(0,body.indexOfChild(tabs))
+        }
+        tabs.visibility=if(page=="speed") View.GONE else View.VISIBLE
+        tabs.select(parent ?: page)
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(24), dp(14), dp(24), dp(14)) }
         if(parent!=null) {
             val back=BackButton(this,ink,::navigateUp)
@@ -160,10 +170,10 @@ class MainActivity : Activity() {
             game.onFinished={ visibility=if(it) View.INVISIBLE else View.VISIBLE }
         } else ThemeToggle(this,prefs.appLight) { themeSound?.click(!prefs.appLight);prefs.appLight=!prefs.appLight;applyAppTheme();show(page) }
         header.addView(action,LinearLayout.LayoutParams(dp(44),dp(40)))
-        body.addView(header)
+        body.addView(header,0)
         val scroll = ScrollView(this).apply { isFillViewport = true; clipToPadding = false }
         content = vertical().apply { setPadding(dp(24), dp(16), dp(24), dp(20)) }
-        scroll.addView(content); body.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+        scroll.addView(content); body.addView(scroll,1,LinearLayout.LayoutParams(-1,0,1f))
         when (destination) {
             "home" -> home()
             "feel" -> feel()
@@ -178,8 +188,6 @@ class MainActivity : Activity() {
                 content.setPadding(dp(20),dp(2),dp(20),dp(12))
                 content.addView(game,LinearLayout.LayoutParams(-1,-2,1f))
                 focusEditor(checkNotNull(game).editor)
-                refresh()
-                return
             }
             "theme" -> {
                 content.setPadding(dp(16),dp(6),dp(16),dp(16))
@@ -207,16 +215,6 @@ class MainActivity : Activity() {
                 content.addView(LayoutPicker(this,prefs))
             }
         }
-        val tabs = LinearLayout(this).apply { setPadding(dp(12), dp(8), dp(12), dp(16)); background = shape(bg, 0) }
-        listOf("home" to tr("Keyboard"), "feel" to tr("Feel"), "models" to tr("Models"), "lab" to tr("Try it")).forEach { (id, label) ->
-            val selected=id==(parent ?: page)
-            tabs.addView(text(label,12f,if(selected) accent else muted,selected).apply {
-                gravity=Gravity.CENTER;maxLines=2;setPadding(dp(2),dp(6),dp(2),dp(6))
-                setAutoSizeTextTypeUniformWithConfiguration(9,12,1,android.util.TypedValue.COMPLEX_UNIT_SP)
-                setOnClickListener { show(id) }
-            }, LinearLayout.LayoutParams(0, dp(44), 1f))
-        }
-        body.addView(tabs)
         refresh()
     }
     private fun refresh() { updates.forEach { it() } }

@@ -14,12 +14,12 @@ internal fun TextView.setFeelIcon(kind:FeelIcon.Kind,color:Int) {
     setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(kind,(21*density).toInt(),color),null,null,null)
 }
 
-internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Drawable() {
+internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int,stroke:Float=1.5f):Drawable() {
     enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Characters, Trash, Globe, Statistics, Shield,
-        Keyboard, Palette, Height, Tools, Adjust, Next, Check, Edit, Add, Spacebar, Command, Search, Shortcut, Reset, Download, Down, Star, EarnedStar }
+        Keyboard, Palette, Height, Tools, Adjust, Sliders, Layers, Next, Check, Edit, Add, Spacebar, Command, Search, Shortcut, Reset, Download, Down, Star, EarnedStar }
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color=color
-        style=Paint.Style.STROKE;strokeWidth=1.5f;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
+        style=Paint.Style.STROKE;strokeWidth=stroke;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
     }
     private val path=Path()
     override fun getIntrinsicWidth()=size
@@ -64,6 +64,17 @@ internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Dr
             Kind.Adjust -> {
                 line(3f,7f,6f,7f);canvas.drawCircle(8.5f,7f,2.5f,paint);line(11f,7f,21f,7f)
                 line(3f,17f,13f,17f);canvas.drawCircle(15.5f,17f,2.5f,paint);line(18f,17f,21f,17f)
+            }
+            Kind.Sliders -> {
+                fun slider(x:Float,y:Float) {
+                    line(x,3f,x,y-2f);canvas.drawCircle(x,y,2f,paint);line(x,y+2f,x,21f)
+                }
+                slider(5f,12f);slider(12f,17f);slider(19f,8f)
+            }
+            Kind.Layers -> {
+                line(2.5f,7.5f,12f,2.5f,21.5f,7.5f,12f,12.5f,2.5f,7.5f)
+                line(3f,12f,12f,16.5f,21f,12f)
+                line(3f,16.5f,12f,21f,21f,16.5f)
             }
             Kind.Next -> line(9f,5f,16f,12f,9f,19f)
             Kind.Down -> line(5f,9f,12f,16f,19f,9f)
@@ -180,9 +191,11 @@ internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int):Dr
                 line(9f,7f,4f,12f,9f,17f)
             }
             Kind.Speed -> {
-                canvas.drawArc(3f,4f,21f,22f,145f,250f,false,paint)
-                canvas.drawCircle(12f,13f,1.5f,paint)
-                line(13f,12f,17f,8f);line(8f,19f,16f,19f)
+                canvas.drawArc(2.5f,3.5f,21.5f,22.5f,141f,258f,false,paint)
+                line(4.6f,19f,19.4f,19f)
+                line(6f,13f,6.8f,13f);line(8f,8.7f,8.6f,9.3f)
+                line(12f,7f,12f,7.9f);line(18f,13f,17.2f,13f)
+                canvas.drawCircle(12f,14f,1f,paint);line(12f,14f,16.3f,9.2f)
             }
             Kind.Trophy -> {
                 line(8f,5f,16f,5f,16f,10f,14f,14f,10f,14f,8f,10f,8f,5f)

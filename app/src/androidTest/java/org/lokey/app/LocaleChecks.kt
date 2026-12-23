@@ -149,6 +149,33 @@ object LocaleChecks {
         }
         return JSONObject().put("locales",rows).put("screen_width_dp",320).put("release_haptics_toggle",true).put("disabled_sound_sliders",true)
     }
+    private fun bottomTabs(context:Context,code:String) {
+        val density=context.resources.displayMetrics.density
+        val width=(320*density).toInt()
+        val color=android.graphics.Color.RED
+        val tabs=BottomTabs(context,false,color) { }
+        tabs.layoutDirection=context.resources.configuration.layoutDirection
+        val image=Bitmap.createBitmap(width,(68*density).toInt(),Bitmap.Config.ARGB_8888)
+        val canvas=Canvas(image)
+        for((index,page) in listOf("home","feel","models","lab").withIndex()) {
+            tabs.select(page)
+            tabs.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.UNSPECIFIED)
+            tabs.layout(0,0,width,tabs.measuredHeight)
+            check(tabs.childCount==4 && tabs.height==image.height)
+            image.eraseColor(0);tabs.draw(canvas)
+            for(i in 0 until tabs.childCount) {
+                val tab=tabs.getChildAt(i) as TextView
+                val lines=tab.layout
+                check(tab.isSelected==(i==index) && tab.isClickable && tab.isFocusable)
+                check(tab.compoundDrawables[1] is FeelIcon)
+                check(lines.lineCount<=2 && lines.getLineEnd(lines.lineCount-1)==tab.length() &&
+                    lines.height<=tab.height-tab.compoundPaddingTop-tab.compoundPaddingBottom) { "Clipped tab in $code: ${tab.text}" }
+                val pixel=image.getPixel((tab.left+tab.right)/2,tabs.height-(8*density).toInt())
+                check((pixel==color)==(i==index)) { "Wrong underline in $code on $page" }
+            }
+        }
+        image.recycle()
+    }
     fun run(test:Instrumentation,context:Context):JSONObject {
         val codes=ModelLanguages.all(context).map { it.code }+"zh-Hant"
         check(codes.size==40 && codes.distinct().size==40)
@@ -181,6 +208,7 @@ object LocaleChecks {
                 }
                 if(code!="en") check(localized.tr("Welcome to Lokey")!="Welcome to Lokey") { "English welcome in $code" }
                 test.runOnMainSync {
+                    bottomTabs(localized,code)
                     val view=KeyboardView(localized,prefs,object:KeyboardView.Listener {
                         override fun text(text:String) { }
                         override fun delete() { }
@@ -222,6 +250,6 @@ object LocaleChecks {
             check(locale("sw").getString(R.string.ui_language_tag)=="en")
         } finally { prefs.layout=original;prefs.quickLayouts=shortcuts }
         return JSONObject().put("languages",39).put("locales",rows).put("english_fallback",true).put("formatted_strings_valid",true)
-            .put("keyboard_geometry_preserved",true).put("user_text_preserved",true)
+            .put("keyboard_geometry_preserved",true).put("user_text_preserved",true).put("bottom_tabs_320dp",true)
     }
 }
