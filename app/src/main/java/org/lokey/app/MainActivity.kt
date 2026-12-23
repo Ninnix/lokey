@@ -36,10 +36,10 @@ class MainActivity : Activity() {
         "layout" -> layoutParent
         "theme","size","sound","typing","tools" -> "feel"
         "statistics" -> "models"
+        "speed" -> "lab"
         else -> null
     }
     private val systemBack=if(Build.VERSION.SDK_INT>=33) OnBackInvokedCallback { navigateUp() } else null
-    private var speedMode = false
     private var draft = ""
     private var feedback: Feedback? = null
     private var themeSound:ThemeSound?=null
@@ -113,6 +113,7 @@ class MainActivity : Activity() {
         "typing" -> tr("Typing features")
         "tools" -> tr("tools").replaceFirstChar { it.titlecase(uiLocale()) }
         "statistics" -> tr("Statistics for nerds")
+        "speed" -> tr("Speed test")
         else -> error("Unknown settings page $id")
     }
     @Deprecated("Uses the activity back callback")
@@ -123,7 +124,9 @@ class MainActivity : Activity() {
     }
     private fun show(destination: String, suggestSpeech:Boolean=false) {
         speechPulse?.cancel()
-        currentFocus?.let { getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken, 0) }
+        if(destination!="speed" && destination!="lab") currentFocus?.let {
+            getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken,0)
+        }
         val previousParent=parentPage
         page = destination
         if(page!="theme") paletteOpen=false
@@ -148,7 +151,15 @@ class MainActivity : Activity() {
             header.addView(text("Lokey",24f,bold=true).apply { textAlignment=View.TEXT_ALIGNMENT_VIEW_START },
                 LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(10) })
         }
-        header.addView(ThemeToggle(this,prefs.appLight) { themeSound?.click(!prefs.appLight);prefs.appLight=!prefs.appLight;applyAppTheme();show(page) },LinearLayout.LayoutParams(dp(44),dp(40)))
+        val game=if(destination=="speed") SpeedTestView(this) else null
+        val action=if(game!=null) ImageButton(this).apply {
+            contentDescription=tr("Restart")
+            setImageDrawable(FeelIcon(FeelIcon.Kind.Reset,dp(22),ink))
+            background=shape(surface,14)
+            setOnClickListener { game.restart() }
+            game.onFinished={ visibility=if(it) View.INVISIBLE else View.VISIBLE }
+        } else ThemeToggle(this,prefs.appLight) { themeSound?.click(!prefs.appLight);prefs.appLight=!prefs.appLight;applyAppTheme();show(page) }
+        header.addView(action,LinearLayout.LayoutParams(dp(44),dp(40)))
         body.addView(header)
         val scroll = ScrollView(this).apply { isFillViewport = true; clipToPadding = false }
         content = vertical().apply { setPadding(dp(24), dp(16), dp(24), dp(20)) }
@@ -163,6 +174,13 @@ class MainActivity : Activity() {
             "models" -> models(scroll,suggestSpeech)
             "statistics" -> statistics()
             "lab" -> lab()
+            "speed" -> {
+                content.setPadding(dp(20),dp(2),dp(20),dp(12))
+                content.addView(game,LinearLayout.LayoutParams(-1,-2,1f))
+                focusEditor(checkNotNull(game).editor)
+                refresh()
+                return
+            }
             "theme" -> {
                 content.setPadding(dp(16),dp(6),dp(16),dp(16))
                 content.addView(ThemeEditor(this,prefs))
@@ -823,7 +841,10 @@ class MainActivity : Activity() {
         val dictation=microphoneAllowed() && Models.ready(this,speech)
         val track=if(prefs.appLight) surface else control
         val tint=if(prefs.appLight) Color.rgb(193,67,0) else accent
-        val record=setting(getString(R.string.ui_record_statistics),history.enabled,FeelIcon.Kind.Statistics) { history.enabled=it }
+        val record=setting(getString(R.string.ui_record_statistics),history.enabled,FeelIcon.Kind.Statistics) {
+            history.enabled=it
+            show("statistics")
+        }
         settingsGroup().apply {
             addView(record,insetRow())
             addView(text(tr("These statistics stay on this device."),12f,muted).apply {
@@ -854,6 +875,17 @@ class MainActivity : Activity() {
         metric("Suggestions accepted",stats.suggestions,FeelIcon.Kind.Suggestion)
         metric("Autocorrections applied",stats.corrections.takeIf { prefs.autocorrect },FeelIcon.Kind.Correct)
         metric("Dictations inserted",stats.dictations.takeIf { dictation },FeelIcon.Kind.Speech)
+
+        history.bestSpeed()?.let { best ->
+            gap(12)
+            val box=settingsGroup().apply { setPadding(dp(14),dp(14),dp(14),dp(14)) }
+            val language=java.util.Locale.forLanguageTag(best.getString("language")).getDisplayLanguage(uiLocale())
+            val accuracy=NumberFormat.getPercentInstance(uiLocale()).apply { maximumFractionDigits=1 }
+            box.addView(text(getString(R.string.ui_best_speed),15f,bold=true).apply { setFeelIcon(FeelIcon.Kind.Trophy,accent) })
+            box.addView(text(decimals.format(best.getDouble("wpm"))+" WPM",28f,tint,true))
+            box.addView(text(language+"  ·  "+accuracy.format(best.getDouble("accuracy")/100)+"  ·  "+
+                tr("%1\$s points · %2\$s best combo",numbers.format(best.getInt("score")),numbers.format(best.getInt("combo"))),13f,muted))
+        }
 
         fun timings(title:String,available:List<Models.Model>,empty:String,note:String,enabled:Boolean=true) {
             gap(18)
@@ -1058,37 +1090,56 @@ class MainActivity : Activity() {
         return box
     }
     private fun lab() {
-        val toggle=setting(tr("Speed test"),speedMode,FeelIcon.Kind.Speed) { speedMode=it;show("lab") }.apply {
-            typeface=Typeface.create("sans-serif",Typeface.BOLD)
-            minHeight=dp(48);setPaddingRelative(dp(14),dp(8),dp(12),dp(8))
-            val fill=if(speedMode) KeyboardTheme.blend(surface,accent,.12f) else surface
-            val ripple=android.content.res.ColorStateList.valueOf(KeyboardTheme.blend(fill,accent,.24f))
-            background=RippleDrawable(ripple,shape(fill,16,if(speedMode) accent else control),shape(Color.WHITE,16))
+        content.setPadding(dp(20),dp(6),dp(20),dp(8))
+        val color=KeyboardTheme.ink(accent)
+        val best=SpeedTestView.personalBest(this,SpeedPassages.selected(this,prefs).id,prefs.currentLayout.id)
+        val detail=if(best==null) getString(R.string.ui_speed_goal) else
+            tr("Personal best %1\$.1f WPM · %2\$d character combo",best.getDouble("wpm"),best.getInt("combo"))
+        val launch=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            setPadding(dp(14),dp(12),dp(14),dp(12))
+            background=RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),shape(accent),shape(Color.WHITE))
+            addView(SpeedGauge(this@MainActivity,accent),LinearLayout.LayoutParams(dp(50),dp(50)))
+            addView(vertical().apply {
+                addView(text(tr("Speed test"),19f,color,true))
+                addView(text(detail,12f,color))
+            },LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(12);marginEnd=dp(6) })
+            addView(ImageView(this@MainActivity).apply {
+                setImageDrawable(FeelIcon(FeelIcon.Kind.Next,dp(24),color))
+                if(resources.configuration.layoutDirection==View.LAYOUT_DIRECTION_RTL) scaleX=-1f
+            })
+            isFocusable=true
+            setOnClickListener { show("speed") }
         }
-        val editor:EditText
-        if(speedMode) {
-            val game=SpeedTestView(this,toggle)
-            content.addView(game,LinearLayout.LayoutParams(-1,-2));editor=game.editor
-        } else {
-            content.addView(text(tr("Find your flow."),24f,bold=true));gap(6)
-            content.addView(text(tr("Type or speak. Stay in your flow."),12f,muted));gap(12)
-            editor=EditText(this).apply {
-                id=View.generateViewId();hint=tr("Type something. Or say it.")
-                setTextColor(ink);setHintTextColor(muted);textSize=20f
-                gravity=Gravity.TOP;minLines=4;setPadding(dp(20),dp(20),dp(20),dp(20))
-                background=shape(surface);inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            }
-            editor.setText(draft);editor.setSelection(editor.length())
-            editor.addTextChangedListener(object:android.text.TextWatcher {
+        content.addView(launch,LinearLayout.LayoutParams(-1,-2))
+        gap(12)
+        val count=text("",12f,muted).apply { gravity=Gravity.END }
+        fun updateCount() { count.text=tr("%1\$s characters",NumberFormat.getIntegerInstance(uiLocale()).format(draft.codePointCount(0,draft.length))) }
+        val editor=EditText(this).apply {
+            id=View.generateViewId();hint=tr("Type something. Or say it.")
+            setTextColor(ink);setHintTextColor(muted);textSize=19f
+            gravity=Gravity.TOP;setPadding(0,0,0,0)
+            background=null;inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            setText(draft);setSelection(length())
+            addTextChangedListener(object:android.text.TextWatcher {
                 override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int) { }
                 override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { }
-                override fun afterTextChanged(value:android.text.Editable?) { draft=value.toString() }
+                override fun afterTextChanged(value:android.text.Editable?) { draft=value.toString();updateCount() }
             })
-            content.addView(editor,LinearLayout.LayoutParams(-1,dp(140)))
-            content.addView(toggle,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
         }
+        updateCount()
+        content.addView(vertical().apply {
+            background=shape(surface);setPadding(dp(16),dp(14),dp(16),dp(12))
+            addView(editor,LinearLayout.LayoutParams(-1,0,1f))
+            addView(count,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(4) })
+        },LinearLayout.LayoutParams(-1,dp(102),1f))
+        focusEditor(editor)
+    }
+    private fun focusEditor(editor:EditText) {
         editor.requestFocus()
-        editor.postDelayed({ getSystemService(InputMethodManager::class.java).showSoftInput(editor,InputMethodManager.SHOW_IMPLICIT) },200)
+        editor.postDelayed({
+            if(editor.isAttachedToWindow && editor.hasFocus()) getSystemService(InputMethodManager::class.java).showSoftInput(editor,0)
+        },150)
     }
     private fun microphoneAllowed()=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
     private fun permission() {

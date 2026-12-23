@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Usuń rząd"</string>
     <string name="ui_record_statistics">"Zapisuj statystyki"</string>
     <string name="ui_reset_statistics">"Wyzeruj statystyki"</string>
-    <string name="ui_reset_statistics_message">"Usunąć wszystkie liczniki i pomiary czasu działania modeli?"</string>
+    <string name="ui_reset_statistics_message">"Usunąć wszystkie zapisane statystyki?"</string>
+    <string name="ui_best_speed">"Najlepszy wynik testu szybkości"</string>
+    <string name="ui_speed_goal" formatted="false">"Rekord wymaga 90% celności"</string>
+    <string name="ui_combo">"Seria"</string>
     <string name="ui_next_goal">"Następny cel · %1$s"</string>
 </resources>

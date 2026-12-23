@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"पंक्ति हटाएँ"</string>
     <string name="ui_record_statistics">"आँकड़े रिकॉर्ड करें"</string>
     <string name="ui_reset_statistics">"आँकड़े रीसेट करें"</string>
-    <string name="ui_reset_statistics_message">"सभी गिनतियाँ और मॉडल के प्रोसेसिंग समय के रिकॉर्ड हटाएँ?"</string>
+    <string name="ui_reset_statistics_message">"रिकॉर्ड किए गए सभी आँकड़े मिटाएँ?"</string>
+    <string name="ui_best_speed">"स्पीड टेस्ट का सर्वश्रेष्ठ नतीजा"</string>
+    <string name="ui_speed_goal" formatted="false">"रिकॉर्ड के लिए 90% सटीकता ज़रूरी है"</string>
+    <string name="ui_combo">"कॉम्बो"</string>
     <string name="ui_next_goal">"अगला लक्ष्य · %1$s"</string>
 </resources>

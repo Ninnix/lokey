@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Hapus baris"</string>
     <string name="ui_record_statistics">"Catat statistik"</string>
     <string name="ui_reset_statistics">"Setel ulang statistik"</string>
-    <string name="ui_reset_statistics_message">"Hapus semua hitungan dan catatan waktu pemrosesan model?"</string>
+    <string name="ui_reset_statistics_message">"Hapus semua statistik yang direkam?"</string>
+    <string name="ui_best_speed">"Hasil tes kecepatan terbaik"</string>
+    <string name="ui_speed_goal" formatted="false">"Raih akurasi 90% untuk mencetak rekor"</string>
+    <string name="ui_combo">"Kombo"</string>
     <string name="ui_next_goal">"Target berikutnya · %1$s"</string>
 </resources>

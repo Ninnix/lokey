@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Izbriši vrstico"</string>
     <string name="ui_record_statistics">"Beleži statistiko"</string>
     <string name="ui_reset_statistics">"Ponastavi statistiko"</string>
-    <string name="ui_reset_statistics_message">"Izbrišem vse vrednosti števcev in meritve časa delovanja modelov?"</string>
+    <string name="ui_reset_statistics_message">"Izbrišem vse zabeležene statistične podatke?"</string>
+    <string name="ui_best_speed">"Najboljši rezultat preizkusa hitrosti"</string>
+    <string name="ui_speed_goal" formatted="false">"Za rekord potrebuješ 90 % natančnost"</string>
+    <string name="ui_combo">"Niz"</string>
     <string name="ui_next_goal">"Naslednji cilj · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Supprimer la rangée"</string>
     <string name="ui_record_statistics">"Enregistrer les statistiques"</string>
     <string name="ui_reset_statistics">"Réinitialiser les statistiques"</string>
-    <string name="ui_reset_statistics_message">"Supprimer tous les compteurs et les temps de traitement des modèles ?"</string>
+    <string name="ui_reset_statistics_message">"Supprimer toutes les statistiques enregistrées ?"</string>
+    <string name="ui_best_speed">"Meilleur test de vitesse"</string>
+    <string name="ui_speed_goal" formatted="false">"90 % de précision pour un record"</string>
+    <string name="ui_combo">"Série"</string>
     <string name="ui_next_goal">"Prochain objectif · %1$s"</string>
 </resources>

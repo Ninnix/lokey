@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Sor törlése"</string>
     <string name="ui_record_statistics">"Statisztikák rögzítése"</string>
     <string name="ui_reset_statistics">"Statisztikák nullázása"</string>
-    <string name="ui_reset_statistics_message">"Törlöd az összes számlálóértéket és a modellek időméréseit?"</string>
+    <string name="ui_reset_statistics_message">"Törli az összes rögzített statisztikát?"</string>
+    <string name="ui_best_speed">"Legjobb sebességteszt"</string>
+    <string name="ui_speed_goal" formatted="false">"A rekordhoz 90% pontosság kell"</string>
+    <string name="ui_combo">"Sorozat"</string>
     <string name="ui_next_goal">"Következő cél · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"刪除列"</string>
     <string name="ui_record_statistics">"記錄統計資料"</string>
     <string name="ui_reset_statistics">"重設統計資料"</string>
-    <string name="ui_reset_statistics_message">"要刪除所有計數和模型執行時間紀錄嗎？"</string>
+    <string name="ui_reset_statistics_message">"要刪除所有已記錄的統計資料嗎？"</string>
+    <string name="ui_best_speed">"最佳測速成績"</string>
+    <string name="ui_speed_goal" formatted="false">"準確率達 90% 即可創紀錄"</string>
+    <string name="ui_combo">"連擊"</string>
     <string name="ui_next_goal">"下個目標 · %1$s"</string>
 </resources>

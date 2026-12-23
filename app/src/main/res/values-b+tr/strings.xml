@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Satırı sil"</string>
     <string name="ui_record_statistics">"İstatistikleri kaydet"</string>
     <string name="ui_reset_statistics">"İstatistikleri sıfırla"</string>
-    <string name="ui_reset_statistics_message">"Tüm sayaç değerleri ve model işlem süreleri silinsin mi?"</string>
+    <string name="ui_reset_statistics_message">"Kaydedilen tüm istatistikler silinsin mi?"</string>
+    <string name="ui_best_speed">"En iyi hız testi"</string>
+    <string name="ui_speed_goal" formatted="false">"Rekor için %90 doğruluk gerekli"</string>
+    <string name="ui_combo">"Seri"</string>
     <string name="ui_next_goal">"Sonraki hedef · %1$s"</string>
 </resources>

@@ -24,7 +24,15 @@ import android.widget.*
 import org.json.JSONObject
 import java.text.NumberFormat
 
-class SpeedTestView(context:Context,modeControl:View?=null):LinearLayout(context) {
+class SpeedTestView(context:Context):LinearLayout(context) {
+    companion object {
+        private fun bestKey(passage:String,layout:String)="best-$passage-$layout"
+        fun personalBest(context:Context,passage:String,layout:String):JSONObject? {
+            val store=context.getSharedPreferences("speedtest",Context.MODE_PRIVATE)
+            val saved=store.getString(bestKey(passage,layout),null) ?: return null
+            return runCatching { JSONObject(saved).takeIf { it.optInt("version")==2 } }.getOrNull()
+        }
+    }
     private val prefs=Prefs(context)
     private val passage=SpeedPassages.selected(context,prefs)
     private fun newRun()=SpeedRun(passage.text,passage.id,passage.code,prefs.currentLayout.id)
@@ -37,18 +45,41 @@ class SpeedTestView(context:Context,modeControl:View?=null):LinearLayout(context
     private val muted=if(light) Color.rgb(110,111,108) else Color.rgb(160,161,158)
     private val surface=if(light) Color.rgb(237,237,233) else Color.rgb(35,36,37)
     private val control=if(light) Color.rgb(223,223,219) else Color.rgb(53,53,54)
-    private val stats=label("",18f).apply { typeface=Typeface.DEFAULT_BOLD }
-    private val outcome=label("",12f,muted)
-    private val pulse=label("",12f,accent)
-    private val reward=LinearLayout(context).apply {
-        orientation=VERTICAL;visibility=GONE
-        setPadding(dp(16),dp(14),dp(16),dp(16))
-        accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE
+    private val numbers=NumberFormat.getIntegerInstance(context.uiLocale())
+    private val percent=NumberFormat.getPercentInstance(context.uiLocale())
+    private val speed=NumberFormat.getNumberInstance(context.uiLocale()).apply { minimumFractionDigits=1;maximumFractionDigits=1 }
+    private val live=column()
+    private val reward=column().apply { visibility=GONE;accessibilityLiveRegion=ACCESSIBILITY_LIVE_REGION_POLITE }
+    private val hud=LinearLayout(context)
+    private val wpm=metric(hud,"WPM","0")
+    private val accuracy=metric(hud,context.tr("ACCURACY"),"—")
+    private val points=metric(hud,context.tr("SCORE"),"0")
+    private val position=label("",12f,muted)
+    private val progress=ProgressBar(context,null,android.R.attr.progressBarStyleHorizontal).apply {
+        max=passage.text.length;progressTintList=ColorStateList.valueOf(accent)
+        progressBackgroundTintList=ColorStateList.valueOf(control)
     }
-    private val streak=ProgressBar(context,null,android.R.attr.progressBarStyleHorizontal)
-    private val passageBox=FrameLayout(context).apply { background=shape(surface,20);clipToOutline=true }
-    private val share=action(context.tr("Share result"),true) { shareResult() }
+    private val multiplier=label("×1",13f,KeyboardTheme.ink(accent)).apply {
+        background=shape(accent,8);gravity=Gravity.CENTER;typeface=Typeface.DEFAULT_BOLD
+    }
+    private val chain=Array(10) { View(context).apply { background=shape(control,4) } }
+    private val combo=label("",13f)
+    private val targets=listOf("30 WPM",percent.format(.9),"×4")
+    private val goals=LinearLayout(context).apply { clipChildren=false;gravity=Gravity.CENTER_VERTICAL }
+    private val badges=targets.map { goal ->
+        val badge=label(goal,13f).apply { gravity=Gravity.CENTER;compoundDrawablePadding=dp(5) }
+        styleBadge(badge,false)
+        goals.addView(FrameLayout(context).apply {
+            clipChildren=false
+            addView(badge,FrameLayout.LayoutParams(-2,-2,Gravity.CENTER))
+        },LayoutParams(0,-2,1f))
+        badge
+    }
+    private val practice=label(context.tr("Practice run · paste or voice used"),13f,muted).apply {
+        gravity=Gravity.CENTER;visibility=GONE
+    }
     private var record=false
+    var onFinished:(Boolean)->Unit={}
     private var predictionCommit=false
     val editor:EditText=object:SpeedEditor(context,passage.text,ink,accent) {
         override fun onPrivateIMECommand(action:String?,data:Bundle?):Boolean {
@@ -75,51 +106,59 @@ class SpeedTestView(context:Context,modeControl:View?=null):LinearLayout(context
         }
     }
     private val tick=object:Runnable {
-        override fun run() { updateStats();if(!run.finished) postDelayed(this,100) }
+        override fun run() {
+            if(run.started==0L || run.finished) return
+            updateSpeed();postDelayed(this,200)
+        }
     }
     init {
         orientation=VERTICAL
         editor.apply {
-            id=generateViewId();textSize=20f;setTextColor(ink);gravity=Gravity.TOP
+            id=generateViewId();textSize=19f;setTextColor(ink);gravity=Gravity.TOP
             layoutDirection=android.text.TextUtils.getLayoutDirectionFromLocale(passage.locale)
-            textDirection=if(layoutDirection==android.view.View.LAYOUT_DIRECTION_RTL) android.view.View.TEXT_DIRECTION_RTL else android.view.View.TEXT_DIRECTION_LTR
+            textDirection=if(layoutDirection==LAYOUT_DIRECTION_RTL) TEXT_DIRECTION_RTL else TEXT_DIRECTION_LTR
             setTextLocale(passage.locale)
             inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            setPadding(dp(20),dp(20),dp(20),dp(38));background=null
+            setPadding(0,0,0,0);background=null
             addTextChangedListener(object:TextWatcher {
                 override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int) { }
                 override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { }
                 override fun afterTextChanged(value:Editable?) {
                     if(run.finished) return
-                    val previous=run.score
-                    val events=run.update(value.toString(),SystemClock.elapsedRealtime())
-                    if(events.isNotEmpty()) {
-                        pulse.text=if(events.last()) context.tr("+%1\$s · %2\$s combo ×%3\$s     %4\$s pts",run.score-previous,run.combo,run.multiplier,run.score) else context.tr("Miss · combo reset     %1\$s pts",run.score)
-                        pulse.animate().cancel();pulse.alpha=.5f;pulse.animate().alpha(1f).setDuration(160).start()
-                        streak.progress=if(run.multiplier==4) 10 else run.combo%10
-                    }
-                    updateStats();invalidate()
-                    if(run.finished) complete()
+                    val waiting=run.started==0L
+                    val level=run.multiplier
+                    run.update(value.toString(),SystemClock.elapsedRealtime())
+                    if(run.finished) { complete();return }
+                    if(waiting && run.started!=0L) postDelayed(tick,200)
+                    if(run.multiplier>level) pop(multiplier)
+                    updateStats()
                 }
             })
         }
-        passageBox.addView(editor,FrameLayout.LayoutParams(-1,-1))
-        pulse.setPadding(dp(20),0,dp(20),0)
-        passageBox.addView(pulse,FrameLayout.LayoutParams(-1,dp(28),Gravity.BOTTOM).apply { bottomMargin=dp(3) })
-        streak.max=10;streak.progressTintList=ColorStateList.valueOf(accent)
-        streak.progressBackgroundTintList=ColorStateList.valueOf(surface)
-        passageBox.addView(streak,FrameLayout.LayoutParams(-1,dp(3),Gravity.BOTTOM))
-        addView(stats,LayoutParams(-1,-2))
-        val attribution=context.tr("DANTE / INFERNO I")+" · "+passage.locale.getDisplayLanguage(context.uiLocale())
-        addView(label(attribution,12f,muted),LayoutParams(-1,-2).apply { topMargin=dp(4);bottomMargin=dp(12) })
-        addView(passageBox,LayoutParams(-1,dp(140)))
-        if(modeControl!=null) addView(modeControl,LayoutParams(-1,-2).apply { topMargin=dp(8) })
-        addView(outcome,LayoutParams(-1,-2).apply { topMargin=dp(8) })
-        addView(reward,LayoutParams(-1,-2).apply { topMargin=dp(12) })
-        val buttons=LinearLayout(context).apply { setPadding(0,dp(12),0,0) }
-        buttons.addView(action(context.tr("Restart")) { restart() },LayoutParams(0,dp(48),1f).apply { marginEnd=dp(8) })
-        buttons.addView(share,LayoutParams(0,dp(48),1f));addView(buttons)
-        share.visibility=GONE;pulse.text=context.tr("Every character counts · ×1")
+        live.addView(hud)
+        live.addView(LinearLayout(context).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            val attribution=context.tr("DANTE / INFERNO I")+" · "+passage.locale.getDisplayLanguage(context.uiLocale())
+            addView(label(attribution,12f,muted),LayoutParams(0,-2,1f))
+            addView(position)
+        },LayoutParams(-1,-2).apply { topMargin=dp(12) })
+        live.addView(progress,LayoutParams(-1,dp(9)).apply { topMargin=dp(2);bottomMargin=dp(6) })
+        val meter=LinearLayout(context).apply {
+            gravity=Gravity.CENTER_VERTICAL;clipChildren=false;clipToPadding=false
+            addView(multiplier,LayoutParams(dp(36),dp(24)))
+            for(segment in chain) addView(segment,LayoutParams(0,dp(6),1f).apply { marginStart=dp(4) })
+            addView(combo,LayoutParams(-2,-2).apply { marginStart=dp(10) })
+        }
+        live.addView(column().apply {
+            background=shape(surface,20);setPadding(dp(15),dp(12),dp(15),dp(12))
+            clipChildren=false;clipToPadding=false
+            addView(editor,LayoutParams(-1,0,1f))
+            addView(meter,LayoutParams(-1,-2).apply { topMargin=dp(8) })
+        },LayoutParams(-1,dp(138),1f))
+        live.addView(goals,LayoutParams(-1,-2).apply { topMargin=dp(12) })
+        live.addView(practice,LayoutParams(-1,-2).apply { topMargin=dp(12) })
+        addView(live,LayoutParams(-1,-2,1f))
+        addView(reward,LayoutParams(-1,-2))
         updateStats()
     }
     private fun command(action:String?,data:Bundle?):Boolean {
@@ -127,90 +166,158 @@ class SpeedTestView(context:Context,modeControl:View?=null):LinearLayout(context
             predictionCommit=true;run.predictionTaps++;run.assistedWords+=data?.getInt("words",1) ?: 1
             return true
         }
-        if(action=="org.lokey.app.VOICE" || action=="org.lokey.app.PASTE") { run.disqualify();return true }
+        if(action=="org.lokey.app.VOICE" || action=="org.lokey.app.PASTE") { if(!run.finished) { run.disqualify();updateGoals(0.0) };return true }
         return false
     }
     private fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
     private fun shape(color:Int,radius:Int)=GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat() }
     private fun label(value:String,size:Float,color:Int=ink)=TextView(context).apply { text=value;textSize=size;setTextColor(color);gravity=Gravity.CENTER_VERTICAL }
-    private fun action(value:String,primary:Boolean=false,clicked:()->Unit)=label(value,14f,if(primary) (if(light) Color.rgb(248,248,245) else Color.rgb(23,24,25)) else ink).apply {
+    private fun action(value:String,primary:Boolean=false,clicked:()->Unit)=label(value,14f,if(primary) KeyboardTheme.ink(accent) else ink).apply {
         val fill=if(primary) accent else control
-        gravity=Gravity.CENTER;typeface=Typeface.DEFAULT_BOLD;setPadding(dp(8),0,dp(8),0)
+        gravity=Gravity.CENTER;typeface=Typeface.DEFAULT_BOLD;minHeight=dp(50);setPadding(dp(8),dp(12),dp(8),dp(12))
         background=RippleDrawable(ColorStateList.valueOf(KeyboardTheme.blend(fill,ink,.2f)),shape(fill,13),shape(Color.WHITE,13))
         isClickable=true;isFocusable=true;isSoundEffectsEnabled=false;setOnClickListener { clicked() }
     }
-    private fun bestKey()="best-${run.passageId}-${run.layout}"
-    private fun best():JSONObject?=runCatching { JSONObject(store.getString(bestKey(),null) ?: return null).takeIf { it.optInt("version")==2 } }.getOrNull()
-    private fun updateStats() {
-        val summary=String.format(context.uiLocale(),context.tr("%1\$.0f WPM · %2\$.0f%% accuracy · %3\$d/%4\$d"),run.wpm(SystemClock.elapsedRealtime()),run.accuracy,run.index,run.passage.length)
-        if(stats.text.toString()!=summary) stats.text=summary
-        if(!run.finished) {
-            val note=when {
-            !run.eligible -> context.tr("Practice run · paste or voice used")
-                run.started==0L -> best()?.let {
-                    String.format(context.uiLocale(),context.tr("Personal best %1\$.1f WPM · %2\$d character combo"),it.getDouble("wpm"),it.getInt("combo"))
-                }
-                else -> null
+    private fun column()=LinearLayout(context).apply { orientation=VERTICAL }
+    private fun metric(row:LinearLayout,title:String,value:String):TextView {
+        if(row.childCount>0) row.addView(View(context).apply { setBackgroundColor(control) },LayoutParams(dp(1),dp(32)))
+        val number=label(value,22f).apply { typeface=Typeface.DEFAULT_BOLD;gravity=Gravity.CENTER }
+        row.gravity=Gravity.CENTER_VERTICAL
+        row.addView(column().apply {
+            addView(number)
+            addView(label(title,11f,muted).apply { gravity=Gravity.CENTER })
+        },LayoutParams(0,-2,1f))
+        return number
+    }
+    private fun pop(view:View,delay:Long=0) {
+        view.animate().cancel()
+        view.scaleX=.74f;view.scaleY=.74f
+        view.animate().scaleX(1f).scaleY(1f).setStartDelay(delay).setDuration(320)
+            .setInterpolator(android.view.animation.OvershootInterpolator()).start()
+    }
+    private fun styleBadge(view:TextView,earned:Boolean,large:Boolean=false) {
+        view.isSelected=earned
+        val color=if(!earned) muted else if(light) Color.rgb(163,93,0) else Color.rgb(255,201,87)
+        val icon=if(earned) FeelIcon.Kind.EarnedStar else FeelIcon.Kind.Star
+        val star=FeelIcon(icon,dp(if(large) 32 else 18),color)
+        view.setTextColor(if(earned) ink else muted)
+        view.setCompoundDrawablesRelativeWithIntrinsicBounds(if(large) null else star,if(large) star else null,null,null)
+    }
+    private fun achieved(index:Int,rate:Double)=run.eligible && run.started!=0L && when(index) {
+        0 -> rate>=30
+        1 -> run.accurate
+        else -> run.topMultiplier
+    }
+    private fun updateGoals(rate:Double) {
+        practice.visibility=if(run.eligible) GONE else VISIBLE
+        goals.visibility=if(run.eligible) VISIBLE else GONE
+        badges.forEachIndexed { index,view ->
+            val earned=achieved(index,rate)
+            if(view.isSelected!=earned) {
+                styleBadge(view,earned)
+                if(earned) pop(view)
             }
-            outcome.visibility=if(note==null) GONE else VISIBLE
-            if(note!=null && outcome.text.toString()!=note) outcome.text=note
         }
+    }
+    private fun updateSpeed() {
+        val rate=run.wpm(SystemClock.elapsedRealtime())
+        val display=numbers.format(rate.toInt())
+        if(wpm.text.toString()!=display) wpm.text=display
+        updateGoals(rate)
+    }
+    private fun updateStats() {
+        accuracy.text=if(run.index==0) "—" else percent.format(run.accuracy.toInt()/100.0)
+        points.text=numbers.format(run.score)
+        position.text=numbers.format(run.index)+" / "+numbers.format(run.passage.length)
+        progress.progress=run.index
+        combo.text=context.getString(R.string.ui_combo)+" "+numbers.format(run.combo)
+        multiplier.text="×"+numbers.format(run.multiplier)
+        val filled=if(run.multiplier==4) 10 else run.combo%10
+        chain.forEachIndexed { i,segment ->
+            (segment.background as GradientDrawable).setColor(if(i<filled) accent else control)
+        }
+        updateSpeed()
     }
     private fun complete() {
-        val now=SystemClock.elapsedRealtime();val score=run.snapshot(now)
-        record=run.eligible && run.accuracy>=90 && run.wpm(now)>(best()?.optDouble("wpm") ?: 0.0)
-        store.edit().putString("last",score.toString()).apply()
-        if(record) store.edit().putString(bestKey(),score.toString()).apply()
-        showReward(score)
-        share.visibility=VISIBLE;editor.clearFocus();editor.isEnabled=false
-        context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(editor.windowToken,0)
         removeCallbacks(tick)
+        val rate=run.wpm(run.ended)
+        val best=personalBest(context,run.passageId,run.layout)
+        record=run.qualifies && rate>(best?.optDouble("wpm") ?: 0.0)
+        val score=run.snapshot(run.ended).toString()
+        val edit=store.edit().putString("last",score)
+        if(record) edit.putString(bestKey(run.passageId,run.layout),score)
+        edit.apply()
+        TypingStats.shared(context).speedTest(run)
+        context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(editor.windowToken,0)
+        editor.clearFocus();editor.isEnabled=false;live.visibility=GONE
+        showReward(rate,best)
+        onFinished(true)
     }
-    private fun showReward(score:JSONObject) {
-        val locale=context.uiLocale()
-        val numbers=NumberFormat.getIntegerInstance(locale)
-        val percent=NumberFormat.getPercentInstance(locale).apply { minimumFractionDigits=1 }
-        val speed=NumberFormat.getNumberInstance(locale).apply { minimumFractionDigits=1;maximumFractionDigits=1 }
-        reward.background=shape(KeyboardTheme.blend(surface,accent,.08f),18).apply {
-            setStroke(dp(1),if(record) accent else control)
-        }
+    private fun showReward(rate:Double,best:JSONObject?) {
         val status=when {
-            record -> context.tr("A new personal best.")
             !run.eligible -> context.tr("Practice run · Voice or paste used")
+            record -> context.tr("A new personal best.")
+            else -> context.tr("Words on fire.")
+        }
+        val panel=column().apply {
+            gravity=Gravity.CENTER_HORIZONTAL
+            background=shape(KeyboardTheme.blend(surface,accent,.07f),22).apply { if(record) setStroke(dp(1),accent) }
+            setPadding(dp(12),dp(26),dp(12),dp(26))
+        }
+        panel.addView(label(status,17f).apply {
+            typeface=Typeface.DEFAULT_BOLD;gravity=Gravity.CENTER
+            if(record) setFeelIcon(FeelIcon.Kind.Trophy,accent)
+        },LayoutParams(-2,-2))
+        panel.addView(label(speed.format(rate),54f).apply {
+            typeface=Typeface.DEFAULT_BOLD;gravity=Gravity.CENTER
+        },LayoutParams(-1,-2).apply { topMargin=dp(12) })
+        panel.addView(label(context.tr("WORDS PER MINUTE"),12f,muted).apply { gravity=Gravity.CENTER })
+        if(run.eligible) {
+            val stars=LinearLayout(context)
+            targets.forEachIndexed { index,goal ->
+                val earned=achieved(index,rate)
+                val view=label(goal,13f).apply {
+                    gravity=Gravity.CENTER;compoundDrawablePadding=dp(6)
+                    styleBadge(this,earned,true)
+                }
+                stars.addView(view,LayoutParams(0,-2,1f))
+                if(earned) pop(view,180L+index*110)
+            }
+            panel.addView(stars,LayoutParams(-1,-2).apply { topMargin=dp(24) })
+        }
+        panel.addView(View(context).apply { setBackgroundColor(control) },LayoutParams(-1,dp(1)).apply {
+            topMargin=dp(24);bottomMargin=dp(18)
+        })
+        val metrics=LinearLayout(context)
+        val precise=NumberFormat.getPercentInstance(context.uiLocale()).apply { maximumFractionDigits=1 }
+        metric(metrics,context.tr("ACCURACY"),precise.format(run.accuracy/100))
+        metric(metrics,context.tr("SCORE"),numbers.format(run.score))
+        metric(metrics,context.tr("BEST COMBO"),numbers.format(run.bestCombo))
+        panel.addView(metrics)
+        val note=when {
+            !run.eligible || record -> null
+            !run.qualifies -> context.getString(R.string.ui_speed_goal)
+            best!=null -> context.tr("Personal best %1\$.1f WPM · %2\$d character combo",best.getDouble("wpm"),best.getInt("combo"))
             else -> null
         }
-        if(status!=null) reward.addView(label(status,14f).apply {
-            typeface=Typeface.DEFAULT_BOLD
-            if(record) {
-                compoundDrawablePadding=dp(8)
-                setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(FeelIcon.Kind.Trophy,dp(22),accent),null,null,null)
-            }
-        },LayoutParams(-1,-2).apply { bottomMargin=dp(6) })
-        reward.addView(label(speed.format(score.getDouble("wpm")),40f).apply { typeface=Typeface.DEFAULT_BOLD })
-        reward.addView(label(context.tr("WORDS PER MINUTE"),11f,muted).apply { isAccessibilityHeading=true })
-        val metrics=LinearLayout(context)
-        fun metric(title:String,value:String) {
-            metrics.addView(LinearLayout(context).apply {
-                orientation=VERTICAL;setPaddingRelative(0,0,dp(8),0)
-                addView(label(value,18f).apply { typeface=Typeface.DEFAULT_BOLD })
-                addView(label(context.tr(title),11f,muted))
-            },LayoutParams(0,-2,1f))
-        }
-        metric("ACCURACY",percent.format(score.getDouble("accuracy")/100))
-        metric("SCORE",numbers.format(score.getInt("score")))
-        metric("BEST COMBO",numbers.format(score.getInt("combo")))
-        reward.addView(metrics,LayoutParams(-1,-2).apply { topMargin=dp(12) })
-        passageBox.visibility=GONE;stats.visibility=GONE;outcome.visibility=GONE
+        if(note!=null) panel.addView(label(note,13f,muted).apply {
+            gravity=Gravity.CENTER
+        },LayoutParams(-1,-2).apply { topMargin=dp(20) })
+        reward.addView(panel)
+        reward.addView(action(context.tr("Restart"),true) { restart() },LayoutParams(-1,-2).apply { topMargin=dp(16) })
+        reward.addView(action(context.tr("Share result")) { shareResult() },LayoutParams(-1,-2).apply { topMargin=dp(10) })
         reward.visibility=VISIBLE
     }
     fun restart() {
+        removeCallbacks(tick)
         run=newRun();predictionCommit=false;record=false
-        editor.isEnabled=true;editor.setText("");share.visibility=GONE;streak.progress=0
         reward.visibility=GONE;reward.removeAllViews()
-        passageBox.visibility=VISIBLE;stats.visibility=VISIBLE
-        pulse.text=context.tr("Every character counts · ×1");updateStats();removeCallbacks(tick);post(tick)
+        onFinished(false)
+        live.visibility=VISIBLE;editor.isEnabled=true;editor.setText("")
         editor.requestFocus()
-        editor.post { context.getSystemService(InputMethodManager::class.java).showSoftInput(editor,InputMethodManager.SHOW_IMPLICIT) }
+        editor.post {
+            if(editor.isAttachedToWindow && editor.hasFocus()) context.getSystemService(InputMethodManager::class.java).showSoftInput(editor,0)
+        }
     }
     private fun shareResult() {
         if(!run.finished) return
@@ -221,6 +328,9 @@ class SpeedTestView(context:Context,modeControl:View?=null):LinearLayout(context
         }
         context.startActivity(Intent.createChooser(intent,context.tr("Share your Lokey record")))
     }
-    override fun onAttachedToWindow() { super.onAttachedToWindow();post(tick) }
-    override fun onDetachedFromWindow() { removeCallbacks(tick);pulse.animate().cancel();super.onDetachedFromWindow() }
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if(run.started!=0L && !run.finished) post(tick)
+    }
+    override fun onDetachedFromWindow() { removeCallbacks(tick);super.onDetachedFromWindow() }
 }

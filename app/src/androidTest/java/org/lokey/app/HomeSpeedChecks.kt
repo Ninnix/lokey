@@ -7,7 +7,6 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityWindowInfo
-import android.widget.Switch
 import android.widget.TextView
 import org.json.JSONArray
 import org.json.JSONObject
@@ -69,7 +68,7 @@ object HomeSpeedChecks {
                 val activity=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","lab").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
                 try {
                     await { var ready=false;test.runOnMainSync { ready=activity.hasWindowFocus() };ready }
-                    test.runOnMainSync { views(activity.window.decorView).filterIsInstance<Switch>().first { it.text.toString()=="Speed test" }.performClick() }
+                    test.runOnMainSync { views(activity.window.decorView).filterIsInstance<SpeedGauge>().single().let { (it.parent as View).performClick() } }
                     await { keyboard().any { it.substringBefore(',').equals(first,true) } }
                     check(prefs.layout==id)
                     var language="";var direction=0
@@ -80,7 +79,7 @@ object HomeSpeedChecks {
                     }
                     check(language==LanguageLayouts.all.getValue(name).code && direction==if(name=="Persian") View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR)
                     shot("speed-selected-$id")
-                    test.runOnMainSync { views(activity.window.decorView).filterIsInstance<Switch>().first { it.text.toString()=="Speed test" }.performClick() }
+                    test.runOnMainSync { views(activity.window.decorView).filterIsInstance<BackButton>().single().performClick() }
                     await {
                         val keys=keyboard()
                         keys.any { it.substringBefore(',').equals(first,true) }

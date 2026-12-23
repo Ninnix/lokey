@@ -26,10 +26,26 @@ object StatisticsChecks {
         try {
             val empty=fixture.snapshot()
             check(!fixture.enabled)
+            fun finish(elapsed:Long,text:String="abcdefghij")=SpeedRun("abcdefghij").apply {
+                update("a",1000);update(text,1000+elapsed)
+            }
+            fixture.speedTest(finish(1000))
             fixture.suggestion(10);fixture.correction();fixture.dictation();fixture.sample("lfm",500)
             fixture.speechSample("parakeet",16_000,500);fixture.flush()
             check(fixture.snapshot()==empty && TypingStats(context,name).snapshot()==empty)
             fixture.enabled=true
+            check(fixture.bestSpeed()==null)
+            fixture.speedTest(SpeedRun("abcd").apply { update("a",1000) })
+            fixture.speedTest(finish(1000).apply { disqualify() })
+            fixture.speedTest(finish(1000,"abcdXXghij"))
+            check(fixture.bestSpeed()==null)
+            fixture.speedTest(finish(4000))
+            check(fixture.bestSpeed()!!.getDouble("wpm")==30.0)
+            fixture.speedTest(finish(2000,"abcdefghiX"))
+            fixture.speedTest(finish(3000))
+            val best=TypingStats(context,name).bestSpeed()!!
+            check(best.getDouble("wpm")==54.0 && best.getDouble("accuracy")==90.0)
+            check(best.getInt("combo")==9 && best.getInt("score")==90 && best.getString("language")=="en")
             for(ms in 1..67) fixture.sample("lfm",ms*1_000_000L)
             fixture.sample("qwen",25_000_000L);fixture.suggestion(4);fixture.correction();fixture.dictation()
             fixture.speechSample("parakeet",32_000,800_000_000L);fixture.speechSample("parakeet",16_000,400_000_000L)
@@ -40,16 +56,24 @@ object StatisticsChecks {
             check(saved.models["parakeet"]==TypingStats.Timing(2,400.0,400.0))
             check(TypingStats(context,name).enabled)
             fixture.enabled=false
+            fixture.speedTest(finish(1000))
+            check(fixture.bestSpeed()==null)
+            fixture.enabled=true
+            check(fixture.bestSpeed()!!.getDouble("wpm")==54.0)
+            fixture.enabled=false
             fixture.suggestion(1);fixture.correction();fixture.dictation();fixture.sample("lfm",300);fixture.flush()
             check(fixture.snapshot()==saved && !TypingStats(context,name).enabled)
             fixture.reset()
             check(!fixture.enabled && fixture.snapshot()==empty && TypingStats(context,name).snapshot()==empty)
             fixture.enabled=true
+            check(fixture.bestSpeed()==null)
             fixture.suggestion(3);fixture.sample("lfm",100)
+            fixture.speedTest(finish(1000))
             fixture.reset();fixture.flush()
             val reset=TypingStats(context,name)
-            check(reset.enabled && reset.snapshot()==empty)
-            return JSONObject().put("off_by_default",true).put("paused",true).put("reset_and_reopen",true).put("bounded_timings",true)
+            check(reset.enabled && reset.snapshot()==empty && reset.bestSpeed()==null)
+            return JSONObject().put("off_by_default",true).put("paused",true).put("reset_and_reopen",true)
+                .put("bounded_timings",true).put("fastest_qualifying_run_only",true)
         } finally { context.deleteSharedPreferences(name) }
     }
     fun run(test:Instrumentation,context:Context):JSONObject {

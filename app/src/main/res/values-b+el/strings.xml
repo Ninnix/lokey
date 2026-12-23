@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Διαγραφή σειράς"</string>
     <string name="ui_record_statistics">"Καταγραφή στατιστικών"</string>
     <string name="ui_reset_statistics">"Μηδενισμός στατιστικών"</string>
-    <string name="ui_reset_statistics_message">"Να διαγραφούν όλοι οι μετρητές και οι χρόνοι εκτέλεσης των μοντέλων;"</string>
+    <string name="ui_reset_statistics_message">"Να διαγραφούν όλα τα στατιστικά που καταγράφηκαν;"</string>
+    <string name="ui_best_speed">"Καλύτερη δοκιμή ταχύτητας"</string>
+    <string name="ui_speed_goal" formatted="false">"Χρειάζεσαι 90% ακρίβεια για ρεκόρ"</string>
+    <string name="ui_combo">"Σερί"</string>
     <string name="ui_next_goal">"Επόμενος στόχος · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Odstrániť riadok"</string>
     <string name="ui_record_statistics">"Zaznamenávať štatistiky"</string>
     <string name="ui_reset_statistics">"Vynulovať štatistiky"</string>
-    <string name="ui_reset_statistics_message">"Odstrániť všetky počítadlá a časy spracovania modelov?"</string>
+    <string name="ui_reset_statistics_message">"Odstrániť všetky zaznamenané štatistiky?"</string>
+    <string name="ui_best_speed">"Najlepší výsledok testu rýchlosti"</string>
+    <string name="ui_speed_goal" formatted="false">"Na rekord potrebujete 90 % presnosť"</string>
+    <string name="ui_combo">"Séria"</string>
     <string name="ui_next_goal">"Ďalší cieľ · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Удалить ряд"</string>
     <string name="ui_record_statistics">"Записывать статистику"</string>
     <string name="ui_reset_statistics">"Сбросить статистику"</string>
-    <string name="ui_reset_statistics_message">"Удалить все показания счётчиков и замеры времени работы моделей?"</string>
+    <string name="ui_reset_statistics_message">"Удалить всю записанную статистику?"</string>
+    <string name="ui_best_speed">"Лучший результат теста скорости"</string>
+    <string name="ui_speed_goal" formatted="false">"Для рекорда нужна точность 90%"</string>
+    <string name="ui_combo">"Серия"</string>
     <string name="ui_next_goal">"Следующая цель · %1$s"</string>
 </resources>

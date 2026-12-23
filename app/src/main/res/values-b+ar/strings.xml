@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"حذف الصف"</string>
     <string name="ui_record_statistics">"تسجيل الإحصاءات"</string>
     <string name="ui_reset_statistics">"إعادة ضبط الإحصاءات"</string>
-    <string name="ui_reset_statistics_message">"هل تريد حذف جميع الأعداد وأزمنة تشغيل النماذج؟"</string>
+    <string name="ui_reset_statistics_message">"هل تريد حذف جميع الإحصاءات المسجلة؟"</string>
+    <string name="ui_best_speed">"أفضل نتيجة لاختبار السرعة"</string>
+    <string name="ui_speed_goal" formatted="false">"حقق دقة 90% لتسجيل رقم قياسي"</string>
+    <string name="ui_combo">"تتابع"</string>
     <string name="ui_next_goal">"الهدف التالي · %1$s"</string>
 </resources>

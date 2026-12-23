@@ -36,10 +36,12 @@ In Models → Statistics for nerds, Record statistics is off by default. If you
 turn it on, Lokey counts accepted suggestions, characters saved, applied
 autocorrections and inserted dictations. It also keeps up to 64 recent
 autocomplete or dictation timings per model. Private fields are excluded.
-Only totals, durations and model identifiers are saved for these statistics.
-They stay on your device. Turning recording off stops new measurements and
-keeps existing results, including those from previous versions. Reset statistics
-clears these counts and timings without changing the recording setting.
+While recording is on, Lokey also keeps the fastest qualifying speed test's
+words per minute, accuracy, score, longest combo and passage language.
+All statistics stay on your device. Turning recording off stops new
+measurements, hides the speed record and keeps existing results. Reset
+statistics clears the counts, timings and speed record without changing
+the recording setting.
 
 Adaptive letter sizes use current on-device probability estimates from the
 installed text model or bundled public dictionary/context tables. The offline
@@ -153,9 +155,10 @@ Lokey stores your preferences, selected languages and models, custom layouts,
 saved designs and copies of images you choose in private app storage. Model
 files, partial downloads and the download queue are also stored there.
 
-The speed test stores scores and performance measures, such as speed,
-accuracy and elapsed time, for its fixed practice passage. It does not store
-an arbitrary transcript of your typing. If you choose Share result, Lokey
+The speed test keeps the last result and personal bests by passage and
+layout separately from optional statistics. These game records include
+speed, accuracy and elapsed time and remain when you reset statistics.
+The game does not store a transcript of your typing. If you choose Share result, Lokey
 creates a score image in its cache and gives the app you select permission
 to read that image. The selected app then handles the shared copy.
 

@@ -77,7 +77,13 @@ Gateron Brown is a separate recorded tap from the WhatPulse switch sound board, 
 
 ## Speed test
 
-Enable **Speed test** using the switch below Try it’s typing box. The same box shows the 47-word opening passage of Dante's Inferno I, in Henry Wadsworth Longfellow's 1867 English translation ([source](https://www.gutenberg.org/ebooks/1004)), as faded text. Typed characters fill the passage in; mistakes use the accent color. Letters, spaces and punctuation each count as a hit or miss. Consecutive hits raise the multiplier every ten characters, up to ×4, with points and a combo meter inside the box. Editing earlier text cannot farm hits. The timer starts on first input and freezes after all character positions are scored. WPM counts correctly matched characters divided by five; accuracy measures first-attempt characters. Prediction taps and inserted words are tracked, including multi-word suggestions. Voice or paste marks a practice run. A completed eligible run needs at least 90% accuracy to become a personal best. Character-based records use a separate key from older word-scored records.
+Tap **Speed test** above the Try it editor. Back returns to the draft. The test uses the opening of Dante's Inferno I in the selected language. The English passage comes from [Henry Wadsworth Longfellow's 1867 translation](https://www.gutenberg.org/ebooks/1004).
+
+Follow the faded text. The timer starts on first input and freezes when all positions have been scored. Each letter, space and punctuation mark counts on the first attempt. Mistakes appear in the accent color and break the combo. Editing earlier text cannot earn extra points. Each ten consecutive hits adds a multiplier level up to ×4. WPM measures correct characters per minute divided by five.
+
+The three stars track 30 WPM, 90% accuracy and a streak of 30 correct characters (×4). Speed and accuracy use the final values, while the streak uses the longest combo. Prediction taps and inserted words are tracked, including multi-word suggestions. Voice and paste turn a run into practice, with no stars or records.
+
+Personal bests require at least 90% accuracy and are kept per passage and layout. If Record statistics is on, the fastest qualifying run across passages and layouts also appears in Statistics for nerds. Reset statistics clears that entry and keeps the game's personal bests.
 
 Records stay on the phone. Share result opens Android's share sheet with a generated 1080×1350 PNG; the image is exposed through a read-only, URI-granted provider. No account, leaderboard, server, or new Android dependencies are used. `artifacts/speedtest-scorecard-preview.png` is a synthetic preview from the test, not a measured typing record.
 

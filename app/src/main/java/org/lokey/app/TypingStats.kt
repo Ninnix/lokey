@@ -3,6 +3,7 @@ package org.lokey.app
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import org.json.JSONObject
 
 internal class TypingStats(context:Context,name:String="typing_statistics") {
     data class Timing(val count:Int,val medianMs:Double,val p95Ms:Double)
@@ -30,6 +31,19 @@ internal class TypingStats(context:Context,name:String="typing_statistics") {
     @Synchronized fun suggestion(saved:Int) { if(enabled) { suggestions++;characters+=saved;changed() } }
     @Synchronized fun correction() { if(enabled) { corrections++;changed() } }
     @Synchronized fun dictation() { if(enabled) { dictations++;changed() } }
+    // Keep this separate from the game's personal bests. Opting in never imports old runs.
+    @Synchronized fun bestSpeed():JSONObject? {
+        if(!enabled) return null
+        return store.getString("speed_best",null)?.let { JSONObject(it) }
+    }
+    @Synchronized fun speedTest(run:SpeedRun) {
+        if(!enabled || !run.qualifies) return
+        val wpm=run.wpm(run.ended)
+        if(wpm<=(bestSpeed()?.optDouble("wpm") ?: 0.0)) return
+        val best=JSONObject().put("wpm",wpm).put("accuracy",run.accuracy)
+            .put("combo",run.bestCombo).put("score",run.score).put("language",run.language)
+        store.edit().putString("speed_best",best.toString()).apply()
+    }
     fun speechSample(model:String,sampleCount:Int,nanos:Long) {
         // Voice captures 16 kHz PCM. Normalize to one second of recorded audio.
         if(sampleCount>0) sample(model,(nanos*16_000.0/sampleCount).toLong())

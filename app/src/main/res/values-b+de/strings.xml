@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Zeile löschen"</string>
     <string name="ui_record_statistics">"Statistiken erfassen"</string>
     <string name="ui_reset_statistics">"Statistiken zurücksetzen"</string>
-    <string name="ui_reset_statistics_message">"Alle Zählerstände und Zeitmessungen der Modelle löschen?"</string>
+    <string name="ui_reset_statistics_message">"Alle erfassten Statistiken löschen?"</string>
+    <string name="ui_best_speed">"Bester Tempotest"</string>
+    <string name="ui_speed_goal" formatted="false">"90 % Genauigkeit für einen Rekord"</string>
+    <string name="ui_combo">"Serie"</string>
     <string name="ui_next_goal">"Nächstes Ziel · %1$s"</string>
 </resources>

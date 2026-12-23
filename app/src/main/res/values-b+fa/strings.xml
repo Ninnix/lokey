@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"حذف ردیف"</string>
     <string name="ui_record_statistics">"ثبت آمار"</string>
     <string name="ui_reset_statistics">"بازنشانی آمار"</string>
-    <string name="ui_reset_statistics_message">"همهٔ شمارش‌ها و زمان‌های پردازش مدل‌ها حذف شوند؟"</string>
+    <string name="ui_reset_statistics_message">"همهٔ آمار ثبت‌شده حذف شود؟"</string>
+    <string name="ui_best_speed">"بهترین نتیجهٔ آزمون سرعت"</string>
+    <string name="ui_speed_goal" formatted="false">"برای ثبت رکورد به دقت 90% نیاز دارید"</string>
+    <string name="ui_combo">"زنجیره"</string>
     <string name="ui_next_goal">"هدف بعدی · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Padam baris"</string>
     <string name="ui_record_statistics">"Rekod statistik"</string>
     <string name="ui_reset_statistics">"Tetapkan semula statistik"</string>
-    <string name="ui_reset_statistics_message">"Padam semua kiraan dan rekod masa pemprosesan model?"</string>
+    <string name="ui_reset_statistics_message">"Padam semua statistik yang dirakam?"</string>
+    <string name="ui_best_speed">"Keputusan ujian kelajuan terbaik"</string>
+    <string name="ui_speed_goal" formatted="false">"Capai ketepatan 90% untuk mencipta rekod"</string>
+    <string name="ui_combo">"Kombo"</string>
     <string name="ui_next_goal">"Sasaran seterusnya · %1$s"</string>
 </resources>

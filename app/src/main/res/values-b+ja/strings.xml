@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"行を削除"</string>
     <string name="ui_record_statistics">"統計を記録"</string>
     <string name="ui_reset_statistics">"統計をリセット"</string>
-    <string name="ui_reset_statistics_message">"すべてのカウントとモデルの処理時間の記録を削除しますか？"</string>
+    <string name="ui_reset_statistics_message">"記録した統計をすべて削除しますか？"</string>
+    <string name="ui_best_speed">"速度テストの最高記録"</string>
+    <string name="ui_speed_goal" formatted="false">"正確さ90%以上で記録に挑戦"</string>
+    <string name="ui_combo">"コンボ"</string>
     <string name="ui_next_goal">"次の目標 · %1$s"</string>
 </resources>

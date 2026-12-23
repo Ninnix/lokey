@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"행 삭제"</string>
     <string name="ui_record_statistics">"통계 기록"</string>
     <string name="ui_reset_statistics">"통계 초기화"</string>
-    <string name="ui_reset_statistics_message">"모든 횟수와 모델 처리 시간 기록을 삭제할까요?"</string>
+    <string name="ui_reset_statistics_message">"기록된 통계를 모두 삭제할까요?"</string>
+    <string name="ui_best_speed">"속도 테스트 최고 기록"</string>
+    <string name="ui_speed_goal" formatted="false">"정확도 90% 이상으로 기록에 도전하세요"</string>
+    <string name="ui_combo">"콤보"</string>
     <string name="ui_next_goal">"다음 목표 · %1$s"</string>
 </resources>

@@ -16,13 +16,12 @@ open class SpeedEditor(context:Context,private val passage:String,private val in
     private var shown:String?=null
     private var available=0
     private var preview:StaticLayout?=null
-    private var caret=-1
     private var cursorOn=true
     private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
     private val blink=object:Runnable {
         override fun run() { cursorOn=!cursorOn;invalidate();postDelayed(this,500) }
     }
-    init { hint=passage;isCursorVisible=false;contentDescription="Speed test typing area" }
+    init { hint=passage;isCursorVisible=false;contentDescription=context.tr("Speed test") }
     private fun layoutText():StaticLayout? {
         val width=width-compoundPaddingLeft-compoundPaddingRight
         if(width<=0) return null
@@ -38,12 +37,12 @@ open class SpeedEditor(context:Context,private val passage:String,private val in
                 if(!correct) display.setSpan(BackgroundColorSpan((accent and 0xffffff) or 0x22000000),start,end,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 start=end
             }
-            val paint=TextPaint(this.paint).apply { color=(ink and 0xffffff) or 0x44000000 }
+            val paint=TextPaint(this.paint).apply { color=(ink and 0xffffff) or 0x88000000.toInt() }
             preview=StaticLayout.Builder.obtain(display,0,display.length,paint,width)
                 .setTextDirection(if(layoutDirection==LAYOUT_DIRECTION_RTL) android.text.TextDirectionHeuristics.FIRSTSTRONG_RTL else android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR)
                 .setIncludePad(includeFontPadding).setLineSpacing(lineSpacingExtra,lineSpacingMultiplier)
                 .setBreakStrategy(breakStrategy).setHyphenationFrequency(hyphenationFrequency).build()
-            shown=typed;available=width;caret=-1
+            shown=typed;available=width
         }
         return preview
     }
@@ -52,14 +51,18 @@ open class SpeedEditor(context:Context,private val passage:String,private val in
         val position=selectionEnd.coerceIn(0,text.length)
         val line=lines.getLineForOffset(position)
         val oldScroll=scrollY
-        if(caret!=position) {
-            val room=(height-compoundPaddingTop-compoundPaddingBottom).coerceAtLeast(1)
-            val top=lines.getLineTop(line);val bottom=lines.getLineBottom(line)
-            val next=when { top<scrollY -> top;bottom>scrollY+room -> bottom-room;else -> scrollY }
-            scrollTo(0,next.coerceAtLeast(0));caret=position
-        }
+        // Show whole lines, keeping the next line visible while typing.
+        val room=(height-compoundPaddingTop-compoundPaddingBottom).coerceAtLeast(1)
+        val ahead=lines.getLineBottom(minOf(line+1,lines.lineCount-1))
+        var first=minOf(line,lines.getLineForVertical(oldScroll))
+        while(first>0 && lines.height-lines.getLineTop(first-1)<=room) first--
+        while(first<line && ahead-lines.getLineTop(first)>room) first++
+        scrollTo(0,lines.getLineTop(first))
+        var last=lines.getLineForVertical(scrollY+room-1)
+        if(last>first && lines.getLineBottom(last)>scrollY+room) last--
+        val visible=minOf(room,lines.getLineBottom(last)-scrollY)
         canvas.save()
-        canvas.clipRect(scrollX+compoundPaddingLeft,oldScroll+compoundPaddingTop,scrollX+width-compoundPaddingRight,oldScroll+height-compoundPaddingBottom)
+        canvas.clipRect(scrollX+compoundPaddingLeft,oldScroll+compoundPaddingTop,scrollX+width-compoundPaddingRight,oldScroll+compoundPaddingTop+visible)
         canvas.translate(compoundPaddingLeft.toFloat(),(compoundPaddingTop+oldScroll-scrollY).toFloat())
         lines.draw(canvas)
         if(cursorOn && hasFocus() && isEnabled && selectionStart==selectionEnd) {

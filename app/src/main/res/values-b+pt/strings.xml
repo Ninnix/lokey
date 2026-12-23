@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Excluir linha"</string>
     <string name="ui_record_statistics">"Registar estatísticas"</string>
     <string name="ui_reset_statistics">"Repor estatísticas"</string>
-    <string name="ui_reset_statistics_message">"Eliminar todas as contagens e medições de tempo dos modelos?"</string>
+    <string name="ui_reset_statistics_message">"Apagar todas as estatísticas registradas?"</string>
+    <string name="ui_best_speed">"Melhor teste de velocidade"</string>
+    <string name="ui_speed_goal" formatted="false">"Atinja 90% de precisão para bater um recorde"</string>
+    <string name="ui_combo">"Combo"</string>
     <string name="ui_next_goal">"Próxima meta · %1$s"</string>
 </resources>

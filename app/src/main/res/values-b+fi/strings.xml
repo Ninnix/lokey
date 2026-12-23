@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Poista rivi"</string>
     <string name="ui_record_statistics">"Kerää tilastoja"</string>
     <string name="ui_reset_statistics">"Nollaa tilastot"</string>
-    <string name="ui_reset_statistics_message">"Poistetaanko kaikki laskurit ja mallien aikamittaukset?"</string>
+    <string name="ui_reset_statistics_message">"Poistetaanko kaikki tallennetut tilastot?"</string>
+    <string name="ui_best_speed">"Paras nopeustulos"</string>
+    <string name="ui_speed_goal" formatted="false">"Ennätys vaatii 90 % tarkkuuden"</string>
+    <string name="ui_combo">"Sarja"</string>
     <string name="ui_next_goal">"Seuraava tavoite · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Xóa hàng"</string>
     <string name="ui_record_statistics">"Ghi số liệu thống kê"</string>
     <string name="ui_reset_statistics">"Đặt lại số liệu thống kê"</string>
-    <string name="ui_reset_statistics_message">"Xóa tất cả số đếm và thời gian xử lý của mô hình?"</string>
+    <string name="ui_reset_statistics_message">"Xóa tất cả số liệu thống kê đã ghi?"</string>
+    <string name="ui_best_speed">"Kết quả kiểm tra tốc độ tốt nhất"</string>
+    <string name="ui_speed_goal" formatted="false">"Đạt độ chính xác 90% để lập kỷ lục"</string>
+    <string name="ui_combo">"Chuỗi"</string>
     <string name="ui_next_goal">"Mục tiêu tiếp theo · %1$s"</string>
 </resources>

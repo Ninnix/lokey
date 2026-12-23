@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Rij verwijderen"</string>
     <string name="ui_record_statistics">"Statistieken bijhouden"</string>
     <string name="ui_reset_statistics">"Statistieken wissen"</string>
-    <string name="ui_reset_statistics_message">"Alle tellingen en tijdmetingen van modellen verwijderen?"</string>
+    <string name="ui_reset_statistics_message">"Alle opgeslagen statistieken verwijderen?"</string>
+    <string name="ui_best_speed">"Beste snelheidstest"</string>
+    <string name="ui_speed_goal" formatted="false">"Haal 90% nauwkeurigheid voor een record"</string>
+    <string name="ui_combo">"Reeks"</string>
     <string name="ui_next_goal">"Volgend doel · %1$s"</string>
 </resources>

@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Ta bort rad"</string>
     <string name="ui_record_statistics">"Registrera statistik"</string>
     <string name="ui_reset_statistics">"Nollställ statistik"</string>
-    <string name="ui_reset_statistics_message">"Vill du radera alla räknarvärden och tidsmätningar för modellerna?"</string>
+    <string name="ui_reset_statistics_message">"Radera all sparad statistik?"</string>
+    <string name="ui_best_speed">"Bästa hastighetstest"</string>
+    <string name="ui_speed_goal" formatted="false">"Nå 90 % träffsäkerhet för att sätta rekord"</string>
+    <string name="ui_combo">"Svit"</string>
     <string name="ui_next_goal">"Nästa mål · %1$s"</string>
 </resources>

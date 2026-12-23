@@ -1945,98 +1945,116 @@ class KeyboardTest : Instrumentation() {
         return result
     }
     private fun speedUiTest():JSONObject {
-        val prefs=Prefs(targetContext);val original=prefs.appLight
-        val originalLanguage=prefs.setupLanguage
+        val prefs=Prefs(targetContext)
+        val original=prefs.appLight;val originalLanguage=prefs.setupLanguage
+        val setup=prefs.setupComplete
         val scores=targetContext.getSharedPreferences("speedtest",android.content.Context.MODE_PRIVATE)
         val previousLast=scores.getString("last",null)
+        val history=TypingStats.shared(targetContext)
+        val recording=history.enabled
+        val stats=targetContext.getSharedPreferences("typing_statistics",android.content.Context.MODE_PRIVATE)
+        val previousSpeed=stats.getString("speed_best",null)
         val report=JSONArray()
-        fun <T:View> find(view:View,type:Class<T>):T? {
-            if(type.isInstance(view)) return type.cast(view)
-            if(view is android.view.ViewGroup) for(i in 0 until view.childCount) find(view.getChildAt(i),type)?.let { return it }
-            return null
-        }
-        fun label(root:View,value:String):android.widget.TextView? {
-            if(root is android.widget.TextView && root.text==value) return root
-            if(root is android.view.ViewGroup) for(i in 0 until root.childCount) label(root.getChildAt(i),value)?.let { return it }
-            return null
-        }
         fun top(view:View)=IntArray(2).also { view.getLocationOnScreen(it) }[1]
+        fun shot(name:String) {
+            uiAutomation.takeScreenshot()?.let { bitmap ->
+                File(targetContext.filesDir,"speedtest-$name.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                bitmap.recycle()
+            }
+        }
         try {
-            prefs.setupLanguage="Italian"
+            prefs.setupComplete=true;prefs.setupLanguage="Italian"
             for(light in listOf(false,true)) {
+                val theme=if(light) "light" else "dark"
                 prefs.appLight=light
+                stats.edit().remove("speed_best").apply()
+                history.enabled=!light
                 val activity=startActivitySync(android.content.Intent().setClass(targetContext,MainActivity::class.java).putExtra("page","lab")
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                fun views()=all(activity.window.decorView)
+                fun label(value:String)=views().filterIsInstance<android.widget.TextView>().firstOrNull { it.isShown && it.text.toString()==value }
+                fun back()=views().filterIsInstance<BackButton>().single().performClick()
+                val passage=SpeedPassages.selected(activity,prefs)
+                val key="best-${passage.id}-${prefs.currentLayout.id}"
+                val previous=scores.getString(key,null)
                 try {
-                    awaitFocus(activity);SystemClock.sleep(400)
+                    awaitFocus(activity);SystemClock.sleep(650)
                     lateinit var game:SpeedTestView
-                    var normalHeight=0;var normalWidth=0
                     runOnMainSync {
-                        val normal=find(activity.window.decorView,android.widget.EditText::class.java)!!
-                        val toggle=find(activity.window.decorView,android.widget.Switch::class.java)!!
-                        check(!toggle.isChecked && toggle.compoundDrawablesRelative[0]!=null)
-                        check(label(activity.window.decorView,activity.tr("Find your flow."))!=null)
-                        val box=IntArray(2);val control=IntArray(2);normal.getLocationOnScreen(box);toggle.getLocationOnScreen(control)
-                        check(control[1]>=box[1]+normal.height)
-                        normalHeight=normal.height;normalWidth=normal.width
-                        normal.setText("My typing draft");toggle.performClick()
-                        game=find(activity.window.decorView,SpeedTestView::class.java)!!
+                        val normal=views().filterIsInstance<android.widget.EditText>().single()
+                        val button=views().filterIsInstance<SpeedGauge>().single().parent as View
+                        check(button.isClickable && top(button)>=0 && top(button)+button.height<=top(normal))
+                        check(label(activity.tr("Speed test"))!=null)
+                        normal.setText("My typing draft");button.performClick()
+                        game=views().filterIsInstance<SpeedTestView>().single()
                     }
-                    SystemClock.sleep(500);waitForIdleSync()
+                    SystemClock.sleep(600);waitForIdleSync()
                     runOnMainSync {
-                        check(game.editor.width==normalWidth && game.editor.height==normalHeight)
-                        val toggle=find(activity.window.decorView,android.widget.Switch::class.java)!!
-                        check(toggle.isChecked && toggle.compoundDrawablesRelative[0]!=null)
-                        val box=IntArray(2);val control=IntArray(2);game.editor.getLocationOnScreen(box);toggle.getLocationOnScreen(control)
-                        check(control[1]>=box[1]+game.editor.height)
-                        val root=activity.window.decorView
-                        check(label(root,activity.tr("Find your flow."))==null && label(root,activity.tr("Follow the faded text. Keep your streak."))==null)
-                        val initial=String.format(activity.uiLocale(),activity.tr("%1\$.0f WPM · %2\$.0f%% accuracy · %3\$d/%4\$d"),0.0,100.0,0,game.run.passage.length)
-                        val stats=checkNotNull(label(game,initial))
+                        check(game.editor.isShown && game.editor.hasFocus())
                         val italian=java.util.Locale.forLanguageTag("it").getDisplayLanguage(activity.uiLocale())
-                        val attribution=checkNotNull(label(game,activity.tr("DANTE / INFERNO I")+" · "+italian))
-                        check(top(stats)+stats.height<=top(attribution) && top(attribution)+attribution.height<=top(game.editor))
+                        val attribution=checkNotNull(label(activity.tr("DANTE / INFERNO I")+" · "+italian))
+                        val score=checkNotNull(label(activity.tr("SCORE")))
+                        check(top(score)+score.height<=top(attribution) && top(attribution)+attribution.height<=top(game.editor))
+                        check(!checkNotNull(label("30 WPM")).isSelected && !checkNotNull(label("×4")).isSelected)
                         val prefix=game.run.passage.take(24)
+                        game.run.update(prefix.take(1),SystemClock.elapsedRealtime()-5500)
                         game.editor.setText(prefix);game.editor.setSelection(prefix.length)
-                        check(game.run.score>0 && game.run.combo==prefix.length && stats.text!=initial && attribution.isShown)
+                        check(game.run.score>0 && game.run.combo==prefix.length && game.run.multiplier==3)
+                        check(label("30 WPM")!!.isSelected && !label("×4")!!.isSelected)
                         val connection=game.editor.onCreateInputConnection(android.view.inputmethod.EditorInfo())!!
                         check(connection.getTextBeforeCursor(1000,0).toString()==prefix && connection.getTextAfterCursor(1000,0).isNullOrEmpty())
                     }
-                    SystemClock.sleep(200)
-                    var focused=false;runOnMainSync { focused=activity.hasWindowFocus() };check(focused)
-                    uiAutomation.takeScreenshot()?.let { bitmap ->
-                        File(targetContext.filesDir,"speedtest-"+(if(light) "light" else "dark")+".png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
-                    }
+                    SystemClock.sleep(400)
+                    shot(theme)
                     runOnMainSync {
-                        val key="best-${game.run.passageId}-${game.run.layout}"
-                        val previous=scores.getString(key,null)
+                        views().first { it.contentDescription==activity.tr("Restart") }.performClick()
+                        check(game.run.index==0 && game.run.score==0 && game.run.multiplier==1)
+                        check(!label("30 WPM")!!.isSelected)
                         scores.edit().remove(key).apply()
-                        try {
-                            game.editor.setText(game.run.passage)
-                            check(game.run.finished && !game.editor.isEnabled && !game.editor.isShown)
-                            check(label(game,activity.tr("A new personal best."))!!.compoundDrawablesRelative[0]!=null)
-                            for(title in listOf("WORDS PER MINUTE","ACCURACY","SCORE","BEST COMBO")) check(label(game,activity.tr(title))!=null)
-                            check(label(game,activity.tr("Share result"))!!.visibility==View.VISIBLE)
-                        } finally { scores.edit().putString(key,previous).apply() }
+                        game.run.update(game.run.passage.take(1),SystemClock.elapsedRealtime()-51000)
+                        game.editor.setText(game.run.passage)
+                        check(game.run.finished && !game.editor.isEnabled && !game.editor.isShown)
+                        check(label("30 WPM")!!.isSelected && label("×4")!!.isSelected)
+                        check(label(activity.tr("A new personal best."))!!.compoundDrawablesRelative[0]!=null)
+                        for(title in listOf("WORDS PER MINUTE","ACCURACY","SCORE","BEST COMBO","Share result")) check(label(activity.tr(title))!=null)
+                        check(SpeedTestView.personalBest(activity,passage.id,prefs.currentLayout.id)!=null)
+                        check(stats.contains("speed_best")==history.enabled)
                     }
-                    SystemClock.sleep(250)
-                    uiAutomation.takeScreenshot()?.let { bitmap ->
-                        File(targetContext.filesDir,"speedtest-reward-"+(if(light) "light" else "dark")+".png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
-                    }
+                    SystemClock.sleep(820)
+                    shot("reward-$theme")
                     runOnMainSync {
-                        label(game,activity.tr("Restart"))!!.performClick()
-                        check(game.editor.isEnabled && game.editor.isShown && game.run.index==0 && label(game,activity.tr("WORDS PER MINUTE"))==null)
+                        label(activity.tr("Restart"))!!.performClick()
+                        check(game.editor.isEnabled && game.editor.isShown && game.run.index==0 && label(activity.tr("WORDS PER MINUTE"))==null)
+                        val before=history.bestSpeed()?.toString()
                         game.editor.onPrivateIMECommand("org.lokey.app.VOICE",null)
                         game.editor.setText(game.run.passage)
-                        check(label(game,activity.tr("Practice run · Voice or paste used"))!=null && label(game,activity.tr("A new personal best."))==null)
-                        find(activity.window.decorView,android.widget.Switch::class.java)!!.performClick()
-                        check(find(activity.window.decorView,android.widget.EditText::class.java)!!.text.toString()=="My typing draft")
+                        check(label(activity.tr("Practice run · Voice or paste used"))!=null && label(activity.tr("A new personal best."))==null)
+                        check(label("30 WPM")==null && history.bestSpeed()?.toString()==before)
+                        back()
+                        check(views().filterIsInstance<android.widget.EditText>().single().text.toString()=="My typing draft")
+                        label(activity.tr("Models"))!!.performClick()
+                        views().first { it.contentDescription==activity.tr("Statistics for nerds") }.performClick()
+                        check((label(activity.getString(R.string.ui_best_speed))!=null)==history.enabled)
                     }
-                    report.put(JSONObject().put("theme",if(light) "light" else "dark").put("same_typing_box",true).put("toggle_below_box",true).put("ghost_text_excluded_from_input",true).put("normal_draft_preserved",true)
-                        .put("live_stats_and_italian_attribution_above_passage",true).put("personal_best_and_practice_rewards",true).put("restart_clears_reward",true))
-                } finally { runOnMainSync { activity.finish() } }
+                    SystemClock.sleep(600)
+                    shot("statistics-$theme")
+                    runOnMainSync {
+                        label(activity.getString(R.string.ui_record_statistics))!!.performClick()
+                        check(label(activity.getString(R.string.ui_best_speed))==null)
+                    }
+                    report.put(JSONObject().put("theme",theme).put("launch_above_editor",true).put("ghost_text_excluded_from_input",true)
+                        .put("draft_preserved",true).put("live_goals",true).put("personal_best_and_practice_rewards",true)
+                        .put("both_restart_controls",true).put("recording_respected",true))
+                } finally {
+                    runOnMainSync { activity.finish() }
+                    scores.edit().putString(key,previous).apply()
+                }
             }
-        } finally { prefs.appLight=original;prefs.setupLanguage=originalLanguage;scores.edit().putString("last",previousLast).apply() }
+        } finally {
+            prefs.appLight=original;prefs.setupLanguage=originalLanguage;prefs.setupComplete=setup
+            scores.edit().putString("last",previousLast).apply()
+            stats.edit().putString("speed_best",previousSpeed).apply();history.enabled=recording
+        }
         return JSONObject().put("themes",report)
     }
     private fun speedTest(): JSONObject {

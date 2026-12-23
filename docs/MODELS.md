@@ -14,7 +14,7 @@ Qwen ASR uses the recording language for Hindi and Spanish, and for Arabic and M
 
 Prediction still follows the language of recent text without changing the selected model; a new or ambiguous message may need several words to identify its language. The spacebar has no language label. Capability detection runs in the background; inference initialization retains CPU fallback.
 
-Models → Statistics for nerds lets you turn on Record statistics. It starts off. Turning it off pauses collection and keeps earlier results. Reset statistics clears the local totals and model timings whether recording is on or off.
+Models → Statistics for nerds lets you turn on Record statistics. It starts off. While recording is on, the page also shows the fastest qualifying speed test completed with recording enabled. Turning recording off pauses collection, hides that record and keeps earlier results. Reset statistics clears the local totals, model timings and recorded speed test whether recording is on or off. The game's own personal bests stay in Try it.
 
 The page shows progress toward character milestones, accepted suggestions, applied autocorrections and inserted dictations. Autocorrection shows N/A when switched off. Dictation shows N/A when microphone permission or a usable speech model is missing. For each model used, charts compare the median and 95th percentile over up to 64 recent measurements. Autocomplete times exclude loading and cached results. Speech times measure processing per second of recorded audio and exclude loading. Models may have processed different inputs. The statistics stay on the device.
 

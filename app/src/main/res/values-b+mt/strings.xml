@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Ħassar ringiela"</string>
     <string name="ui_record_statistics">"Irreġistra l-istatistika"</string>
     <string name="ui_reset_statistics">"Irrisettja l-istatistika"</string>
-    <string name="ui_reset_statistics_message">"Tħassar l-għadd kollu u l-kejl tal-ħin tal-mudelli?"</string>
+    <string name="ui_reset_statistics_message">"Tħassar l-istatistika kollha rreġistrata?"</string>
+    <string name="ui_best_speed">"L-aħjar riżultat fit-test tal-veloċità"</string>
+    <string name="ui_speed_goal" formatted="false">"Għal rekord trid preċiżjoni ta’ 90%"</string>
+    <string name="ui_combo">"Serje"</string>
     <string name="ui_next_goal">"Il-mira li jmiss · %1$s"</string>
 </resources>

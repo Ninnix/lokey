@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Kustuta rida"</string>
     <string name="ui_record_statistics">"Salvesta statistikat"</string>
     <string name="ui_reset_statistics">"Lähtesta statistika"</string>
-    <string name="ui_reset_statistics_message">"Kas kustutada kõik loendurid ja mudelite ajamõõtmised?"</string>
+    <string name="ui_reset_statistics_message">"Kas kustutada kogu salvestatud statistika?"</string>
+    <string name="ui_best_speed">"Parim kiirustesti tulemus"</string>
+    <string name="ui_speed_goal" formatted="false">"Rekordiks on vaja 90% täpsust"</string>
+    <string name="ui_combo">"Seeria"</string>
     <string name="ui_next_goal">"Järgmine eesmärk · %1$s"</string>
 </resources>

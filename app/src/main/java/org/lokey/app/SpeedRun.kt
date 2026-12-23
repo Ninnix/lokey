@@ -22,6 +22,9 @@ class SpeedRun(val passage: String = PASSAGE, val passageId:String = ID, val lan
     val finished get() = index == passage.length
     val correct get() = marks.count { it }
     val accuracy get() = if (marks.isEmpty()) 100.0 else correct * 100.0 / marks.size
+    val accurate get() = index>0 && accuracy>=90.0
+    val qualifies get() = finished && eligible && accurate
+    val topMultiplier get() = bestCombo>=30
     val multiplier get() = minOf(4, 1 + combo / 10)
     fun elapsed(now: Long) = if (started == 0L) 0L else ((if (ended == 0L) now else ended) - started).coerceAtLeast(1)
     fun wpm(now: Long): Double = if (started == 0L) 0.0 else correct * 12000.0 / elapsed(now).coerceAtLeast(1000)

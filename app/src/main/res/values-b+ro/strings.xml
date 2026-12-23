@@ -575,6 +575,9 @@
     <string name="ui_delete_row">"Șterge rândul"</string>
     <string name="ui_record_statistics">"Înregistrează statistici"</string>
     <string name="ui_reset_statistics">"Resetează statisticile"</string>
-    <string name="ui_reset_statistics_message">"Ștergi toate contoarele și timpii de procesare ai modelelor?"</string>
+    <string name="ui_reset_statistics_message">"Ștergi toate statisticile înregistrate?"</string>
+    <string name="ui_best_speed">"Cel mai bun test de viteză"</string>
+    <string name="ui_speed_goal" formatted="false">"Ai nevoie de 90% precizie pentru un record"</string>
+    <string name="ui_combo">"Serie"</string>
     <string name="ui_next_goal">"Următorul obiectiv · %1$s"</string>
 </resources>
