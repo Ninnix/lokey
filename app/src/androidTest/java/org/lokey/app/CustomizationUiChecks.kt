@@ -289,6 +289,11 @@ object CustomizationUiChecks {
             check(views.filter { it.contentDescription?.toString()?.endsWith(" logo")==true }.size==5)
             check(views.any { it.contentDescription=="Cohere Labs logo" })
             val models=Models.text+Models.voices
+            for(model in models) {
+                val count=ModelLanguages.forModel(context,model.id).size
+                check(context.tr(Models.downloadSize(model))+" · "+context.tr("%1\$s languages",count) in labels)
+            }
+            SetupChecks.checkModelFlags(test,activity)
             val installed=models.filter { Models.ready(context,it) }
             val prefs=Prefs(context)
             if(installed.isEmpty()) {
@@ -314,8 +319,9 @@ object CustomizationUiChecks {
                     }
                 }
             } else {
-                val automatic=views.single { it.contentDescription=="Select automatic model" }
+                val automatic=views.single { it.contentDescription=="Select automatic model" } as TextView
                 check(automatic.isSelected==(prefs.model=="auto"))
+                check(automatic.compoundDrawablesRelative[0]==null)
                 check("Download suggested model" !in labels)
                 val selected=buttons.first { it.isSelected };val available=buttons.first { !it.isSelected }
                 check(selected.currentTextColor!=available.currentTextColor)
@@ -376,7 +382,8 @@ object CustomizationUiChecks {
                     check(action.getLocalVisibleRect(visible) && visible.height()==action.height)
                 }
             }
-            return JSONObject().put("curated_models",actions.size).put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)
+            return JSONObject().put("curated_models",actions.size).put("compact_sizes_and_languages",true).put("expandable_flags",true)
+                .put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)
                 .put(if(installed.isEmpty()) "suggested_text_only" else "selected_and_available_colors_differ",true)
                 .put("provider_logos",actions.size).put("large_section_titles",true).put("credits_below_microphone",true)
                 .put("pinned_runtime_sources",pins.length()).put("model_licenses_available_offline",ModelCredits.all.size)

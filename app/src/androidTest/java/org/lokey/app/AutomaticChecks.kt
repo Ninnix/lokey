@@ -98,7 +98,7 @@ object AutomaticChecks {
                         var ready=false
                         test.runOnMainSync {
                             val chosen=buttons().filter { it.isSelected }
-                            ready=activity.hasWindowFocus() && chosen.size==2 && chosen.all { it.text.toString()=="Selected automatically" }
+                            ready=activity.hasWindowFocus() && chosen.size==2 && chosen.all { it.text.toString()=="Selected" && it.compoundDrawablesRelative[0]==null }
                         };ready
                     }
                     test.runOnMainSync {

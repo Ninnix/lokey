@@ -9,7 +9,7 @@
     <string name="ui_1_s_characters">"%1$s caratteri"</string>
     <string name="ui_1_s_input_rules">"Regole di input %1$s"</string>
     <string name="ui_1_s_keyboard_theme">"Tema della tastiera %1$s"</string>
-    <string name="ui_1_s_languages">"Lingue %1$s"</string>
+    <string name="ui_1_s_languages">"%1$s lingue"</string>
     <string name="ui_1_s_languages_dialects">"%1$s lingue e dialetti"</string>
     <string name="ui_1_s_layout_2_s">"Disposizione %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"Punti %1$s · Combinazione migliore %2$s"</string>
@@ -457,7 +457,7 @@
     <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Utilizzare da 1 a 8 righe, con da 1 a 24 tasti della tastiera per riga"</string>
     <string name="ui_use_automatic">"Utilizzare automatico"</string>
     <string name="ui_use_keyboard_without_downloading">"Usa la tastiera senza scaricare"</string>
-    <string name="ui_use_model">"Utilizzare il modello"</string>
+    <string name="ui_use_model">"Usa modello"</string>
     <string name="ui_use_palette">"Utilizza tavolozza"</string>
     <string name="ui_use_six_hex_digits">"Utilizzare sei cifre esadecimali"</string>
     <string name="ui_use_these_models">"Utilizzare questi modelli"</string>
@@ -498,7 +498,7 @@
     <string name="ui_text_model">"modello testuale"</string>
     <string name="ui_tools">"strumenti"</string>
     <string name="ui_1_02_gb">"~1,02GB"</string>
-    <string name="ui_230_mb">"~230MB"</string>
+    <string name="ui_230_mb">"~230 MB"</string>
     <string name="ui_418_mb">"~418 MB"</string>
     <string name="ui_533_mb">"~533 MB"</string>
     <string name="ui_greek">"Ελληνικά · Greco"</string>

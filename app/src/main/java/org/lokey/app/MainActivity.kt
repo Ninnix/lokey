@@ -90,9 +90,6 @@ class MainActivity : Activity() {
     }
     private fun vertical() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     private fun gap(height: Int) { content.addView(View(this), LinearLayout.LayoutParams(1, dp(height))) }
-    private fun heading(title: String, note: String) {
-        content.addView(text(title, 30f, bold = true)); gap(8); content.addView(text(note, 14f, muted)); gap(25)
-    }
     private fun card(): LinearLayout = vertical().apply {
         background = shape(surface); setPadding(dp(20), dp(20), dp(20), dp(20))
         content.addView(this, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
@@ -393,13 +390,11 @@ class MainActivity : Activity() {
             box.addView(icon,LinearLayout.LayoutParams(dp(66),dp(66)).apply { bottomMargin=dp(6) })
             box.addView(text(profile.name,13f,bold=true).apply { gravity=Gravity.CENTER })
             box.addView(text(tr(profile.kind),12f,muted).apply { gravity=Gravity.CENTER })
-            box.foregroundGravity=Gravity.TOP or Gravity.END
             var wasSelected:Boolean?=null
             updates.add {
                 val selected=prefs.switchId==profile.id
                 if(wasSelected!=selected) {
                     box.background=shape(if(selected) KeyboardTheme.blend(feelSurface,accent,.13f) else feelSurface,border=if(selected) accent else 0)
-                    box.foreground=if(selected) android.graphics.drawable.InsetDrawable(FeelIcon(FeelIcon.Kind.Check,dp(16),accent),dp(7)) else null
                     box.isSelected=selected;wasSelected=selected
                     box.contentDescription=profile.name+", "+tr(profile.kind)+if(selected) tr(", selected") else ""
                 }
@@ -713,25 +708,26 @@ class MainActivity : Activity() {
         return bar
     }
     private fun models(scroll:ScrollView,suggestSpeech:Boolean) {
-        heading(tr("Small models.\nClose to you."), tr("Prediction and dictation, running locally."))
-        content.addView(text(tr("Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device."),12f,muted).apply { setPadding(0,0,0,dp(12)) })
-        content.addView(button(tr("Supported languages"),icon=FeelIcon.Kind.Globe) { startActivity(Intent(this,LanguageActivity::class.java)) },LinearLayout.LayoutParams(-1,-2))
-        gap(10)
-        content.addView(button(tr("Statistics for nerds"),icon=FeelIcon.Kind.Statistics) { show("statistics") },LinearLayout.LayoutParams(-1,-2))
-        gap(16)
-        val automatic = card()
-        val autoTitle=text(tr("Automatic"),20f,bold=true)
-        val language=button(tr(ModelLanguages.selected(this,prefs).name)) {
+        content.setPadding(dp(20),dp(6),dp(20),dp(16))
+        val automatic=settingsGroup().apply { setPadding(dp(16),dp(12),dp(16),dp(16)) }
+        val language=button("") {
             startActivityForResult(Intent(this,LanguageActivity::class.java).putExtra("select",true),12)
-        }.apply { textSize=12f;setTextColor(accent);contentDescription=tr("Automatic model language");setPadding(dp(10),dp(10),dp(10),dp(10)) }
-        val header=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
-        header.addView(autoTitle,LinearLayout.LayoutParams(0,-2,1f));header.addView(language)
-        automatic.addView(header,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(8) })
-        automatic.addView(text(tr("Chooses text and speech models for your language."),13f,muted).apply { setPadding(0,0,0,dp(14));setLineSpacing(dp(3).toFloat(),1.1f) })
-        val progress=DownloadProgress(this,accent,muted)
-        automatic.addView(progress,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(10) })
+        }.apply {
+            textSize=13f;contentDescription=tr("Automatic model language");isFocusable=true
+            minHeight=dp(44);maxWidth=dp(154);compoundDrawablePadding=dp(6)
+            setPadding(dp(10),dp(6),dp(10),dp(6))
+            setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(FeelIcon.Kind.Globe,dp(17),accent),null,FeelIcon(FeelIcon.Kind.Down,dp(14),muted),null)
+        }
+        automatic.addView(LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            addView(text(tr("Automatic"),20f,bold=true),LinearLayout.LayoutParams(0,-2,1f).apply { marginEnd=dp(6) })
+            addView(language)
+        })
+        automatic.addView(text(tr("Chooses text and speech models for your language."),13f,muted).apply { setPadding(0,dp(4),0,dp(4)) })
+        val progress=DownloadProgress(this,accent,ink,13f,compact=true)
+        automatic.addView(progress)
         var suggested:Models.Model?=null
-        val autoButton=button(tr("Use automatic"),true) {
+        val autoButton=button(tr("Use automatic")) {
             val model=suggested
             if(model!=null && Models.downloading(this,model)) Downloads.cancel(this,"model:${model.id}")
             else {
@@ -740,7 +736,7 @@ class MainActivity : Activity() {
             }
             refresh()
         }
-        automatic.addView(autoButton)
+        automatic.addView(autoButton,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
         updates.add {
             val current=ModelLanguages.selected(this,prefs)
             val installed=Models.text.any { Models.ready(this,it) } || Models.voices.any { Models.ready(this,it) }
@@ -753,25 +749,33 @@ class MainActivity : Activity() {
             progress.visibility=if(model==null) View.GONE else View.VISIBLE
             if(model!=null) progress.update(download,model.title+" · "+tr("text model")+" · "+Models.downloadSize(model))
             val selected=installed && prefs.model=="auto"
-            val name=tr("Automatic")+if(selected) "  ●" else ""
-            if(autoTitle.text.toString()!=name) autoTitle.text=name
             val label=when {
                 download!=null -> tr("Cancel download")
                 model!=null -> tr("Download suggested model")
                 selected -> tr("Selected")
                 else -> tr("Use automatic")
             }
-            if(autoButton.text.toString()!=label) autoButton.text=label
             autoButton.contentDescription=if(installed) tr("Select automatic model") else label
             autoButton.isEnabled=model==null || !Models.deleting(model)
-            modelActionStyle(autoButton,selected,download!=null)
-            val nameLanguage=current.name+"  ›"
-            if(language.text.toString()!=nameLanguage) language.text=nameLanguage
+            modelAction(autoButton,label,selected,primary=!selected && download==null,downloadIcon=model!=null && download==null)
+            val name=tr(current.name)
+            if(language.text.toString()!=name) {
+                language.text=name
+                if(Build.VERSION.SDK_INT>=30) language.stateDescription=name
+            }
         }
-        section(tr("Prediction"))
-        content.addView(text(tr("The selected text model handles prediction, autocorrection and translation."),12f,muted).apply { setPadding(0,0,0,dp(12)) })
+        content.addView(text(tr("Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device."),12f,muted)
+            .apply { setPadding(dp(4),dp(10),dp(4),0) })
+
+        fun heading(title:String,icon:FeelIcon.Kind) {
+            gap(18)
+            content.addView(text(tr(title),19f,bold=true).apply { setFeelIcon(icon,accent) })
+            gap(8)
+        }
+        heading("Prediction",FeelIcon.Kind.Suggestion)
+        content.addView(text(tr("The selected text model handles prediction, autocorrection and translation."),12f,muted).apply { setPadding(0,0,0,dp(10)) })
         Models.text.forEach { modelCard(it) }
-        section(tr("Speak"))
+        heading("Speak",FeelIcon.Kind.Speech)
         val target=if(suggestSpeech) Models.recommended(ModelLanguages.dictationLanguage(this,prefs)).second else null
         for(model in Models.voices) {
             val box=modelCard(model,true,target)
@@ -779,12 +783,13 @@ class MainActivity : Activity() {
                 if(oldTop==oldBottom) scroll.scrollTo(0,box.top-dp(16))
             }
         }
-        gap(10)
-        content.addView(button(tr("Allow microphone"),icon=FeelIcon.Kind.Speech) { permission() }, LinearLayout.LayoutParams(-1, -2))
-        gap(10)
-        content.addView(button(tr("Models & inference credits"),icon=FeelIcon.Kind.Learn) { startActivity(Intent(this,CreditsActivity::class.java)) },LinearLayout.LayoutParams(-1,-2))
-        gap(10)
-        content.addView(button(tr("Privacy policy"),icon=FeelIcon.Kind.Shield) { startActivity(Intent(this,PrivacyActivity::class.java)) },LinearLayout.LayoutParams(-1,-2))
+        gap(8)
+        val links=settingsGroup()
+        settingsRow(links,tr("Allow microphone"),FeelIcon.Kind.Speech) { permission() }
+        settingsRow(links,tr("Supported languages"),FeelIcon.Kind.Globe) { startActivity(Intent(this,LanguageActivity::class.java)) }
+        settingsRow(links,tr("Statistics for nerds"),FeelIcon.Kind.Statistics) { show("statistics") }
+        settingsRow(links,tr("Models & inference credits"),FeelIcon.Kind.Learn) { startActivity(Intent(this,CreditsActivity::class.java)) }
+        settingsRow(links,tr("Privacy policy"),FeelIcon.Kind.Shield) { startActivity(Intent(this,PrivacyActivity::class.java)) }
     }
     private fun statistics() {
         val stats=TypingStats.shared(this).snapshot()
@@ -846,19 +851,68 @@ class MainActivity : Activity() {
             "Processing times are per second of recorded audio. Model loading is excluded.")
         content.addView(text(tr("These statistics stay on this device."),12f,muted))
     }
-    private fun modelActionStyle(action:TextView,selected:Boolean,cancel:Boolean=false) {
-        val state=if(cancel) 2 else if(selected) 1 else 0
-        if(action.tag==state) return
-        action.tag=state;action.isSelected=state==1
-        action.background=shape(when(state) { 1 -> KeyboardTheme.blend(surface,accent,.12f);2 -> control;else -> accent },13,if(state==1) accent else 0)
-        action.setTextColor(when(state) { 1 -> accent;2 -> ink;else -> bg })
+    private fun modelAction(action:TextView,label:String,selected:Boolean,primary:Boolean,downloadIcon:Boolean=false) {
+        if(action.tag==primary && action.isSelected==selected && action.text.toString()==label) return
+        action.tag=primary;action.isSelected=selected;action.text=label
+        if(Build.VERSION.SDK_INT>=30) action.stateDescription=label
+        val tint=if(prefs.appLight) Color.rgb(193,67,0) else accent
+        val color=when { selected -> tint;primary -> KeyboardTheme.ink(accent);else -> ink }
+        val fill=when { selected -> KeyboardTheme.blend(feelSurface,accent,.08f);primary -> accent;else -> if(prefs.appLight) surface else control }
+        action.background=shape(fill,13,if(selected) accent else 0)
+        action.setTextColor(color)
+        val icon=if(downloadIcon) FeelIcon(FeelIcon.Kind.Download,dp(17),color) else null
+        action.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,null,null,null)
     }
     private fun modelCard(model:Models.Model,voice:Boolean=false,target:String?=null):LinearLayout {
-        val box = card()
-        val title=text(model.title,19f,bold=true)
-        val header=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
-        header.addView(ModelCredits.logo(this,prefs,model.id),LinearLayout.LayoutParams(dp(40),dp(40)).apply { marginEnd=dp(12) })
-        header.addView(title,LinearLayout.LayoutParams(0,-2,1f))
+        val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
+        gap(8)
+        val languages=ModelLanguages.forModel(this,model.id)
+        val info=tr(Models.downloadSize(model))+" · "+tr("%1\$s languages",languages.size)
+        val arrow=ImageView(this).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Down,dp(15),muted)) }
+        val summary=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL;isFocusable=true;minimumHeight=dp(50)
+            contentDescription=model.title+" · "+info
+            addView(ModelCredits.logo(this@MainActivity,prefs,model.id),LinearLayout.LayoutParams(dp(31),dp(31)).apply { marginEnd=dp(10) })
+            addView(vertical().apply {
+                addView(LinearLayout(this@MainActivity).apply {
+                    gravity=Gravity.CENTER_VERTICAL
+                    addView(text(model.title,16f,bold=true),LinearLayout.LayoutParams(-2,-2,1f))
+                    addView(arrow,LinearLayout.LayoutParams(dp(15),dp(15)).apply { marginStart=dp(4) })
+                },LinearLayout.LayoutParams(-2,-2))
+                addView(text(info,12f,muted).apply { setPadding(0,dp(3),0,0) })
+            },LinearLayout.LayoutParams(0,-2,1f))
+        }
+        val action=button(tr("Download")) {
+            if(Models.downloading(this,model)) Downloads.cancel(this,"model:${model.id}")
+            else if(Models.ready(this,model)) {
+                val selected=if(voice) Models.selectedVoice(this,prefs) else Models.selectedText(this,prefs)
+                if(selected.id!=model.id) Models.select(this,prefs,model.id,voice)
+            }
+            else Models.download(applicationContext,model) { }
+            refresh()
+        }.apply {
+            contentDescription=tr("Model action: %1\$s",model.id);isFocusable=true
+            minHeight=dp(48);minWidth=dp(84);maxWidth=dp(124);textSize=13f
+            setPadding(dp(9),dp(8),dp(9),dp(8))
+        }
+        val header=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            addView(summary,LinearLayout.LayoutParams(0,-2,1f).apply { marginEnd=dp(8) })
+            addView(action)
+        }
+        box.addView(header)
+        val details=vertical().apply {
+            visibility=View.GONE
+            addView(text(tr(model.detail),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
+            addView(modelLanguageFlags(languages))
+        }
+        box.addView(details)
+        summary.setOnClickListener {
+            val expand=details.visibility==View.GONE
+            details.visibility=if(expand) View.VISIBLE else View.GONE
+            arrow.rotation=if(expand) 180f else 0f
+            refresh()
+        }
         val red=if(prefs.appLight) 0xffb3261e.toInt() else 0xfff05c5e.toInt()
         val delete=ImageButton(this).apply {
             setImageDrawable(FeelIcon(FeelIcon.Kind.Trash,dp(18),red))
@@ -882,45 +936,42 @@ class MainActivity : Activity() {
                 sheet.show()
             }
         }
-        header.addView(delete,LinearLayout.LayoutParams(dp(48),dp(48)).apply { marginStart=dp(8) })
-        box.addView(header)
-        box.addView(text(tr(model.detail),12f,muted).apply { setPadding(0,dp(6),0,0) })
-        box.addView(modelLanguageFlags(ModelLanguages.forModel(this,model.id)),LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
-        val progress=DownloadProgress(this,accent,muted);box.addView(progress,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(10) })
-        val action=button(tr("Download"),true) {
-            if(Models.downloading(this,model)) Downloads.cancel(this,"model:${model.id}")
-            else if(Models.ready(this,model)) {
-                val selected=if(voice) Models.selectedVoice(this,prefs) else Models.selectedText(this,prefs)
-                if(selected.id!=model.id) Models.select(this,prefs,model.id,voice)
-            }
-            else Models.download(applicationContext,model) { }
-            refresh()
-        }.apply { contentDescription=tr("Model action: %1\$s",model.id) }
-        box.addView(action,LinearLayout.LayoutParams(-1,-2))
+        val progress=DownloadProgress(this,accent,muted,compact=true)
+        val status=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            addView(progress,LinearLayout.LayoutParams(0,-2,1f))
+            addView(delete,LinearLayout.LayoutParams(dp(48),dp(48)).apply { marginStart=dp(8) })
+        }
+        box.addView(status)
         updates.add {
-            val ready=Models.ready(this,model);val state=Models.downloadState(this,model)
+            val ready=Models.ready(this,model)
+            val state=Models.downloadState(this,model)?.takeIf { it.active || !ready }
             val highlight=model.id==target && !ready
             if(box.isActivated!=highlight) {
                 box.isActivated=highlight
-                box.background=if(highlight) shape(KeyboardTheme.blend(surface,accent,.09f),border=accent) else shape(surface)
+                box.background=if(highlight) shape(KeyboardTheme.blend(feelSurface,accent,.09f),border=accent) else shape(feelSurface)
             }
-            val deleting=Models.deleting(model)
-            delete.visibility=if(ready && state?.active!=true) View.VISIBLE else View.GONE
-            action.isEnabled=!deleting
+            val active=state?.active==true
+            delete.visibility=if(ready && !active) View.VISIBLE else View.GONE
+            action.isEnabled=!Models.deleting(model)
             val language=if(voice) ModelLanguages.selected(this,prefs) else null
             val selected=ready && (if(language!=null) Models.selectedVoice(this,prefs,language) else Models.selectedText(this,prefs)).id==model.id
-            val name=model.title+if(selected) "  ●" else ""
-            if(title.text.toString()!=name) title.text=name
-            val label=if(state?.active==true) tr("Cancel download") else if(!ready) tr("Download") else if(selected) { if(prefs.model=="auto") tr("Selected automatically") else tr("Selected") } else tr("Use model")
-            if(action.text.toString()!=label) action.text=label
-            modelActionStyle(action,selected,state?.active==true)
+            val label=when {
+                active -> tr("Cancel download")
+                !ready -> tr("Download")
+                !selected -> tr("Use model")
+                else -> tr("Selected")
+            }
+            modelAction(action,label,selected && !active,highlight && !active)
             val suggested=highlight || target==null && language!=null && prefs.model=="auto" && Models.recommended(language).second==model.id
-            val status=when {
+            val show=details.visibility==View.VISIBLE || state!=null || suggested && !ready
+            status.visibility=if(show) View.VISIBLE else View.GONE
+            if(show) progress.update(state,when {
+                selected && prefs.model=="auto" -> tr("Selected automatically")
                 ready -> tr("Ready on this device")
                 suggested -> tr("Suggested")+" · "+tr("Not downloaded")
                 else -> tr("Not downloaded")
-            }
-            progress.update(state?.takeIf { it.active || !ready },status)
+            })
         }
         return box
     }

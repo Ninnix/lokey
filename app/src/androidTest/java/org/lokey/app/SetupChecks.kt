@@ -30,6 +30,26 @@ object SetupChecks {
         check(flags.all { flag -> flag.codePoints().toArray().let { it.size==2 && it.all { code -> code in 0x1f1e6..0x1f1ff } } })
         check(strip.layout!=null && strip.lineCount>0 && strip.layout.getLineEnd(strip.lineCount-1)==strip.text.length)
     }
+    fun checkModelFlags(test:Instrumentation,models:Activity) {
+        lateinit var buttons:Map<String,View>
+        test.runOnMainSync { buttons=flagCounts.keys.associateWith { find(models.window.decorView,"Model action: $it")!! } }
+        fun toggle() {
+            test.runOnMainSync { for(button in buttons.values) (button.parent as ViewGroup).getChildAt(0).performClick() }
+            test.waitForIdleSync()
+        }
+        val details=buttons.mapValues { (_,button) -> (button.parent.parent as ViewGroup).getChildAt(1) as ViewGroup }
+        check(details.values.none { it.isShown })
+        toggle()
+        val automatic=Prefs(models).model=="auto"
+        for((id,group) in details) {
+            check(group.isShown)
+            checkFlags(group,id)
+            if(automatic && buttons.getValue(id).isSelected)
+                check(models.tr("Selected automatically") in labels(group.parent as View))
+        }
+        toggle()
+        check(details.values.none { it.isShown })
+    }
     private fun find(view:View,label:String,byText:Boolean=false):View? {
         if(if(byText) view is TextView && view.text.toString()==label else view.contentDescription?.toString()==label) return view
         if(view is ViewGroup) for(i in 0 until view.childCount) find(view.getChildAt(i),label,byText)?.let { return it }
@@ -132,10 +152,8 @@ object SetupChecks {
             val models=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","models")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             activity=models;focus(test,models)
-            test.runOnMainSync {
-                for(id in flagCounts.keys) checkFlags(find(models.window.decorView,"Model action: $id")!!.parent as ViewGroup,id)
-                models.finish()
-            }
+            checkModelFlags(test,models)
+            test.runOnMainSync { models.finish() }
             activity=test.startActivitySync(Intent().setClass(context,LanguageActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             focus(test,activity!!)
             test.runOnMainSync {

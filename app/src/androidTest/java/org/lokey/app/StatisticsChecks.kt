@@ -191,8 +191,12 @@ object StatisticsChecks {
             await("Models window") { models.hasWindowFocus() }
             test.runOnMainSync {
                 val root={ models.window.decorView }
-                checkButtonIcons(root(),"Supported languages","Statistics for nerds","Allow microphone","Models & inference credits","Privacy policy")
-                find(root(),context.tr("Statistics for nerds"))!!.performClick()
+                fun modelLink(label:String)=find(root(),context.tr(label))!!.parent.parent as ViewGroup
+                for(label in listOf("Supported languages","Statistics for nerds","Allow microphone","Models & inference credits","Privacy policy")) {
+                    val link=modelLink(label)
+                    check(link.isClickable && (link.getChildAt(0) as android.widget.ImageView).drawable is FeelIcon)
+                }
+                modelLink("Statistics for nerds").performClick()
                 for(label in listOf("Suggestions accepted","Characters saved","Autocorrections applied","Dictations inserted")) {
                     val row=find(root(),context.tr(label))!!.parent as ViewGroup
                     check((row.getChildAt(0) as android.widget.ImageView).drawable is FeelIcon)

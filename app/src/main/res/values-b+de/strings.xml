@@ -9,7 +9,7 @@
     <string name="ui_1_s_characters">"%1$s Zeichen"</string>
     <string name="ui_1_s_input_rules">"%1$s Eingaberegeln"</string>
     <string name="ui_1_s_keyboard_theme">"%1$s-Tastaturdesign"</string>
-    <string name="ui_1_s_languages">"%1$s-Sprachen"</string>
+    <string name="ui_1_s_languages">"%1$s Sprachen"</string>
     <string name="ui_1_s_languages_dialects">"%1$s Sprachen und Dialekte"</string>
     <string name="ui_1_s_layout_2_s">"%1$s-Layout: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s Punkte · %2$s beste Kombination"</string>
