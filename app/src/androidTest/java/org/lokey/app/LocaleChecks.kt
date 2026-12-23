@@ -207,6 +207,9 @@ object LocaleChecks {
                     }
                 }
                 if(code!="en") check(localized.tr("Welcome to Lokey")!="Welcome to Lokey") { "English welcome in $code" }
+                if(code!="en") for(model in Models.text+Models.voices) {
+                    check(localized.tr(model.detail)!=model.detail) { "English subtitle for ${model.title} in $code" }
+                }
                 test.runOnMainSync {
                     bottomTabs(localized,code)
                     val view=KeyboardView(localized,prefs,object:KeyboardView.Listener {

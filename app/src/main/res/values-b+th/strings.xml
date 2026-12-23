@@ -21,6 +21,7 @@
     <string name="ui_selected">"เลือกแล้ว"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 ภาษา รวมถึงภาษาจีนและอารบิก"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · การเขียนตามคำบอกบนอุปกรณ์"</string>
+    <string name="ui_cohere_dictation">"456M · การพิมพ์ด้วยเสียงบนอุปกรณ์ รองรับ 14 ภาษา"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · การทำนายข้อความและการแปล"</string>
     <string name="ui_1_enable_lokey">"1 เปิดใช้งาน Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey ถูกเปิดใช้งาน ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"เว้นวรรค"</string>
     <string name="ui_text_model">"โมเดลข้อความ"</string>
     <string name="ui_tools">"เครื่องมือคีย์บอร์ด"</string>
-    <string name="ui_1_02_gb">"~1.02GB"</string>
-    <string name="ui_230_mb">"~230 เมกะไบต์"</string>
-    <string name="ui_418_mb">"~418 เมกะไบต์"</string>
-    <string name="ui_533_mb">"~533 เมกะไบต์"</string>
+    <string name="ui_model_size_mb">"~%1$d เมกะไบต์"</string>
     <string name="ui_greek">"กรีก"</string>
     <string name="ui_russian">"Русский · รัสเซีย"</string>
     <string name="ui_ukrainian">"Укра́ська · ภาษายูเครน"</string>

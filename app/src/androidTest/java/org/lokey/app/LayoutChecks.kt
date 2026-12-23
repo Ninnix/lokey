@@ -438,7 +438,7 @@ object LayoutChecks {
                     check(target.performAction(operation));SystemClock.sleep(30)
                 }
                 fun type(value:String) { for(key in value) action(key.toString()) }
-                fun enter()=action(if(node("↵")!=null) "↵" else context.tr("Done"))
+                fun enter()=action(if(node(context.tr("Enter"))!=null) context.tr("Enter") else context.tr("Done"))
                 fun clear() { test.runOnMainSync { input.setText("") };SystemClock.sleep(150) }
                 fun composing():Boolean {
                     var active=false

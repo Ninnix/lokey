@@ -766,7 +766,7 @@ class MainActivity : Activity() {
             suggested=model
             val download=model?.let { Models.downloadState(this,it) }?.takeIf { it.active }
             progress.visibility=if(model==null) View.GONE else View.VISIBLE
-            if(model!=null) progress.update(download,model.title+" · "+tr("text model")+" · "+Models.downloadSize(model))
+            if(model!=null) progress.update(download,model.title+" · "+tr("text model")+" · "+Models.downloadSize(this,model))
             val selected=installed && prefs.model=="auto"
             val label=when {
                 download!=null -> tr("Cancel download")
@@ -837,12 +837,16 @@ class MainActivity : Activity() {
         val decimals=NumberFormat.getNumberInstance(uiLocale()).apply { minimumFractionDigits=1;maximumFractionDigits=1 }
         val speech=Models.selectedVoice(this,prefs,ModelLanguages.dictationLanguage(this,prefs))
         val dictation=microphoneAllowed() && Models.ready(this,speech)
+        val recording=history.enabled
+        val dataInk=if(recording) ink else KeyboardTheme.blend(muted,ink,.18f)
+        val highlight=if(recording) accent else muted
         val track=if(prefs.appLight) surface else control
-        val tint=if(prefs.appLight) Color.rgb(193,67,0) else accent
-        val record=setting(getString(R.string.ui_record_statistics),history.enabled,FeelIcon.Kind.Statistics) {
+        val tint=if(recording && prefs.appLight) Color.rgb(193,67,0) else highlight
+        val record=setting(getString(R.string.ui_record_statistics),recording,FeelIcon.Kind.Statistics) {
             history.enabled=it
             show("statistics")
         }
+        if(!recording) record.compoundDrawablesRelative[0]?.setTint(muted)
         settingsGroup().apply {
             addView(record,insetRow())
             addView(text(tr("These statistics stay on this device."),12f,muted).apply {
@@ -850,12 +854,12 @@ class MainActivity : Activity() {
             })
         }
         gap(12)
-        val milestones=Milestones(this,stats.characters,accent,track,muted)
+        val milestones=Milestones(this,stats.characters,highlight,track,muted)
         val totals=settingsGroup().apply { setPadding(dp(14),dp(14),dp(14),dp(8)) }
-        totals.addView(text(tr("Characters saved"),15f,bold=true))
+        totals.addView(text(tr("Characters saved"),15f,dataInk,true))
         totals.addView(LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL
-            addView(text(numbers.format(stats.characters),32f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+            addView(text(numbers.format(stats.characters),32f,dataInk,true),LinearLayout.LayoutParams(0,-2,1f))
             addView(text(getString(R.string.ui_next_goal,numbers.format(milestones.next)),13f,tint,true).apply {
                 maxWidth=dp(126);gravity=Gravity.END
             })
@@ -865,9 +869,9 @@ class MainActivity : Activity() {
         fun metric(title:String,value:Long?,icon:FeelIcon.Kind) {
             totals.addView(LinearLayout(this).apply {
                 gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(40)
-                addView(text(tr(title),14f).apply { setFeelIcon(icon,if(value==null) muted else accent) },
+                addView(text(tr(title),14f,dataInk).apply { setFeelIcon(icon,if(value==null) muted else highlight) },
                     LinearLayout.LayoutParams(0,-2,1f).apply { marginEnd=dp(8) })
-                addView(if(value==null) text("N/A",14f,muted) else text(numbers.format(value),19f,bold=true))
+                addView(if(value==null) text("N/A",14f,muted) else text(numbers.format(value),19f,dataInk,true))
             })
         }
         metric("Suggestions accepted",stats.suggestions,FeelIcon.Kind.Suggestion)
@@ -879,7 +883,7 @@ class MainActivity : Activity() {
             val box=settingsGroup().apply { setPadding(dp(14),dp(14),dp(14),dp(14)) }
             val language=java.util.Locale.forLanguageTag(best.getString("language")).getDisplayLanguage(uiLocale())
             val accuracy=NumberFormat.getPercentInstance(uiLocale()).apply { maximumFractionDigits=1 }
-            box.addView(text(getString(R.string.ui_best_speed),15f,bold=true).apply { setFeelIcon(FeelIcon.Kind.Trophy,accent) })
+            box.addView(text(getString(R.string.ui_best_speed),15f,dataInk,true).apply { setFeelIcon(FeelIcon.Kind.Trophy,highlight) })
             box.addView(text(decimals.format(best.getDouble("wpm"))+" WPM",28f,tint,true))
             box.addView(text(language+"  ·  "+accuracy.format(best.getDouble("accuracy")/100)+"  ·  "+
                 tr("%1\$s points · %2\$s best combo",numbers.format(best.getInt("score")),numbers.format(best.getInt("combo"))),13f,muted))
@@ -889,7 +893,7 @@ class MainActivity : Activity() {
             gap(18)
             content.addView(LinearLayout(this).apply {
                 gravity=Gravity.CENTER_VERTICAL
-                addView(text(tr(title),19f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+                addView(text(tr(title),19f,dataInk,true),LinearLayout.LayoutParams(0,-2,1f))
                 if(!enabled) addView(text("N/A",14f,muted))
             })
             if(!enabled) return
@@ -906,7 +910,7 @@ class MainActivity : Activity() {
                 group.addView(LinearLayout(this).apply {
                     gravity=Gravity.CENTER_VERTICAL;setPadding(0,dp(8),0,dp(4))
                     addView(text(tr(label),12f,muted),LinearLayout.LayoutParams(0,-2,1f))
-                    addView(text(tr("%1\$s ms",decimals.format(ms)),13f,bold=true))
+                    addView(text(tr("%1\$s ms",decimals.format(ms)),13f,dataInk,true))
                 })
                 val fill=ClipDrawable(shape(color,4),Gravity.START,ClipDrawable.HORIZONTAL).apply {
                     level=(ms/maximum*10000).toInt()
@@ -918,16 +922,21 @@ class MainActivity : Activity() {
                 val header=LinearLayout(this).apply {
                     gravity=Gravity.CENTER_VERTICAL
                     addView(ModelCredits.logo(this@MainActivity,prefs,model.id).apply {
+                        if(!recording) setColorFilter(muted)
                         importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
                     },LinearLayout.LayoutParams(dp(23),dp(23)).apply { marginEnd=dp(9) })
-                    addView(text(model.title,15f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+                    addView(text(model.title,15f,dataInk,true),LinearLayout.LayoutParams(0,-2,1f))
                     addView(text(tr("Samples")+" · "+numbers.format(timing.count),12f,muted).apply {
                         maxWidth=dp(120);gravity=Gravity.END
                     })
                 }
                 group.addView(header,LinearLayout.LayoutParams(-1,-2).apply { if(group.childCount>0) topMargin=dp(20) })
-                bar("Median",timing.medianMs,accent)
-                bar("95th percentile",timing.p95Ms,if(prefs.appLight) 0xff386bb8.toInt() else 0xff85a7f7.toInt())
+                bar("Median",timing.medianMs,highlight)
+                bar("95th percentile",timing.p95Ms,when {
+                    !recording -> KeyboardTheme.blend(track,muted,.65f)
+                    prefs.appLight -> 0xff386bb8.toInt()
+                    else -> 0xff85a7f7.toInt()
+                })
             }
             group.addView(text(tr(note),12f,muted).apply { setPadding(0,dp(14),0,0) })
         }
@@ -942,7 +951,11 @@ class MainActivity : Activity() {
             sheet.confirm(getString(R.string.ui_delete),message=getString(R.string.ui_reset_statistics_message)) {
                 history.reset();show("statistics")
             }
-        }.apply { background=shape(feelSurface,15);setTextColor(tint) })
+        }.apply {
+            background=shape(feelSurface,15)
+            setTextColor(if(recording) tint else ink)
+            if(!recording) compoundDrawablesRelative[0]?.setTint(muted)
+        })
     }
     private fun modelAction(action:TextView,label:String,selected:Boolean,primary:Boolean,downloadIcon:Boolean=false) {
         if(action.tag==primary && action.isSelected==selected && action.text.toString()==label) return
@@ -983,7 +996,7 @@ class MainActivity : Activity() {
         val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
         gap(8)
         val languages=ModelLanguages.forModel(this,model.id)
-        val info=tr(Models.downloadSize(model))+" · "+tr("%1\$s languages",languages.size)
+        val info=Models.downloadSize(this,model)+" · "+tr("%1\$s languages",languages.size)
         val arrow=ImageView(this).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Down,dp(15),muted)) }
         val summary=LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL;isFocusable=true;minimumHeight=dp(50)

@@ -21,6 +21,7 @@
     <string name="ui_selected">", sélectionné"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 langues, dont le chinois et l\'arabe"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dictée sur l\'appareil"</string>
+    <string name="ui_cohere_dictation">"456M · dictée sur l\'appareil en 14 langues"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · prédiction et traduction de texte"</string>
     <string name="ui_1_enable_lokey">"1 Activer Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey est activé ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Espace"</string>
     <string name="ui_text_model">"modèle de texte"</string>
     <string name="ui_tools">"Outils clavier"</string>
-    <string name="ui_1_02_gb">"~1,02 Go"</string>
-    <string name="ui_230_mb">"~230 Mo"</string>
-    <string name="ui_418_mb">"~418 Mo"</string>
-    <string name="ui_533_mb">"~533 Mo"</string>
+    <string name="ui_model_size_mb">"~%1$d Mo"</string>
     <string name="ui_greek">"Ελληνικά · Grec"</string>
     <string name="ui_russian">"Russe · Russe"</string>
     <string name="ui_ukrainian">"Українська · Ukrainien"</string>

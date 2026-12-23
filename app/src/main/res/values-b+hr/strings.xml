@@ -21,6 +21,7 @@
     <string name="ui_selected">", odabrano"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 jezika, uključujući kineski i arapski"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktiranje na uređaju"</string>
+    <string name="ui_cohere_dictation">"456M · diktiranje na uređaju na 14 jezika"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · predviđanje i prijevod teksta"</string>
     <string name="ui_1_enable_lokey">"1 Omogući Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey je omogućen ✓"</string>
@@ -155,7 +156,7 @@
     <string name="ui_every_character_counts">"SVAKI KARAKTER JE BITAN."</string>
     <string name="ui_each_key_needs_text_or_an_action">"Svaka tipka na tipkovnici treba tekst ili radnju"</string>
     <string name="ui_edit">"Uredi"</string>
-    <string name="ui_edit_1_s">"Edit %1$s"</string>
+    <string name="ui_edit_1_s">"Uredi %1$s"</string>
     <string name="ui_edit_key_1_s">"Uredi tipku tipkovnice: %1$s"</string>
     <string name="ui_edit_layout">"Uredi izgled"</string>
     <string name="ui_enable_lokey">"Omogući Lokey"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Razmak"</string>
     <string name="ui_text_model">"tekstualni model"</string>
     <string name="ui_tools">"Alati za tipkovnicu"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · grčki"</string>
     <string name="ui_russian">"Russkij · Ruski"</string>
     <string name="ui_ukrainian">"Ukraí̈nsʹka · Ukrajinski"</string>

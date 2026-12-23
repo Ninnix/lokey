@@ -21,6 +21,7 @@
     <string name="ui_selected">"kiválasztott"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 nyelv, köztük kínai és arab"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · készüléken belüli diktálás"</string>
+    <string name="ui_cohere_dictation">"456M · diktálás az eszközön 14 nyelven"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · szöveg előrejelzése és fordítása"</string>
     <string name="ui_1_enable_lokey">"1 Lokey engedélyezése"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey engedélyezve van ✓"</string>
@@ -190,7 +191,7 @@
     <string name="ui_haptic_return_on_release">"Haptikus visszatérés kiadáskor"</string>
     <string name="ui_haptic_strength">"Haptikus erő"</string>
     <string name="ui_haptic_weight">"Haptikus súly"</string>
-    <string name="ui_haptics">"Haptics"</string>
+    <string name="ui_haptics">"Rezgés"</string>
     <string name="ui_hex_color">"Hatszögletű szín"</string>
     <string name="ui_hexagon_toolchain_notices">"Hatszögű szerszámlánc megjegyzések"</string>
     <string name="ui_hindi_characters_in_phonetic_qwerty_positions_shift_or_hold_a_key">"Hindi karakterek fonetikus QWERTY pozíciókban. Eltolja vagy tartsa lenyomva a billentyűzet billentyűit a többi formához."</string>
@@ -319,7 +320,7 @@
     <string name="ui_preset_name">"Előre beállított név"</string>
     <string name="ui_primary_function">"Elsődleges funkció"</string>
     <string name="ui_primary_text">"Elsődleges szöveg"</string>
-    <string name="ui_privacy_policy">"Privacy policy"</string>
+    <string name="ui_privacy_policy">"Adatvédelmi tájékoztató"</string>
     <string name="ui_provider_logo_sources">"Szolgáltató logójának forrásai"</string>
     <string name="ui_purple">"Lila"</string>
     <string name="ui_qwerty_accent">"QWERTY · Ékezetek"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Szóköz"</string>
     <string name="ui_text_model">"szöveges modell"</string>
     <string name="ui_tools">"Billentyűzet eszközök"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · görög"</string>
     <string name="ui_russian">"Русский · orosz"</string>
     <string name="ui_ukrainian">"Українська · ukrán"</string>

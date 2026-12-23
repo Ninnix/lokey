@@ -21,6 +21,7 @@
     <string name="ui_selected">", επιλεγμένο"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 γλώσσες, συμπεριλαμβανομένων των κινέζικων και των αραβικών"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · υπαγόρευση στη συσκευή"</string>
+    <string name="ui_cohere_dictation">"456M · υπαγόρευση στη συσκευή σε 14 γλώσσες"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · πρόβλεψη και μετάφραση κειμένου"</string>
     <string name="ui_1_enable_lokey">"1 Ενεργοποιήστε το Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey είναι ενεργοποιημένο ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Κενό"</string>
     <string name="ui_text_model">"μοντέλο κειμένου"</string>
     <string name="ui_tools">"Εργαλεία πληκτρολογίου"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Ελληνικά"</string>
     <string name="ui_russian">"Русский · Ρωσικά"</string>
     <string name="ui_ukrainian">"Українська · Ουκρανικά"</string>

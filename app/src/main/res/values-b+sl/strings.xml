@@ -21,6 +21,7 @@
     <string name="ui_selected">", izbrano"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 jezikov, vključno s kitajščino in arabščino"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · narekovanje v napravi"</string>
+    <string name="ui_cohere_dictation">"456M · narekovanje v napravi v 14 jezikih"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · predvidevanje in prevajanje besedila"</string>
     <string name="ui_1_enable_lokey">"1 Omogoči Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey je omogočen ✓"</string>
@@ -190,7 +191,7 @@
     <string name="ui_haptic_return_on_release">"Haptični povratek ob sproščanju"</string>
     <string name="ui_haptic_strength">"Haptična moč"</string>
     <string name="ui_haptic_weight">"Haptična teža"</string>
-    <string name="ui_haptics">"Haptics"</string>
+    <string name="ui_haptics">"Vibriranje"</string>
     <string name="ui_hex_color">"Hex barva"</string>
     <string name="ui_hexagon_toolchain_notices">"Obvestila o orodni verigi Hexagon"</string>
     <string name="ui_hindi_characters_in_phonetic_qwerty_positions_shift_or_hold_a_key">"Hindi znaki v fonetičnih položajih QWERTY. Premaknite ali pridržite tipko na tipkovnici za druge oblike."</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Presledek"</string>
     <string name="ui_text_model">"besedilni model"</string>
     <string name="ui_tools">"Orodja za tipkovnico"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Grščina"</string>
     <string name="ui_russian">"Русский · Ruski"</string>
     <string name="ui_ukrainian">"Українська · Ukrajinski"</string>

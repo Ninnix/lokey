@@ -21,6 +21,7 @@
     <string name="ui_selected">", обрано"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 мов, включаючи китайську та арабську"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · диктування на пристрої"</string>
+    <string name="ui_cohere_dictation">"456M · диктування на пристрої 14 мовами"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · передбачення та переклад тексту"</string>
     <string name="ui_1_enable_lokey">"1 Увімкнути Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey увімкнено ✓"</string>
@@ -122,7 +123,7 @@
     <string name="ui_coverage_sources">"Джерела покриття"</string>
     <string name="ui_create_blank">"З нуля"</string>
     <string name="ui_credits">"Кредити"</string>
-    <string name="ui_custom">"Custom"</string>
+    <string name="ui_custom">"Власний"</string>
     <string name="ui_custom_color">"Нестандартний колір"</string>
     <string name="ui_custom_layout_1_s">"Нестандартний макет: %1$s"</string>
     <string name="ui_customize_appearance">"Налаштувати зовнішній вигляд →"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Пробіл"</string>
     <string name="ui_text_model">"текстова модель"</string>
     <string name="ui_tools">"Клавіатурні інструменти"</string>
-    <string name="ui_1_02_gb">"~1,02 Гб"</string>
-    <string name="ui_230_mb">"~230 Мб"</string>
-    <string name="ui_418_mb">"~418 Мб"</string>
-    <string name="ui_533_mb">"~533 Мб"</string>
+    <string name="ui_model_size_mb">"~%1$d Мб"</string>
     <string name="ui_greek">"Ελληνικά · грец"</string>
     <string name="ui_russian">"Русский · Російська"</string>
     <string name="ui_ukrainian">"Українська · Ukrainian"</string>

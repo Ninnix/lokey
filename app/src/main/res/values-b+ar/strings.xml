@@ -21,6 +21,7 @@
     <string name="ui_selected">"، محدد"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 لغة، بما في ذلك الصينية والعربية"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · الإملاء على الجهاز"</string>
+    <string name="ui_cohere_dictation">"456M · الإملاء على الجهاز بـ 14 لغة"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · توقع النص وترجمته"</string>
     <string name="ui_1_enable_lokey">"1 تمكين Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"تم تمكين Lokey 1 ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"مسافة"</string>
     <string name="ui_text_model">"نموذج النص"</string>
     <string name="ui_tools">"أدوات لوحة المفاتيح"</string>
-    <string name="ui_1_02_gb">"~1.02 جيجابايت"</string>
-    <string name="ui_230_mb">"~230 ميجابايت"</string>
-    <string name="ui_418_mb">"~418 ميجابايت"</string>
-    <string name="ui_533_mb">"~533 ميجابايت"</string>
+    <string name="ui_model_size_mb">"~%1$d ميجابايت"</string>
     <string name="ui_greek">"اليونانية"</string>
     <string name="ui_russian">"Русский · الروسية"</string>
     <string name="ui_ukrainian">"أوكرانيا · الأوكرانية"</string>

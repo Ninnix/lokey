@@ -34,6 +34,20 @@ object LocalChecks {
         val startHeap=(Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory())/1024
         var adaptive:Prediction.Result?=null
         try {
+            fun predict(text:String):Prediction.Result {
+                val done=CountDownLatch(1)
+                var result:Prediction.Result?=null
+                test.runOnMainSync { engine.request(text,stable=true) { result=it;done.countDown() } }
+                check(done.await(10,TimeUnit.SECONDS))
+                return checkNotNull(result)
+            }
+            val language=prefs.setupLanguage
+            prefs.setupLanguage="English";prefs.autocorrect=false
+            predict("tomo")
+            val next=predict("tomor")
+            check(next.language=="en" && next.words.firstOrNull()=="tomorrow") { "tomor: ${next.language} ${next.words}" }
+            check(predict("Muchas gracias por todo tomor").language=="es")
+            prefs.setupLanguage=language;prefs.autocorrect=true
             for(i in 0 until fixture.getJSONArray("prediction").length()) {
                 val case=fixture.getJSONArray("prediction").getJSONObject(i)
                 var answer:Prediction.Result?=null;var firstMs=0.0;var callbacks=0

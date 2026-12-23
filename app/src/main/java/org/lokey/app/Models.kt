@@ -18,7 +18,10 @@ object Models {
     val cohere=Model("cohere","Cohere Transcribe 2 Nano","456M · on-device dictation in 14 languages","cohere-transcribe-2.0-nano-Q4_K_M.gguf","https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf")
     private val oldQwenFiles=listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf")
     val voices=listOf(speech,qwenAsr,cohere)
-    fun downloadSize(model:Model)=when(model.id) { "lfm" -> "~230 MB";"qwen" -> "~533 MB";"parakeet" -> "~418 MB";"qwen_asr" -> "~631 MB";"cohere" -> "~335 MB";else -> "" }
+    fun downloadSize(context:Context,model:Model):String {
+        val mb=when(model.id) { "lfm" -> 230;"qwen" -> 533;"parakeet" -> 418;"qwen_asr" -> 631;"cohere" -> 335;else -> return "" }
+        return context.tr("~%1\$d MB",mb)
+    }
     fun voice(id:String)=voices.firstOrNull { it.id==id } ?: speech
     val io = Executors.newSingleThreadExecutor { r -> Thread(r, "lokey-models") }
     // Lowest measured error rate first. CPU ties use download size, Hexagon ties use latency.

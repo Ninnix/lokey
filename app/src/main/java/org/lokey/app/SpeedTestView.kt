@@ -7,6 +7,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.os.Bundle
@@ -197,9 +198,15 @@ class SpeedTestView(context:Context):LinearLayout(context) {
     }
     private fun styleBadge(view:TextView,earned:Boolean,large:Boolean=false) {
         view.isSelected=earned
-        val color=if(!earned) muted else if(light) Color.rgb(163,93,0) else Color.rgb(255,201,87)
-        val icon=if(earned) FeelIcon.Kind.EarnedStar else FeelIcon.Kind.Star
-        val star=FeelIcon(icon,dp(if(large) 32 else 18),color)
+        val size=dp(if(large) 32 else 18)
+        val star=when {
+            !earned -> FeelIcon(FeelIcon.Kind.Star,size,muted)
+            !light -> FeelIcon(FeelIcon.Kind.EarnedStar,size,Color.rgb(255,201,87))
+            else -> LayerDrawable(arrayOf(
+                FeelIcon(FeelIcon.Kind.EarnedStar,size,Color.rgb(255,202,25),0f),
+                FeelIcon(FeelIcon.Kind.Star,size,Color.rgb(185,101,0),1.1f)
+            ))
+        }
         view.setTextColor(if(earned) ink else muted)
         view.setCompoundDrawablesRelativeWithIntrinsicBounds(if(large) null else star,if(large) star else null,null,null)
     }

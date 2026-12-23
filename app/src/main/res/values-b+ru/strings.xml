@@ -21,6 +21,7 @@
     <string name="ui_selected">", выбрано"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 языков, включая китайский и арабский"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · диктовка на устройстве"</string>
+    <string name="ui_cohere_dictation">"456M · диктовка на устройстве на 14 языках"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · прогнозирование и перевод текста"</string>
     <string name="ui_1_enable_lokey">"1 Включить Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey включен ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Пробел"</string>
     <string name="ui_text_model">"текстовая модель"</string>
     <string name="ui_tools">"Клавиатурные инструменты"</string>
-    <string name="ui_1_02_gb">"~1,02 ГБ"</string>
-    <string name="ui_230_mb">"~230 МБ"</string>
-    <string name="ui_418_mb">"~418 МБ"</string>
-    <string name="ui_533_mb">"~533 МБ"</string>
+    <string name="ui_model_size_mb">"~%1$d МБ"</string>
     <string name="ui_greek">"Ελληνικά · Греческий"</string>
     <string name="ui_russian">"Русский · Русский"</string>
     <string name="ui_ukrainian">"Украинская · Украинский"</string>

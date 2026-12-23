@@ -261,14 +261,33 @@ object StatisticsChecks {
                     }
                 }
             }
+            val view=models.window.decorView
+            val saved=stats.snapshot()
+            fun record()=find(view,context.getString(R.string.ui_record_statistics)) as android.widget.Switch
+            fun heading()=find(view,context.tr("Characters saved"))!!.currentTextColor
+            fun capture(name:String) {
+                val image=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
+                view.draw(android.graphics.Canvas(image))
+                File(context.filesDir,name).outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                image.recycle()
+            }
+            var activeColor=0
             test.waitForIdleSync()
             test.runOnMainSync {
-                val view=models.window.decorView
-                fun capture(name:String) {
-                    val image=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
-                    view.draw(android.graphics.Canvas(image))
-                    File(context.filesDir,name).outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };image.recycle()
-                }
+                activeColor=heading()
+                record().performClick()
+            }
+            test.waitForIdleSync()
+            test.runOnMainSync {
+                check(!stats.enabled && !record().isChecked && heading()!=activeColor)
+                check(find(view,context.getString(R.string.ui_reset_statistics))!!.isClickable)
+                check(stats.snapshot()==saved)
+                capture("statistics-off.png")
+                record().performClick()
+            }
+            test.waitForIdleSync()
+            test.runOnMainSync {
+                check(stats.enabled && record().isChecked && heading()==activeColor && stats.snapshot()==saved)
                 capture("typing-statistics.png")
                 val body=models.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup
                 val scroll=(0 until body.childCount).map(body::getChildAt).filterIsInstance<android.widget.ScrollView>().single()
@@ -278,6 +297,7 @@ object StatisticsChecks {
             return JSONObject().put("persisted_bounded_timings",true).put("accepted_suggestion_and_saved_characters",true)
                 .put("committed_autocorrection",true).put("private_field_excluded",true).put("metric_icons_and_model_logos",true).put("button_icons",7)
                 .put("spacebar_prediction_and_setting",true)
+                .put("recording_toggle_preserves_totals_and_restores_color",true)
                 .put("models",timed).put("speech_models",speech)
         } finally {
             activity?.let { current -> test.runOnMainSync { current.finish() } }

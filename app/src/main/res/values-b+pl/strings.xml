@@ -21,6 +21,7 @@
     <string name="ui_selected">", wybrano"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 języków, w tym chiński i arabski"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dyktowanie na urządzeniu"</string>
+    <string name="ui_cohere_dictation">"456M · dyktowanie na urządzeniu w 14 językach"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · przewidywanie i tłumaczenie tekstu"</string>
     <string name="ui_1_enable_lokey">"1 Włącz Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey jest włączone ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Spacja"</string>
     <string name="ui_text_model">"model tekstowy"</string>
     <string name="ui_tools">"Narzędzia klawiaturowe"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Grecki"</string>
     <string name="ui_russian">"Rosyjski · Rosyjski"</string>
     <string name="ui_ukrainian">"Українська · Ukraiński"</string>

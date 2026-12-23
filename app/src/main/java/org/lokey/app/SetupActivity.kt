@@ -140,7 +140,7 @@ class SetupActivity:AppScreen() {
                         if(badge.text.toString()!=label) { badge.text=label;badge.setTextColor(if(preferred) accent else muted) }
                     }
                     addView(text(tr("%1\$s languages",languages.size),11f,muted))
-                    addView(text(Models.downloadSize(model),11f,muted))
+                    addView(text(Models.downloadSize(this@SetupActivity,model),11f,muted))
                     addView(modelLanguageFlags(languages,centered=true),LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
                 }
                 choices.addView(option,LinearLayout.LayoutParams(0,-1,1f).apply { if(index<models.lastIndex) marginEnd=dp(6) })
@@ -156,7 +156,7 @@ class SetupActivity:AppScreen() {
         if(step!=1) return
         fun update(view:DownloadProgress?,model:Models.Model) {
             val ready=Models.ready(this,model)
-            view?.update(Models.downloadState(this,model)?.takeIf { it.active || !ready },if(ready) tr("Ready on this device") else model.detail+tr(" · Not downloaded"))
+            view?.update(Models.downloadState(this,model)?.takeIf { it.active || !ready },if(ready) tr("Ready on this device") else tr(model.detail)+tr(" · Not downloaded"))
         }
         val models=chosen();update(textState,models.first())
         models.getOrNull(1)?.let { update(voiceState,it) } ?: voiceState?.update(null,tr("Voice is not available for this language"))

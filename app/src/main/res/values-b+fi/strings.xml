@@ -21,6 +21,7 @@
     <string name="ui_selected">", valittu"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 kieltä, mukaan lukien kiina ja arabia"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · laitteessa oleva sanelu"</string>
+    <string name="ui_cohere_dictation">"456M · sanelu laitteella 14 kielellä"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tekstin ennustaminen ja kääntäminen"</string>
     <string name="ui_1_enable_lokey">"1 Ota käyttöön Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey on käytössä ✓"</string>
@@ -154,7 +155,7 @@
     <string name="ui_drop_at_end_of_row_1_s">"Pudota rivin %1$s loppuun"</string>
     <string name="ui_every_character_counts">"JOKAINEN HAHMO TÄRKEÄÄ."</string>
     <string name="ui_each_key_needs_text_or_an_action">"Jokainen näppäimistön näppäin tarvitsee tekstiä tai toiminnon"</string>
-    <string name="ui_edit">"Edit"</string>
+    <string name="ui_edit">"Muokkaa"</string>
     <string name="ui_edit_1_s">"Muokkaa %1$s"</string>
     <string name="ui_edit_key_1_s">"Muokkaa näppäimistön näppäintä: %1$s"</string>
     <string name="ui_edit_layout">"Muokkaa asettelua"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Välilyönti"</string>
     <string name="ui_text_model">"tekstimalli"</string>
     <string name="ui_tools">"Näppäimistötyökalut"</string>
-    <string name="ui_1_02_gb">"~1,02 Gt"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · kreikka"</string>
     <string name="ui_russian">"Русский · Venäjä"</string>
     <string name="ui_ukrainian">"Українська · ukraina"</string>

@@ -291,7 +291,7 @@ object CustomizationUiChecks {
             val models=Models.text+Models.voices
             for(model in models) {
                 val count=ModelLanguages.forModel(context,model.id).size
-                check(context.tr(Models.downloadSize(model))+" · "+context.tr("%1\$s languages",count) in labels)
+                check(Models.downloadSize(context,model)+" · "+context.tr("%1\$s languages",count) in labels)
             }
             SetupChecks.checkModelFlags(test,activity)
             val installed=models.filter { Models.ready(context,it) }
@@ -300,7 +300,7 @@ object CustomizationUiChecks {
                 check(buttons.none { it.isSelected } && labels.none { it.endsWith("●") })
                 val id=Models.recommended(ModelLanguages.selected(context,prefs)).first
                 val model=Models.text.first { it.id==id }
-                check(model.title+" · text model · "+Models.downloadSize(model) in labels)
+                check(model.title+" · text model · "+Models.downloadSize(context,model) in labels)
                 val download=views.filterIsInstance<TextView>().single { it.text.toString()=="Download suggested model" }
                 check(!download.isSelected && download.contentDescription==download.text)
                 val previous=prefs.model

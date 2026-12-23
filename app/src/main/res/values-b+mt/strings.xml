@@ -21,6 +21,7 @@
     <string name="ui_selected">", magħżula"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 lingwa, inklużi ċ-Ċiniż u l-Għarbi"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dettatura fuq l-apparat"</string>
+    <string name="ui_cohere_dictation">"456M · dettatura fuq l-apparat f’14-il lingwa"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tbassir u traduzzjoni tat-test"</string>
     <string name="ui_1_enable_lokey">"1 Ippermetti Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey huwa attivat ✓"</string>
@@ -122,7 +123,7 @@
     <string name="ui_coverage_sources">"Sorsi ta\' kopertura"</string>
     <string name="ui_create_blank">"Ibda mill-bidu"</string>
     <string name="ui_credits">"Krediti"</string>
-    <string name="ui_custom">"Custom"</string>
+    <string name="ui_custom">"Personalizzat"</string>
     <string name="ui_custom_color">"Kulur personalizzat"</string>
     <string name="ui_custom_layout_1_s">"It-tqassim tad-dwana: %1$s"</string>
     <string name="ui_customize_appearance">"Ippersonalizza dehra →"</string>
@@ -190,7 +191,7 @@
     <string name="ui_haptic_return_on_release">"Ritorn haptic mal-rilaxx"</string>
     <string name="ui_haptic_strength">"Saħħa haptic"</string>
     <string name="ui_haptic_weight">"Piż haptic"</string>
-    <string name="ui_haptics">"Haptics"</string>
+    <string name="ui_haptics">"Vibrazzjonijiet"</string>
     <string name="ui_hex_color">"Kulur hex"</string>
     <string name="ui_hexagon_toolchain_notices">"Avviżi tal-katina ta\' l-għodda tal-ħeksagon"</string>
     <string name="ui_hindi_characters_in_phonetic_qwerty_positions_shift_or_hold_a_key">"Karattri Ħindi f\'pożizzjonijiet fonetiċi QWERTY. Iċċaqlaq jew żomm ċavetta tat-tastiera għall-forom l-oħra tagħha."</string>
@@ -301,7 +302,7 @@
     <string name="ui_paper">"Karta"</string>
     <string name="ui_paste_1_s">"Pejst: %1$s"</string>
     <string name="ui_personal_best_1_1f_wpm_2_d_character_combo">"L-aħjar personali %1$.1f WPM · %2$d karattru kombo"</string>
-    <string name="ui_pin_clip">"Klipp tal-brilli"</string>
+    <string name="ui_pin_clip">"Waħħal il-klipp"</string>
     <string name="ui_pink">"Roża"</string>
     <string name="ui_pinned">"Pinnjati"</string>
     <string name="ui_pinyin_currently_produces_simplified_characters">"Pinyin bħalissa jipproduċi karattri simplifikati"</string>
@@ -450,7 +451,7 @@
     <string name="ui_typing_features">"Karatteristiċi tat-tajpjar"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Tork"</string>
     <string name="ui_unavailable_in_private_fields">"Mhux disponibbli fl-oqsma tat-test privati"</string>
-    <string name="ui_unpin_clip">"Unpin clip"</string>
+    <string name="ui_unpin_clip">"Aqla’ l-klipp"</string>
     <string name="ui_unsupported_short_mp3">"MP3 qasir mhux appoġġjat"</string>
     <string name="ui_upload_your_image">"Ittella\' l-immaġni tiegħek"</string>
     <string name="ui_upstream_project">"Proġett upstream"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Spazju"</string>
     <string name="ui_text_model">"mudell tat-test"</string>
     <string name="ui_tools">"Għodod tat-tastiera"</string>
-    <string name="ui_1_02_gb">"~1.02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Grieg"</string>
     <string name="ui_russian">"Русский · Russu"</string>
     <string name="ui_ukrainian">"Українська · Ukrain"</string>

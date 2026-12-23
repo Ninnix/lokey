@@ -21,6 +21,7 @@
     <string name="ui_selected">", pasirinkta"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 kalbų, įskaitant kinų ir arabų"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktavimas įrenginyje"</string>
+    <string name="ui_cohere_dictation">"456M · diktavimas įrenginyje 14 kalbų"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · teksto numatymas ir vertimas"</string>
     <string name="ui_1_enable_lokey">"1 Įjungti Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey įjungtas ✓"</string>
@@ -122,7 +123,7 @@
     <string name="ui_coverage_sources">"Aprėpties šaltiniai"</string>
     <string name="ui_create_blank">"Nuo nulio"</string>
     <string name="ui_credits">"Kreditai"</string>
-    <string name="ui_custom">"Custom"</string>
+    <string name="ui_custom">"Pasirinktinis"</string>
     <string name="ui_custom_color">"Pasirinktinė spalva"</string>
     <string name="ui_custom_layout_1_s">"Pasirinktinis išdėstymas: %1$s"</string>
     <string name="ui_customize_appearance">"Tinkinti išvaizdą →"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Tarpas"</string>
     <string name="ui_text_model">"teksto modelis"</string>
     <string name="ui_tools">"Klaviatūros įrankiai"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~ 230 MB"</string>
-    <string name="ui_418_mb">"~ 418 MB"</string>
-    <string name="ui_533_mb">"~ 533 MB"</string>
+    <string name="ui_model_size_mb">"~ %1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · graikų kalba"</string>
     <string name="ui_russian">"Русский · Rusų kalba"</string>
     <string name="ui_ukrainian">"Українська · Ukrainiečių"</string>

@@ -21,6 +21,7 @@
     <string name="ui_selected">"vybráno"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 jazyků, včetně čínštiny a arabštiny"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktování na zařízení"</string>
+    <string name="ui_cohere_dictation">"456M · diktování přímo v zařízení ve 14 jazycích"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · predikce a překlad textu"</string>
     <string name="ui_1_enable_lokey">"1 Povolte Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey je povoleno ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Mezera"</string>
     <string name="ui_text_model">"textový model"</string>
     <string name="ui_tools">"Klávesové nástroje"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"-533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · řec"</string>
     <string name="ui_russian">"Русский · ruština"</string>
     <string name="ui_ukrainian">"Українська · ukrajinština"</string>

@@ -21,6 +21,7 @@
     <string name="ui_selected">", избрано"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 јазици, вклучувајќи кинески и арапски"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · диктирање на уредот"</string>
+    <string name="ui_cohere_dictation">"456M · диктирање на уредот на 14 јазици"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · предвидување и превод на текст"</string>
     <string name="ui_1_enable_lokey">"1 Овозможи Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey е овозможен ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Празно"</string>
     <string name="ui_text_model">"текстуален модел"</string>
     <string name="ui_tools">"Алатки за тастатура"</string>
-    <string name="ui_1_02_gb">"~ 1,02 GB"</string>
-    <string name="ui_230_mb">"~ 230 MB"</string>
-    <string name="ui_418_mb">"~ 418 MB"</string>
-    <string name="ui_533_mb">"~ 533 MB"</string>
+    <string name="ui_model_size_mb">"~ %1$d MB"</string>
     <string name="ui_greek">"English · грчки"</string>
     <string name="ui_russian">"Русский · Руски"</string>
     <string name="ui_ukrainian">"Українська · украински"</string>

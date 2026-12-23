@@ -11,7 +11,7 @@
     <string name="ui_1_s_keyboard_theme">"%1$s tangentbordstema"</string>
     <string name="ui_1_s_languages">"%1$s-språk"</string>
     <string name="ui_1_s_languages_dialects">"%1$s språk och dialekter"</string>
-    <string name="ui_1_s_layout_2_s">"%1$s layout: %2$s"</string>
+    <string name="ui_1_s_layout_2_s">"%1$s-layout: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s poäng · %2$s bästa kombo"</string>
     <string name="ui_1_s_variants">"%1$s varianter"</string>
     <string name="ui_1_s_device_language">"%1$s · Enhetsspråk"</string>
@@ -21,6 +21,7 @@
     <string name="ui_selected">", vald"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 språk, inklusive kinesiska och arabiska"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktering på enheten"</string>
+    <string name="ui_cohere_dictation">"456M · diktering på enheten på 14 språk"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · textprediktion och översättning"</string>
     <string name="ui_1_enable_lokey">"1 Aktivera Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey är aktiverad ✓"</string>
@@ -122,7 +123,7 @@
     <string name="ui_coverage_sources">"Täckningskällor"</string>
     <string name="ui_create_blank">"Börja tomt"</string>
     <string name="ui_credits">"Krediter"</string>
-    <string name="ui_custom">"Custom"</string>
+    <string name="ui_custom">"Anpassad"</string>
     <string name="ui_custom_color">"Anpassad färg"</string>
     <string name="ui_custom_layout_1_s">"Anpassad layout: %1$s"</string>
     <string name="ui_customize_appearance">"Anpassa utseende →"</string>
@@ -187,10 +188,10 @@
     <string name="ui_great_wave_artwork">"Great Wave-konstverk"</string>
     <string name="ui_green">"Grön"</string>
     <string name="ui_half_space">"Halvt utrymme"</string>
-    <string name="ui_haptic_return_on_release">"Haptisk återgång vid release"</string>
+    <string name="ui_haptic_return_on_release">"Vibration när du släpper tangenten"</string>
     <string name="ui_haptic_strength">"Haptisk styrka"</string>
     <string name="ui_haptic_weight">"Haptisk vikt"</string>
-    <string name="ui_haptics">"Haptics"</string>
+    <string name="ui_haptics">"Vibrationer"</string>
     <string name="ui_hex_color">"Hexfärgad"</string>
     <string name="ui_hexagon_toolchain_notices">"Hexagon verktygskedja meddelanden"</string>
     <string name="ui_hindi_characters_in_phonetic_qwerty_positions_shift_or_hold_a_key">"Hindi-tecken i fonetiska QWERTY-positioner. Skift eller håll ned en tangentbordstangent för dess andra former."</string>
@@ -205,7 +206,7 @@
     <string name="ui_individual_keys">"Enskilda tangenter"</string>
     <string name="ui_inference">"Slutledning"</string>
     <string name="ui_info">"Info"</string>
-    <string name="ui_input_design_credits">"Input &amp; design credits"</string>
+    <string name="ui_input_design_credits">"Medverkande inom inmatning och design"</string>
     <string name="ui_input_credits">"Inmatningspoäng"</string>
     <string name="ui_intelligent_typing_private_by_design">"Intelligent skrivande. Privat genom design."</string>
     <string name="ui_intl_dead_keys">"Intl · döda tangenter"</string>
@@ -301,7 +302,7 @@
     <string name="ui_paper">"Papper"</string>
     <string name="ui_paste_1_s">"Klistra in: %1$s"</string>
     <string name="ui_personal_best_1_1f_wpm_2_d_character_combo">"Personbästa %1$.1f WPM · %2$d karaktärskombination"</string>
-    <string name="ui_pin_clip">"Nålklämma"</string>
+    <string name="ui_pin_clip">"Fäst urklipp"</string>
     <string name="ui_pink">"Rosa"</string>
     <string name="ui_pinned">"Fäst"</string>
     <string name="ui_pinyin_currently_produces_simplified_characters">"Pinyin producerar för närvarande förenklade tecken"</string>
@@ -450,7 +451,7 @@
     <string name="ui_typing_features">"Skrivegenskaper"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turkiska"</string>
     <string name="ui_unavailable_in_private_fields">"Ej tillgänglig i privata textfält"</string>
-    <string name="ui_unpin_clip">"Lossa klämman"</string>
+    <string name="ui_unpin_clip">"Lossa urklipp"</string>
     <string name="ui_unsupported_short_mp3">"Kort MP3 som inte stöds"</string>
     <string name="ui_upload_your_image">"Ladda upp din bild"</string>
     <string name="ui_upstream_project">"Uppströmsprojekt"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Mellanslag"</string>
     <string name="ui_text_model">"textmodell"</string>
     <string name="ui_tools">"Tangentbordsverktyg"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Grekiska"</string>
     <string name="ui_russian">"Русский · Ryska"</string>
     <string name="ui_ukrainian">"Українська · ukrainska"</string>

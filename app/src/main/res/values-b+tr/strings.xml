@@ -21,6 +21,7 @@
     <string name="ui_selected">", seçilmiş"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 dil, Çince ve Arapça dahil"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · cihaz üzerinde dikte"</string>
+    <string name="ui_cohere_dictation">"456M · cihaz üzerinde 14 dilde dikte"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · metin tahmini ve çevirisi"</string>
     <string name="ui_1_enable_lokey">"1 Lokey\'yi etkinleştir"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey etkinleştirildi ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Boşluk"</string>
     <string name="ui_text_model">"metin modeli"</string>
     <string name="ui_tools">"Klavye araçları"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Yunanca"</string>
     <string name="ui_russian">"Русский · Rusça"</string>
     <string name="ui_ukrainian">"Українська · Ukraynaca"</string>

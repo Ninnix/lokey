@@ -1558,6 +1558,7 @@ class KeyboardTest : Instrumentation() {
         val oldHeight = prefs.height; val oldFlow = prefs.flow; val oldAdaptive = prefs.adaptive
         val oldNumberRow=prefs.numberRow
         val oldSpacebar=prefs.spacebarAction
+        val oldLayout=prefs.layoutSelection;val oldShortcuts=prefs.quickLayouts
         val oldLanguage=prefs.setupLanguage;prefs.setupLanguage="Italian"
         val result = JSONObject()
         val activity = startActivitySync(android.content.Intent().setClass(targetContext, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -1595,6 +1596,7 @@ class KeyboardTest : Instrumentation() {
             runOnMainSync {
                 activity.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 prefs.height = 100; prefs.flow = false; prefs.adaptive = true; prefs.numberRow=true
+                prefs.layout="qwerty"
                 prefs.spacebarAction=SpacebarAction.Cursor
                 view = KeyboardView(activity, prefs, object : KeyboardView.Listener {
                     override fun text(text: String) { typed.append(text) }
@@ -1719,7 +1721,11 @@ class KeyboardTest : Instrumentation() {
             holdSpace();check(voice==listOf(true,false) && typed.toString()==" ")
             result.put("space_prediction_and_fallback",true).put("space_dictation_and_cursor",true)
         } finally {
-            runOnMainSync { prefs.height=oldHeight; prefs.flow=oldFlow; prefs.adaptive=oldAdaptive;prefs.setupLanguage=oldLanguage;prefs.numberRow=oldNumberRow;prefs.spacebarAction=oldSpacebar;activity.finish() }
+            runOnMainSync {
+                prefs.layout=oldLayout;prefs.quickLayouts=oldShortcuts
+                prefs.height=oldHeight; prefs.flow=oldFlow; prefs.adaptive=oldAdaptive;prefs.setupLanguage=oldLanguage
+                prefs.numberRow=oldNumberRow;prefs.spacebarAction=oldSpacebar;activity.finish()
+            }
         }
         return result
     }

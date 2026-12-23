@@ -21,6 +21,7 @@
     <string name="ui_selected">"geselecteerd"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 talen, waaronder Chinees en Arabisch"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · Dicteren op het apparaat"</string>
+    <string name="ui_cohere_dictation">"456M · dicteren op het apparaat in 14 talen"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tekstvoorspelling en vertaling"</string>
     <string name="ui_1_enable_lokey">"1 Schakel Lokey in"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey is ingeschakeld ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Spatie"</string>
     <string name="ui_text_model">"tekstmodel"</string>
     <string name="ui_tools">"Toetsenbordhulpmiddelen"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Grieks"</string>
     <string name="ui_russian">"Русский · Russisch"</string>
     <string name="ui_ukrainian">"Українська · Oekraïens"</string>

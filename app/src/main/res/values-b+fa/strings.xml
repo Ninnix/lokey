@@ -21,6 +21,7 @@
     <string name="ui_selected">"، انتخاب شد"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 زبان، از جمله چینی و عربی"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · دیکته روی دستگاه"</string>
+    <string name="ui_cohere_dictation">"456M · دیکته روی دستگاه به ۱۴ زبان"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · پیش بینی و ترجمه متن"</string>
     <string name="ui_1_enable_lokey">"1 Lokey را فعال کنید"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey فعال است ✓"</string>
@@ -327,7 +328,7 @@
     <string name="ui_queued">"در صف"</string>
     <string name="ui_qwen_audio_encoder">"رمزگذار صوتی Qwen"</string>
     <string name="ui_recording_locked_tap_stop_to_finish">"ضبط قفل شد · برای پایان، روی توقف ضربه بزنید"</string>
-    <string name="ui_row_1_s">"ROW %1$s"</string>
+    <string name="ui_row_1_s">"ردیف %1$s"</string>
     <string name="ui_range">"برد"</string>
     <string name="ui_ready">"آماده است"</string>
     <string name="ui_ready_on_this_device">"در این دستگاه آماده است"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"فاصله"</string>
     <string name="ui_text_model">"مدل متنی"</string>
     <string name="ui_tools">"ابزارهای صفحه کلید"</string>
-    <string name="ui_1_02_gb">"~ 1.02 گیگابایت"</string>
-    <string name="ui_230_mb">"~ 230 مگابایت"</string>
-    <string name="ui_418_mb">"~ 418 مگابایت"</string>
-    <string name="ui_533_mb">"~ 533 مگابایت"</string>
+    <string name="ui_model_size_mb">"~ %1$d مگابایت"</string>
     <string name="ui_greek">"زبان · یونانی"</string>
     <string name="ui_russian">"Русский · روسی"</string>
     <string name="ui_ukrainian">"Українська · اوکراینی"</string>

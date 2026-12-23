@@ -256,7 +256,12 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                 if (ticket != version.get()) return@execute
                 val prefix = Languages.prefix(before)
                 val stem = wordContext(before.dropLast(prefix.length))
-                val preferred=if(localOnly) latest?.language ?: ModelLanguages.selected(context,prefs).base.takeIf { it in Languages.names } ?: language else language
+                // A shorter prefix can be a word in another language ("tomo" in "tomorrow").
+                val preferred=when {
+                    stem.isEmpty() -> primaryLanguage()
+                    localOnly -> latest?.language ?: primaryLanguage()
+                    else -> language
+                }
                 val detected = languages.detect(before, preferred)
                 language = detected.code
                 fun deliver(result:Result,finished:Boolean=false) { main.post { if(ticket==version.get()) callback(result,finished) } }

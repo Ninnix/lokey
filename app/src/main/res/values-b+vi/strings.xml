@@ -21,6 +21,7 @@
     <string name="ui_selected">", đã chọn"</string>
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 ngôn ngữ, bao gồm tiếng Trung và tiếng Ả Rập"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · đọc chính tả trên thiết bị"</string>
+    <string name="ui_cohere_dictation">"456M · đọc chính tả trên thiết bị bằng 14 ngôn ngữ"</string>
     <string name="ui_0_8b_text_prediction_and_translation">"0.8B · dự đoán và dịch văn bản"</string>
     <string name="ui_1_enable_lokey">"1 Kích hoạt Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey được bật ✓"</string>
@@ -497,10 +498,7 @@
     <string name="ui_space_0803df4">"Dấu cách"</string>
     <string name="ui_text_model">"mô hình văn bản"</string>
     <string name="ui_tools">"Công cụ bàn phím"</string>
-    <string name="ui_1_02_gb">"~1,02 GB"</string>
-    <string name="ui_230_mb">"~230 MB"</string>
-    <string name="ui_418_mb">"~418 MB"</string>
-    <string name="ui_533_mb">"~533 MB"</string>
+    <string name="ui_model_size_mb">"~%1$d MB"</string>
     <string name="ui_greek">"Ελληνικά · Tiếng Hy Lạp"</string>
     <string name="ui_russian">"Русский · Tiếng Nga"</string>
     <string name="ui_ukrainian">"Українська · Ukraina"</string>
