@@ -1,6 +1,9 @@
 package org.lokey.app
 
 import android.Manifest
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -41,6 +44,7 @@ class MainActivity : Activity() {
     private var feedback: Feedback? = null
     private var themeSound:ThemeSound?=null
     private val updates=ArrayList<()->Unit>()
+    private var speechPulse:ValueAnimator?=null
     private val main=android.os.Handler(android.os.Looper.getMainLooper())
     private val poll=object:Runnable { override fun run() { refresh();main.postDelayed(this,350) } }
     private val ink get()=if(prefs.appLight) Color.rgb(28,29,30) else Color.rgb(245,240,231)
@@ -118,6 +122,7 @@ class MainActivity : Activity() {
         if(parentPage==null) super.onBackPressed() else navigateUp()
     }
     private fun show(destination: String, suggestSpeech:Boolean=false) {
+        speechPulse?.cancel()
         currentFocus?.let { getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken, 0) }
         val previousParent=parentPage
         page = destination
@@ -639,9 +644,6 @@ class MainActivity : Activity() {
         options.addView(keys,insetRow())
         showKeys(prefs.appShortcuts)
     }
-    private fun section(title:String) {
-        gap(20);content.addView(text(title,20f,bold=true));gap(14)
-    }
     private fun setting(title:CharSequence,checked:Boolean,icon:FeelIcon.Kind?=null,changed:(Boolean)->Unit)=Switch(this).apply {
         text=title;textSize=15f;isChecked=checked;minHeight=dp(52);switchPadding=dp(10)
         setTextColor(android.content.res.ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled),intArrayOf()),intArrayOf(muted,ink)))
@@ -709,6 +711,7 @@ class MainActivity : Activity() {
     }
     private fun models(scroll:ScrollView,suggestSpeech:Boolean) {
         content.setPadding(dp(20),dp(6),dp(20),dp(16))
+        content.clipToPadding=false
         val automatic=settingsGroup().apply { setPadding(dp(16),dp(12),dp(16),dp(16)) }
         val language=button("") {
             startActivityForResult(Intent(this,LanguageActivity::class.java).putExtra("select",true),12)
@@ -716,7 +719,7 @@ class MainActivity : Activity() {
             textSize=13f;contentDescription=tr("Automatic model language");isFocusable=true
             minHeight=dp(44);maxWidth=dp(154);compoundDrawablePadding=dp(6)
             setPadding(dp(10),dp(6),dp(10),dp(6))
-            setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(FeelIcon.Kind.Globe,dp(17),accent),null,FeelIcon(FeelIcon.Kind.Down,dp(14),muted),null)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(null,null,FeelIcon(FeelIcon.Kind.Down,dp(14),muted),null)
         }
         automatic.addView(LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL
@@ -758,9 +761,10 @@ class MainActivity : Activity() {
             autoButton.contentDescription=if(installed) tr("Select automatic model") else label
             autoButton.isEnabled=model==null || !Models.deleting(model)
             modelAction(autoButton,label,selected,primary=!selected && download==null,downloadIcon=model!=null && download==null)
-            val name=tr(current.name)
-            if(language.text.toString()!=name) {
-                language.text=name
+            if(language.tag!=current) {
+                language.tag=current
+                val name=tr(current.name)
+                language.text=current.flag()+"  "+name
                 if(Build.VERSION.SDK_INT>=30) language.stateDescription=name
             }
         }
@@ -780,76 +784,135 @@ class MainActivity : Activity() {
         for(model in Models.voices) {
             val box=modelCard(model,true,target)
             if(model.id==target) scroll.addOnLayoutChangeListener { _,_,_,_,_,_,oldTop,_,oldBottom ->
-                if(oldTop==oldBottom) scroll.scrollTo(0,box.top-dp(16))
+                if(oldTop==oldBottom) {
+                    scroll.scrollTo(0,box.top-dp(16))
+                    if(!Models.ready(this,model) && !Models.downloading(this,model)) pulseSpeechModel(box)
+                }
             }
         }
         gap(8)
+        val microphone=button(tr("Allow microphone")) {
+            if(microphoneAllowed()) startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:$packageName")))
+            else permission()
+        }.apply { isFocusable=true }
+        content.addView(microphone,LinearLayout.LayoutParams(-1,-2))
+        updates.add {
+            val allowed=microphoneAllowed()
+            if(microphone.tag!=allowed) {
+                microphone.tag=allowed;microphone.isSelected=allowed
+                microphone.text=tr(if(allowed) "Microphone is allowed" else "Allow microphone")
+                microphone.background=shape(if(allowed) feelSurface else accent,15)
+                val color=if(allowed) ink else KeyboardTheme.ink(accent)
+                microphone.setTextColor(color);microphone.setFeelIcon(FeelIcon.Kind.Speech,color)
+            }
+        }
+        gap(12)
         val links=settingsGroup()
-        settingsRow(links,tr("Allow microphone"),FeelIcon.Kind.Speech) { permission() }
         settingsRow(links,tr("Supported languages"),FeelIcon.Kind.Globe) { startActivity(Intent(this,LanguageActivity::class.java)) }
         settingsRow(links,tr("Statistics for nerds"),FeelIcon.Kind.Statistics) { show("statistics") }
         settingsRow(links,tr("Models & inference credits"),FeelIcon.Kind.Learn) { startActivity(Intent(this,CreditsActivity::class.java)) }
         settingsRow(links,tr("Privacy policy"),FeelIcon.Kind.Shield) { startActivity(Intent(this,PrivacyActivity::class.java)) }
     }
     private fun statistics() {
-        val stats=TypingStats.shared(this).snapshot()
+        content.setPadding(dp(20),dp(6),dp(20),dp(20))
+        val history=TypingStats.shared(this)
+        val stats=history.snapshot()
         val numbers=NumberFormat.getIntegerInstance(uiLocale())
         val decimals=NumberFormat.getNumberInstance(uiLocale()).apply { minimumFractionDigits=1;maximumFractionDigits=1 }
-        card().apply {
-            val metrics=listOf(
-                Triple("Suggestions accepted",stats.suggestions,FeelIcon.Kind.Suggestion),
-                Triple("Characters saved",stats.characters,FeelIcon.Kind.Characters),
-                Triple("Autocorrections applied",stats.corrections,FeelIcon.Kind.Correct),
-                Triple("Dictations inserted",stats.dictations,FeelIcon.Kind.Speech)
-            )
-            for((label,value,icon) in metrics) {
-                val row=LinearLayout(this@MainActivity).apply { gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(44) }
-                row.addView(ImageView(this@MainActivity).apply {
-                    setImageDrawable(FeelIcon(icon,dp(20),accent));scaleType=ImageView.ScaleType.CENTER_INSIDE
-                    background=shape(KeyboardTheme.blend(surface,accent,.14f),10)
-                    setPadding(dp(7),dp(7),dp(7),dp(7));importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                },LinearLayout.LayoutParams(dp(34),dp(34)).apply { marginEnd=dp(12) })
-                row.addView(text(tr(label),14f),LinearLayout.LayoutParams(0,-2,1f))
-                row.addView(text(numbers.format(value),22f,bold=true).apply { setPaddingRelative(dp(8),0,0,0) })
-                addView(row,LinearLayout.LayoutParams(-1,-2))
-            }
+        val speech=Models.selectedVoice(this,prefs,ModelLanguages.dictationLanguage(this,prefs))
+        val dictation=microphoneAllowed() && Models.ready(this,speech)
+        val track=if(prefs.appLight) surface else control
+        val tint=if(prefs.appLight) Color.rgb(193,67,0) else accent
+        val record=setting(getString(R.string.ui_record_statistics),history.enabled,FeelIcon.Kind.Statistics) { history.enabled=it }
+        settingsGroup().apply {
+            addView(record,insetRow())
+            addView(text(tr("These statistics stay on this device."),12f,muted).apply {
+                setPaddingRelative(dp(45),0,dp(14),dp(12))
+            })
         }
-        fun timings(title:String,available:List<Models.Model>,empty:String,note:String) {
-            section(tr(title))
-            card().apply {
-                val models=available.filter { it.id in stats.models }
-                if(models.isEmpty()) addView(text(tr(empty),14f,muted))
-                else {
-                    fun row(label:String,cells:List<View>) {
-                        val line=LinearLayout(this@MainActivity).apply { gravity=Gravity.CENTER_VERTICAL;setPadding(0,dp(7),0,dp(7)) }
-                        line.addView(text(label,13f,muted),LinearLayout.LayoutParams(0,-2,1f))
-                        for(cell in cells) line.addView(cell,LinearLayout.LayoutParams(0,-2,1.1f))
-                        addView(line,LinearLayout.LayoutParams(-1,-2))
-                    }
-                    val timings=models.map { stats.models.getValue(it.id) }
-                    row("",models.map { model ->
-                        LinearLayout(this@MainActivity).apply {
-                            gravity=Gravity.CENTER_VERTICAL or Gravity.END;setPaddingRelative(dp(4),0,0,0)
-                            addView(ModelCredits.logo(this@MainActivity,prefs,model.id).apply {
-                                importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                            },LinearLayout.LayoutParams(dp(16),dp(16)).apply { marginEnd=dp(4) })
-                            addView(text(model.title,13f,bold=true).apply { gravity=Gravity.END })
-                        }
-                    })
-                    val rows=listOf("Median" to timings.map { tr("%1\$s ms",decimals.format(it.medianMs)) },
-                        "95th percentile" to timings.map { tr("%1\$s ms",decimals.format(it.p95Ms)) },"Samples" to timings.map { numbers.format(it.count) })
-                    for((label,values) in rows) row(tr(label),values.map { value ->
-                        text(value,13f).apply { gravity=Gravity.END;setPaddingRelative(dp(4),0,0,0) }
-                    })
-                    addView(text(tr(note),12f,muted).apply { setPadding(0,dp(10),0,0) })
-                }
+        gap(12)
+        val milestones=Milestones(this,stats.characters,accent,track,muted)
+        val totals=settingsGroup().apply { setPadding(dp(14),dp(14),dp(14),dp(8)) }
+        totals.addView(text(tr("Characters saved"),15f,bold=true))
+        totals.addView(LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            addView(text(numbers.format(stats.characters),32f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+            addView(text(getString(R.string.ui_next_goal,numbers.format(milestones.next)),13f,tint,true).apply {
+                maxWidth=dp(126);gravity=Gravity.END
+            })
+        })
+        totals.addView(milestones,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10);bottomMargin=dp(12) })
+        totals.addView(View(this).apply { setBackgroundColor(track) },LinearLayout.LayoutParams(-1,dp(1)).apply { bottomMargin=dp(4) })
+        fun metric(title:String,value:Long?,icon:FeelIcon.Kind) {
+            totals.addView(LinearLayout(this).apply {
+                gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(40)
+                addView(text(tr(title),14f).apply { setFeelIcon(icon,if(value==null) muted else accent) },
+                    LinearLayout.LayoutParams(0,-2,1f).apply { marginEnd=dp(8) })
+                addView(if(value==null) text("N/A",14f,muted) else text(numbers.format(value),19f,bold=true))
+            })
+        }
+        metric("Suggestions accepted",stats.suggestions,FeelIcon.Kind.Suggestion)
+        metric("Autocorrections applied",stats.corrections.takeIf { prefs.autocorrect },FeelIcon.Kind.Correct)
+        metric("Dictations inserted",stats.dictations.takeIf { dictation },FeelIcon.Kind.Speech)
+
+        fun timings(title:String,available:List<Models.Model>,empty:String,note:String,enabled:Boolean=true) {
+            gap(18)
+            content.addView(LinearLayout(this).apply {
+                gravity=Gravity.CENTER_VERTICAL
+                addView(text(tr(title),19f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+                if(!enabled) addView(text("N/A",14f,muted))
+            })
+            if(!enabled) return
+            gap(8)
+            val group=settingsGroup().apply { setPadding(dp(14),dp(12),dp(14),dp(12)) }
+            val models=available.filter { it.id in stats.models }
+            if(models.isEmpty()) {
+                group.addView(text(tr(empty),13f,muted))
+                return
             }
+            // All models in a section share the same scale. Voice times are per second of audio.
+            val maximum=models.maxOf { stats.models.getValue(it.id).p95Ms }
+            fun bar(label:String,ms:Double,color:Int) {
+                group.addView(LinearLayout(this).apply {
+                    gravity=Gravity.CENTER_VERTICAL;setPadding(0,dp(8),0,dp(4))
+                    addView(text(tr(label),12f,muted),LinearLayout.LayoutParams(0,-2,1f))
+                    addView(text(tr("%1\$s ms",decimals.format(ms)),13f,bold=true))
+                })
+                val fill=ClipDrawable(shape(color,4),Gravity.START,ClipDrawable.HORIZONTAL).apply {
+                    level=(ms/maximum*10000).toInt()
+                }
+                group.addView(View(this).apply { background=LayerDrawable(arrayOf(shape(track,4),fill)) },LinearLayout.LayoutParams(-1,dp(6)))
+            }
+            for(model in models) {
+                val timing=stats.models.getValue(model.id)
+                val header=LinearLayout(this).apply {
+                    gravity=Gravity.CENTER_VERTICAL
+                    addView(ModelCredits.logo(this@MainActivity,prefs,model.id).apply {
+                        importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    },LinearLayout.LayoutParams(dp(23),dp(23)).apply { marginEnd=dp(9) })
+                    addView(text(model.title,15f,bold=true),LinearLayout.LayoutParams(0,-2,1f))
+                    addView(text(tr("Samples")+" · "+numbers.format(timing.count),12f,muted).apply {
+                        maxWidth=dp(120);gravity=Gravity.END
+                    })
+                }
+                group.addView(header,LinearLayout.LayoutParams(-1,-2).apply { if(group.childCount>0) topMargin=dp(20) })
+                bar("Median",timing.medianMs,accent)
+                bar("95th percentile",timing.p95Ms,if(prefs.appLight) 0xff386bb8.toInt() else 0xff85a7f7.toInt())
+            }
+            group.addView(text(tr(note),12f,muted).apply { setPadding(0,dp(14),0,0) })
         }
         timings("Autocomplete speed",Models.text,"Model timings appear after you type with a downloaded text model.",
             "Recent generation times vary with what you type. Loading and cached results are excluded.")
         timings("Dictation speed",Models.voices,"Speech timings appear after you dictate with a downloaded speech model.",
-            "Processing times are per second of recorded audio. Model loading is excluded.")
-        content.addView(text(tr("These statistics stay on this device."),12f,muted))
+            "Processing times are per second of recorded audio. Model loading is excluded.",dictation)
+        gap(18)
+        val reset=getString(R.string.ui_reset_statistics)
+        content.addView(button(reset,icon=FeelIcon.Kind.Reset) {
+            val sheet=EditorSheet(this,prefs,reset)
+            sheet.confirm(getString(R.string.ui_delete),message=getString(R.string.ui_reset_statistics_message)) {
+                history.reset();show("statistics")
+            }
+        }.apply { background=shape(feelSurface,15);setTextColor(tint) })
     }
     private fun modelAction(action:TextView,label:String,selected:Boolean,primary:Boolean,downloadIcon:Boolean=false) {
         if(action.tag==primary && action.isSelected==selected && action.text.toString()==label) return
@@ -862,6 +925,29 @@ class MainActivity : Activity() {
         action.setTextColor(color)
         val icon=if(downloadIcon) FeelIcon(FeelIcon.Kind.Download,dp(17),color) else null
         action.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,null,null,null)
+    }
+    private fun pulseSpeechModel(box:View) {
+        if(!ValueAnimator.areAnimatorsEnabled()) return
+        val normal=box.background
+        val base=feelSurface;val color=accent
+        val glow=shape(base)
+        box.background=glow;box.isActivated=true
+        val pulse=ValueAnimator.ofFloat(0f,1f).apply {
+            duration=500;repeatMode=ValueAnimator.REVERSE;repeatCount=5
+            addUpdateListener {
+                val amount=it.animatedFraction
+                glow.setColor(KeyboardTheme.blend(base,color,.20f*amount))
+                glow.setStroke(dp(2),KeyboardTheme.blend(base,color,amount))
+                box.scaleX=1f+.016f*amount;box.scaleY=box.scaleX
+            }
+            addListener(object:AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation:Animator) {
+                    box.background=normal;box.isActivated=false
+                    box.scaleX=1f;box.scaleY=1f;speechPulse=null
+                }
+            })
+        }
+        speechPulse=pulse;pulse.start()
     }
     private fun modelCard(model:Models.Model,voice:Boolean=false,target:String?=null):LinearLayout {
         val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
@@ -946,12 +1032,8 @@ class MainActivity : Activity() {
         updates.add {
             val ready=Models.ready(this,model)
             val state=Models.downloadState(this,model)?.takeIf { it.active || !ready }
-            val highlight=model.id==target && !ready
-            if(box.isActivated!=highlight) {
-                box.isActivated=highlight
-                box.background=if(highlight) shape(KeyboardTheme.blend(feelSurface,accent,.09f),border=accent) else shape(feelSurface)
-            }
             val active=state?.active==true
+            if(box.isActivated && (active || ready)) speechPulse?.cancel()
             delete.visibility=if(ready && !active) View.VISIBLE else View.GONE
             action.isEnabled=!Models.deleting(model)
             val language=if(voice) ModelLanguages.selected(this,prefs) else null
@@ -962,8 +1044,8 @@ class MainActivity : Activity() {
                 !selected -> tr("Use model")
                 else -> tr("Selected")
             }
-            modelAction(action,label,selected && !active,highlight && !active)
-            val suggested=highlight || target==null && language!=null && prefs.model=="auto" && Models.recommended(language).second==model.id
+            modelAction(action,label,selected && !active,primary=false)
+            val suggested=if(target!=null) model.id==target else language!=null && prefs.model=="auto" && Models.recommended(language).second==model.id
             val show=details.visibility==View.VISIBLE || state!=null || suggested && !ready
             status.visibility=if(show) View.VISIBLE else View.GONE
             if(show) progress.update(state,when {
@@ -1008,8 +1090,9 @@ class MainActivity : Activity() {
         editor.requestFocus()
         editor.postDelayed({ getSystemService(InputMethodManager::class.java).showSoftInput(editor,InputMethodManager.SHOW_IMPLICIT) },200)
     }
+    private fun microphoneAllowed()=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
     private fun permission() {
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
+        if (!microphoneAllowed())
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 2)
         else Toast.makeText(this, tr("Microphone is allowed"), Toast.LENGTH_SHORT).show()
     }
@@ -1036,5 +1119,5 @@ class MainActivity : Activity() {
     }
     override fun onDestroy() { main.removeCallbacks(poll);updates.clear();themeSound?.close();feedback?.close(); super.onDestroy() }
     override fun onResume() { super.onResume();if(page=="layout" || page=="statistics") show(page);main.removeCallbacks(poll);main.post(poll) }
-    override fun onPause() { main.removeCallbacks(poll);super.onPause() }
+    override fun onPause() { speechPulse?.cancel();main.removeCallbacks(poll);super.onPause() }
 }

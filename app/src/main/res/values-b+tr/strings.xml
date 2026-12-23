@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Satırı doldur"</string>
     <string name="ui_fill_row_hint">"Her karakter bir tuşa dönüşür."</string>
     <string name="ui_delete_row">"Satırı sil"</string>
+    <string name="ui_record_statistics">"İstatistikleri kaydet"</string>
+    <string name="ui_reset_statistics">"İstatistikleri sıfırla"</string>
+    <string name="ui_reset_statistics_message">"Tüm sayaç değerleri ve model işlem süreleri silinsin mi?"</string>
+    <string name="ui_next_goal">"Sonraki hedef · %1$s"</string>
 </resources>

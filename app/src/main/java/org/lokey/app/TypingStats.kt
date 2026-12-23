@@ -12,6 +12,12 @@ internal class TypingStats(context:Context,name:String="typing_statistics") {
     private val main=Handler(Looper.getMainLooper())
     private val save=Runnable { flush() }
     private var dirty=false
+    @Volatile var enabled=store.getBoolean("enabled",false)
+        @Synchronized set(value) {
+            if(field==value) return
+            field=value
+            store.edit().putBoolean("enabled",value).apply()
+        }
     private var suggestions=store.getLong("suggestions",0)
     private var characters=store.getLong("characters",0)
     private var corrections=store.getLong("corrections",0)
@@ -21,16 +27,16 @@ internal class TypingStats(context:Context,name:String="typing_statistics") {
         model.id to ArrayDeque(saved.takeLast(WINDOW))
     }
 
-    @Synchronized fun suggestion(saved:Int) { suggestions++;characters+=saved;changed() }
-    @Synchronized fun correction() { corrections++;changed() }
-    @Synchronized fun dictation() { dictations++;changed() }
+    @Synchronized fun suggestion(saved:Int) { if(enabled) { suggestions++;characters+=saved;changed() } }
+    @Synchronized fun correction() { if(enabled) { corrections++;changed() } }
+    @Synchronized fun dictation() { if(enabled) { dictations++;changed() } }
     fun speechSample(model:String,sampleCount:Int,nanos:Long) {
         // Voice captures 16 kHz PCM. Normalize to one second of recorded audio.
         if(sampleCount>0) sample(model,(nanos*16_000.0/sampleCount).toLong())
     }
     @Synchronized fun sample(model:String,nanos:Long) {
         val recent=samples[model] ?: return
-        if(nanos<=0) return
+        if(!enabled || nanos<=0) return
         if(recent.size==WINDOW) recent.removeFirst()
         recent.addLast(nanos);changed()
     }
@@ -46,6 +52,12 @@ internal class TypingStats(context:Context,name:String="typing_statistics") {
     private fun changed() {
         if(dirty) return
         dirty=true;main.postDelayed(save,5_000L)
+    }
+    @Synchronized fun reset() {
+        main.removeCallbacks(save);dirty=false
+        suggestions=0;characters=0;corrections=0;dictations=0
+        samples.values.forEach { it.clear() }
+        store.edit().clear().putBoolean("enabled",enabled).apply()
     }
     @Synchronized fun flush() {
         if(!dirty) return

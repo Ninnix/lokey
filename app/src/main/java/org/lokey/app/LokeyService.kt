@@ -140,7 +140,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var composeWaiting=false
     private val composeQueued=ArrayList<String?>()
     private fun speedTestEditor()=currentInputEditorInfo?.let { it.packageName==packageName && it.privateImeOptions=="org.lokey.app.speedtest" }==true
-    private fun statsAllowed()=!privateField && toolMode.isEmpty() && !speedTestEditor()
+    private fun statsAllowed()=stats.enabled && !privateField && toolMode.isEmpty() && !speedTestEditor()
     private fun inputLayout()=prefs.currentLayout
     private fun inputHint()=if(speedTestEditor()) ModelLanguages.selected(this,prefs).name else ModelLanguages.inputHint(this,prefs)
     private fun composeKind()=if(toolMode=="languages" || privateField) "" else inputLayout().composer

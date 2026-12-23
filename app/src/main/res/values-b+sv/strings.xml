@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Fyll rad"</string>
     <string name="ui_fill_row_hint">"Varje tecken blir en tangent."</string>
     <string name="ui_delete_row">"Ta bort rad"</string>
+    <string name="ui_record_statistics">"Registrera statistik"</string>
+    <string name="ui_reset_statistics">"Nollställ statistik"</string>
+    <string name="ui_reset_statistics_message">"Vill du radera alla räknarvärden och tidsmätningar för modellerna?"</string>
+    <string name="ui_next_goal">"Nästa mål · %1$s"</string>
 </resources>

@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Aizpildīt rindu"</string>
     <string name="ui_fill_row_hint">"Katra rakstzīme kļūst par taustiņu."</string>
     <string name="ui_delete_row">"Dzēst rindu"</string>
+    <string name="ui_record_statistics">"Reģistrēt statistiku"</string>
+    <string name="ui_reset_statistics">"Atiestatīt statistiku"</string>
+    <string name="ui_reset_statistics_message">"Vai dzēst visus skaitītāju rādījumus un modeļu laika mērījumus?"</string>
+    <string name="ui_next_goal">"Nākamais mērķis · %1$s"</string>
 </resources>

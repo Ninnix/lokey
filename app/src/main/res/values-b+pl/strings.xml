@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Wypełnij rząd"</string>
     <string name="ui_fill_row_hint">"Każdy znak stanie się klawiszem."</string>
     <string name="ui_delete_row">"Usuń rząd"</string>
+    <string name="ui_record_statistics">"Zapisuj statystyki"</string>
+    <string name="ui_reset_statistics">"Wyzeruj statystyki"</string>
+    <string name="ui_reset_statistics_message">"Usunąć wszystkie liczniki i pomiary czasu działania modeli?"</string>
+    <string name="ui_next_goal">"Następny cel · %1$s"</string>
 </resources>

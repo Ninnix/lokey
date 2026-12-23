@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Fill row"</string>
     <string name="ui_fill_row_hint">"Each character becomes a key."</string>
     <string name="ui_delete_row">"Delete row"</string>
+    <string name="ui_record_statistics">"Record statistics"</string>
+    <string name="ui_reset_statistics">"Reset statistics"</string>
+    <string name="ui_reset_statistics_message">"Delete all counts and model timings?"</string>
+    <string name="ui_next_goal">"Next goal · %1$s"</string>
 </resources>

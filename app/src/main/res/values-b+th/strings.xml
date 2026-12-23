@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"เติมแถว"</string>
     <string name="ui_fill_row_hint">"แต่ละอักขระจะกลายเป็นหนึ่งปุ่ม"</string>
     <string name="ui_delete_row">"ลบแถว"</string>
+    <string name="ui_record_statistics">"บันทึกสถิติ"</string>
+    <string name="ui_reset_statistics">"รีเซ็ตสถิติ"</string>
+    <string name="ui_reset_statistics_message">"ลบจำนวนทั้งหมดและบันทึกเวลาประมวลผลของโมเดลหรือไม่"</string>
+    <string name="ui_next_goal">"เป้าหมายถัดไป · %1$s"</string>
 </resources>

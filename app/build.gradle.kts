@@ -36,7 +36,7 @@ val privacyPolicy=tasks.register("prepareAppNotices") {
     inputs.files(source,license);outputs.dir(privacyAssets)
     doLast {
         val output=privacyAssets.get().asFile.apply { mkdirs() }
-        output.resolve("privacy-policy.txt").writeText(source.readText().replace(Regex("(?m)^#{1,6} +"),"").replace("`",""))
+        output.resolve("privacy-policy.txt").writeText(source.readText().removePrefix("# ").replace("`","").replace("**",""))
         val licenses=output.resolve("licenses").apply { mkdirs() }
         license.copyTo(licenses.resolve("lokey.txt"),overwrite=true)
     }

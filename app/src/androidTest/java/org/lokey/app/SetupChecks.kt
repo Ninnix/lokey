@@ -163,7 +163,7 @@ object SetupChecks {
                 fun list(view:View):ListView? { if(view is ListView) return view;if(view is ViewGroup) for(i in 0 until view.childCount) list(view.getChildAt(i))?.let { return it };return null }
                 val rows=list(root)!!;check(rows.adapter.count==1)
                 val row=rows.adapter.getView(0,null,rows);val content=labels(row).joinToString("\n")
-                check("Qwen 3.5" in content && "Parakeet v3" in content)
+                check("🇮🇹" in content && "Qwen 3.5" in content && "Parakeet v3" in content)
                 check("QWERTY Accent" in content)
                 search.setText("Cantonese")
                 val cantonese=rows.adapter.getView(0,null,rows)

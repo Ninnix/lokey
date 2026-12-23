@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Riempi riga"</string>
     <string name="ui_fill_row_hint">"Ogni carattere diventa un tasto."</string>
     <string name="ui_delete_row">"Elimina riga"</string>
+    <string name="ui_record_statistics">"Registra statistiche"</string>
+    <string name="ui_reset_statistics">"Azzera statistiche"</string>
+    <string name="ui_reset_statistics_message">"Vuoi eliminare tutti i conteggi e i tempi di elaborazione dei modelli?"</string>
+    <string name="ui_next_goal">"Obiettivo · %1$s"</string>
 </resources>

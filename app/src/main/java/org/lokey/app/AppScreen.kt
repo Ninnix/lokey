@@ -16,6 +16,8 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.LinearLayout
+import android.widget.ImageView
+import android.widget.ScrollView
 import android.widget.TextView
 
 object AppWindow {
@@ -64,8 +66,46 @@ abstract class AppScreen:Activity() {
     protected val accent get()=if(prefs.appLight) 0xffff5a00.toInt() else 0xfff05c5e.toInt()
     protected val bg get()=if(prefs.appLight) 0xfff8f8f5.toInt() else 0xff171819.toInt()
     protected val surface get()=if(prefs.appLight) 0xffedede9.toInt() else 0xff232425.toInt()
+    protected val panelColor get()=if(prefs.appLight) Color.WHITE else surface
+    protected val linkColor get()=if(prefs.appLight) 0xffbd4200.toInt() else accent
     protected fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
     protected fun vertical()=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+    protected fun document(title:String):LinearLayout {
+        val body=vertical().apply { setPadding(dp(20),dp(6),dp(20),dp(20)) }
+        frame(title) { finish() }.addView(ScrollView(this).apply { addView(body) },LinearLayout.LayoutParams(-1,0,1f))
+        return body
+    }
+    protected fun LinearLayout.group()=vertical().also { it.background=shape(panelColor,radius=20);addView(it) }
+    protected fun LinearLayout.divide() {
+        if(childCount==0) return
+        addView(View(this@AppScreen).apply { setBackgroundColor(if(prefs.appLight) surface else 0xff353536.toInt()) },
+            LinearLayout.LayoutParams(-1,dp(1)).apply { setMargins(dp(14),0,dp(14),0) })
+    }
+    protected fun LinearLayout.disclosure(title:String,subtitle:String="",logo:View?=null,build:LinearLayout.()->Unit) {
+        divide()
+        val arrow=ImageView(this@AppScreen).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Down,dp(17),muted)) }
+        val details=vertical().apply {
+            setPadding(dp(14),0,dp(14),dp(14))
+            visibility=View.GONE
+        }
+        val header=LinearLayout(this@AppScreen).apply {
+            gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(52);isFocusable=true
+            setPadding(dp(14),dp(12),dp(14),dp(12))
+            if(logo!=null) addView(logo,LinearLayout.LayoutParams(dp(31),dp(31)).apply { marginEnd=dp(12) })
+            addView(vertical().apply {
+                addView(text(title,15f,bold=true))
+                if(subtitle.isNotEmpty()) addView(text(subtitle,12f,muted).apply { setPadding(0,dp(3),0,0) })
+            },LinearLayout.LayoutParams(0,-2,1f))
+            addView(arrow,LinearLayout.LayoutParams(dp(17),dp(17)).apply { marginStart=dp(8) })
+            setOnClickListener {
+                val expand=details.visibility==View.GONE
+                if(expand && details.childCount==0) details.build()
+                details.visibility=if(expand) View.VISIBLE else View.GONE
+                arrow.rotation=if(expand) 180f else 0f
+            }
+        }
+        addView(header);addView(details)
+    }
     protected fun shape(color:Int=surface,selected:Boolean=false,radius:Int=16)=GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat();if(selected) setStroke(dp(1),accent) }
     protected fun text(value:String,size:Float=14f,color:Int=ink,bold:Boolean=false)=TextView(this).apply {
         text=value;textSize=size;setTextColor(color);if(bold) typeface=Typeface.create("sans-serif",Typeface.BOLD)

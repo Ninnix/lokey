@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"ملء الصف"</string>
     <string name="ui_fill_row_hint">"يصبح كل حرف مفتاحًا منفصلًا."</string>
     <string name="ui_delete_row">"حذف الصف"</string>
+    <string name="ui_record_statistics">"تسجيل الإحصاءات"</string>
+    <string name="ui_reset_statistics">"إعادة ضبط الإحصاءات"</string>
+    <string name="ui_reset_statistics_message">"هل تريد حذف جميع الأعداد وأزمنة تشغيل النماذج؟"</string>
+    <string name="ui_next_goal">"الهدف التالي · %1$s"</string>
 </resources>

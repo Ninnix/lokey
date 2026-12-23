@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Udfyld række"</string>
     <string name="ui_fill_row_hint">"Hvert tegn bliver til en tast."</string>
     <string name="ui_delete_row">"Slet række"</string>
+    <string name="ui_record_statistics">"Registrer statistik"</string>
+    <string name="ui_reset_statistics">"Nulstil statistik"</string>
+    <string name="ui_reset_statistics_message">"Slet alle tællinger og tidsmålinger for modeller?"</string>
+    <string name="ui_next_goal">"Næste mål · %1$s"</string>
 </resources>

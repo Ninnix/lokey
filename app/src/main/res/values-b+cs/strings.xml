@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Vyplnit řadu"</string>
     <string name="ui_fill_row_hint">"Každý znak vytvoří jednu klávesu."</string>
     <string name="ui_delete_row">"Smazat řadu"</string>
+    <string name="ui_record_statistics">"Zaznamenávat statistiky"</string>
+    <string name="ui_reset_statistics">"Vynulovat statistiky"</string>
+    <string name="ui_reset_statistics_message">"Smazat všechna počítadla a časy běhu modelů?"</string>
+    <string name="ui_next_goal">"Další cíl · %1$s"</string>
 </resources>

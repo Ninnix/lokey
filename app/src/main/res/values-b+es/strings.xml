@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Rellenar fila"</string>
     <string name="ui_fill_row_hint">"Cada carácter se convierte en una tecla."</string>
     <string name="ui_delete_row">"Eliminar fila"</string>
+    <string name="ui_record_statistics">"Registrar estadísticas"</string>
+    <string name="ui_reset_statistics">"Restablecer estadísticas"</string>
+    <string name="ui_reset_statistics_message">"¿Eliminar todos los recuentos y tiempos de procesamiento de los modelos?"</string>
+    <string name="ui_next_goal">"Próxima meta · %1$s"</string>
 </resources>

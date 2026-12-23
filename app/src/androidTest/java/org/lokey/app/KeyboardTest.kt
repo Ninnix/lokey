@@ -105,6 +105,7 @@ class KeyboardTest : Instrumentation() {
             if(mode=="layouttools") report.put("layouttools",LayoutChecks.live(this,targetContext,true))
             if(mode=="spellinglayouts") report.put("spellinglayouts",LayoutChecks.live(this,targetContext,spelling=true))
             if(mode=="statistics") report.put("statistics",StatisticsChecks.run(this,targetContext))
+            if(mode=="statisticsstorage") report.put("statisticsstorage",StatisticsChecks.storage(targetContext))
             if(mode=="insets") report.put("insets",InsetsChecks.run(this,targetContext))
             if(mode=="activityinsets") report.put("activityinsets",InsetsChecks.activities(this,targetContext))
             if(mode=="layoutpicker") report.put("layoutpicker",LayoutChecks.picker(this,targetContext))

@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Imla r-ringiela"</string>
     <string name="ui_fill_row_hint">"Kull karattru jsir tast."</string>
     <string name="ui_delete_row">"Ħassar ringiela"</string>
+    <string name="ui_record_statistics">"Irreġistra l-istatistika"</string>
+    <string name="ui_reset_statistics">"Irrisettja l-istatistika"</string>
+    <string name="ui_reset_statistics_message">"Tħassar l-għadd kollu u l-kejl tal-ħin tal-mudelli?"</string>
+    <string name="ui_next_goal">"Il-mira li jmiss · %1$s"</string>
 </resources>

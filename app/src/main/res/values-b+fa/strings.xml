@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"پر کردن ردیف"</string>
     <string name="ui_fill_row_hint">"هر نویسه به یک کلید تبدیل می‌شود."</string>
     <string name="ui_delete_row">"حذف ردیف"</string>
+    <string name="ui_record_statistics">"ثبت آمار"</string>
+    <string name="ui_reset_statistics">"بازنشانی آمار"</string>
+    <string name="ui_reset_statistics_message">"همهٔ شمارش‌ها و زمان‌های پردازش مدل‌ها حذف شوند؟"</string>
+    <string name="ui_next_goal">"هدف بعدی · %1$s"</string>
 </resources>

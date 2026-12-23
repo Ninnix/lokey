@@ -10,12 +10,11 @@ import android.widget.TextView
 private val speakerOrder="en zh hi es ar fr pt ru id de ja vi tr fil yue fa ko th it pl uk ms nl ro el sv cs hu bg sk hr da fi lt sl lv mk et mt"
     .split(' ').withIndex().associate { it.value to it.index }
 
+internal fun ModelLanguages.Language.flag()=regionFlag(ULocale.addLikelySubtags(ULocale.forLanguageTag(code)).country)
+
 internal fun Context.modelLanguageFlags(languages:List<ModelLanguages.Language>,centered:Boolean=false)=TextView(this).apply {
     val ordered=languages.sortedBy { speakerOrder[it.base] ?: Int.MAX_VALUE }
-    text=ordered.joinToString(" ") { language ->
-        val region=ULocale.addLikelySubtags(ULocale.forLanguageTag(language.code)).country
-        regionFlag(region)
-    }
+    text=ordered.joinToString(" ") { it.flag() }
     contentDescription=tr("Supported languages")+" · "+ordered.joinToString(", ") { tr(it.name) }
     textSize=12f
     textDirection=View.TEXT_DIRECTION_LTR

@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Sor kitöltése"</string>
     <string name="ui_fill_row_hint">"Minden karakter külön billentyű lesz."</string>
     <string name="ui_delete_row">"Sor törlése"</string>
+    <string name="ui_record_statistics">"Statisztikák rögzítése"</string>
+    <string name="ui_reset_statistics">"Statisztikák nullázása"</string>
+    <string name="ui_reset_statistics_message">"Törlöd az összes számlálóértéket és a modellek időméréseit?"</string>
+    <string name="ui_next_goal">"Következő cél · %1$s"</string>
 </resources>

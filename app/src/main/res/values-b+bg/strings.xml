@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Попълване на ред"</string>
     <string name="ui_fill_row_hint">"Всеки знак става клавиш."</string>
     <string name="ui_delete_row">"Изтриване на ред"</string>
+    <string name="ui_record_statistics">"Записване на статистика"</string>
+    <string name="ui_reset_statistics">"Нулиране на статистиката"</string>
+    <string name="ui_reset_statistics_message">"Да се изтрият ли всички броячи и времена за работа на моделите?"</string>
+    <string name="ui_next_goal">"Следваща цел · %1$s"</string>
 </resources>

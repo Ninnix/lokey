@@ -1,11 +1,21 @@
 # Lokey privacy policy
 
-Effective date: November 26, 2026.
+Effective December 23, 2026
 
 Lokey (`org.lokey.app`) is developed by Nicolo' D'Evangelista, also known as
-Ninnix. For privacy questions or requests, contact nicolo.deva@gmail.com.
-This policy describes the Android app. Websites and other apps you choose to
-open have their own privacy policies.
+Ninnix. This policy describes the Android app. Websites and other apps you
+choose to open have their own privacy policies.
+
+## At a glance
+
+- Lokey processes typing, translation and dictation on your device.
+- The app you type in receives the text you insert and handles it under its own policy.
+- Model downloads share your IP address with Hugging Face and its delivery providers.
+- Learning and typing statistics are off by default. You can erase each separately.
+
+## Contact
+
+For privacy questions or requests, email nicolo.deva@gmail.com.
 
 ## Typing, prediction and translation
 
@@ -22,11 +32,14 @@ model checkpoints and translation working state are held in memory rather
 than saved as a typing history. Private/password fields identified through
 Android's editor flags disable prediction, dictation and clipboard capture.
 
-Models → Statistics for nerds keeps local totals for accepted suggestions,
-completion characters, applied autocorrections and inserted dictations. It
-keeps up to 64 recent autocomplete or dictation timings per model. Private
-fields are excluded. Only numeric totals, durations and model identifiers are
-saved for these statistics. They are never sent off the device.
+In Models → Statistics for nerds, Record statistics is off by default. If you
+turn it on, Lokey counts accepted suggestions, characters saved, applied
+autocorrections and inserted dictations. It also keeps up to 64 recent
+autocomplete or dictation timings per model. Private fields are excluded.
+Only totals, durations and model identifiers are saved for these statistics.
+They stay on your device. Turning recording off stops new measurements and
+keeps existing results, including those from previous versions. Reset statistics
+clears these counts and timings without changing the recording setting.
 
 Adaptive letter sizes use current on-device probability estimates from the
 installed text model or bundled public dictionary/context tables. The offline
@@ -200,11 +213,10 @@ There is no Lokey account to delete and no developer-held database of your
 typing or recordings. If you email the developer, the message, your email
 address and any attachments are used to answer your request and retained
 only as needed for that purpose and applicable legal obligations. You can
-request deletion by emailing nicolo.deva@gmail.com. Do not include sensitive
+request deletion using the email in the Contact section. Do not include sensitive
 text or recordings unless you intend to share them.
 
 ## Changes
 
 Updates to this policy will be published with a new effective date and
-bundled with app updates. Contact nicolo.deva@gmail.com with questions about
-the policy or the app's handling of your data.
+bundled with app updates.

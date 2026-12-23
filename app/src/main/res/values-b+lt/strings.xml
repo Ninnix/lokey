@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Užpildyti eilutę"</string>
     <string name="ui_fill_row_hint">"Kiekvienas ženklas taps klavišu."</string>
     <string name="ui_delete_row">"Ištrinti eilutę"</string>
+    <string name="ui_record_statistics">"Įrašyti statistiką"</string>
+    <string name="ui_reset_statistics">"Nustatyti statistiką iš naujo"</string>
+    <string name="ui_reset_statistics_message">"Ištrinti visus skaitiklių rodmenis ir modelių veikimo laiko matavimus?"</string>
+    <string name="ui_next_goal">"Kitas tikslas · %1$s"</string>
 </resources>

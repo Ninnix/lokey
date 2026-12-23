@@ -39,10 +39,11 @@ object PrivacyChecks {
             test.runOnMainSync {
                 val labels=views(models.window.decorView)
                 check(labels.any { it.text.toString()==context.tr("Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device.") })
-                val credits=labels.first { it.text.toString()==context.tr("Models & inference credits") }
-                val privacy=labels.first { it.text.toString()==context.tr("Privacy policy") }
-                check(privacy.top-credits.bottom>=8*context.resources.displayMetrics.density) { "Models footer buttons touch" }
-                labels.first { it.text.toString()==context.tr("Privacy policy") }.performClick()
+                fun row(name:String)=labels.first { it.text.toString()==context.tr(name) }.parent.parent as View
+                val credits=row("Models & inference credits")
+                val privacy=row("Privacy policy")
+                check(privacy.top>=credits.bottom && privacy.isClickable)
+                privacy.performClick()
             }
             val end=SystemClock.uptimeMillis()+8000
             while(opened.get()==null && SystemClock.uptimeMillis()<end) SystemClock.sleep(30)
@@ -51,14 +52,20 @@ object PrivacyChecks {
             val bundled=context.assets.open("privacy-policy.txt").bufferedReader().use { it.readText() }
             check(bundled.startsWith("Lokey privacy policy\n"))
             check(context.assets.open("licenses/lokey.txt").bufferedReader().use { it.readText() }.startsWith("MIT License\n"))
-            check("nicolo.deva@gmail.com" in bundled && "Nicolo' D'Evangelista" in bundled)
+            check(bundled.split("nicolo.deva@gmail.com").size==2 && "Nicolo' D'Evangelista" in bundled)
             check("Hugging Face" in bundled && "one hour" in bundled && "uninstall Lokey" in bundled)
-            test.runOnMainSync {
-                val body=views(policy.window.decorView).first { it.text.toString()==bundled }
-                check(body.isTextSelectable)
-                check((body.text as Spanned).getSpans(0,body.length(),URLSpan::class.java).any { it.url=="mailto:nicolo.deva@gmail.com" })
-                policy.finish()
+            val topics=bundled.trim().split("\n## ").drop(1).filterNot { it.startsWith("Contact\n") || it.startsWith("At a glance\n") }
+            val labels=views(policy.window.decorView)
+            check(labels.any { it.text.toString()=="At a glance" })
+            val contact=labels.single { "nicolo.deva@gmail.com" in it.text }
+            check(contact.isTextSelectable && (contact.text as Spanned).getSpans(0,contact.length(),URLSpan::class.java).any { it.url=="mailto:nicolo.deva@gmail.com" })
+            for(topic in topics) {
+                val title=labels.single { it.text.toString()==topic.substringBefore('\n') }
+                test.runOnMainSync { (title.parent.parent as View).performClick() }
+                val expected=topic.substringAfter('\n').trim().replace(Regex("\\s+")," ")
+                check(views(policy.window.decorView).any { it.isTextSelectable && it.text.toString().replace(Regex("\\s+")," ")==expected })
             }
+            test.runOnMainSync { policy.finish() }
             setup=test.startActivitySync(Intent().setClass(context,SetupActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             test.waitForIdleSync()
             test.runOnMainSync { check(views(setup!!.window.decorView).any { it.text.toString()==context.tr("Privacy policy") }) }

@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Isi baris"</string>
     <string name="ui_fill_row_hint">"Setiap aksara menjadi satu kekunci."</string>
     <string name="ui_delete_row">"Padam baris"</string>
+    <string name="ui_record_statistics">"Rekod statistik"</string>
+    <string name="ui_reset_statistics">"Tetapkan semula statistik"</string>
+    <string name="ui_reset_statistics_message">"Padam semua kiraan dan rekod masa pemprosesan model?"</string>
+    <string name="ui_next_goal">"Sasaran seterusnya · %1$s"</string>
 </resources>

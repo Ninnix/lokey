@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"पंक्ति भरें"</string>
     <string name="ui_fill_row_hint">"हर अक्षर के लिए एक कुंजी बनेगी।"</string>
     <string name="ui_delete_row">"पंक्ति हटाएँ"</string>
+    <string name="ui_record_statistics">"आँकड़े रिकॉर्ड करें"</string>
+    <string name="ui_reset_statistics">"आँकड़े रीसेट करें"</string>
+    <string name="ui_reset_statistics_message">"सभी गिनतियाँ और मॉडल के प्रोसेसिंग समय के रिकॉर्ड हटाएँ?"</string>
+    <string name="ui_next_goal">"अगला लक्ष्य · %1$s"</string>
 </resources>

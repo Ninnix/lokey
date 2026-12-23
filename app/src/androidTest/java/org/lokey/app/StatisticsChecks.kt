@@ -19,12 +19,17 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 object StatisticsChecks {
-    fun run(test:Instrumentation,context:Context):JSONObject {
-        check(context.packageName=="org.lokey.app.features")
+    fun storage(context:Context):JSONObject {
         val name="typing_statistics_fixture"
         context.deleteSharedPreferences(name)
         val fixture=TypingStats(context,name)
         try {
+            val empty=fixture.snapshot()
+            check(!fixture.enabled)
+            fixture.suggestion(10);fixture.correction();fixture.dictation();fixture.sample("lfm",500)
+            fixture.speechSample("parakeet",16_000,500);fixture.flush()
+            check(fixture.snapshot()==empty && TypingStats(context,name).snapshot()==empty)
+            fixture.enabled=true
             for(ms in 1..67) fixture.sample("lfm",ms*1_000_000L)
             fixture.sample("qwen",25_000_000L);fixture.suggestion(4);fixture.correction();fixture.dictation()
             fixture.speechSample("parakeet",32_000,800_000_000L);fixture.speechSample("parakeet",16_000,400_000_000L)
@@ -33,9 +38,25 @@ object StatisticsChecks {
             check(saved.suggestions==1L && saved.characters==4L && saved.corrections==1L && saved.dictations==1L)
             check(saved.models["lfm"]==TypingStats.Timing(64,35.5,64.0) && saved.models["qwen"]==TypingStats.Timing(1,25.0,25.0))
             check(saved.models["parakeet"]==TypingStats.Timing(2,400.0,400.0))
+            check(TypingStats(context,name).enabled)
+            fixture.enabled=false
+            fixture.suggestion(1);fixture.correction();fixture.dictation();fixture.sample("lfm",300);fixture.flush()
+            check(fixture.snapshot()==saved && !TypingStats(context,name).enabled)
+            fixture.reset()
+            check(!fixture.enabled && fixture.snapshot()==empty && TypingStats(context,name).snapshot()==empty)
+            fixture.enabled=true
+            fixture.suggestion(3);fixture.sample("lfm",100)
+            fixture.reset();fixture.flush()
+            val reset=TypingStats(context,name)
+            check(reset.enabled && reset.snapshot()==empty)
+            return JSONObject().put("off_by_default",true).put("paused",true).put("reset_and_reopen",true).put("bounded_timings",true)
         } finally { context.deleteSharedPreferences(name) }
-
+    }
+    fun run(test:Instrumentation,context:Context):JSONObject {
+        check(context.packageName=="org.lokey.app.features")
+        storage(context)
         val prefs=Prefs(context);val stats=TypingStats.shared(context);val before=stats.snapshot()
+        val recording=stats.enabled
         val layout=prefs.layoutSelection;val shortcuts=prefs.quickLayouts;val language=prefs.setupLanguage
         val correction=prefs.autocorrect;val modelId=prefs.model
         val spacebar=prefs.spacebarAction
@@ -88,6 +109,7 @@ object StatisticsChecks {
         }
         var activity:android.app.Activity?=null
         try {
+            stats.enabled=true
             prefs.layout="qwerty";prefs.setupLanguage="English";prefs.autocorrect=true;prefs.spacebarAction=SpacebarAction.Cursor
             val typing=start("lab").also { activity=it }
             await("editor window") { typing.hasWindowFocus() }
@@ -192,19 +214,23 @@ object StatisticsChecks {
             test.runOnMainSync {
                 val root={ models.window.decorView }
                 fun modelLink(label:String)=find(root(),context.tr(label))!!.parent.parent as ViewGroup
-                for(label in listOf("Supported languages","Statistics for nerds","Allow microphone","Models & inference credits","Privacy policy")) {
+                for(label in listOf("Supported languages","Statistics for nerds","Models & inference credits","Privacy policy")) {
                     val link=modelLink(label)
                     check(link.isClickable && (link.getChildAt(0) as android.widget.ImageView).drawable is FeelIcon)
                 }
+                val allowed=context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED
+                checkButtonIcons(root(),if(allowed) "Microphone is allowed" else "Allow microphone")
                 modelLink("Statistics for nerds").performClick()
-                for(label in listOf("Suggestions accepted","Characters saved","Autocorrections applied","Dictations inserted")) {
-                    val row=find(root(),context.tr(label))!!.parent as ViewGroup
-                    check((row.getChildAt(0) as android.widget.ImageView).drawable is FeelIcon)
-                }
+                check((find(root(),context.getString(R.string.ui_record_statistics)) as android.widget.Switch).isChecked)
+                check(find(root(),context.tr("Characters saved"))!=null)
+                for(label in listOf("Suggestions accepted","Autocorrections applied","Dictations inserted"))
+                    check(find(root(),context.tr(label))!!.compoundDrawablesRelative[0] is FeelIcon)
                 for(label in listOf("Autocomplete speed","Dictation speed")) check(find(root(),context.tr(label))!=null)
+                val voice=Models.selectedVoice(context,prefs,ModelLanguages.dictationLanguage(context,prefs))
+                val dictation=allowed && Models.ready(context,voice)
                 for(model in Models.text+Models.voices) {
                     val title=find(root(),model.title)
-                    check((title!=null)==(model.id in stats.snapshot().models))
+                    check((title!=null)==(model.id in stats.snapshot().models && (model in Models.text || dictation)))
                     if(title!=null) {
                         val logo=(title.parent as ViewGroup).getChildAt(0) as android.widget.ImageView
                         check(logo.drawable!=null && logo.importantForAccessibility==View.IMPORTANT_FOR_ACCESSIBILITY_NO)
@@ -234,7 +260,7 @@ object StatisticsChecks {
             Native.release();links.forEach { it.delete() }
             prefs.layout=layout;prefs.quickLayouts=shortcuts;prefs.setupLanguage=language;prefs.autocorrect=correction;prefs.model=modelId
             prefs.spacebarAction=spacebar
-            stats.flush()
+            stats.flush();stats.enabled=recording
         }
     }
 }

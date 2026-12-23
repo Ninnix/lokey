@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Заповнити ряд"</string>
     <string name="ui_fill_row_hint">"Кожен символ стане клавішею."</string>
     <string name="ui_delete_row">"Видалити ряд"</string>
+    <string name="ui_record_statistics">"Записувати статистику"</string>
+    <string name="ui_reset_statistics">"Скинути статистику"</string>
+    <string name="ui_reset_statistics_message">"Видалити всі показники лічильників і вимірювання часу роботи моделей?"</string>
+    <string name="ui_next_goal">"Наступна ціль · %1$s"</string>
 </resources>

@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Điền hàng"</string>
     <string name="ui_fill_row_hint">"Mỗi ký tự sẽ trở thành một phím."</string>
     <string name="ui_delete_row">"Xóa hàng"</string>
+    <string name="ui_record_statistics">"Ghi số liệu thống kê"</string>
+    <string name="ui_reset_statistics">"Đặt lại số liệu thống kê"</string>
+    <string name="ui_reset_statistics_message">"Xóa tất cả số đếm và thời gian xử lý của mô hình?"</string>
+    <string name="ui_next_goal">"Mục tiêu tiếp theo · %1$s"</string>
 </resources>

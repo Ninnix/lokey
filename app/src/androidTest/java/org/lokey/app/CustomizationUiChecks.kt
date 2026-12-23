@@ -329,7 +329,11 @@ object CustomizationUiChecks {
             val ranks=views.filterIsInstance<TextView>().filter { it.text.toString() in listOf("Prediction","Speak") }
             check(ranks.all { it.textSize>=19*context.resources.displayMetrics.density })
             val credits=views.filterIsInstance<TextView>().first { it.text.toString()=="Models & inference credits" }
-            val mic=views.filterIsInstance<TextView>().first { it.text.toString()=="Allow microphone" }
+            val allowed=context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED
+            val mic=views.filterIsInstance<TextView>().single { it.text.toString()==if(allowed) "Microphone is allowed" else "Allow microphone" }
+            check(mic.isSelected==allowed && mic.isClickable && mic.compoundDrawablesRelative[0] is FeelIcon)
+            val language=views.filterIsInstance<TextView>().single { it.contentDescription=="Automatic model language" }
+            check(language.text.startsWith(ModelLanguages.selected(context,prefs).flag()))
             check(views.indexOf(credits)>views.indexOf(mic))
             SystemClock.sleep(300)
             val bitmap=test.uiAutomation.takeScreenshot() ?: error("Cannot capture model page")
@@ -350,6 +354,16 @@ object CustomizationUiChecks {
             check(providerLabels.windowed(people.size).contains(people))
             check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp")))
             check("Mechanical switch recordings" !in providerLabels)
+            check("Model license" !in providerLabels)
+            test.runOnMainSync {
+                for(name in listOf("LFM 2.5","llama.cpp")) {
+                    val title=CustomizationUiChecks.views(creditsActivity.window.decorView).filterIsInstance<TextView>().first { it.text==name }
+                    (title.parent.parent as View).performClick()
+                }
+            }
+            val opened=ArrayList<String>()
+            test.runOnMainSync { collect(creditsActivity.window.decorView,opened) }
+            check(opened.containsAll(listOf("Original model & provider","GGUF source","Model license","Source at this revision","License & contributor notices")))
             val bitmapCredits=test.uiAutomation.takeScreenshot() ?: error("Cannot capture credits")
             File(context.filesDir,"models-credits.png").outputStream().use { bitmapCredits.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmapCredits.recycle()
             test.runOnMainSync { creditsActivity.finish() }
@@ -373,14 +387,29 @@ object CustomizationUiChecks {
                     check(keys.performAction(enter,AccessibilityNodeInfo.ACTION_LONG_CLICK,null))
                 }
                 test.waitForIdleSync()
+                val target=Models.recommended(ModelLanguages.dictationLanguage(context,prefs)).second
+                lateinit var guided:View
+                lateinit var action:View
                 test.runOnMainSync {
-                    val id=Models.recommended(ModelLanguages.dictationLanguage(context,prefs)).second
-                    val action=page().single { it.contentDescription=="Model action: $id" }
-                    val box=action.parent as View
-                    val visible=android.graphics.Rect()
-                    check(box.isActivated && !action.isSelected)
-                    check(action.getLocalVisibleRect(visible) && visible.height()==action.height)
+                    action=page().single { it.contentDescription=="Model action: $target" }
+                    guided=action.parent.parent as View
                 }
+                check(!action.isSelected)
+                if(android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                    val end=SystemClock.uptimeMillis()+8000
+                    var active=true;var pulsed=false
+                    while(active && SystemClock.uptimeMillis()<end) {
+                        test.runOnMainSync {
+                            active=guided.isActivated
+                            if(guided.scaleX>1f) pulsed=true
+                        }
+                        SystemClock.sleep(40)
+                    }
+                    check(pulsed && !active && guided.scaleX==1f && guided.scaleY==1f)
+                }
+                val visible=android.graphics.Rect()
+                test.runOnMainSync { action.getLocalVisibleRect(visible) }
+                check(visible.height()==action.height && visible.width()==action.width) { "Clipped speech action: $visible" }
             }
             return JSONObject().put("curated_models",actions.size).put("compact_sizes_and_languages",true).put("expandable_flags",true)
                 .put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)

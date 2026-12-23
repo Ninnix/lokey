@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Пополни ред"</string>
     <string name="ui_fill_row_hint">"Секој знак станува копче."</string>
     <string name="ui_delete_row">"Избриши ред"</string>
+    <string name="ui_record_statistics">"Бележи статистика"</string>
+    <string name="ui_reset_statistics">"Ресетирај ја статистиката"</string>
+    <string name="ui_reset_statistics_message">"Да се избришат сите бројачи и времиња на извршување на моделите?"</string>
+    <string name="ui_next_goal">"Следна цел · %1$s"</string>
 </resources>

@@ -3,6 +3,7 @@ package org.lokey.app
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.Gravity
 import android.widget.*
 import org.json.JSONObject
 
@@ -17,16 +18,20 @@ class CreditsActivity:AppScreen() {
     }
     override fun render() {
         val input=intent.getStringExtra("section")=="input"
-        val root=frame(if(input) tr("Input credits") else tr("Credits")) { finish() }
-        val body=vertical().apply { setPadding(dp(24),dp(8),dp(24),dp(20)) }
-        root.addView(ScrollView(this).apply { addView(body) },LinearLayout.LayoutParams(-1,0,1f))
-        fun heading(title:String) { body.addView(text(title,21f,bold=true).apply { setPadding(0,dp(20),0,dp(12)) }) }
+        val body=document(if(input) tr("Input credits") else tr("Credits"))
+        fun heading(title:String) { body.addView(text(title,19f,bold=true).apply { setPadding(0,dp(18),0,dp(10)) }) }
         fun card()=vertical().apply {
             background=shape();setPadding(dp(16),dp(16),dp(16),dp(16));body.addView(this,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
         }
         fun LinearLayout.note(value:String) { addView(text(value,13f,muted).apply { setPadding(0,dp(6),0,dp(6));setLineSpacing(dp(2).toFloat(),1f) }) }
-        fun LinearLayout.link(label:String,url:String) { addView(button(label) { open(url) }.apply { setTextColor(accent) },LinearLayout.LayoutParams(-1,-2)) }
-        fun LinearLayout.notice(label:String,path:String) { addView(button(label) { license(label,path) }.apply { setTextColor(accent) },LinearLayout.LayoutParams(-1,-2)) }
+        fun LinearLayout.resource(label:String,icon:FeelIcon.Kind,action:()->Unit) {
+            addView(button(label,action=action).apply {
+                background=null;gravity=Gravity.START or Gravity.CENTER_VERTICAL;minHeight=dp(46)
+                setPadding(0,dp(8),0,dp(8));setTextColor(linkColor);setFeelIcon(icon,linkColor)
+            })
+        }
+        fun LinearLayout.link(label:String,url:String)=resource(label,FeelIcon.Kind.Shortcut) { open(url) }
+        fun LinearLayout.notice(label:String,path:String)=resource(label,FeelIcon.Kind.Learn) { license(label,path) }
         if(input) {
             body.addView(text(tr("Input & design credits"),26f,bold=true))
             heading(tr("Recordings & artwork"))
@@ -49,20 +54,29 @@ class CreditsActivity:AppScreen() {
             }
             return
         }
-        body.addView(text(tr("The people behind Lokey."),26f,bold=true))
-        heading(tr("Developer"))
-        card().link("Ninnix","https://github.com/Ninnix")
-        heading(tr("Contributors"))
-        card().link("Federico (@federicoguastella0)","https://github.com/federicoguastella0")
-        body.addView(text(tr("Model weights and inference code have separate licenses. Their notices are available here offline."),13f,muted).apply { setPadding(0,dp(10),0,0);setLineSpacing(dp(3).toFloat(),1f) })
+        body.addView(text(tr("The people behind Lokey."),19f,bold=true).apply { setPadding(0,0,0,dp(10)) })
+        val people=body.group()
+        fun person(role:String,name:String,handle:String) {
+            people.divide()
+            people.addView(LinearLayout(this).apply {
+                gravity=Gravity.CENTER_VERTICAL;isFocusable=true;setPadding(dp(14),dp(12),dp(14),dp(12))
+                addView(vertical().apply {
+                    addView(text(tr(role),12f,muted))
+                    addView(text(name,16f,bold=true).apply { setPadding(0,dp(3),0,0) })
+                },LinearLayout.LayoutParams(0,-2,1f))
+                addView(ImageView(this@CreditsActivity).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Shortcut,dp(19),linkColor)) },
+                    LinearLayout.LayoutParams(dp(19),dp(19)).apply { marginStart=dp(8) })
+                setOnClickListener { open("https://github.com/$handle") }
+            })
+        }
+        person("Developer","Ninnix","Ninnix")
+        person("Contributors","Federico (@federicoguastella0)","federicoguastella0")
         heading(tr("Models"))
+        body.addView(text(tr("Model weights and inference code have separate licenses. Their notices are available here offline."),12f,muted).apply { setPadding(0,0,0,dp(10)) })
+        val models=body.group()
         for(credit in ModelCredits.all) {
             val model=(Models.text+Models.voices).first { it.id==credit.id }
-            card().apply {
-                val header=LinearLayout(this@CreditsActivity).apply { gravity=android.view.Gravity.CENTER_VERTICAL }
-                header.addView(ModelCredits.logo(this@CreditsActivity,prefs,credit.id),LinearLayout.LayoutParams(dp(36),dp(36)).apply { marginEnd=dp(12) })
-                header.addView(text(model.title,19f,bold=true));addView(header)
-                note(credit.provider+" · "+credit.license)
+            models.disclosure(model.title,credit.provider+" · "+credit.license,ModelCredits.logo(this,prefs,credit.id)) {
                 note(tr("%1\$s\nGGUF conversion: %2\$s\n%3\$s",credit.format,credit.conversion,model.filename)+(if(model.parts.isNotEmpty()) "\n${model.parts.joinToString("\n") { it.filename }}" else ""))
                 link(tr("Original model & provider"),credit.source)
                 link(tr("GGUF source"),model.url.substringBefore("/resolve/"))
@@ -70,28 +84,27 @@ class CreditsActivity:AppScreen() {
             }
         }
         heading(tr("Inference"))
+        val inference=body.group()
         val runtimes=JSONObject(assets.open("runtimes.json").bufferedReader().use { it.readText() })
         val roles=mapOf("loina-core" to tr("Loina AI · C inference API and speech adapters."),"llama.cpp" to tr("ggml authors and Loina AI contributors · text inference, Qwen ASR and acceleration."),"whisper.cpp" to tr("ggml authors and Loina AI contributors · Parakeet speech inference in the Loina fork.") + " · Cohere Transcribe 2 Nano")
         for(name in roles.keys) {
             val runtime=runtimes.getJSONObject(name);val revision=runtime.getString("revision");val url=runtime.getString("url")
-            card().apply {
-                addView(text(name,19f,bold=true));note(roles.getValue(name)+tr("\nMIT License"))
+            inference.disclosure(name,tr("\nMIT License").trim()) {
+                note(roles.getValue(name))
                 addView(text(tr("Revision %1\$s",revision),11f,muted).apply { setTextIsSelectable(true) })
                 link(tr("Source at this revision"),"$url/tree/$revision")
                 if(name=="llama.cpp" || name=="whisper.cpp") link(tr("Upstream project"),"https://github.com/ggml-org/$name")
                 notice(tr("License & contributor notices"),"licenses/$name.txt")
             }
         }
-        card().apply {
-            addView(text(tr("ggml & Hexagon"),19f,bold=true))
+        inference.disclosure(tr("ggml & Hexagon")) {
             note(tr("ggml provides tensor operations and CPU / DSP kernels. The optional Hexagon backend is built with Qualcomm’s SDK and uses the phone’s Qualcomm system libraries under separate vendor terms. CPU fallback remains available."))
             val llama=runtimes.getJSONObject("llama.cpp")
             link(tr("ggml source in this build"),llama.getString("url")+"/tree/"+llama.getString("revision")+"/ggml")
             notice(tr("Hexagon toolchain notices"),"licenses/hexagon-toolchain.txt")
             notice(tr("Android NDK distribution notices"),"licenses/android-ndk.txt")
         }
-        card().apply {
-            addView(text(tr("Supporting code"),19f,bold=true))
+        inference.disclosure(tr("Supporting code")) {
             for(file in listOf("rotate-bits.txt","sha256.txt","xxhash.txt")) notice(file.removeSuffix(".txt"),"licenses/$file")
         }
 

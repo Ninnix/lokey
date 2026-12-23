@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Remplir la rangée"</string>
     <string name="ui_fill_row_hint">"Chaque caractère devient une touche."</string>
     <string name="ui_delete_row">"Supprimer la rangée"</string>
+    <string name="ui_record_statistics">"Enregistrer les statistiques"</string>
+    <string name="ui_reset_statistics">"Réinitialiser les statistiques"</string>
+    <string name="ui_reset_statistics_message">"Supprimer tous les compteurs et les temps de traitement des modèles ?"</string>
+    <string name="ui_next_goal">"Prochain objectif · %1$s"</string>
 </resources>

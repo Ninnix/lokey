@@ -573,4 +573,8 @@
     <string name="ui_fill_row">"Γέμισμα σειράς"</string>
     <string name="ui_fill_row_hint">"Κάθε χαρακτήρας γίνεται πλήκτρο."</string>
     <string name="ui_delete_row">"Διαγραφή σειράς"</string>
+    <string name="ui_record_statistics">"Καταγραφή στατιστικών"</string>
+    <string name="ui_reset_statistics">"Μηδενισμός στατιστικών"</string>
+    <string name="ui_reset_statistics_message">"Να διαγραφούν όλοι οι μετρητές και οι χρόνοι εκτέλεσης των μοντέλων;"</string>
+    <string name="ui_next_goal">"Επόμενος στόχος · %1$s"</string>
 </resources>
