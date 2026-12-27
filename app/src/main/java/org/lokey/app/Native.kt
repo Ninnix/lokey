@@ -22,7 +22,7 @@ object Native {
     external fun tokenSuffix(text:String,budget:Int):String
     external fun promptTokens(context:String,language:String):Int
     external fun predict(text: String): String
-    external fun rank(context: String, language: String, words: Array<String>): FloatArray
+    external fun rank(context: String, language: String, words: Array<String>,cachedOnly:Boolean=false): FloatArray
     fun interface Words { fun words(value:String) }
     // Per-call flags let an obsolete search yield without invalidating the session's KV cache.
     class Search {

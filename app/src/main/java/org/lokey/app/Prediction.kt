@@ -526,6 +526,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     fun glide(before:String,points:List<Glide.Point>,centers:Map<Char,Glide.Point>,limit:Int=3,callback:(List<String>)->Unit) {
         cleared.set(false)
         val ticket = version.incrementAndGet()
+        val epoch=session.get()
         stopStale()
         pending?.let { main.removeCallbacks(it) }
         worker.execute {
@@ -540,13 +541,25 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                 val model = Models.selectedText(context,prefs)
                 if (Models.ready(context, model)) {
                     if (loadModel(model) && ticket == version.get()) {
-                        val scores = Native.rank(wordContext(before), detected.name, matches.map { it.word }.toTypedArray())
-                        if (scores.size == matches.size) ranked = matches.mapIndexed { i, match -> match.copy(score = match.score + scores[i] * 0.16) }.sortedByDescending { it.score }
+                        val stem=wordContext(before)
+                        val prompt=modelContext(stem,detected.name,epoch) ?: return@execute
+                        val words=matches.map { it.word }.toTypedArray()
+                        // Never prefill a conversation on the path from finger-up to commit.
+                        val warm=if(prompt!=stem) Native.rank(prompt,detected.name,words,cachedOnly=true) else null
+                        if(ticket!=version.get()) return@execute
+                        val screen=warm?.takeIf { it.size==matches.size && it.all(Float::isFinite) }
+                        val scores=screen ?: Native.rank(stem,detected.name,words)
+                        val best=screen?.maxOrNull()
+                        if(scores.size==matches.size) ranked=matches.mapIndexed { i,match ->
+                            // Cap the advantage at 2.24 so a clear gesture still wins.
+                            val weight=if(best==null) scores[i]*.16 else (scores[i]-best).coerceAtLeast(-8f)*.28
+                            match.copy(score=match.score+weight)
+                        }.sortedByDescending { it.score }
                     }
                 }
             } catch (_: Exception) { /* Geometry decoding remains available without a model. */ }
             val words = ranked.take(limit).map { it.word }
-            main.post { if (ticket == version.get()) callback(words) }
+            main.post { if(ticket==version.get() && epoch==session.get()) callback(words) }
         }
     }
     @Synchronized fun clear(screen:String="",budget:Int=32) {

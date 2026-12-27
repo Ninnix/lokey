@@ -334,9 +334,12 @@ static char *prompt_for(const char *context,const char *language) {
     while(n && isspace((unsigned char)prompt[n-1])) prompt[--n]=0;
     return prompt;
 }
+static bool cached_rank(const char *prompt) {
+    return text_ctx && !atomic_load(&cancelled) && rank_prompt && rank_logits && !strcmp(prompt,rank_prompt);
+}
 static bool rank_context(const char *prompt) {
     if(!text_ctx || atomic_load(&cancelled)) return false;
-    if(rank_prompt && rank_logits && !strcmp(prompt,rank_prompt)) return true;
+    if(cached_rank(prompt)) return true;
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     int n=-llama_tokenize(vocab,prompt,(int)strlen(prompt),NULL,0,true,false);
     if(n<=0 || n>240) return false;
@@ -510,7 +513,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_textBackend(JNIEnv *env,jobj
     jstring result=java_string(env,text_accelerated?"HTP0":"CPU");
     pthread_mutex_unlock(&text_mutex);return result;
 }
-JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_rank(JNIEnv *env,jobject self,jstring context,jstring language,jobjectArray words) {
+JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_rank(JNIEnv *env,jobject self,jstring context,jstring language,jobjectArray words,jboolean cached_only) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
     int n=(*env)->GetArrayLength(env,words);
@@ -518,7 +521,9 @@ JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_rank(JNIEnv *env,jobject
     char *text=utf(env,context),*lang=utf(env,language);
     char *prompt=text && lang?prompt_for(text,lang):NULL;
     jfloatArray result=NULL;
-    if(!scores || !prompt || !rank_context(prompt)) { result=(*env)->NewFloatArray(env,0);goto done; }
+    if(!scores || !prompt || !(cached_only?cached_rank(prompt):rank_context(prompt))) {
+        result=(*env)->NewFloatArray(env,0);goto done;
+    }
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     for(int i=0;i<n;i++) {
         scores[i]=-30;
