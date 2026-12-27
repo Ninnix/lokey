@@ -103,6 +103,8 @@ object Strings {
         "Arabic script" to R.string.ui_arabic_script,
         "%1\$s (Auto)" to R.string.ui_auto_1_s,
         "Autocorrect" to R.string.ui_autocorrect,
+        "Multi-word suggestions" to R.string.ui_multi_word,
+        "Offer a short phrase that continues the text. Requires a downloaded text model." to R.string.ui_multi_word_description,
         "Automatic" to R.string.ui_automatic,
         "Automatic keyboard layout" to R.string.ui_automatic_keyboard_layout,
         "Automatic model language" to R.string.ui_automatic_model_language,

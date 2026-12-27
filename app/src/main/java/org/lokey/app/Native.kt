@@ -29,6 +29,7 @@ object Native {
     external fun rank(context: String, language: String, words: Array<String>): FloatArray
     fun interface Words { fun words(value:String) }
     external fun complete(context:String,language:String,prefix:String,edits:Int=0,first:Words?=null):String
+    external fun phrase(context:String,language:String,first:String):String
     external fun score(context:String,language:String,words:Array<String>):FloatArray
     external fun letters(): FloatArray
     external fun loadSpeech(path: String,projector:String="",accelerator:Int=0): Boolean

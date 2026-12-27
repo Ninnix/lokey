@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Halda keeli"</string>
     <string name="ui_swap_languages">"Vaheta keeled"</string>
     <string name="ui_tinyasr">"TinyLID valib iga salvestise jaoks ühe lubatud keele. Ühised paketid laaditakse alla ainult üks kord."</string>
+    <string name="ui_multi_word">"Mitmesõnalised soovitused"</string>
+    <string name="ui_multi_word_description">"Pakub lühikest fraasi, mis jätkab teksti. Vajab allalaaditud tekstimudelit."</string>
 </resources>

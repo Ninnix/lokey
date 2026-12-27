@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Urus bahasa"</string>
     <string name="ui_swap_languages">"Tukar kedudukan bahasa"</string>
     <string name="ui_tinyasr">"TinyLID memilih satu bahasa yang diaktifkan bagi setiap rakaman. Pakej yang dikongsi dimuat turun sekali sahaja."</string>
+    <string name="ui_multi_word">"Cadangan berbilang perkataan"</string>
+    <string name="ui_multi_word_description">"Menawarkan frasa pendek yang menyambung teks. Memerlukan model teks yang dimuat turun."</string>
 </resources>

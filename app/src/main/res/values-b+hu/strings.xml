@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Nyelvek kezelése"</string>
     <string name="ui_swap_languages">"Nyelvek felcserélése"</string>
     <string name="ui_tinyasr">"A TinyLID felvételenként egy engedélyezett nyelvet választ. A közös csomagokat csak egyszer tölti le."</string>
+    <string name="ui_multi_word">"Többszavas javaslatok"</string>
+    <string name="ui_multi_word_description">"Rövid kifejezést kínál a szöveg folytatásához. Letöltött szövegmodell szükséges."</string>
 </resources>

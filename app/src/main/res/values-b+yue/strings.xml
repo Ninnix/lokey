@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"管理語言"</string>
     <string name="ui_swap_languages">"對調語言"</string>
     <string name="ui_tinyasr">"每段錄音，TinyLID 會喺已啟用嘅語言中揀一種。共用語言包只需下載一次。"</string>
+    <string name="ui_multi_word">"多詞建議"</string>
+    <string name="ui_multi_word_description">"提供一句短語接住寫落去。需要已下載嘅文字模型。"</string>
 </resources>

@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Управление языками"</string>
     <string name="ui_swap_languages">"Поменять языки местами"</string>
     <string name="ui_tinyasr">"TinyLID выбирает один из включённых языков для каждой записи. Общие пакеты скачиваются только один раз."</string>
+    <string name="ui_multi_word">"Подсказки из нескольких слов"</string>
+    <string name="ui_multi_word_description">"Предлагает короткую фразу, продолжающую текст. Нужна загруженная текстовая модель."</string>
 </resources>

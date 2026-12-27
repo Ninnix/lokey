@@ -178,6 +178,9 @@ class Prefs(context: Context) {
     var autocorrect: Boolean
         get() = store.getBoolean("autocorrect", false)
         set(value) { store.edit().putBoolean("autocorrect", value).apply() }
+    var multiWord: Boolean
+        get() = store.getBoolean("multi_word", false)
+        set(value) { store.edit().putBoolean("multi_word", value).apply() }
     var adaptive: Boolean
         get() = store.getBoolean("adaptive", false)
         set(value) { store.edit().putBoolean("adaptive", value).apply() }

@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Dilleri yönet"</string>
     <string name="ui_swap_languages">"Dilleri değiştir"</string>
     <string name="ui_tinyasr">"TinyLID her kayıt için etkin dillerden birini seçer. Ortak paketler yalnızca bir kez indirilir."</string>
+    <string name="ui_multi_word">"Çok kelimeli öneriler"</string>
+    <string name="ui_multi_word_description">"Metni sürdüren kısa bir ifade önerir. İndirilmiş bir metin modeli gerekir."</string>
 </resources>

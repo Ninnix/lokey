@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <time.h>
 #include <dlfcn.h>
 #include <unistd.h>
@@ -840,6 +841,88 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject
     if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,first?&sink:NULL,output);
     jstring result=(*env)->ExceptionCheck(env)?NULL:java_string(env,output);
     free(text);free(lang);free(start);
+    model_touch(MODEL_TEXT);
+    pthread_mutex_unlock(&text_mutex);
+    return result;
+}
+// Accept a word only after a boundary. A byte or an elision can span several tokens.
+struct phrase {
+    char text[384],word[128];
+    int words,pieces;
+};
+static bool phrase_word(struct phrase *p) {
+    char word[128];bool done;
+    size_t size=strlen(p->word);
+    if(!size || !word_bytes(p->word) || !word_part(p->word,word,&done) || done || strlen(word)!=size ||
+        word[size-1]=='\'' || (size>=3 && !memcmp(word+size-3,"\xe2\x80\x99",3))) return false;
+    for(size_t at=0;p->text[at];) {
+        size_t n=strcspn(p->text+at," ");
+        if(n==size && !strncasecmp(p->text+at,word,n)) return false;
+        at+=n;
+        if(p->text[at]) at++;
+    }
+    size_t end=strlen(p->text);
+    if(end+size+2>sizeof(p->text)) return false;
+    if(end) p->text[end++]=' ';
+    memcpy(p->text+end,word,size+1);
+    p->word[0]=0;p->pieces=0;
+    return ++p->words<3;
+}
+static bool phrase_piece(struct phrase *p,const char *part) {
+    if(*part==' ') {
+        if(p->pieces && !phrase_word(p)) return false;
+        part+=strspn(part," ");
+    } else if(!p->pieces) return false; // The best word would have continued.
+    size_t used=strlen(p->word),size=strcspn(part," \t\r\n.,!?;:\"");
+    if(used+size>=sizeof(p->word) || (size && ++p->pieces>8)) return false;
+    if(size>=3 && used>=size && !memcmp(p->word+used-size,part,size)) return false;
+    memcpy(p->word+used,part,size);p->word[used+size]=0;
+    if(!part[size]) return true;
+    phrase_word(p);
+    return false;
+}
+// Start with the settled single word. The continuation must not alter its cached state.
+static void phrase(const char *context,const char *language,const char *first,char output[COMPLETION_BYTES]) {
+    struct phrase p={0};
+    if(strlen(first)>=sizeof(p.word)) return;
+    strcpy(p.word,first);
+    if(!phrase_word(&p)) return;
+    char *prompt=prompt_for(context,language);
+    if(!prompt || !rank_context(prompt)) { free(prompt);return; }
+    free(prompt);
+    const struct llama_vocab *vocab=llama_model_get_vocab(model);
+    char input[130];snprintf(input,sizeof(input)," %s",first);
+    llama_token tokens[8];
+    int count=llama_tokenize(vocab,input,(int)strlen(input),tokens,8,false,false);
+    if(count<=0 || count>8) return;
+    size_t state_size=llama_state_get_size(text_ctx);
+    uint8_t *state=malloc(state_size);
+    if(!state || llama_state_get_data(text_ctx,state,state_size)!=state_size) { free(state);return; }
+    double deadline=milliseconds()+120;
+    int position=rank_count;
+    for(int step=0;step<18 && !atomic_load(&cancelled) && milliseconds()<deadline;step++) {
+        if(position+count>(int)llama_n_ctx(text_ctx)) break;
+        if(llama_decode(text_ctx,llama_batch_get_one(tokens,count))) break;
+        position+=count;
+        const float *logits=llama_get_logits_ith(text_ctx,-1);
+        if(!logits) break;
+        llama_token best=-1;float high=-INFINITY;
+        for(int i=0;i<vocab_size;i++) if(logits[i]>high) { high=logits[i];best=i; }
+        if(best<0) break;
+        if(llama_vocab_is_eog(vocab,best)) { phrase_word(&p);break; }
+        if(!token_pieces[best] || !phrase_piece(&p,token_pieces[best])) break;
+        tokens[0]=best;count=1;
+    }
+    if(restore_text(state,state_size) && !atomic_load(&cancelled) && p.words>=2) strcpy(output,p.text);
+    free(state);
+}
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_phrase(JNIEnv *env,jobject self,jstring context,jstring language,jstring word) {
+    (void)self;
+    pthread_mutex_lock(&text_mutex);
+    char *text=utf(env,context),*lang=utf(env,language),*first=utf(env,word),output[COMPLETION_BYTES]="";
+    if(text_ctx && text && lang && first) phrase(text,lang,first,output);
+    jstring result=java_string(env,output);
+    free(text);free(lang);free(first);
     model_touch(MODEL_TEXT);
     pthread_mutex_unlock(&text_mutex);
     return result;

@@ -257,10 +257,13 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             fallback=null
             callback(value)
         }
-        // A settled model result may replace the dictionary once.
+        // After the dictionary gives way to settled words, only the last slot can become a phrase.
         fun better(value:Result):Boolean {
             val old=shown ?: return true
-            return !old.neural && value.neural && value.words!=old.words
+            if(!value.neural || value.words==old.words) return false
+            if(!old.neural) return true
+            return value.words.lastOrNull()?.contains(' ')==true && prefs.multiWord &&
+                value.words.dropLast(1)==old.words.take(value.words.size-1)
         }
         // Give warm inference a short window. A late result can still seed the next prefix.
         val timeout=Runnable { if(ticket==version.get()) fallback?.let(::publish) }
@@ -364,10 +367,28 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                             val start=if(complete) "" else prefix
                             val cache=cached(sentence,start,detected.code)
                             val cached=cache?.second.orEmpty()
-                            if(cached.isNotEmpty()) deliver(render(null,true,cached,cache?.first?.scores.orEmpty()))
-                            if(cached.size>=3) return@inference
+                            val phrases=limit>=2 && before.lastOrNull()?.isWhitespace()==true && sentence.isNotEmpty() && prefs.multiWord
+                            val hit=if(cached.isEmpty()) null else render(null,true,cached,cache?.first?.scores.orEmpty())
+                            if(hit!=null) deliver(hit)
+                            if(cached.size>=3 && !phrases) return@inference
                             val prompt=modelContext(sentence,detected.name,epoch) ?: return@inference
                             if(ticket!=version.get()) return@inference
+                            // Never put a phrase into the word cache, correction pool or key probabilities.
+                            fun extend(value:Result) {
+                                if(!phrases || ticket!=version.get() || !prefs.multiWord) return
+                                val first=value.words.firstOrNull() ?: return
+                                if(!Languages.valid(first) || ' ' in first || first.equals(sentence.substringAfterLast(' '),true)) return
+                                val text=Native.phrase(prompt,detected.name,first)
+                                val phrase=if(text.length>24) text.substringBeforeLast(' ') else text
+                                val words=phrase.split(' ')
+                                if(phrase.length>24 || words.size !in 2..3 || words.first()!=first || !words.all { Languages.valid(it) } ||
+                                    words.distinctBy { Languages.lower(it) }.size!=words.size) return
+                                main.post {
+                                    if(ticket==version.get() && prefs.multiWord)
+                                        callback(value.copy(words=value.words.take(limit-1)+phrase),true)
+                                }
+                            }
+                            if(hit!=null && cached.size>=3) { extend(hit);return@inference }
                             fun usable(text:String)=text.lines().filter { word ->
                                     (Languages.valid(word) && (detected.code!="en" || word.length>1 || Languages.lower(word) in listOf("a","i"))) ||
                                         (prefix.isEmpty() || complete) && word in listOf("?",".","!")
@@ -399,6 +420,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                 if(ticket!=version.get()) return@inference
                                 val value=render(scores,true,generated)
                                 deliver(value)
+                                if(generated.isNotEmpty()) extend(value)
                                 if(prefs.autocorrect && fixes.isNotEmpty() && ticket==version.get()) {
                                     val checked=evaluateCorrection(before,detected,if(prompt==sentence) generated else emptyList())
                                     if(checked?.correction!=value.correction) deliver(value.copy(correction=checked?.correction))

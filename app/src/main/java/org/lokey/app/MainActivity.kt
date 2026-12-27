@@ -589,6 +589,8 @@ class MainActivity : Activity() {
             addView(text(if(prefs.currentLayout.flow) tr("Slide across letters to write a word.") else tr("Swipe typing is available on Latin layouts without composition."),13f,muted))
             addView(setting(tr("Autocorrect"),prefs.autocorrect,FeelIcon.Kind.Correct) { prefs.autocorrect=it })
             addView(text(tr("Correct words on space or punctuation. Backspace restores the original."),13f,muted))
+            addView(setting(tr("Multi-word suggestions"),prefs.multiWord,FeelIcon.Kind.Suggestion) { prefs.multiWord=it })
+            addView(text(tr("Offer a short phrase that continues the text. Requires a downloaded text model."),13f,muted))
             screenSettings(prefs,this)
             addView(text(tr("Spacebar action"),15f,bold=true).apply {
                 setFeelIcon(FeelIcon.Kind.Spacebar,accent);setPadding(0,dp(16),0,dp(8))

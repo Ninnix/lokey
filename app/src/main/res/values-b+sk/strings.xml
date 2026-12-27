@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Spravovať jazyky"</string>
     <string name="ui_swap_languages">"Zameniť jazyky"</string>
     <string name="ui_tinyasr">"TinyLID pre každú nahrávku vyberie jeden zo zapnutých jazykov. Spoločné balíky sa stiahnu iba raz."</string>
+    <string name="ui_multi_word">"Viacslovné návrhy"</string>
+    <string name="ui_multi_word_description">"Ponúkne krátku frázu, ktorá pokračuje v texte. Vyžaduje stiahnutý textový model."</string>
 </resources>

@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Διαχείριση γλωσσών"</string>
     <string name="ui_swap_languages">"Αντιστροφή γλωσσών"</string>
     <string name="ui_tinyasr">"Το TinyLID επιλέγει μία από τις ενεργές γλώσσες ανά ηχογράφηση. Τα κοινά πακέτα λαμβάνονται μόνο μία φορά."</string>
+    <string name="ui_multi_word">"Προτάσεις πολλών λέξεων"</string>
+    <string name="ui_multi_word_description">"Προτείνει μια σύντομη φράση που συνεχίζει το κείμενο. Απαιτεί ληφθέν μοντέλο κειμένου."</string>
 </resources>

@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"언어 관리"</string>
     <string name="ui_swap_languages">"언어 맞바꾸기"</string>
     <string name="ui_tinyasr">"TinyLID는 녹음마다 활성화된 언어 중 하나를 선택합니다. 공용 팩은 한 번만 다운로드합니다."</string>
+    <string name="ui_multi_word">"여러 단어 추천"</string>
+    <string name="ui_multi_word_description">"글을 이어 가는 짧은 구절을 제안합니다. 다운로드한 텍스트 모델이 필요합니다."</string>
 </resources>

@@ -119,6 +119,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(key=="spacebar_action") keyboard?.updateSpacebar()
         if(key==EmojiHistory.key || key=="learning") keyboard?.updateEmojiShortcuts()
         if(key=="keyboard_theme") { keyboardBackground();keyboard?.invalidate() }
+        if(key=="multi_word") { requestedPrediction=null;refresh() }
         if(key in listOf("learning","learning_revision","one_tap_speech","adaptive","autocorrect","model")) {
             resetLearning();clearPrediction();refresh();keyboard?.invalidate()
         }
@@ -860,7 +861,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
                 word.codePointCount(prefix,word.length) else 0
             stats.suggestion(saved)
         }
-        if(committed && learningField()) learning.learn(learningScope(),word,if(append) "" else learned)
+        if(committed && ' ' !in word && learningField()) learning.learn(learningScope(),word,if(append) "" else learned)
         resetLearning()
         autoSpace=if(ending.isEmpty()) null else connection.getTextBeforeCursor(240,0)?.toString()
         refresh()

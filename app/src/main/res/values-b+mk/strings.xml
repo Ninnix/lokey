@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Управување со јазиците"</string>
     <string name="ui_swap_languages">"Замени ги јазиците"</string>
     <string name="ui_tinyasr">"TinyLID избира еден од вклучените јазици за секоја снимка. Заедничките пакети се преземаат само еднаш."</string>
+    <string name="ui_multi_word">"Предлози од повеќе зборови"</string>
+    <string name="ui_multi_word_description">"Нуди кратка фраза што го продолжува текстот. Потребен е преземен текстуален модел."</string>
 </resources>

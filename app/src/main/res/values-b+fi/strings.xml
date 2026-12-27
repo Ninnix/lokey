@@ -581,4 +581,6 @@
     <string name="ui_manage_languages">"Hallitse kieliä"</string>
     <string name="ui_swap_languages">"Vaihda kielten paikkaa"</string>
     <string name="ui_tinyasr">"TinyLID valitsee kullekin tallenteelle yhden käytössä olevista kielistä. Jaetut paketit ladataan vain kerran."</string>
+    <string name="ui_multi_word">"Usean sanan ehdotukset"</string>
+    <string name="ui_multi_word_description">"Ehdottaa lyhyttä ilmausta, joka jatkaa tekstiä. Vaatii ladatun tekstimallin."</string>
 </resources>
