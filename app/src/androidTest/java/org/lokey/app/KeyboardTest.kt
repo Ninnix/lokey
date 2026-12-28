@@ -77,6 +77,11 @@ class KeyboardTest : Instrumentation() {
             if (mode == "all" || mode == "cursor") report.put("cursor", cursorTest())
             if (mode == "all" || mode == "gestures") report.put("gestures", gestures())
             if (mode == "all" || mode == "models") report.put("models", benchmark())
+            if(mode=="nativelibrary") {
+                check(Native.optimized==(BuildConfig.DOTPROD && Native.dotprod()))
+                Native.modelGeneration(ModelMemory.TEXT)
+                report.put("nativelibrary",if(Native.optimized) "lokey-dotprod" else "lokey")
+            }
             if(mode=="recordings") report.put("recordings",recordingsTest())
             if (mode == "all" || mode == "feedback") report.put("feedback", feedbackTest())
             if(mode=="feedbackready") report.put("feedbackready",feedbackTest())

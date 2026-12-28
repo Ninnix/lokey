@@ -15,6 +15,12 @@ set(LOINA_RUNTIME_ROOT "${LOKEY_RUNTIME_ROOT}" CACHE PATH "" FORCE)
 add_subdirectory("${LOKEY_RUNTIME_ROOT}/loina-core" loina)
 
 add_library(lokey SHARED lokey.c qwen-repack.c)
+if(LOKEY_DOTPROD)
+    set_target_properties(lokey PROPERTIES OUTPUT_NAME lokey-dotprod)
+    # Probe the CPU with baseline instructions before loading the optimized runtime.
+    add_library(lokey-cpu SHARED cpu.c)
+    target_link_options(lokey-cpu PRIVATE "-Wl,-z,max-page-size=16384")
+endif()
 target_include_directories(lokey PRIVATE "${LOKEY_RUNTIME_ROOT}/llama.cpp/include" "${LOKEY_RUNTIME_ROOT}/whisper.cpp/include")
 target_link_libraries(lokey PRIVATE loina-core llama parakeet mtmd log m)
 target_link_options(lokey PRIVATE "-Wl,-z,max-page-size=16384")

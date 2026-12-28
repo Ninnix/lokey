@@ -10,6 +10,7 @@ val checkReleaseSigning=tasks.register("checkReleaseSigning") {
 }
 tasks.matching { it.name.matches(Regex("package(Play|GithubFull)Release(Bundle)?")) }.configureEach { dependsOn(checkReleaseSigning) }
 val hexagonSdk=providers.gradleProperty("lokeyHexagonSdk").orNull
+val dotprod=hexagonSdk==null && providers.gradleProperty("lokeyDotprod").getOrElse("true").toBoolean()
 val runtimeRoot=rootProject.file(providers.gradleProperty("lokeyRuntimeRoot").getOrElse(".."))
 val tinyTranslate=providers.gradleProperty("lokeyTinyTranslate").orNull ?: runtimeRoot.resolve("tinytranslate").absolutePath
 val tinyAsr=providers.gradleProperty("lokeyTinyAsr").orNull
@@ -67,6 +68,7 @@ android {
         versionCode = 19
         versionName = "0.1.18"
         testInstrumentationRunner = "org.lokey.app.KeyboardTest"
+        buildConfigField("boolean","DOTPROD",dotprod.toString())
         buildConfigField("boolean","TINY_ASR",(tinyAsr!=null).toString())
         // Lokey ships only the ARM64 inference runtimes.
         //noinspection ChromeOsAbiSupport
@@ -105,6 +107,8 @@ android {
         packaging.jniLibs { useLegacyPackaging=true;keepDebugSymbols.add("**/libggml-htp-*.so") }
     }
 }
+// Hexagon builds keep a single library for the DSP kernels.
+dependencies { if(dotprod) implementation(project(":native-dotprod")) }
 if(hexagonSdk!=null) for(variant in listOf("PlayDebug","PlayRelease","GithubFullDebug","GithubFullRelease")) {
     tasks.matching { it.name=="merge${variant}JniLibFolders" }.configureEach { dependsOn("externalNativeBuild$variant") }
 }

@@ -1,7 +1,12 @@
 package org.lokey.app
 
 object Native {
-    init { System.loadLibrary("lokey") }
+    external fun dotprod():Boolean
+    internal val optimized=BuildConfig.DOTPROD && try {
+        System.loadLibrary("lokey-cpu")
+        dotprod() && run { System.loadLibrary("lokey-dotprod");true }
+    } catch(_:UnsatisfiedLinkError) { false }
+    init { if(!optimized) System.loadLibrary("lokey") }
     external fun npuAvailable():Boolean
     external fun beginModelUse(kind:Int)
     external fun endModelUse(kind:Int)

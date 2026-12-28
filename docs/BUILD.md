@@ -56,6 +56,16 @@ rustup target add aarch64-linux-android
 ./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
+CPU builds package a baseline `liblokey.so` and `liblokey-dotprod.so`.
+The local `native-dotprod` module builds the same runtimes with
+`-march=armv8-a+dotprod+fp16` for the GGML CPU backend. A baseline
+probe checks [Android hardware capabilities](https://developer.android.com/ndk/guides/cpu-features)
+for ASIMDDP, FPHP and ASIMDHP before loading the optimized library.
+Missing features or load errors fall back to the baseline. Hexagon
+builds skip the probe and the extra runtime. Set `-PlokeyDotprod=false`
+for a smaller CPU build or a controlled baseline. Run the `nativelibrary`
+instrumentation mode to verify which library loaded.
+
 For another runtime location, add `-PlokeyRuntimeRoot=/path/to/parent`. For a separately installed NDK, add `-PlokeyNdkPath=/path/to/ndk`.
 
 ### TinyASR
