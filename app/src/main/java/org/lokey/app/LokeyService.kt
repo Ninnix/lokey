@@ -70,6 +70,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun scheduleRefresh(urgent:Boolean=false) {
         val view=keyboard ?: return
         inputRefreshUrgent=inputRefreshUrgent || urgent
+        view.forgetReleased()
         view.removeCallbacks(inputRefresh);view.postOnAnimation(inputRefresh)
     }
     private fun editor():LocalEditor?=when(toolMode) {
@@ -933,8 +934,8 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(requestedPrediction==before && requestedNeural==neural && requestedSuggestions==limit) { keyboard?.status("");return }
         requestedPrediction=before;requestedNeural=neural;requestedSuggestions=limit;displayedPrediction=null
         prediction.request(before,neural,inputHint(),learningField(),stable=true,limit=limit,trackTiming=statsAllowed()) { result ->
-            if(displayedPrediction!=null && keyboard?.touching==true) return@request
-            displayedPrediction=result;keyboard?.prediction(result.words,result.letters,result.letters.any { it>0f },result.language)
+            fun show() { displayedPrediction=result;keyboard?.prediction(result.words,result.letters,result.letters.any { it>0f },result.language) }
+            if(displayedPrediction==null) show() else keyboard?.whenReleased(::show)
         }
         if(displayedPrediction==null) keyboard?.prediction(emptyList(),FloatArray(26),false)
         keyboard?.status("")

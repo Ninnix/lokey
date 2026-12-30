@@ -42,7 +42,7 @@ int main(int argc,char **argv) {
         size_t size=strlen(text),at=size;
         while(at && (isalpha((unsigned char)text[at-1]) || text[at-1]=='\'' || (unsigned char)text[at-1]>=128)) at--;
         char *prefix=strdup(text+at);text[at]=0;
-        start=now_ms();complete(text,i>=7?"Italian":"English",prefix,0,output);
+        start=now_ms();complete(text,i>=7?"Italian":"English",prefix,0,NULL,output);
         double elapsed=now_ms()-start;
         if(count++) putchar(',');
         printf("{\"pass\":%d,\"prompt\":",pass);json_string(prompts[i]);

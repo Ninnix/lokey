@@ -29,9 +29,11 @@ object ResponsivenessChecks {
             val deadline=SystemClock.uptimeMillis()+20_000L
             while(engine.latest?.neural!=true && SystemClock.uptimeMillis()<deadline) SystemClock.sleep(20)
             val ranked=checkNotNull(engine.latest?.takeIf { it.before==before && it.neural })
+            SystemClock.sleep(500)
             var cachedMs=0.0
             test.runOnMainSync {
-                check(published.size==1 && published.single().words.isNotEmpty()) { "Suggestions were republished: $published" }
+                check(published.first().words.isNotEmpty() && published.size<=2 && (published.size==1 || !published[0].neural)) { "Suggestions were republished: $published" }
+                check(published.last().words==ranked.words) { "The model's words did not appear: $published" }
                 val typed=ranked.words.first { it.first().isLetter() }.first()
                 val began=SystemClock.elapsedRealtimeNanos()
                 var cached:Prediction.Result?=null
@@ -40,7 +42,7 @@ object ResponsivenessChecks {
                 cachedMs=(SystemClock.elapsedRealtimeNanos()-began)/1e6
             }
             return JSONObject().put("backend",Native.textBackend()).put("model",prefs.model)
-                .put("first_ms",firstMs).put("first_neural",published.single().neural).put("cached_ms",cachedMs).put("publications",published.size)
+                .put("first_ms",firstMs).put("first_neural",published.first().neural).put("cached_ms",cachedMs).put("publications",published.size)
         } finally { test.runOnMainSync { engine.close() };prefs.model=oldModel;prefs.autocorrect=oldCorrection }
     }
     fun run(test:Instrumentation,context:Context):JSONObject {

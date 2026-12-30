@@ -8,3 +8,9 @@
 -keepclassmembers class * implements org.lokey.app.Translation$Sink {
     public void text(java.lang.String);
 }
+-keepclassmembers interface org.lokey.app.Native$Words {
+    public void words(java.lang.String);
+}
+-keepclassmembers class * implements org.lokey.app.Native$Words {
+    public void words(java.lang.String);
+}

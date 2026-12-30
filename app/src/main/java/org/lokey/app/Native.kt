@@ -21,7 +21,8 @@ object Native {
     external fun promptTokens(context:String,language:String):Int
     external fun predict(text: String): String
     external fun rank(context: String, language: String, words: Array<String>): FloatArray
-    external fun complete(context:String,language:String,prefix:String,edits:Int=0):String
+    fun interface Words { fun words(value:String) }
+    external fun complete(context:String,language:String,prefix:String,edits:Int=0,first:Words?=null):String
     external fun score(context:String,language:String,words:Array<String>):FloatArray
     external fun letters(): FloatArray
     external fun loadSpeech(path: String,projector:String="",accelerator:Int=0): Boolean

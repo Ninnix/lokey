@@ -734,7 +734,32 @@ static bool restore_text(const uint8_t *state,size_t size) {
     free(rank_prompt);rank_prompt=NULL;rank_count=0;
     return false;
 }
-static void complete(const char *context,const char *language,const char *prefix,int edits,char output[COMPLETION_BYTES]) {
+#define FIRST_WORDS 3
+struct word_sink { JNIEnv *env;jobject target; };
+static void write_words(const struct completed_word *words,int count,char output[COMPLETION_BYTES]) {
+    size_t used=0;output[0]=0;
+    for(int i=0;i<count;i++) {
+        if(words[i].score<words[0].score-5) break;
+        size_t length=strlen(words[i].word);
+        if(used+length+2>COMPLETION_BYTES) break;
+        memcpy(output+used,words[i].word,length);used+=length;output[used++]='\n';output[used]=0;
+    }
+}
+// Extending a path only lowers its score: words above every pending path keep their place.
+static bool words_settled(const struct completed_word *words,int found,const struct word_path *paths,int pending) {
+    if(found<FIRST_WORDS || words[FIRST_WORDS-1].score<words[0].score-5) return false;
+    for(int i=0;i<pending;i++) if(paths[i].step.score>=words[FIRST_WORDS-1].score) return false;
+    return true;
+}
+static void send_words(const struct word_sink *sink,const char *words) {
+    JNIEnv *env=sink->env;
+    jclass type=(*env)->GetObjectClass(env,sink->target);
+    jmethodID send=type?(*env)->GetMethodID(env,type,"words","(Ljava/lang/String;)V"):NULL;
+    jstring value=send?java_string(env,words):NULL;
+    if(value) { (*env)->CallVoidMethod(env,sink->target,send,value);(*env)->DeleteLocalRef(env,value); }
+    if(type) (*env)->DeleteLocalRef(env,type);
+}
+static void complete(const char *context,const char *language,const char *prefix,int edits,const struct word_sink *sink,char output[COMPLETION_BYTES]) {
     output[0]=0;
     char *prompt=prompt_for(context,language);
     if(!prompt || !rank_context(prompt)) { free(prompt);return; }
@@ -752,6 +777,11 @@ static void complete(const char *context,const char *language,const char *prefix
     llama_token decoded[8];int decoded_count=0;
     double deadline=milliseconds()+240;
     for(int expanded=0;pending && expanded<48 && !atomic_load(&cancelled) && milliseconds()<deadline;expanded++) {
+        if(sink && words_settled(words,found,paths,pending)) {
+            write_words(words,FIRST_WORDS,output);send_words(sink,output);
+            if((*sink->env)->ExceptionCheck(sink->env)) break;
+            sink=NULL;
+        }
         struct word_path path=paths[0];
         memmove(paths,paths+1,(size_t)--pending*sizeof(*paths));
         if(path.step.done) {
@@ -790,20 +820,15 @@ static void complete(const char *context,const char *language,const char *prefix
         }
     }
     restore_text(state,state_size);free(state);
-    size_t used=0;
-    for(int i=0;i<found;i++) {
-        if(words[i].score<words[0].score-5) break;
-        size_t length=strlen(words[i].word);
-        if(used+length+2>COMPLETION_BYTES) break;
-        memcpy(output+used,words[i].word,length);used+=length;output[used++]='\n';output[used]=0;
-    }
+    write_words(words,found,output);
 }
-JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits) {
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jobject first) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
     char *text=utf(env,context),*lang=utf(env,language),*start=utf(env,prefix),output[COMPLETION_BYTES]="";
-    if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,output);
-    jstring result=java_string(env,output);
+    struct word_sink sink={env,first};
+    if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,first?&sink:NULL,output);
+    jstring result=(*env)->ExceptionCheck(env)?NULL:java_string(env,output);
     free(text);free(lang);free(start);
     model_touch(MODEL_TEXT);
     pthread_mutex_unlock(&text_mutex);
@@ -885,7 +910,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_predict(JNIEnv *env,jobject 
         char *prefix=strdup(text+start);
         text[start]=0;
         if(prefix) {
-            complete(text,"English",prefix,0,output);
+            complete(text,"English",prefix,0,NULL,output);
             char *end=output;
             for(int i=0;i<3 && end;i++) { end=strchr(end,'\n');if(end) end++; }
             if(end) *end=0;

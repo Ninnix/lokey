@@ -189,9 +189,9 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         checkedBefore=before;checkedCorrection=answer
         return answer
     }
-    private fun complete(model:Models.Model,stem:String,language:String,prefix:String,edits:Int,track:Boolean):String {
+    private fun complete(model:Models.Model,stem:String,language:String,prefix:String,edits:Int,track:Boolean,first:Native.Words?=null):String {
         val start=if(track) SystemClock.elapsedRealtimeNanos() else 0L
-        val result=Native.complete(stem,language,prefix,edits)
+        val result=Native.complete(stem,language,prefix,edits,first)
         if(track) {
             val elapsed=SystemClock.elapsedRealtimeNanos()-start
             if(result.isNotBlank()) stats.sample(model.id,elapsed)
@@ -235,17 +235,19 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     fun request(before:String,neuralAllowed:Boolean=true,script:String?=null,learningAllowed:Boolean=false,stable:Boolean=false,limit:Int=3,trackTiming:Boolean=false,callback:(Result)->Unit) {
         val ticket=version.incrementAndGet()
         pending?.let { main.removeCallbacks(it) }
+        val contextual=conversation!=null && neuralAllowed
         val deadline=SystemClock.uptimeMillis()+85
         var fallback:Result?=null
-        var published=false
-        // Screen suggestions come only from the model, which rarely meets the deadline: let it replace the fallback once.
-        val contextual=conversation!=null && neuralAllowed
-        var late=contextual
+        var shown:Result?=null
         fun publish(value:Result) {
-            published=true
-            if(value.neural) late=false
+            shown=value
             fallback=null
             callback(value)
+        }
+        // A settled model result may replace the dictionary once.
+        fun better(value:Result):Boolean {
+            val old=shown ?: return true
+            return !old.neural && value.neural && value.words!=old.words
         }
         // Give warm inference a short window. A late result can still seed the next prefix.
         val timeout=Runnable { if(ticket==version.get()) fallback?.let(::publish) }
@@ -255,7 +257,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             val value=if(languageData.isInitialized()) languages.spelling(personal,prefs.autocorrect,limit) else personal
             latest=value
             if(!stable) callback(value)
-            else if((!published || late && value.neural) && (value.words.isNotEmpty() || finished)) {
+            else if(better(value) && (value.words.isNotEmpty() || finished)) {
                 if(value.neural || finished || SystemClock.uptimeMillis()>=deadline) {
                     main.removeCallbacks(timeout)
                     publish(value)
@@ -331,7 +333,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                     }
                     val letterScores=pool.mapIndexedNotNull { i,choice -> scores?.getOrNull(i)?.let { choice.word to it.toDouble() } }+
                         generated.mapIndexedNotNull { i,word -> (scores?.getOrNull(pool.size+fixes.size+i)?.toDouble() ?: cachedScores[word])?.let { word to it } }
-                    val adaptiveScores=if(stable && !neural) ranked.take(24).map { (choice,score) -> choice.word to score } else letterScores
+                    val adaptiveScores=if(stable && (!neural || letterScores.isEmpty())) ranked.take(24).map { (choice,score) -> choice.word to score } else letterScores
                     val letters=AdaptiveKeys.probabilities(if(complete) "" else prefix,adaptiveScores)
                     val wordScores=(cachedScores.toList()+letterScores).associate { Languages.lower(it.first) to it.second }
                     return local.spelling(Result(before, words, letters, detected.code, neural, correction?.let { casing(it) }, append,wordScores),detected,prefs.autocorrect,cached=!neural,limit=limit)
@@ -352,11 +354,19 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                             if(cached.size>=3) return@inference
                             val prompt=modelContext(sentence,detected.name,epoch) ?: return@inference
                             if(ticket!=version.get()) return@inference
-                            val generated=complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming).lines()
-                                .filter { word ->
+                            fun usable(text:String)=text.lines().filter { word ->
                                     (Languages.valid(word) && (detected.code!="en" || word.length>1 || Languages.lower(word) in listOf("a","i"))) ||
                                         (prefix.isEmpty() || complete) && word in listOf("?",".","!")
-                                }.distinctBy { Languages.lower(it) }.take(24).ifEmpty { cached }
+                                }.distinctBy { Languages.lower(it) }.take(24)
+                            // Corrections and personal ranking need the scores from the full search.
+                            val first=if(!stable || fixes.isNotEmpty() || learningAllowed && prefix.isNotEmpty() || limit>3) null else Native.Words { text ->
+                                val words=usable(text)
+                                if(words.size==3 && ticket==version.get() && epoch==session.get()) {
+                                    remember(sentence,start,detected.code,words,epoch)
+                                    deliver(render(null,true,words))
+                                }
+                            }
+                            val generated=usable(complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming,first)).ifEmpty { cached }
                             if(ticket!=version.get()) {
                                 if(epoch==session.get() && generated.isNotEmpty()) remember(sentence,start,detected.code,generated,epoch)
                                 return@inference

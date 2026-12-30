@@ -193,7 +193,6 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         }
     private var probabilistic = false
     private var status = ""
-    internal val touching get()=touches.isNotEmpty()
     internal var contextLabel=""
         set(value) { if(field!=value) { field=value;invalidate() } }
     private var idleAmount = 0f
@@ -351,7 +350,12 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
     }
     fun action(label:String) { if(enterLabel!=label) { enterLabel=label;layoutKeys();invalidate() } }
+    private var afterTouch:(()->Unit)?=null
+    // Replaces visible suggestions only when no finger is down. Newer text or suggestions drop the change.
+    fun whenReleased(action:()->Unit) { if(touches.isEmpty()) action() else afterTouch=action }
+    fun forgetReleased() { afterTouch=null }
     fun prediction(words: List<String>, letters: FloatArray, probabilistic: Boolean,language:String?=null) {
+        afterTouch=null
         val accents=accentLanguage!=(language ?: nextAccentLanguage)
         val geometry=this.probabilistic!=probabilistic || adaptiveTouch() && !probabilities.contentEquals(letters)
         if(language!=null) nextAccentLanguage=language
@@ -1175,6 +1179,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                     val changed=accentLanguage!=nextAccentLanguage;accentLanguage=nextAccentLanguage
                     if(keysDirty || changed) layoutKeys() else if(adaptiveDirty) adaptKeys()
                     activity()
+                    afterTouch?.let { afterTouch=null;it() }
                 }
                 invalidate(); performClick()
             }
@@ -1272,7 +1277,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     fun cancelTouches() {
         ctrl=false
         speechPointer=-1;speechAction=-1;toolsOpen=false;endResize()
-        callbacks.values.forEach { main.removeCallbacks(it) };callbacks.clear();touches.clear()
+        callbacks.values.forEach { main.removeCallbacks(it) };callbacks.clear();touches.clear();afterTouch=null
         val changed=accentLanguage!=nextAccentLanguage;accentLanguage=nextAccentLanguage
         if(keysDirty || changed) layoutKeys() else if(adaptiveDirty) adaptKeys()
         invalidate()
