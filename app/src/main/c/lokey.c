@@ -746,7 +746,15 @@ static bool restore_text(const uint8_t *state,size_t size) {
     return false;
 }
 #define FIRST_WORDS 3
-struct word_sink { JNIEnv *env;jobject target;jfloatArray scores; };
+struct word_sink { JNIEnv *env;jobject target;jfloatArray scores;jobject search; };
+static jfieldID stop_field(JNIEnv *env,jobject search,const char *name) {
+    if(!search) return NULL;
+    jclass type=(*env)->GetObjectClass(env,search);
+    if(!type) return NULL;
+    jfieldID field=(*env)->GetFieldID(env,type,name,"Z");
+    (*env)->DeleteLocalRef(env,type);
+    return field;
+}
 static void write_words(const struct word_sink *sink,const struct completed_word *words,int count,char output[COMPLETION_BYTES]) {
     size_t used=0;output[0]=0;
     bool scored=sink && sink->scores;
@@ -770,13 +778,25 @@ static bool words_settled(const struct completed_word *words,int found,const str
     for(int i=0;i<pending;i++) if(paths[i].step.score>=words[FIRST_WORDS-1].score) return false;
     return true;
 }
-static void send_words(const struct word_sink *sink,const char *words) {
-    JNIEnv *env=sink->env;
-    jclass type=(*env)->GetObjectClass(env,sink->target);
-    jmethodID send=type?(*env)->GetMethodID(env,type,"words","(Ljava/lang/String;)V"):NULL;
+static void send_words(JNIEnv *env,jobject target,const char *method,const char *words) {
+    jclass type=(*env)->GetObjectClass(env,target);
+    jmethodID send=type?(*env)->GetMethodID(env,type,method,"(Ljava/lang/String;)V"):NULL;
     jstring value=send?java_string(env,words):NULL;
-    if(value) { (*env)->CallVoidMethod(env,sink->target,send,value);(*env)->DeleteLocalRef(env,value); }
+    if(value) { (*env)->CallVoidMethod(env,target,send,value);(*env)->DeleteLocalRef(env,value); }
     if(type) (*env)->DeleteLocalRef(env,type);
+}
+static void continue_phrase(JNIEnv *env,jobject search,const char *first,bool two_words,char output[COMPLETION_BYTES]);
+static char *phrase_start(JNIEnv *env,jobject search) {
+    if(!search) return NULL;
+    jclass type=(*env)->GetObjectClass(env,search);
+    if(!type) return NULL;
+    jfieldID field=(*env)->GetFieldID(env,type,"first","Ljava/lang/String;");
+    (*env)->DeleteLocalRef(env,type);
+    jstring word=field?(*env)->GetObjectField(env,search,field):NULL;
+    if(!word) return NULL;
+    char *start=utf(env,word);
+    (*env)->DeleteLocalRef(env,word);
+    return start;
 }
 static void complete(const char *context,const char *language,const char *prefix,int edits,const struct word_sink *sink,char output[COMPLETION_BYTES]) {
     output[0]=0;
@@ -796,9 +816,27 @@ static void complete(const char *context,const char *language,const char *prefix
     llama_token decoded[8];int decoded_count=0;
     double deadline=milliseconds()+240;
     bool early=sink && sink->target;
+    jfieldID stop=sink?stop_field(sink->env,sink->search,"stopped"):NULL;
     for(int expanded=0;pending && expanded<48 && !atomic_load(&cancelled) && milliseconds()<deadline;expanded++) {
+        if(stop && (*sink->env)->GetBooleanField(sink->env,sink->search,stop)) break;
         if(early && words_settled(words,found,paths,pending)) {
-            write_words(sink,words,FIRST_WORDS,output);send_words(sink,output);
+            write_words(sink,words,FIRST_WORDS,output);
+            send_words(sink->env,sink->target,"words",output);
+            if((*sink->env)->ExceptionCheck(sink->env)) break;
+            char *first=phrase_start(sink->env,sink->search);
+            if(first) {
+                double start=milliseconds();
+                bool ready=restore_text(state,state_size);
+                if(ready) {
+                    char next[COMPLETION_BYTES]="";
+                    continue_phrase(sink->env,sink->search,first,false,next);
+                    decoded_count=0;ready=restore_text(state,state_size);
+                    if(ready && *next) send_words(sink->env,sink->search,"phrase",next);
+                }
+                free(first);
+                deadline+=milliseconds()-start;
+                if(!ready) break;
+            }
             if((*sink->env)->ExceptionCheck(sink->env)) break;
             early=false;
         }
@@ -842,11 +880,11 @@ static void complete(const char *context,const char *language,const char *prefix
     restore_text(state,state_size);free(state);
     if(!sink || !(*sink->env)->ExceptionCheck(sink->env)) write_words(sink,words,found,output);
 }
-JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jfloatArray scores,jobject first) {
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jfloatArray scores,jobject search,jobject first) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
     char *text=utf(env,context),*lang=utf(env,language),*start=utf(env,prefix),output[COMPLETION_BYTES]="";
-    struct word_sink sink={env,first,scores};
+    struct word_sink sink={env,first,scores,search};
     if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,&sink,output);
     jstring result=(*env)->ExceptionCheck(env)?NULL:java_string(env,output);
     free(text);free(lang);free(start);
@@ -892,25 +930,21 @@ static bool phrase_piece(struct phrase *p,const char *part) {
     return false;
 }
 // Start with the settled single word. The continuation must not alter its cached state.
-static void phrase(const char *context,const char *language,const char *first,bool two_words,char output[COMPLETION_BYTES]) {
+static void continue_phrase(JNIEnv *env,jobject search,const char *first,bool two_words,char output[COMPLETION_BYTES]) {
     struct phrase p={.two_words=two_words};
     if(strlen(first)>=sizeof(p.word)) return;
     strcpy(p.word,first);
     if(!phrase_word(&p)) return;
-    char *prompt=prompt_for(context,language);
-    if(!prompt || !rank_context(prompt)) { free(prompt);return; }
-    free(prompt);
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     char input[130];snprintf(input,sizeof(input)," %s",first);
     llama_token tokens[8];
     int count=llama_tokenize(vocab,input,(int)strlen(input),tokens,8,false,false);
     if(count<=0 || count>8) return;
-    size_t state_size=llama_state_get_size(text_ctx);
-    uint8_t *state=malloc(state_size);
-    if(!state || llama_state_get_data(text_ctx,state,state_size)!=state_size) { free(state);return; }
     double deadline=milliseconds()+120;
+    jfieldID stop=stop_field(env,search,"superseded");
     int position=rank_count;
     for(int step=0;step<18 && !atomic_load(&cancelled) && milliseconds()<deadline;step++) {
+        if(stop && (*env)->GetBooleanField(env,search,stop)) return;
         if(position+count>(int)llama_n_ctx(text_ctx)) break;
         if(llama_decode(text_ctx,llama_batch_get_one(tokens,count))) break;
         position+=count;
@@ -923,14 +957,24 @@ static void phrase(const char *context,const char *language,const char *first,bo
         if(!token_pieces[best] || !phrase_piece(&p,token_pieces[best])) break;
         tokens[0]=best;count=1;
     }
-    if(restore_text(state,state_size) && !atomic_load(&cancelled) && p.words>=2) strcpy(output,p.text);
+    if(!atomic_load(&cancelled) && p.words>=2) strcpy(output,p.text);
+}
+static void phrase(JNIEnv *env,jobject search,const char *context,const char *language,const char *first,bool two_words,char output[COMPLETION_BYTES]) {
+    char *prompt=prompt_for(context,language);
+    if(!prompt || !rank_context(prompt)) { free(prompt);return; }
+    free(prompt);
+    size_t state_size=llama_state_get_size(text_ctx);
+    uint8_t *state=malloc(state_size);
+    if(!state || llama_state_get_data(text_ctx,state,state_size)!=state_size) { free(state);return; }
+    continue_phrase(env,search,first,two_words,output);
+    if(!restore_text(state,state_size)) output[0]=0;
     free(state);
 }
-JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_phrase(JNIEnv *env,jobject self,jstring context,jstring language,jstring word,jboolean two_words) {
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_phrase(JNIEnv *env,jobject self,jstring context,jstring language,jstring word,jboolean two_words,jobject search) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
     char *text=utf(env,context),*lang=utf(env,language),*first=utf(env,word),output[COMPLETION_BYTES]="";
-    if(text_ctx && text && lang && first) phrase(text,lang,first,two_words,output);
+    if(text_ctx && text && lang && first) phrase(env,search,text,lang,first,two_words,output);
     jstring result=java_string(env,output);
     free(text);free(lang);free(first);
     model_touch(MODEL_TEXT);

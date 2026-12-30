@@ -14,3 +14,9 @@
 -keepclassmembers class * implements org.lokey.app.Native$Words {
     public void words(java.lang.String);
 }
+-keepclassmembers class org.lokey.app.Native$Search {
+    boolean stopped;
+    boolean superseded;
+    java.lang.String first;
+    private void phrase(java.lang.String);
+}

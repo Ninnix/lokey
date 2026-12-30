@@ -108,6 +108,22 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         }
     }
     private var pending: Runnable? = null
+    // The inference in progress. It stays useful while the text still continues from its sentence.
+    private class Run(val sentence:String,val prefix:String) { val search=Native.Search() }
+    @Volatile private var running:Run?=null
+    // Shows words found by a run that started before the current request.
+    private var fromCache:(()->Unit)?=null
+    private fun stopStale(before:String?=null) {
+        fromCache=null
+        val run=running ?: return
+        run.search.superseded=true
+        if(before!=null) {
+            val typed=Languages.prefix(before)
+            if(run.sentence==wordContext(before) && run.prefix.isEmpty() ||
+                run.sentence==wordContext(before.dropLast(typed.length)) && typed.startsWith(run.prefix)) return
+        }
+        run.search.stopped=true
+    }
     @Volatile var latest: Result? = null
         private set
     init { dictionary.execute(false) {
@@ -205,12 +221,12 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         checkedBefore=before;checkedCorrection=answer
         return answer
     }
-    private fun complete(model:Models.Model,stem:String,language:String,prefix:String,edits:Int,track:Boolean,scores:FloatArray?=null,first:Native.Words?=null):String {
+    private fun complete(model:Models.Model,stem:String,language:String,prefix:String,edits:Int,track:Boolean,scores:FloatArray?=null,search:Native.Search?=null,first:Native.Words?=null):String {
         val start=if(track) SystemClock.elapsedRealtimeNanos() else 0L
-        val result=Native.complete(stem,language,prefix,edits,scores,first)
+        val result=Native.complete(stem,language,prefix,edits,scores,search,first)
         if(track) {
             val elapsed=SystemClock.elapsedRealtimeNanos()-start
-            if(result.isNotBlank()) stats.sample(model.id,elapsed)
+            if(search?.stopped!=true && result.isNotBlank()) stats.sample(model.id,elapsed)
         }
         return result
     }
@@ -231,26 +247,39 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         val empty=before.isBlank() && conversation==null
         callback(immediate,!allowed || empty)
         if(!allowed || empty || cached.size>=limit) return
+        if(cached.isEmpty() && running!=null && ticket==version.get()) fromCache={
+            if(ticket==version.get() && epoch==session.get()) {
+                val matches=cached(stem,prefix,code)?.second.orEmpty()
+                if(matches.isNotEmpty()) { fromCache=null;callback(result(matches),true) }
+            }
+        }
         val task=Runnable { worker.execute {
             if(ticket!=version.get()) return@execute
             try {
                 val model=Models.selectedText(context,prefs)
                 if(!loadModel(model)) return@execute
                 val prompt=modelContext(stem,name,epoch) ?: return@execute
+                val current=Run(stem,prefix)
+                running=current
                 if(ticket!=version.get()) return@execute
-                val words=complete(model,prompt,name,prefix.lowercase(),0,trackTiming).lines()
+                val words=complete(model,prompt,name,prefix.lowercase(),0,trackTiming,search=current.search).lines()
                     .filter { it.isNotBlank() && it.any { c -> c.isLetter() } }.distinctBy { Languages.lower(it) }.take(24)
-                if(ticket!=version.get()) return@execute
+                if(current.search.stopped || epoch!=session.get()) return@execute
                 remember(stem,prefix,code,words,epoch)
                 val value=result(words)
-                main.post { if(ticket==version.get()) callback(value,true) }
+                main.post {
+                    if(ticket==version.get()) callback(value,true)
+                    else if(epoch==session.get()) fromCache?.invoke()
+                }
             } catch(_:Exception) { }
+            finally { running=null }
         } }
         pending=task;main.postDelayed(task,150)
     }
     fun request(before:String,neuralAllowed:Boolean=true,script:String?=null,learningAllowed:Boolean=false,stable:Boolean=false,limit:Int=3,trackTiming:Boolean=false,callback:(Result)->Unit) {
         val ticket=version.incrementAndGet()
         pending?.let { main.removeCallbacks(it) }
+        stopStale(if(neuralAllowed) before else null)
         val contextual=hasConversation
         val deadline=SystemClock.uptimeMillis()+85
         var fallback:Result?=null
@@ -296,12 +325,20 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         // Keep the original ranking in the cache. A new prefix or an erased profile can change the winner.
         fun ordered(words:List<String>,code:String,completed:Map<String,Float>)=
             if(readOnly && completed.isNotEmpty()) learning.reorder(scope(code),words,completed,limit,typed.length) else words
-        val instant=if(neuralAllowed) cached(before.dropLast(typed.length).trimEnd(),typed) else null
-        if(instant!=null && instant.second.isNotEmpty()) {
-            val words=ordered(instant.second,instant.first.language,instant.first.completed).take(limit).map { Languages.casing(it,typed,instant.first.language) }
-            val letters=instant.first.letters[key(typed)]?.copyOf() ?: FloatArray(26)
-            val result=Result(before,words,letters,instant.first.language,true,wordScores=instant.first.scores.mapKeys { Languages.lower(it.key) })
+        val boundary=before.dropLast(typed.length).trimEnd()
+        fun remembered():Boolean {
+            val (cache,matches)=cached(boundary,typed) ?: return false
+            if(matches.isEmpty()) return false
+            val words=ordered(matches,cache.language,cache.completed).take(limit).map { Languages.casing(it,typed,cache.language) }
+            val letters=cache.letters[key(typed)]?.copyOf() ?: FloatArray(26)
+            val result=Result(before,words,letters,cache.language,true,wordScores=cache.scores.mapKeys { Languages.lower(it.key) })
+            fromCache=null
             callback(result,true)
+            return true
+        }
+        val instant=neuralAllowed && remembered()
+        if(!instant && neuralAllowed && stable && running!=null && ticket==version.get()) fromCache={
+            if(ticket==version.get() && epoch==session.get()) remembered()
         }
         val task = Runnable {
             dictionary.execute(false) {
@@ -363,7 +400,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                     val wordScores=(cachedScores.toList()+letterScores).associate { Languages.lower(it.first) to it.second }
                     return local.spelling(Result(before, words, letters, detected.code, neural, correction?.let { casing(it) }, append,wordScores),detected,prefs.autocorrect,cached=!neural,limit=limit)
                 }
-                if(instant?.second.isNullOrEmpty()) deliver(render(null,false),!neuralAllowed)
+                if(!instant) deliver(render(null,false),!neuralAllowed)
                 if(!neuralAllowed) return@execute
                 main.post {
                     if(ticket!=version.get()) return@post
@@ -380,27 +417,36 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                             if(hit!=null) deliver(hit)
                             if(cached.size>=3 && !phrases) return@inference
                             val prompt=modelContext(sentence,detected.name,epoch) ?: return@inference
+                            val current=Run(sentence,start)
+                            running=current
                             if(ticket!=version.get()) return@inference
                             // Never put a phrase into the word cache, correction pool or key probabilities.
-                            fun extend(value:Result,candidates:Int) {
-                                if(!phrases || ticket!=version.get() || !prefs.multiWord) return
-                                val first=value.words.firstOrNull() ?: return
-                                if(!Languages.valid(first) || ' ' in first || first.equals(sentence.substringAfterLast(' '),true)) return
+                            val typedOnly=prompt==sentence
+                            fun phraseStart(value:Result,candidates:Int):String? {
+                                if(!phrases || ticket!=version.get() || !prefs.multiWord) return null
+                                val first=value.words.firstOrNull() ?: return null
+                                if(!Languages.valid(first) || ' ' in first || first.equals(sentence.substringAfterLast(' '),true)) return null
                                 // With only typed text, keep the neural choices and extend a strong first word.
-                                val typedOnly=prompt==sentence
                                 if(typedOnly && (candidates>=minOf(limit,3) ||
-                                        (value.wordScores[Languages.lower(first)] ?: return)<-.5)) return
+                                        (value.wordScores[Languages.lower(first)] ?: return null)<-.5)) return null
                                 val clause=before.takeLastWhile { it !in ".!?;:\n\r…。！？؟" }
-                                if(Languages.tokens(clause).size<(if(typedOnly) 4 else 1)) return
-                                val text=Native.phrase(prompt,detected.name,first,twoWords=typedOnly)
+                                if(Languages.tokens(clause).size<(if(typedOnly) 4 else 1)) return null
+                                return first
+                            }
+                            fun offer(value:Result,text:String) {
                                 val phrase=if(text.length>24) text.substringBeforeLast(' ') else text
                                 val words=phrase.split(' ')
-                                if(phrase.length>24 || words.size !in 2..3 || words.first()!=first || !words.all { Languages.valid(it) } ||
+                                if(phrase.length>24 || words.size !in 2..3 || words.first()!=value.words.first() || !words.all { Languages.valid(it) } ||
                                     words.distinctBy { Languages.lower(it) }.size!=words.size) return
                                 main.post {
                                     if(ticket==version.get() && prefs.multiWord)
                                         callback(value.copy(words=value.words.take(limit-1)+phrase),true)
                                 }
+                            }
+                            fun extend(value:Result,candidates:Int) {
+                                if(current.search.first!=null) return
+                                val first=phraseStart(value,candidates) ?: return
+                                offer(value,Native.phrase(prompt,detected.name,first,twoWords=typedOnly,search=current.search))
                             }
                             if(hit!=null && cached.size>=3) { extend(hit,cached.size);return@inference }
                             fun usable(text:String)=text.lines().filter { word ->
@@ -415,17 +461,29 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                             }
                             val first=if(!stable || fixes.isNotEmpty() || learningAllowed && prefix.isNotEmpty() || limit>3) null else Native.Words { text ->
                                 val words=usable(text)
-                                if(words.size==3 && ticket==version.get() && epoch==session.get()) {
+                                if(words.size==3 && !current.search.stopped && epoch==session.get()) {
                                     val confidence=completed(text)
                                     remember(sentence,start,detected.code,words,epoch,completed=confidence)
-                                    deliver(render(null,true,words,completed=confidence))
+                                    if(ticket==version.get()) {
+                                        val value=render(null,true,words,completed=confidence)
+                                        deliver(value)
+                                        // Native still holds the model lock and the saved prompt at this point.
+                                        phraseStart(value,words.size)?.let {
+                                            current.search.first=it
+                                            current.search.continuation={ text -> offer(value,text) }
+                                        }
+                                    } else main.post { if(epoch==session.get()) fromCache?.invoke() }
                                 }
                             }
-                            val text=complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming,probabilities,first)
+                            val text=complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming,probabilities,current.search,first)
+                            if(current.search.stopped) return@inference
                             val generated=usable(text).ifEmpty { cached }
                             val confidence=completed(text)
                             if(ticket!=version.get()) {
-                                if(epoch==session.get() && generated.isNotEmpty()) remember(sentence,start,detected.code,generated,epoch,completed=confidence)
+                                if(epoch==session.get() && generated.isNotEmpty()) {
+                                    remember(sentence,start,detected.code,generated,epoch,completed=confidence)
+                                    main.post { if(epoch==session.get()) fromCache?.invoke() }
+                                }
                                 return@inference
                             }
                             val choices=(pool+fixes).map { Languages.casing(it.word,"",detected.code) }+generated.map { Languages.casing(it,"",detected.code) }
@@ -449,16 +507,18 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                 }
                             } else if(conversation==null && epoch==session.get()) android.util.Log.w("Lokey","Prediction scores: ${scores.size}/${choices.size}; finite=${scores.all { it.isFinite() }}")
                         } catch(error:Exception) { if(conversation==null && epoch==session.get()) android.util.Log.w("Lokey","Prediction inference failed",error) }
+                        finally { running=null }
                     }
                 }
             }
         }
         pending = task
-        main.postDelayed(task, if(localOnly || (stable || prefs.adaptive) && instant?.second.isNullOrEmpty()) 0 else 35)
+        main.postDelayed(task, if(localOnly || (stable || prefs.adaptive) && !instant) 0 else 35)
     }
     fun glide(before:String,points:List<Glide.Point>,centers:Map<Char,Glide.Point>,limit:Int=3,callback:(List<String>)->Unit) {
         cleared.set(false)
         val ticket = version.incrementAndGet()
+        stopStale()
         pending?.let { main.removeCallbacks(it) }
         worker.execute {
             if (ticket != version.get()) return@execute
@@ -482,6 +542,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         }
     }
     @Synchronized fun clear(screen:String="",budget:Int=32) {
+        stopStale()
         conversation=if(screen.isEmpty() || budget<=0) null else Conversation(screen,budget)
         session.incrementAndGet();version.incrementAndGet();correctionVersion.incrementAndGet();latest=null;language=primaryLanguage();wordCaches=emptyList()
         main.removeCallbacksAndMessages(null);pending=null

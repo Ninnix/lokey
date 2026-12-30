@@ -24,8 +24,16 @@ object Native {
     external fun predict(text: String): String
     external fun rank(context: String, language: String, words: Array<String>): FloatArray
     fun interface Words { fun words(value:String) }
-    external fun complete(context:String,language:String,prefix:String,edits:Int=0,scores:FloatArray?=null,first:Words?=null):String
-    external fun phrase(context:String,language:String,first:String,twoWords:Boolean=false):String
+    // Per-call flags let an obsolete search yield without invalidating the session's KV cache.
+    class Search {
+        @Volatile @JvmField var stopped=false
+        @Volatile @JvmField var superseded=false
+        @JvmField var first:String?=null
+        var continuation:((String)->Unit)?=null
+        private fun phrase(value:String) { continuation?.invoke(value) }
+    }
+    external fun complete(context:String,language:String,prefix:String,edits:Int=0,scores:FloatArray?=null,search:Search?=null,first:Words?=null):String
+    external fun phrase(context:String,language:String,first:String,twoWords:Boolean=false,search:Search?=null):String
     external fun score(context:String,language:String,words:Array<String>):FloatArray
     external fun letters(): FloatArray
     external fun loadSpeech(path: String,projector:String="",accelerator:Int=0): Boolean
