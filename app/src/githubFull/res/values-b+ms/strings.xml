@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Konteks skrin"</string>
+    <string name="ui_screen_context_description">"Membaca teks yang kelihatan pada skrin, kecuali medan taip dan kata laluan, untuk menambah baik cadangan. Teks kekal pada peranti ini."</string>
+    <string name="ui_screen_context_service">"Membaca teks yang kelihatan daripada apl lain untuk cadangan perkataan seterusnya pada peranti"</string>
+    <string name="ui_screen_apps">"Apl untuk dibaca"</string>
+    <string name="ui_screen_apps_help">"Lokey hanya membaca apl yang anda pilih, termasuk sembang rahsianya. Tiada apl dipilih pada mulanya."</string>
+</resources>

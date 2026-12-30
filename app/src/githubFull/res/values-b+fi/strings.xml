@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Näytön konteksti"</string>
+    <string name="ui_screen_context_description">"Lukee näytöllä näkyvän tekstin ehdotusten parantamiseksi, paitsi kirjoitus- ja salasanakenttiä. Teksti pysyy tällä laitteella."</string>
+    <string name="ui_screen_context_service">"Lukee muiden sovellusten näkyvää tekstiä seuraavan sanan ehdotuksiin laitteella"</string>
+    <string name="ui_screen_apps">"Luettavat sovellukset"</string>
+    <string name="ui_screen_apps_help">"Lokey lukee vain valitsemasi sovellukset, myös niiden salaiset keskustelut. Aluksi mitään ei ole valittu."</string>
+</resources>

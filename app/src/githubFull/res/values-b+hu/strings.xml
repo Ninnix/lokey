@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Képernyőkörnyezet"</string>
+    <string name="ui_screen_context_description">"A javaslatok javításához olvassa a képernyőn látható szöveget, a beviteli és jelszómezők kivételével. Ezen az eszközön marad."</string>
+    <string name="ui_screen_context_service">"Más alkalmazások látható szövegét olvassa a következő szó eszközön belüli javaslatához"</string>
+    <string name="ui_screen_apps">"Olvasható alkalmazások"</string>
+    <string name="ui_screen_apps_help">"A Lokey csak az általad kiválasztott alkalmazásokat olvassa, a titkos csevegéseiket is. Kezdetben egy sincs kiválasztva."</string>
+</resources>

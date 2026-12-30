@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Контекст екрана"</string>
+    <string name="ui_screen_context_description">"Читає видимий на екрані текст, крім полів введення та паролів, щоб покращити підказки. Він залишається на цьому пристрої."</string>
+    <string name="ui_screen_context_service">"Читає видимий текст інших застосунків для підказки наступного слова на пристрої"</string>
+    <string name="ui_screen_apps">"Застосунки для читання"</string>
+    <string name="ui_screen_apps_help">"Lokey читає лише вибрані вами застосунки, зокрема їхні секретні чати. Спочатку не вибрано жодного."</string>
+</resources>

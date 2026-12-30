@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"画面のコンテキスト"</string>
+    <string name="ui_screen_context_description">"候補を改善するため、入力欄とパスワード欄を除く画面上のテキストを読み取ります。テキストはこの端末内に留まります。"</string>
+    <string name="ui_screen_context_service">"端末内で次の単語を提案するため、他のアプリに表示されているテキストを読み取ります"</string>
+    <string name="ui_screen_apps">"読み取るアプリ"</string>
+    <string name="ui_screen_apps_help">"Lokeyは選択したアプリだけを読み取ります。そのアプリのシークレットチャットも含まれます。最初はどのアプリも選択されていません。"</string>
+</resources>

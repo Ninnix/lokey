@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Ngữ cảnh màn hình"</string>
+    <string name="ui_screen_context_description">"Đọc văn bản hiển thị trên màn hình, trừ ô nhập và ô mật khẩu, để cải thiện gợi ý. Văn bản chỉ ở trên thiết bị này."</string>
+    <string name="ui_screen_context_service">"Đọc văn bản hiển thị từ ứng dụng khác để gợi ý từ tiếp theo trên thiết bị"</string>
+    <string name="ui_screen_apps">"Ứng dụng được đọc"</string>
+    <string name="ui_screen_apps_help">"Lokey chỉ đọc các ứng dụng bạn chọn, kể cả cuộc trò chuyện bí mật trong đó. Ban đầu chưa có ứng dụng nào được chọn."</string>
+</resources>

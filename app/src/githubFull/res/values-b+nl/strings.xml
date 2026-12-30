@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Schermcontext"</string>
+    <string name="ui_screen_context_description">"Leest tekst die zichtbaar is op het scherm, behalve invoer- en wachtwoordvelden, om suggesties te verbeteren. De tekst blijft op dit apparaat."</string>
+    <string name="ui_screen_context_service">"Leest zichtbare tekst uit andere apps voor suggesties voor het volgende woord op het apparaat"</string>
+    <string name="ui_screen_apps">"Apps om te lezen"</string>
+    <string name="ui_screen_apps_help">"Lokey leest alleen de apps die je kiest, ook hun geheime chats. In het begin is er geen gekozen."</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"畫面內容"</string>
+    <string name="ui_screen_context_description">"讀取畫面上見到嘅文字嚟改善建議，輸入欄同密碼欄除外。文字只會留喺呢部裝置。"</string>
+    <string name="ui_screen_context_service">"讀取其他應用程式見到嘅文字，喺裝置上建議下一個詞"</string>
+    <string name="ui_screen_apps">"可以讀取嘅 App"</string>
+    <string name="ui_screen_apps_help">"Lokey 只會讀取你揀嘅 App，包括入面嘅秘密對話。一開始冇揀任何 App。"</string>
+</resources>

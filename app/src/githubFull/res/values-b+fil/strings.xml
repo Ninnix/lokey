@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Konteksto ng screen"</string>
+    <string name="ui_screen_context_description">"Binabasa ang tekstong nakikita sa screen, maliban sa mga field ng pagsusulat at password, para mapahusay ang mga mungkahi. Nananatili ito sa device na ito."</string>
+    <string name="ui_screen_context_service">"Binabasa ang nakikitang teksto mula sa ibang app para sa mungkahing susunod na salita sa device"</string>
+    <string name="ui_screen_apps">"Mga app na babasahin"</string>
+    <string name="ui_screen_apps_help">"Binabasa lang ng Lokey ang mga app na pipiliin mo, kasama ang mga lihim na chat ng mga ito. Walang napili sa simula."</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Kontekst zaslona"</string>
+    <string name="ui_screen_context_description">"Čita tekst vidljiv na zaslonu, osim polja za unos i lozinke, radi boljih prijedloga. Ostaje na ovom uređaju."</string>
+    <string name="ui_screen_context_service">"Čita vidljivi tekst iz drugih aplikacija za prijedloge sljedeće riječi na uređaju"</string>
+    <string name="ui_screen_apps">"Aplikacije za čitanje"</string>
+    <string name="ui_screen_apps_help">"Lokey čita samo aplikacije koje odaberete, uključujući njihove tajne razgovore. U početku nijedna nije odabrana."</string>
+</resources>

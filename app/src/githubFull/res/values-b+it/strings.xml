@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Contesto dello schermo"</string>
+    <string name="ui_screen_context_description">"Legge il testo visibile sullo schermo, tranne i campi di scrittura e le password, per migliorare i suggerimenti. Resta su questo dispositivo."</string>
+    <string name="ui_screen_context_service">"Legge il testo visibile delle altre app per suggerire la parola successiva sul dispositivo"</string>
+    <string name="ui_screen_apps">"App da leggere"</string>
+    <string name="ui_screen_apps_help">"Lokey legge solo le app che scegli, comprese le loro chat segrete. All’inizio non ne è scelta nessuna."</string>
+</resources>

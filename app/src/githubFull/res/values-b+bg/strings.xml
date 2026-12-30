@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Контекст от екрана"</string>
+    <string name="ui_screen_context_description">"Чете видимия на екрана текст, без полетата за писане и пароли, за да подобри предложенията. Остава на това устройство."</string>
+    <string name="ui_screen_context_service">"Чете видимия текст от други приложения за предложения на следваща дума на устройството"</string>
+    <string name="ui_screen_apps">"Приложения за четене"</string>
+    <string name="ui_screen_apps_help">"Lokey чете само избраните от вас приложения, включително тайните им чатове. Първоначално не е избрано нито едно."</string>
+</resources>

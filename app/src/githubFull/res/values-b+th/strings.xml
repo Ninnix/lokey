@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"บริบทหน้าจอ"</string>
+    <string name="ui_screen_context_description">"อ่านข้อความที่มองเห็นบนหน้าจอ ยกเว้นช่องพิมพ์และช่องรหัสผ่าน เพื่อปรับปรุงคำแนะนำ ข้อความจะอยู่ในอุปกรณ์นี้เท่านั้น"</string>
+    <string name="ui_screen_context_service">"อ่านข้อความที่มองเห็นจากแอปอื่นเพื่อแนะนำคำถัดไปในอุปกรณ์"</string>
+    <string name="ui_screen_apps">"แอปที่อ่านได้"</string>
+    <string name="ui_screen_apps_help">"Lokey อ่านเฉพาะแอปที่คุณเลือก รวมถึงแชทลับของแอปเหล่านั้น เริ่มต้นยังไม่มีแอปใดถูกเลือก"</string>
+</resources>

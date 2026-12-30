@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"स्क्रीन संदर्भ"</string>
+    <string name="ui_screen_context_description">"सुझाव बेहतर करने के लिए स्क्रीन पर दिख रहा टेक्स्ट पढ़ता है, लिखने और पासवर्ड वाले फ़ील्ड छोड़कर। यह इसी डिवाइस पर रहता है।"</string>
+    <string name="ui_screen_context_service">"डिवाइस पर अगले शब्द के सुझावों के लिए दूसरे ऐप का दिख रहा टेक्स्ट पढ़ता है"</string>
+    <string name="ui_screen_apps">"पढ़े जाने वाले ऐप्लिकेशन"</string>
+    <string name="ui_screen_apps_help">"Lokey सिर्फ़ आपके चुने हुए ऐप्लिकेशन पढ़ता है, उनकी गुप्त चैट भी। शुरू में कोई ऐप्लिकेशन चुना हुआ नहीं होता।"</string>
+</resources>

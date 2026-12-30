@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Kontekst zaslona"</string>
+    <string name="ui_screen_context_description">"Bere besedilo, vidno na zaslonu, razen vnosnih polj in gesel, za boljše predloge. Ostane v tej napravi."</string>
+    <string name="ui_screen_context_service">"Bere vidno besedilo drugih aplikacij za predloge naslednje besede v napravi"</string>
+    <string name="ui_screen_apps">"Aplikacije za branje"</string>
+    <string name="ui_screen_apps_help">"Lokey bere samo aplikacije, ki jih izberete, tudi njihove skrivne klepete. Na začetku ni izbrana nobena."</string>
+</resources>

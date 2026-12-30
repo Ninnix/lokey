@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Contextul ecranului"</string>
+    <string name="ui_screen_context_description">"Citește textul vizibil pe ecran, cu excepția câmpurilor de scriere și de parolă, pentru a îmbunătăți sugestiile. Rămâne pe acest dispozitiv."</string>
+    <string name="ui_screen_context_service">"Citește textul vizibil din alte aplicații pentru a sugera pe dispozitiv cuvântul următor"</string>
+    <string name="ui_screen_apps">"Aplicații de citit"</string>
+    <string name="ui_screen_apps_help">"Lokey citește doar aplicațiile pe care le alegi, inclusiv conversațiile lor secrete. La început nu este selectată niciuna."</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Περιεχόμενο οθόνης"</string>
+    <string name="ui_screen_context_description">"Διαβάζει το κείμενο που φαίνεται στην οθόνη, εκτός από πεδία εισαγωγής και κωδικών, για καλύτερες προτάσεις. Παραμένει σε αυτήν τη συσκευή."</string>
+    <string name="ui_screen_context_service">"Διαβάζει ορατό κείμενο από άλλες εφαρμογές για προτάσεις επόμενης λέξης στη συσκευή"</string>
+    <string name="ui_screen_apps">"Εφαρμογές για ανάγνωση"</string>
+    <string name="ui_screen_apps_help">"Το Lokey διαβάζει μόνο τις εφαρμογές που επιλέγετε, μαζί με τις μυστικές συνομιλίες τους. Αρχικά δεν είναι επιλεγμένη καμία."</string>
+</resources>

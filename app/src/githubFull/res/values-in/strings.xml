@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Konteks layar"</string>
+    <string name="ui_screen_context_description">"Membaca teks yang terlihat di layar, kecuali kolom input dan sandi, untuk meningkatkan saran. Teks tetap di perangkat ini."</string>
+    <string name="ui_screen_context_service">"Membaca teks yang terlihat dari aplikasi lain untuk saran kata berikutnya di perangkat"</string>
+    <string name="ui_screen_apps">"Aplikasi yang dibaca"</string>
+    <string name="ui_screen_apps_help">"Lokey hanya membaca aplikasi yang Anda pilih, termasuk obrolan rahasianya. Awalnya tidak ada yang dipilih."</string>
+</resources>

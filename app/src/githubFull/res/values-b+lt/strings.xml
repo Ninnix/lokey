@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Ekrano kontekstas"</string>
+    <string name="ui_screen_context_description">"Skaito ekrane matomą tekstą, išskyrus įvesties ir slaptažodžių laukus, kad pagerintų pasiūlymus. Jis lieka šiame įrenginyje."</string>
+    <string name="ui_screen_context_service">"Skaito matomą kitų programų tekstą, kad įrenginyje pasiūlytų kitą žodį"</string>
+    <string name="ui_screen_apps">"Skaitomos programos"</string>
+    <string name="ui_screen_apps_help">"„Lokey“ skaito tik jūsų pasirinktas programas, įskaitant jų slaptus pokalbius. Iš pradžių nepasirinkta nė viena."</string>
+</resources>

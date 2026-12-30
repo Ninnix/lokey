@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Kuntest tal-iskrin"</string>
+    <string name="ui_screen_context_description">"Jaqra t-test viżibbli fuq l-iskrin, ħlief l-oqsma tal-kitba u tal-password, biex itejjeb is-suġġerimenti. Jibqa’ fuq dan it-tagħmir."</string>
+    <string name="ui_screen_context_service">"Jaqra t-test viżibbli minn apps oħra biex jissuġġerixxi l-kelma li jmiss fuq it-tagħmir"</string>
+    <string name="ui_screen_apps">"Apps li jistgħu jinqraw"</string>
+    <string name="ui_screen_apps_help">"Lokey jaqra biss l-apps li tagħżel, inklużi ċ-chats sigrieti tagħhom. Fil-bidu ma tkun magħżula l-ebda waħda."</string>
+</resources>

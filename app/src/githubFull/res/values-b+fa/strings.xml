@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"بافت صفحه"</string>
+    <string name="ui_screen_context_description">"برای بهبود پیشنهادها متن قابل مشاهده روی صفحه را می‌خواند، به‌جز فیلدهای نوشتن و گذرواژه. متن در همین دستگاه می‌ماند."</string>
+    <string name="ui_screen_context_service">"متن قابل مشاهدهٔ برنامه‌های دیگر را برای پیشنهاد واژهٔ بعدی در دستگاه می‌خواند"</string>
+    <string name="ui_screen_apps">"برنامه‌های قابل خواندن"</string>
+    <string name="ui_screen_apps_help">"Lokey فقط برنامه‌هایی را که انتخاب می‌کنید می‌خواند، از جمله گفتگوهای محرمانهٔ آن‌ها. در ابتدا هیچ برنامه‌ای انتخاب نشده است."</string>
+</resources>

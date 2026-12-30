@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Ekrāna konteksts"</string>
+    <string name="ui_screen_context_description">"Lasa ekrānā redzamo tekstu, izņemot ievades un paroļu laukus, lai uzlabotu ieteikumus. Tas paliek šajā ierīcē."</string>
+    <string name="ui_screen_context_service">"Lasa citu lietotņu redzamo tekstu, lai ierīcē ieteiktu nākamo vārdu"</string>
+    <string name="ui_screen_apps">"Lasāmās lietotnes"</string>
+    <string name="ui_screen_apps_help">"Lokey lasa tikai jūsu izvēlētās lietotnes, arī to slepenās sarunas. Sākumā neviena nav izvēlēta."</string>
+</resources>

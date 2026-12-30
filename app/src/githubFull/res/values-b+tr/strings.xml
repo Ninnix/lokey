@@ -1,0 +1,7 @@
+<resources>
+    <string name="ui_screen_context">"Ekran bağlamı"</string>
+    <string name="ui_screen_context_description">"Önerileri iyileştirmek için yazı ve parola alanları dışında ekranda görünen metni okur. Metin bu cihazda kalır."</string>
+    <string name="ui_screen_context_service">"Cihazda sonraki kelimeyi önermek için diğer uygulamalarda görünen metni okur"</string>
+    <string name="ui_screen_apps">"Okunacak uygulamalar"</string>
+    <string name="ui_screen_apps_help">"Lokey yalnızca seçtiğiniz uygulamaları okur; gizli sohbetleri de buna dahildir. Başlangıçta hiçbiri seçili değildir."</string>
+</resources>
