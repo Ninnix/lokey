@@ -56,12 +56,12 @@ class CreditsActivity:AppScreen() {
         }
         body.addView(text(tr("The people behind Lokey."),19f,bold=true).apply { setPadding(0,0,0,dp(10)) })
         val people=body.group()
-        fun person(role:String,name:String,handle:String) {
+        fun person(role:String?,name:String,handle:String=name) {
             people.divide()
             people.addView(LinearLayout(this).apply {
                 gravity=Gravity.CENTER_VERTICAL;isFocusable=true;setPadding(dp(14),dp(12),dp(14),dp(12))
                 addView(vertical().apply {
-                    addView(text(tr(role),12f,muted))
+                    if(role!=null) addView(text(tr(role),12f,muted))
                     addView(text(name,16f,bold=true).apply { setPadding(0,dp(3),0,0) })
                 },LinearLayout.LayoutParams(0,-2,1f))
                 addView(ImageView(this@CreditsActivity).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Shortcut,dp(19),linkColor)) },
@@ -69,8 +69,9 @@ class CreditsActivity:AppScreen() {
                 setOnClickListener { open("https://github.com/$handle") }
             })
         }
-        person("Developer","Ninnix","Ninnix")
+        person("Developer","Ninnix")
         person("Contributors","Federico (@federicoguastella0)","federicoguastella0")
+        person(null,"MXC48")
         heading(tr("Models"))
         body.addView(text(tr("Model weights and inference code have separate licenses. Their notices are available here offline."),12f,muted).apply { setPadding(0,0,0,dp(10)) })
         val models=body.group()

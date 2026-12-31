@@ -42,6 +42,17 @@ object LanguageMapChecks {
         check(LatinAccents.options('j',"nl").contains("j́"))
         check(LatinAccents.options('e',"it").take(2)==listOf("è","é"))
         check("ɛ" !in LatinAccents.options('e',"it"))
+        val azerty=KeyboardLayouts.find("azerty")
+        val qwerty=KeyboardLayouts.find("qwerty")
+        for(layout in listOf(azerty,qwerty)) {
+            for(language in listOf("French","fr","fr-CA"))
+                check(layout.variants("e",language).take(2)==listOf("é","è"))
+            check(layout.variants("e","it").take(2)==listOf("è","é"))
+        }
+        check(azerty.variants("e","nl-BE").take(2)==listOf("é","ë"))
+        check(KeyboardLayouts.find("qwertz").variants("e","fr").first()=="è")
+        check(azerty.variants("'").joinToString("")=="‘’“”«»")
+        check(azerty.rows.first().joinToString("") { azerty.variants(it,"fr").last() }=="1234567890")
         val statuses=JSONObject()
         languages.groupingBy { it.mapping!!.status }.eachCount().forEach { (key,count) -> statuses.put(key,count) }
         return JSONObject().put("mapped_languages",39).put("voice_models_define_scope",true).put("qwerty_intl_first",true).put("common_accents",75).put("language_specific_order",true).put("combining_accents",true).put("all_input_methods_available",true).put("statuses",statuses)

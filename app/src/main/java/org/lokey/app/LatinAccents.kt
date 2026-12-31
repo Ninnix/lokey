@@ -51,7 +51,6 @@ object LatinAccents {
         val name=if(language in languages) language else names[language] ?: names[language.substringBefore('-')]
         val usual=common[base].orEmpty()
         val local=languages[name]?.get(base).orEmpty()
-        // Local order wins: French shows é before è, as on FUTO Keyboard and HeliBoard.
-        return (local+usual).distinct()
+        return (local.filter { it !in usual }+usual.filter { it in local }+usual).distinct()
     }
 }

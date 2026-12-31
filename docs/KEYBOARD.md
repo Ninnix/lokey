@@ -36,8 +36,8 @@ Enable **Feel → Keyboard size → Neovim** for an extra row above the text key
 ## Gestures
 
 - The number row is visible by default. Hold a digit for its alternate symbol.
-- Letter keys use US International accent variants, with the first variant printed on the key. Hold and slide for more: `a → à á â ä ã å æ ā ą ă`, `e → è é ê ë ē ė ę ě`, `n → ñ ń ň ņ`, `c → ç ć č`. Polish, Czech, Romanian, Hungarian, Turkish and Baltic variants are also included (`ą ă ě ı İ ő ű ų ş ļ ņ`). Shift and caps lock also apply to accents. Letters without common variants have no duplicated symbol shortcut; punctuation remains on the number row and ?123 pages.
-- Tap period for `.`. Flick it right for `?`, left for `!`, or up for `,`, without waiting. Holding it opens only `! , ?`. Swipe up on a letter or digit for its printed alternate; hold and slide for the complete accent list.
+- Flick up on a letter or digit for the alternate shown on the key. Hold and slide for more choices. Shift and Caps Lock also apply to accents.
+- Tap the period key for `.` or flick right for `?`, left for `!` or up for `,`. Hold for all three choices.
 - Slide across the spacebar to move the cursor inside the active text field. It stops at the beginning and end, including in empty fields, without moving focus to other controls. Hold Enter to record and release to transcribe.
 - While holding Enter, slide up to lock recording. Release your finger and keep talking; the same Enter key becomes Stop. Tap it to stop and transcribe. Slide left while holding, or tap Cancel in the waveform row, to discard audio. The suggestion row shows live microphone levels and a timer while recording.
 - Hold Shift to turn on Caps Lock and tap it once to turn it off. Tapping Shift cycles off → one uppercase letter → Caps Lock → off. Active Shift and Caps Lock use the theme’s accent color. Hold Delete for repeat. Hold ?123 for Clipboard, Translate, Layout, Emoji and Apps. Android’s system keyboard switcher remains available.
@@ -147,8 +147,10 @@ Turn on **Show language switch key** in **Feel → Keyboard layout** or **hold ?
 
 Hold ?123 → Layout to see your layout shortcuts in a grid with country and region flags. Your current layout is hidden and recently selected layouts appear first. The grid shows a saved Automatic shortcut under the name and flags of the layout it resolves to, once per layout. With no saved shortcuts, the grid starts empty for QWERTY Intl and Accent. For other layouts it starts with QWERTY Intl (dead keys). Tap a layout to switch and return to your text. Add layout shows layouts you can add to the grid. Hold a tile and choose Remove shortcut to take it off the grid. The layout remains available to add again.
 
-- QWERTY: Accent menus, Intl dead keys, Spanish ñ, Portuguese ç, Turkish letters/casing, and Vietnamese Telex.
-- AZERTY: French accents come first in hold menus and upward flicks (é before è on E, à â æ on A, ô œ on O, ù û ü on U, î ï on I, ç on C, ÿ on Y), following FUTO Keyboard and HeliBoard. The third row ends with an apostrophe key: hold it for ‘ ’ “ ” « », and Shift types ?. Hold a top-row letter for its digit (A → 1 … P → 0), as on FUTO Keyboard.
+On QWERTY Accent and AZERTY, accent menus start with your selected language and adapt as you type. Flick up on E for `é` in French or `è` in Italian.
+
+- QWERTY offers Accent menus, Intl dead keys, Spanish ñ, Portuguese ç, Turkish letters and casing, and Vietnamese Telex.
+- On AZERTY, hold a top-row letter and slide to its digit (`A → 1` through `P → 0`). Hold the apostrophe for `‘ ’ “ ” « »` or tap it with Shift for `?`.
 - QWERTZ: Latin accent alternatives remain available by hold or upward flick.
 - Cyrillic: Russian and Ukrainian variants share held alternatives, including ё, є, і, ї and ґ.
 - Arabic script: Arabic and Persian variants share language-specific letters and native marks. Persian includes a half-space key.

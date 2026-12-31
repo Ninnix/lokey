@@ -49,12 +49,8 @@ object CustomLayouts {
     }
     fun create(prefs:Prefs,blank:Boolean=false):Saved {
         val source=prefs.currentLayout
-        fun key(value:String):Key {
-            val alternates=source.variants(value).ifEmpty {
-                if(source.latin && !source.phonetic && source.composer!="dead") value.singleOrNull()?.let { LatinAccents.options(it,prefs.setupLanguage) }.orEmpty() else emptyList()
-            }+source.extraAlternates[value].orEmpty()
-            return Key(primary=value,secondary=alternates)
-        }
+        val language=prefs.setupLanguage
+        fun key(value:String)=Key(primary=value,secondary=source.variants(value,language))
         fun action(value:String,width:Float=1.35f)=Key(action=value,width=width)
         val bottom=mutableListOf(action("symbols",1.5f),Key(primary=source.punctuation(","),secondary=EmojiHistory.defaults,width=.9f),action("space",4.9f),Key(primary=source.punctuation("."),secondary=listOf("!",",","?").map(source::punctuation),width=.9f),action("enter",1.5f))
         if(source.behaviorId=="persian") bottom.add(3,Key(primary="\u200c",width=.9f))
