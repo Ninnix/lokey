@@ -66,6 +66,17 @@ int main(void) {
     full_word=(struct word_step){.word="Tomorrow",.score=-1};
     keep_word(ranked,&found,&full_word,-1);
     assert(found==2 && !strcmp(ranked[0].word,"Tomorrow") && ranked[0].score==-1);
+    struct word_path pending[2]={0};
+    assert(!words_settled(ranked,found,pending,0));
+    struct word_step third={.word="today",.score=-2};
+    keep_word(ranked,&found,&third,third.score);
+    pending[0].step.score=-10;
+    pending[1].step.score=ranked[2].score;
+    assert(!words_settled(ranked,found,pending,2));
+    pending[1].step.score-=1;
+    assert(words_settled(ranked,found,pending,2));
+    ranked[2].score=ranked[0].score-6;
+    assert(!words_settled(ranked,found,pending,0));
     char *boundary_pieces[]={"tomorrow"," tomorrow"," "," to","morrow"};
     float boundary_logits[]={100,9,8,7,6};
     token_pieces=boundary_pieces;vocab_size=5;

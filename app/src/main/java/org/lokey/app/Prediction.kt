@@ -52,10 +52,23 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     private fun wordContext(text:String)=text.trimEnd().takeLast(192)
     // Only the worker touches the tokenized prefix. It belongs to one editor generation.
     private class Conversation(val text:String,val budget:Int) {
+        var started=false
         var prefix=""
         var model=-1L
     }
     @Volatile private var conversation:Conversation?=null
+    // Prefill survives a keystroke, never a change of editor or conversation.
+    private fun prefill(chat:Conversation,script:String?) {
+        if(chat.started) return
+        chat.started=true
+        val epoch=session.get()
+        val name=script ?: Languages.names[language] ?: "English"
+        worker.execute {
+            if(epoch!=session.get() || !load()) return@execute
+            val prompt=modelContext("",name,epoch) ?: return@execute
+            if(prompt.isNotEmpty() && epoch==session.get()) Native.prefill(prompt,name)
+        }
+    }
     private fun modelContext(text:String,language:String,epoch:Int):String? {
         val chat=conversation
         if(epoch!=session.get()) return null
@@ -268,6 +281,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     private fun requestBase(before:String,neuralAllowed:Boolean,script:String?,learningAllowed:Boolean,ticket:Int,stable:Boolean,limit:Int,trackTiming:Boolean,callback:(Result,Boolean)->Unit) {
         cleared.set(false)
         if(neuralAllowed) Native.touchModel(ModelMemory.TEXT)
+        if(neuralAllowed && before.isEmpty()) conversation?.let { prefill(it,script) }
         val detected=KeyboardLayouts.predictionLanguage(before,script)
         if(detected!=null) { requestScript(before,detected,neuralAllowed,ticket,limit,trackTiming,callback);return }
         val localOnly=neuralAllowed && Models.text.none { Models.ready(context,it) }

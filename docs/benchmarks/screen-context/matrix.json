@@ -1,0 +1,1150 @@
+{
+  "first_letter_ms": {
+    "lfm-CPU": {
+      "cold": [
+        516.29,
+        561.92
+      ],
+      "warm": [
+        204.71,
+        252.35
+      ]
+    },
+    "lfm-HTP0": {
+      "cold": [
+        178.05,
+        267.96
+      ],
+      "warm": [
+        154.36,
+        247.9
+      ]
+    },
+    "qwen-CPU": {
+      "cold": [
+        788.91,
+        915.36
+      ],
+      "warm": [
+        126.22,
+        257.3
+      ]
+    },
+    "qwen-HTP0": {
+      "cold": [
+        169.93,
+        311.68
+      ],
+      "warm": [
+        113.12,
+        255.99
+      ]
+    }
+  },
+  "matrix": [
+    {
+      "model": "lfm",
+      "device": "CPU",
+      "budget": 0,
+      "cases": 240,
+      "top1": 34,
+      "top3": 58,
+      "empty": 0,
+      "by_language": [
+        16,
+        13,
+        14,
+        15
+      ],
+      "by_context": [],
+      "by_language_context": [
+        [
+          16
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ]
+      ],
+      "prefill_ms": 0.0,
+      "early": 226,
+      "first_ms": 67.53,
+      "p95_ms": 262.476,
+      "full_ms": 267.48,
+      "pss_mib": 300.0
+    },
+    {
+      "model": "lfm",
+      "device": "CPU",
+      "budget": 16,
+      "cases": 720,
+      "top1": 87,
+      "top3": 120,
+      "empty": 0,
+      "by_language": [
+        35,
+        21,
+        25,
+        39
+      ],
+      "by_context": [
+        45,
+        37,
+        38
+      ],
+      "by_language_context": [
+        [
+          14,
+          11,
+          10
+        ],
+        [
+          8,
+          7,
+          6
+        ],
+        [
+          10,
+          7,
+          8
+        ],
+        [
+          13,
+          12,
+          14
+        ]
+      ],
+      "prefill_ms": 231.93,
+      "early": 640,
+      "first_ms": 77.3,
+      "p95_ms": 276.305,
+      "full_ms": 273.8,
+      "pss_mib": 301.0
+    },
+    {
+      "model": "lfm",
+      "device": "CPU",
+      "budget": 32,
+      "cases": 720,
+      "top1": 71,
+      "top3": 131,
+      "empty": 4,
+      "by_language": [
+        37,
+        22,
+        27,
+        45
+      ],
+      "by_context": [
+        54,
+        36,
+        41
+      ],
+      "by_language_context": [
+        [
+          17,
+          11,
+          9
+        ],
+        [
+          9,
+          5,
+          8
+        ],
+        [
+          9,
+          8,
+          10
+        ],
+        [
+          19,
+          12,
+          14
+        ]
+      ],
+      "prefill_ms": 366.35,
+      "early": 632,
+      "first_ms": 88.13,
+      "p95_ms": 273.026,
+      "full_ms": 270.83,
+      "pss_mib": 303.0
+    },
+    {
+      "model": "lfm",
+      "device": "CPU",
+      "budget": 48,
+      "cases": 720,
+      "top1": 72,
+      "top3": 133,
+      "empty": 2,
+      "by_language": [
+        37,
+        33,
+        23,
+        40
+      ],
+      "by_context": [
+        53,
+        39,
+        41
+      ],
+      "by_language_context": [
+        [
+          17,
+          11,
+          9
+        ],
+        [
+          15,
+          8,
+          10
+        ],
+        [
+          8,
+          7,
+          8
+        ],
+        [
+          13,
+          13,
+          14
+        ]
+      ],
+      "prefill_ms": 428.58,
+      "early": 639,
+      "first_ms": 82.68,
+      "p95_ms": 271.695,
+      "full_ms": 270.82,
+      "pss_mib": 306.0
+    },
+    {
+      "model": "lfm",
+      "device": "CPU",
+      "budget": 64,
+      "cases": 720,
+      "top1": 75,
+      "top3": 126,
+      "empty": 1,
+      "by_language": [
+        40,
+        29,
+        19,
+        38
+      ],
+      "by_context": [
+        52,
+        35,
+        39
+      ],
+      "by_language_context": [
+        [
+          17,
+          11,
+          12
+        ],
+        [
+          13,
+          7,
+          9
+        ],
+        [
+          7,
+          5,
+          7
+        ],
+        [
+          15,
+          12,
+          11
+        ]
+      ],
+      "prefill_ms": 702.0,
+      "early": 634,
+      "first_ms": 93.66,
+      "p95_ms": 274.98,
+      "full_ms": 273.19,
+      "pss_mib": 308.0
+    },
+    {
+      "model": "lfm",
+      "device": "CPU",
+      "budget": 128,
+      "cases": 720,
+      "top1": 73,
+      "top3": 129,
+      "empty": 7,
+      "by_language": [
+        40,
+        28,
+        18,
+        43
+      ],
+      "by_context": [
+        61,
+        33,
+        35
+      ],
+      "by_language_context": [
+        [
+          20,
+          10,
+          10
+        ],
+        [
+          14,
+          7,
+          7
+        ],
+        [
+          6,
+          5,
+          7
+        ],
+        [
+          21,
+          11,
+          11
+        ]
+      ],
+      "prefill_ms": 1474.88,
+      "early": 573,
+      "first_ms": 112.39,
+      "p95_ms": 291.858,
+      "full_ms": 275.76,
+      "pss_mib": 316.0
+    },
+    {
+      "model": "lfm",
+      "device": "HTP0",
+      "budget": 0,
+      "cases": 240,
+      "top1": 34,
+      "top3": 56,
+      "empty": 0,
+      "by_language": [
+        16,
+        13,
+        13,
+        14
+      ],
+      "by_context": [],
+      "by_language_context": [
+        [
+          16
+        ],
+        [
+          13
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ]
+      ],
+      "prefill_ms": 0.0,
+      "early": 226,
+      "first_ms": 53.45,
+      "p95_ms": 254.709,
+      "full_ms": 260.23,
+      "pss_mib": 113.0
+    },
+    {
+      "model": "lfm",
+      "device": "HTP0",
+      "budget": 16,
+      "cases": 720,
+      "top1": 80,
+      "top3": 129,
+      "empty": 0,
+      "by_language": [
+        37,
+        21,
+        29,
+        42
+      ],
+      "by_context": [
+        47,
+        40,
+        42
+      ],
+      "by_language_context": [
+        [
+          15,
+          11,
+          11
+        ],
+        [
+          8,
+          7,
+          6
+        ],
+        [
+          12,
+          8,
+          9
+        ],
+        [
+          12,
+          14,
+          16
+        ]
+      ],
+      "prefill_ms": 22.49,
+      "early": 649,
+      "first_ms": 58.45,
+      "p95_ms": 261.201,
+      "full_ms": 262.29,
+      "pss_mib": 115.0
+    },
+    {
+      "model": "lfm",
+      "device": "HTP0",
+      "budget": 32,
+      "cases": 720,
+      "top1": 69,
+      "top3": 130,
+      "empty": 1,
+      "by_language": [
+        39,
+        22,
+        27,
+        42
+      ],
+      "by_context": [
+        53,
+        36,
+        41
+      ],
+      "by_language_context": [
+        [
+          17,
+          12,
+          10
+        ],
+        [
+          9,
+          5,
+          8
+        ],
+        [
+          9,
+          8,
+          10
+        ],
+        [
+          18,
+          11,
+          13
+        ]
+      ],
+      "prefill_ms": 21.9,
+      "early": 645,
+      "first_ms": 61.59,
+      "p95_ms": 259.11,
+      "full_ms": 260.13,
+      "pss_mib": 115.0
+    },
+    {
+      "model": "lfm",
+      "device": "HTP0",
+      "budget": 48,
+      "cases": 720,
+      "top1": 70,
+      "top3": 131,
+      "empty": 0,
+      "by_language": [
+        36,
+        33,
+        22,
+        40
+      ],
+      "by_context": [
+        52,
+        36,
+        43
+      ],
+      "by_language_context": [
+        [
+          16,
+          10,
+          10
+        ],
+        [
+          14,
+          8,
+          11
+        ],
+        [
+          8,
+          6,
+          8
+        ],
+        [
+          14,
+          12,
+          14
+        ]
+      ],
+      "prefill_ms": 25.45,
+      "early": 639,
+      "first_ms": 64.5,
+      "p95_ms": 263.857,
+      "full_ms": 262.76,
+      "pss_mib": 117.0
+    },
+    {
+      "model": "lfm",
+      "device": "HTP0",
+      "budget": 64,
+      "cases": 720,
+      "top1": 77,
+      "top3": 126,
+      "empty": 0,
+      "by_language": [
+        40,
+        29,
+        20,
+        37
+      ],
+      "by_context": [
+        51,
+        34,
+        41
+      ],
+      "by_language_context": [
+        [
+          17,
+          10,
+          13
+        ],
+        [
+          13,
+          7,
+          9
+        ],
+        [
+          6,
+          6,
+          8
+        ],
+        [
+          15,
+          11,
+          11
+        ]
+      ],
+      "prefill_ms": 26.24,
+      "early": 642,
+      "first_ms": 62.0,
+      "p95_ms": 261.183,
+      "full_ms": 261.15,
+      "pss_mib": 118.0
+    },
+    {
+      "model": "lfm",
+      "device": "HTP0",
+      "budget": 128,
+      "cases": 720,
+      "top1": 69,
+      "top3": 127,
+      "empty": 3,
+      "by_language": [
+        39,
+        28,
+        17,
+        43
+      ],
+      "by_context": [
+        57,
+        35,
+        35
+      ],
+      "by_language_context": [
+        [
+          20,
+          9,
+          10
+        ],
+        [
+          14,
+          7,
+          7
+        ],
+        [
+          5,
+          6,
+          6
+        ],
+        [
+          18,
+          13,
+          12
+        ]
+      ],
+      "prefill_ms": 46.68,
+      "early": 610,
+      "first_ms": 78.73,
+      "p95_ms": 267.556,
+      "full_ms": 264.59,
+      "pss_mib": 124.0
+    },
+    {
+      "model": "qwen",
+      "device": "CPU",
+      "budget": 0,
+      "cases": 240,
+      "top1": 49,
+      "top3": 88,
+      "empty": 0,
+      "by_language": [
+        23,
+        17,
+        26,
+        22
+      ],
+      "by_context": [],
+      "by_language_context": [
+        [
+          23
+        ],
+        [
+          17
+        ],
+        [
+          26
+        ],
+        [
+          22
+        ]
+      ],
+      "prefill_ms": 0.0,
+      "early": 238,
+      "first_ms": 147.79,
+      "p95_ms": 301.024,
+      "full_ms": 293.51,
+      "pss_mib": 751.0
+    },
+    {
+      "model": "qwen",
+      "device": "CPU",
+      "budget": 16,
+      "cases": 720,
+      "top1": 177,
+      "top3": 298,
+      "empty": 0,
+      "by_language": [
+        75,
+        64,
+        81,
+        78
+      ],
+      "by_context": [
+        114,
+        90,
+        94
+      ],
+      "by_language_context": [
+        [
+          29,
+          23,
+          23
+        ],
+        [
+          25,
+          19,
+          20
+        ],
+        [
+          30,
+          25,
+          26
+        ],
+        [
+          30,
+          23,
+          25
+        ]
+      ],
+      "prefill_ms": 502.19,
+      "early": 693,
+      "first_ms": 185.53,
+      "p95_ms": 286.91,
+      "full_ms": 332.1,
+      "pss_mib": 753.0
+    },
+    {
+      "model": "qwen",
+      "device": "CPU",
+      "budget": 32,
+      "cases": 720,
+      "top1": 194,
+      "top3": 329,
+      "empty": 0,
+      "by_language": [
+        80,
+        74,
+        90,
+        85
+      ],
+      "by_context": [
+        138,
+        92,
+        99
+      ],
+      "by_language_context": [
+        [
+          33,
+          23,
+          24
+        ],
+        [
+          33,
+          20,
+          21
+        ],
+        [
+          37,
+          25,
+          28
+        ],
+        [
+          35,
+          24,
+          26
+        ]
+      ],
+      "prefill_ms": 868.07,
+      "early": 690,
+      "first_ms": 186.49,
+      "p95_ms": 292.787,
+      "full_ms": 330.66,
+      "pss_mib": 755.0
+    },
+    {
+      "model": "qwen",
+      "device": "CPU",
+      "budget": 48,
+      "cases": 720,
+      "top1": 200,
+      "top3": 336,
+      "empty": 0,
+      "by_language": [
+        82,
+        72,
+        92,
+        90
+      ],
+      "by_context": [
+        141,
+        94,
+        101
+      ],
+      "by_language_context": [
+        [
+          33,
+          24,
+          25
+        ],
+        [
+          32,
+          19,
+          21
+        ],
+        [
+          39,
+          25,
+          28
+        ],
+        [
+          37,
+          26,
+          27
+        ]
+      ],
+      "prefill_ms": 1224.65,
+      "early": 690,
+      "first_ms": 187.81,
+      "p95_ms": 308.964,
+      "full_ms": 332.19,
+      "pss_mib": 757.0
+    },
+    {
+      "model": "qwen",
+      "device": "CPU",
+      "budget": 64,
+      "cases": 720,
+      "top1": 218,
+      "top3": 342,
+      "empty": 0,
+      "by_language": [
+        82,
+        72,
+        96,
+        92
+      ],
+      "by_context": [
+        149,
+        95,
+        98
+      ],
+      "by_language_context": [
+        [
+          35,
+          24,
+          23
+        ],
+        [
+          31,
+          20,
+          21
+        ],
+        [
+          42,
+          26,
+          28
+        ],
+        [
+          41,
+          25,
+          26
+        ]
+      ],
+      "prefill_ms": 1593.95,
+      "early": 687,
+      "first_ms": 187.95,
+      "p95_ms": 309.598,
+      "full_ms": 332.32,
+      "pss_mib": 760.0
+    },
+    {
+      "model": "qwen",
+      "device": "CPU",
+      "budget": 128,
+      "cases": 720,
+      "top1": 213,
+      "top3": 349,
+      "empty": 0,
+      "by_language": [
+        90,
+        74,
+        95,
+        90
+      ],
+      "by_context": [
+        159,
+        93,
+        97
+      ],
+      "by_language_context": [
+        [
+          40,
+          25,
+          25
+        ],
+        [
+          36,
+          19,
+          19
+        ],
+        [
+          43,
+          25,
+          27
+        ],
+        [
+          40,
+          24,
+          26
+        ]
+      ],
+      "prefill_ms": 2719.53,
+      "early": 682,
+      "first_ms": 169.72,
+      "p95_ms": 298.155,
+      "full_ms": 317.46,
+      "pss_mib": 765.0
+    },
+    {
+      "model": "qwen",
+      "device": "HTP0",
+      "budget": 0,
+      "cases": 240,
+      "top1": 49,
+      "top3": 89,
+      "empty": 0,
+      "by_language": [
+        22,
+        18,
+        28,
+        21
+      ],
+      "by_context": [],
+      "by_language_context": [
+        [
+          22
+        ],
+        [
+          18
+        ],
+        [
+          28
+        ],
+        [
+          21
+        ]
+      ],
+      "prefill_ms": 0.0,
+      "early": 239,
+      "first_ms": 137.81,
+      "p95_ms": 196.879,
+      "full_ms": 286.13,
+      "pss_mib": 235.0
+    },
+    {
+      "model": "qwen",
+      "device": "HTP0",
+      "budget": 16,
+      "cases": 720,
+      "top1": 170,
+      "top3": 304,
+      "empty": 0,
+      "by_language": [
+        77,
+        67,
+        81,
+        79
+      ],
+      "by_context": [
+        116,
+        93,
+        95
+      ],
+      "by_language_context": [
+        [
+          30,
+          24,
+          23
+        ],
+        [
+          26,
+          21,
+          20
+        ],
+        [
+          30,
+          25,
+          26
+        ],
+        [
+          30,
+          23,
+          26
+        ]
+      ],
+      "prefill_ms": 60.04,
+      "early": 705,
+      "first_ms": 155.63,
+      "p95_ms": 197.197,
+      "full_ms": 310.83,
+      "pss_mib": 235.0
+    },
+    {
+      "model": "qwen",
+      "device": "HTP0",
+      "budget": 32,
+      "cases": 720,
+      "top1": 197,
+      "top3": 333,
+      "empty": 0,
+      "by_language": [
+        81,
+        73,
+        91,
+        88
+      ],
+      "by_context": [
+        141,
+        94,
+        98
+      ],
+      "by_language_context": [
+        [
+          35,
+          23,
+          23
+        ],
+        [
+          32,
+          20,
+          21
+        ],
+        [
+          38,
+          25,
+          28
+        ],
+        [
+          36,
+          26,
+          26
+        ]
+      ],
+      "prefill_ms": 56.72,
+      "early": 701,
+      "first_ms": 139.81,
+      "p95_ms": 193.223,
+      "full_ms": 287.4,
+      "pss_mib": 248.0
+    },
+    {
+      "model": "qwen",
+      "device": "HTP0",
+      "budget": 48,
+      "cases": 720,
+      "top1": 202,
+      "top3": 341,
+      "empty": 0,
+      "by_language": [
+        86,
+        72,
+        93,
+        90
+      ],
+      "by_context": [
+        143,
+        97,
+        101
+      ],
+      "by_language_context": [
+        [
+          35,
+          26,
+          25
+        ],
+        [
+          32,
+          19,
+          21
+        ],
+        [
+          39,
+          26,
+          28
+        ],
+        [
+          37,
+          26,
+          27
+        ]
+      ],
+      "prefill_ms": 63.32,
+      "early": 697,
+      "first_ms": 156.47,
+      "p95_ms": 214.145,
+      "full_ms": 311.11,
+      "pss_mib": 250.0
+    },
+    {
+      "model": "qwen",
+      "device": "HTP0",
+      "budget": 64,
+      "cases": 720,
+      "top1": 217,
+      "top3": 343,
+      "empty": 0,
+      "by_language": [
+        84,
+        71,
+        95,
+        93
+      ],
+      "by_context": [
+        150,
+        95,
+        98
+      ],
+      "by_language_context": [
+        [
+          35,
+          25,
+          24
+        ],
+        [
+          32,
+          19,
+          20
+        ],
+        [
+          42,
+          25,
+          28
+        ],
+        [
+          41,
+          26,
+          26
+        ]
+      ],
+      "prefill_ms": 67.5,
+      "early": 696,
+      "first_ms": 138.94,
+      "p95_ms": 204.458,
+      "full_ms": 305.12,
+      "pss_mib": 259.0
+    },
+    {
+      "model": "qwen",
+      "device": "HTP0",
+      "budget": 128,
+      "cases": 720,
+      "top1": 214,
+      "top3": 356,
+      "empty": 0,
+      "by_language": [
+        90,
+        75,
+        96,
+        95
+      ],
+      "by_context": [
+        161,
+        95,
+        100
+      ],
+      "by_language_context": [
+        [
+          40,
+          25,
+          25
+        ],
+        [
+          36,
+          19,
+          20
+        ],
+        [
+          44,
+          25,
+          27
+        ],
+        [
+          41,
+          26,
+          28
+        ]
+      ],
+      "prefill_ms": 118.52,
+      "early": 688,
+      "first_ms": 147.94,
+      "p95_ms": 256.353,
+      "full_ms": 308.84,
+      "pss_mib": 258.0
+    }
+  ]
+}

@@ -17,6 +17,7 @@ object Native {
     external fun textBackend():String
     external fun resetText()
     external fun cancelText()
+    external fun prefill(context:String,language:String):Boolean
     external fun tokenSuffix(text:String,budget:Int):String
     external fun promptTokens(context:String,language:String):Int
     external fun predict(text: String): String

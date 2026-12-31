@@ -31,7 +31,8 @@ you insert. See the [privacy policy](PRIVACY.md#screen-context-in-github-full).
   window with a matching root can supply text. Every node must match the
   editor package. Capture stops at the lock screen.
 * Each new editor session, including another editor in the same package,
-  invalidates the previous generation. Clicks, focus changes, relevant
+  invalidates the previous generation and requests an immediate scan.
+  Clicks, focus changes, relevant
   window and content changes, and scrolling invalidate before the 180 ms
   debounce. Ordinary text edits, selection changes and EditText content
   or scroll events do not request traversal. Apps that report every key
@@ -84,12 +85,25 @@ The worker uses the loaded tokenizer to take the suffix once per context
 and model generation. A fixed prefix lets the existing KV and recurrent
 checkpoints reuse matching token IDs. Keeping the newline when the field
 is empty prevents the first word from changing the last punctuation token.
-Tokenization can still change at word boundaries. There is no separate
-prefill task. The first suggestion request does the prefill. The dictionary
-can publish at the usual 85 ms deadline. A contextual model result can
-replace it once if the user has not started touching the keyboard.
+Tokenization can still change at word boundaries. While waiting for the
+first scan, the IME can offer dictionary suggestions. An empty field with
+a usable capture starts a single speculative prefill on the prediction
+worker before dictionary lookup. It survives the first keystroke. A new
+conversation cancels it. When a draft is already present, the worker
+processes the combined prompt directly.
 
-## Measurements
+The dictionary can publish at the usual 85 ms deadline. The completion
+search publishes up to three words early when all three pass the score
+cutoff and every pending path scores below the third word. Extensions
+cannot increase a path's log probability. The search continues to fill
+the cache. Corrections, personalized prefix ranking and longer lists wait
+for their scores. One model update may replace the dictionary. A held
+touch defers that update until release and new input discards it.
+
+The [multilingual measurements and live switch tests](SCREEN-BENCHMARK.md)
+cover the new behavior on both LFM and Qwen.
+
+## Initial measurements before speculative prefill and early publication
 
 OnePlus 15 (CPH2747), Android API 37, ARM64 debug build, LFM2.5 350M
 Q4_K_M on CPU. [Measurements](benchmarks/screen-context/android.json)
@@ -198,7 +212,9 @@ old suggestions disappear immediately on the transition, including when
 the keyboard stays open. Repeat with scrolling, a new message, a different
 editor, a non-selected app, keyboard dismissal, service revocation and
 screen lock. Check the indicator and verify with unique synthetic words.
-Real third-party chat transitions were not part of the automated run.
+The [live test](SCREEN-BENCHMARK.md) exercises the installed IME and real
+events in an isolated synthetic app using a temporary Android test connection.
+Third-party chats and system service authorization are outside that test.
 
 ## Distribution check
 
@@ -222,3 +238,8 @@ and [`2c698ba`](https://github.com/vekexasia/lokey/commit/2c698ba1a736333841c369
 were selectively cherry-picked with attribution. The integration uses
 Lokey's current editor and prediction lifecycle. Multi-word suggestions
 and other fork changes are excluded.
+
+The early single-word callback and touch deferral come from Andrea Baccega's
+[`5060a6f`](https://github.com/vekexasia/lokey/commit/5060a6ff10045c2c184bf3b972c431bae69d44f0).
+The adaptation retains the same editor generations and excludes the phrase
+decoder.

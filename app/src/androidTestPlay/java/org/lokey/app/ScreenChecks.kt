@@ -5,6 +5,7 @@ import android.content.Context
 import org.json.JSONObject
 
 object ScreenChecks {
+    fun live(test:Instrumentation,context:Context,model:String):JSONObject=error("Requires GitHub Full")
     fun run(test:Instrumentation,context:Context,ui:Boolean):JSONObject {
         val services=context.packageManager.getPackageInfo(context.packageName,android.content.pm.PackageManager.GET_SERVICES).services!!
         check(services.none { it.permission=="android.permission.BIND_ACCESSIBILITY_SERVICE" })

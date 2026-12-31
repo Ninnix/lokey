@@ -1,0 +1,9 @@
+// Keep the live fixture and its IME separate from the user's installed apps.
+gradle.beforeProject { project ->
+    def suffix=[':app':'.fasttyping.screencheck', ':typing-benchmark':'.screencheck'][project.path]
+    if (suffix) project.pluginManager.withPlugin('com.android.application') {
+        project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+            dsl.defaultConfig.applicationIdSuffix=suffix
+        }
+    }
+}

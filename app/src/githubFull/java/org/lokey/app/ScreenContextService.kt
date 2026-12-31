@@ -11,7 +11,11 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityEvent.*
 import android.view.accessibility.AccessibilityWindowInfo
 
-class ScreenContextService:AccessibilityService() {
+open class ScreenContextService:AccessibilityService() {
+    companion object {
+        internal const val EVENTS=TYPE_WINDOW_STATE_CHANGED or TYPE_WINDOWS_CHANGED or
+            TYPE_WINDOW_CONTENT_CHANGED or TYPE_VIEW_SCROLLED or TYPE_VIEW_CLICKED or TYPE_VIEW_FOCUSED
+    }
     private val main=Handler(Looper.getMainLooper())
     private val thread=HandlerThread("lokey-screen",android.os.Process.THREAD_PRIORITY_BACKGROUND)
     private val worker by lazy { thread.start();Handler(thread.looper) }
@@ -26,10 +30,9 @@ class ScreenContextService:AccessibilityService() {
     }
 
     internal fun watch(app:String?) {
-        invalidate(app)
+        invalidate(app,0)
         val info=serviceInfo ?: return
-        val types=if(app==null) 0 else TYPE_WINDOW_STATE_CHANGED or TYPE_WINDOWS_CHANGED or
-            TYPE_WINDOW_CONTENT_CHANGED or TYPE_VIEW_SCROLLED or TYPE_VIEW_CLICKED or TYPE_VIEW_FOCUSED
+        val types=if(app==null) 0 else EVENTS
         if(info.eventTypes!=types) serviceInfo=info.apply { eventTypes=types }
     }
 
@@ -47,7 +50,7 @@ class ScreenContextService:AccessibilityService() {
 
     // Drop the old session before debouncing. Even the same editor in the same window
     // can now belong to a different chat. A scan already in Binder cannot publish.
-    private fun invalidate(app:String?) {
+    private fun invalidate(app:String?,delay:Long=180) {
         val ticket=++generation
         main.removeCallbacksAndMessages(null)
         if(thread.isAlive) worker.removeCallbacksAndMessages(null)
@@ -58,7 +61,7 @@ class ScreenContextService:AccessibilityService() {
             if(ticket!=generation) return@postDelayed
             val text=try { capture(app,ticket) } catch(_:RuntimeException) { "" }
             if(ticket==generation) main.post { publish(ticket,app,text) }
-        },180)
+        },delay)
     }
 
     internal fun publish(ticket:Long,app:String,text:String) {

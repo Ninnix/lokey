@@ -24,6 +24,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 object ScreenChecks {
+    fun live(test:Instrumentation,context:Context,model:String)=ScreenLive.run(test,context,model)
     private const val APP="test.messaging"
     @Suppress("DEPRECATION")
     private fun extraction() {
@@ -224,6 +225,13 @@ object ScreenChecks {
         val choices=arrayOf("pizza","guitar")
         val chat="Can you bring the guitar?"
         val stem="I will bring the "
+        check(Native.prefill("$chat\n","English"))
+        Native.cancelText()
+        // Even an exact cached prompt must be inaccessible until the session resets.
+        check(!Native.prefill("$chat\n","English"))
+        check(Native.complete("$chat\n","English","").isEmpty())
+        Native.resetText()
+        check(Native.prefill("$chat\n","English"))
         Native.rank("$chat\nI will","English",choices)
         val warm=Native.rank("$chat\n$stem","English",choices)
         Native.resetText()

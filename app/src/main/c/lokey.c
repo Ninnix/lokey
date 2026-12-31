@@ -405,6 +405,16 @@ JNIEXPORT void JNICALL Java_org_lokey_app_Native_cancelText(JNIEnv *env,jobject 
     (void)env;(void)self;
     atomic_store(&cancelled,true);
 }
+JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_prefill(JNIEnv *env,jobject self,jstring context,jstring language) {
+    (void)self;
+    char *text=utf(env,context),*lang=utf(env,language);
+    char *prompt=text && lang?prompt_for(text,lang):NULL;
+    pthread_mutex_lock(&text_mutex);
+    bool ready=prompt && rank_context(prompt);
+    pthread_mutex_unlock(&text_mutex);
+    free(text);free(lang);free(prompt);
+    return ready;
+}
 JNIEXPORT jint JNICALL Java_org_lokey_app_Native_promptTokens(JNIEnv *env,jobject self,jstring context,jstring language) {
     (void)self;
     char *text=utf(env,context),*lang=utf(env,language);

@@ -146,12 +146,14 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var composeWaiting=false
     private val composeQueued=ArrayList<String?>()
     private var screenActive=false
+    private var screenPending=false
     private fun watchScreen() {
         val editor=if(inputVisible && !privateField && toolMode.isEmpty() && !recording && !processing) currentInputEditorInfo else null
         ScreenContext.watch(prefs,editor,::screenChanged)
     }
     internal fun screenChanged(label:String,text:String?) {
         screenActive=label.isNotEmpty()
+        screenPending=screenActive && text==null
         keyboard?.contextLabel=label
         resetLearning();clearGlide();correction.reset();editorConnection?.invalidate()
         clearPrediction(text.orEmpty())
@@ -929,7 +931,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if (privateField) { keyboard?.prediction(emptyList(), FloatArray(26), false); keyboard?.status(tr("PRIVATE FIELD · PREDICTION PAUSED")); return }
         if(numberField() || keyboardPanelOpen) { clearPrediction();keyboard?.status("");return }
         val before = connection()?.getTextBeforeCursor(240, 0)?.toString() ?: ""
-        val neural=toolMode!="translate"
+        val neural=toolMode!="translate" && !screenPending
         val limit=keyboard?.suggestionCount ?: 3
         if(requestedPrediction==before && requestedNeural==neural && requestedSuggestions==limit) { keyboard?.status("");return }
         requestedPrediction=before;requestedNeural=neural;requestedSuggestions=limit;displayedPrediction=null
