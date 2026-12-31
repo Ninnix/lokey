@@ -16,6 +16,9 @@ git clone --filter=blob:none https://github.com/Loina-AI/llama.cpp.git
 git -C llama.cpp checkout f74878cc370328c0e3696b60c0ae799f6fc804d7
 git clone --filter=blob:none https://github.com/Loina-AI/whisper.cpp.git
 git -C whisper.cpp checkout c700fb6849f940ffc334899e34adf951f03bfa7b
+git clone --filter=blob:none --sparse https://github.com/dkaraush/tinytranslate.git
+git -C tinytranslate sparse-checkout set src include
+git -C tinytranslate checkout 7a5531ca12c0712394664dd7dc9f94d888c9a6c5
 cd lokey
 ```
 
@@ -40,10 +43,16 @@ Inference dependencies:
 - [llama.cpp](https://github.com/Loina-AI/llama.cpp)
 - [whisper.cpp](https://github.com/Loina-AI/whisper.cpp) for Parakeet and Cohere Transcribe 2 Nano
 - [TinyASR](#tinyasr) for modular CPU dictation
+- [TinyTranslate](https://github.com/dkaraush/tinytranslate) for CPU translation
 
 Runtime revisions are pinned in [runtimes.json](../runtimes.json).
+TinyTranslate is the default translation runtime. Put Cargo on the Gradle
+process’s PATH. The sparse checkout above excludes all language weights.
+Set `-PlokeyTinyTranslate=/path/to/tinytranslate` to use a different checkout.
+CMake builds its C API offline as a Rust static library for Android ARM64.
 
 ```
+rustup target add aarch64-linux-android
 ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
 ```
 
@@ -53,9 +62,8 @@ For another runtime location, add `-PlokeyRuntimeRoot=/path/to/parent`. For a se
 
 Gradle includes TinyASR when it finds `tinyasr/Cargo.toml` beside the other
 runtimes. For a separate checkout, pass `-PlokeyTinyAsr=/path/to/tinyasr`.
-Builds without that checkout keep the other three speech backends and need
-no Rust toolchain. To include TinyASR, put Cargo on
-the Gradle process's PATH and install the ARM64 Android Rust standard library.
+Builds without that checkout keep the other three speech backends.
+Both Rust libraries use the same Android target.
 The [pinned runtime](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84)
 uses Rust 2024 and has no Cargo dependencies. A sparse checkout avoids the model files.
 
@@ -74,6 +82,12 @@ TinyLID. The runtime chooses ARM kernels at run time, including i8mm and
 dot product on supporting CPUs. The Hexagon build option still applies to
 the other runtimes. See the [OnePlus benchmark](TINYASR-BENCHMARK.md) for
 the device tests and replay procedure.
+
+The [TinyTranslate benchmark](TINYTRANSLATE-BENCHMARK.md#reproduction)
+stages test fixtures separately from user downloads. To regenerate the
+118 pack checksums after a runtime update, use a checkout with the matching
+`models/` files and run `python3 tools/prepare-tinytranslate.py ../tinytranslate`.
+The manifest is tracked. Normal builds need no weights.
 
 For a Hexagon-enabled APK, install Qualcomm Hexagon SDK 6.7.0.0 (tools 21.0.04) and add `-PlokeyHexagonSdk=/path/to/6.7.0.0`. The build compiles and packages DSP kernels for v73, v75, v79, v81, and v85. An optional `-PlokeyHexagonLibs=/path/to/prebuilt/kernels` reuses kernels built from the same pinned llama.cpp revision. CPU-only builds do not need the SDK. The OnePlus test APK packages v81.
 

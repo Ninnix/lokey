@@ -69,10 +69,10 @@ internal object TinyAsrChecks {
             check(TinyAsr.config(context)=="it=en-es-it-pt,en=en-es-it-pt")
             check(TinyAsr.required(context,listOf("ru","en")).size==3)
             val bad=File(root,"bad.part").apply { writeText("broken") }
-            check(runCatching { TinyAsr.install(packs.first(),bad,File(root,"bad")) { false } }.isFailure)
+            check(runCatching { packs.first().install(bad,File(root,"bad")) { false } }.isFailure)
             check(!bad.exists() && !File(root,"bad").exists())
             val transfer=File(root,packs.first().name+".gz").copyTo(bad,overwrite=true)
-            val cancelled=runCatching { TinyAsr.install(packs.first(),transfer,File(root,"bad")) { true } }
+            val cancelled=runCatching { packs.first().install(transfer,File(root,"bad")) { true } }
             check(cancelled.exceptionOrNull()?.message=="Cancelled" && transfer.exists())
             transfer.delete()
             check(Models.ready(context,model))

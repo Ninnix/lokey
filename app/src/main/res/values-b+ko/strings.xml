@@ -58,7 +58,7 @@
     <string name="ui_apply">"변경사항 적용"</string>
     <string name="ui_arabic_persian">"아랍어 및 페르시아어"</string>
     <string name="ui_arabic_script">"아랍어 문자"</string>
-    <string name="ui_auto_1_s">"자동 → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (자동)"</string>
     <string name="ui_autocorrect">"자동 수정"</string>
     <string name="ui_automatic">"오토매틱"</string>
     <string name="ui_automatic_keyboard_layout">"자동 키보드 레이아웃"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"박하"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"미스·콤보 리셋 %1$s 포인트"</string>
     <string name="ui_model_action_1_s">"모델 동작: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"모델 다운로드는 귀하의 IP 주소를 수신하는 Hugging Face에 연결됩니다. 입력 및 오디오는 장치에 유지됩니다."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"모델 다운로드는 귀하의 IP 주소를 수신하는 Hugging Face / GitHub에 연결됩니다. 입력 및 오디오는 장치에 유지됩니다."</string>
     <string name="ui_model_license">"모델 라이센스"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"모델 가중치와 추론 코드에는 별도의 라이선스가 있습니다. 이들의 통지는 여기에서 오프라인으로 확인할 수 있습니다."</string>
     <string name="ui_models">"모델"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"콤보 %1$s"</string>
     <string name="ui_next_goal">"다음 목표 · %1$s"</string>
     <string name="ui_manage_languages">"언어 관리"</string>
+    <string name="ui_swap_languages">"언어 맞바꾸기"</string>
     <string name="ui_tinyasr">"TinyLID는 녹음마다 활성화된 언어 중 하나를 선택합니다. 공용 팩은 한 번만 다운로드합니다."</string>
 </resources>

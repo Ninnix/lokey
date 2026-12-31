@@ -70,8 +70,7 @@ class Languages(context: Context) {
         if (tokens.isEmpty()) return all.first { it.code == previous }
         return ranked(tokens,previous).first().first
     }
-    // Prediction can fall back to the keyboard language. A translation may be pasted
-    // from anywhere, so leave the source unspecified when the evidence is weak.
+    // Kept for replaying the old automatic source selection in translation benchmarks.
     internal fun translationLanguage(text:String):String? {
         if(text.any { it.isLetter() && Character.UnicodeScript.of(it.code)!=Character.UnicodeScript.LATIN }) return null
         val sample=tokens(text).takeLast(9).map(::lower).distinct()

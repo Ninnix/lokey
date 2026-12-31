@@ -58,7 +58,7 @@
     <string name="ui_apply">"परिवर्तन लागू करें"</string>
     <string name="ui_arabic_persian">"अरबी और फ़ारसी"</string>
     <string name="ui_arabic_script">"अरबी लिपि"</string>
-    <string name="ui_auto_1_s">"ऑटो → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (ऑटो)"</string>
     <string name="ui_autocorrect">"स्वतः सुधार"</string>
     <string name="ui_automatic">"स्वचालित"</string>
     <string name="ui_automatic_keyboard_layout">"स्वचालित कीबोर्ड लेआउट"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"मिंट"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"मिस · कॉम्बो रीसेट %1$s अंक"</string>
     <string name="ui_model_action_1_s">"मॉडल एक्शन: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"मॉडल डाउनलोड हगिंग फेस से कनेक्ट होते हैं, जो आपका आईपी पता प्राप्त करता है। टाइपिंग और ऑडियो आपके डिवाइस पर रहते हैं।"</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"मॉडल डाउनलोड Hugging Face / GitHub से कनेक्ट होते हैं, जो आपका आईपी पता प्राप्त करता है। टाइपिंग और ऑडियो आपके डिवाइस पर रहते हैं।"</string>
     <string name="ui_model_license">"मॉडल लाइसेंस"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"मॉडल भार और अनुमान कोड के अलग-अलग लाइसेंस हैं। उनके नोटिस यहां ऑफ़लाइन उपलब्ध हैं।"</string>
     <string name="ui_models">"मॉडल"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"कॉम्बो %1$s"</string>
     <string name="ui_next_goal">"अगला लक्ष्य · %1$s"</string>
     <string name="ui_manage_languages">"भाषाएँ प्रबंधित करें"</string>
+    <string name="ui_swap_languages">"भाषाएँ आपस में बदलें"</string>
     <string name="ui_tinyasr">"TinyLID हर रिकॉर्डिंग के लिए चालू भाषाओं में से एक चुनता है। साझा पैक सिर्फ़ एक बार डाउनलोड होते हैं।"</string>
 </resources>

@@ -4,7 +4,7 @@ Commands and repository paths below are relative to the repository root.
 
 ## Local models
 
-Models offers LFM2.5-350M Instruct (230 MB) and Qwen3.5-0.8B Instruct (533 MB), both in Q4_K_M. Prediction, autocorrection and translation use the same resolved text model. LFM handles all three when it is the only installed text model. Qwen is not a separate translation requirement. Download the runtime-compatible Parakeet TDT 0.6B v3 GGUF for dictation. Keep the matching architecture for each slot; a GGUF extension alone does not imply compatibility.
+Models offers LFM2.5-350M Instruct (230 MB) and Qwen3.5-0.8B Instruct (533 MB), both in Q4_K_M. Prediction and autocorrection use the same resolved text model. TinyTranslate is the default translator. It works without a GGUF text model. Download the runtime-compatible Parakeet TDT 0.6B v3 GGUF for dictation. Keep the matching architecture for each slot; a GGUF extension alone does not imply compatibility.
 
 Automatic chooses models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. It suggests the highest-ranked voice model for each language and backend and uses the highest-ranked installed model for dictation. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Suggestions by language](LANGUAGES.md) · [Dictation rankings](AUTOMATIC-DICTATION.md)
 
@@ -21,8 +21,8 @@ language if it matches, otherwise their default language. If none are supported,
 Automatic recommendations stay unchanged.
 
 Open **Manage languages** to add or disable languages. Checked tiles are enabled.
-A download arrow marks a missing pack. The button shows the combined download
-size or **Save** if all the files are local. Current languages stay active until
+A download arrow marks a missing pack. The header shows the selected count
+and combined download size. Tap **Save** if all the files are local. Current languages stay active until
 the transfer succeeds. English and Italian share a single pack.
 Adding Spanish or Portuguese to that pair needs no extra download. English can
 also reuse the Russian and Ukrainian pack. Disabled packs remain available for
@@ -128,13 +128,17 @@ The two text models are the curated Instruct versions. Both use Q4_K_M weights. 
 
 LFM weights use the LFM Open License v1.0, Qwen and Cohere weights use Apache 2.0, and Parakeet weights use CC BY 4.0. Runtime libraries and model weights have separate licenses. Models → Models & inference credits links the original models, conversions, pinned runtime sources and offline license texts.
 
-Downloads use Hugging Face and may expose network metadata to the host. See [PRIVACY.md](PRIVACY.md). Lokey sends no prediction, translation or audio content in a model download.
+Downloads use Hugging Face or GitHub and may expose network metadata to the host. See [PRIVACY.md](PRIVACY.md). Lokey sends no prediction, translation or audio content in a model download.
 
-## One text model, one speech model
+## Translation
 
-All text functions resolve through `Models.selectedText`: prediction, correction and translation use the same installed model file. An installed manual selection is respected. If the preferred model is missing, the available text model is used across these functions. With no text model installed, ordinary typing remains available and translation asks for a text-model download.
+TinyTranslate uses the selected source and target from the [translation bar](KEYBOARD.md#clipboard-and-translation). A new draft starts with the language selected in Lokey. The keyboard remembers the destination. Changing either language invalidates the translation cache.
 
-Translation sends one request using the model’s instruction template. Lokey scores the source text against the bundled word lists without giving the keyboard language a preference. It includes a source language only when one dictionary covers most sampled words and leads the alternatives by a clear margin. Otherwise the prompt specifies only the target language. No example translations are included, since a small model can repeat an example instead of translating a short message.
+When the opening direction needs files, **Tools → Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate before reading any editor text. Tap **Download** to start. The requested direction uses a shared core, two vocabularies, a source encoder and a target decoder. English → Italian downloads 46.68 MB. Adding Italian → English uses another 14.50 MB. Other directions reuse installed files. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 39 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
+
+Downloads from the [pinned TinyTranslate revision](https://github.com/dkaraush/tinytranslate/tree/7a5531ca12c0712394664dd7dc9f94d888c9a6c5) use the existing resumable queue. Lokey checks compressed size and SHA-256 before unpacking each file, then verifies installed size before renaming it. In Models, tap the **TinyTranslate** name to expand its details. Choose **Delete** and confirm to remove all TinyTranslate files, including partial downloads. The runtime and model packs are covered by the bundled Apache 2.0 notice. See the [OnePlus comparison](TINYTRANSLATE-BENCHMARK.md) for measurements and limitations.
+
+Changing languages in an open draft keeps the editor open. The keyboard offers to download missing packs and can translate with the installed LFM or Qwen chosen by `Models.selectedText`. The prompt specifies both language names.
 
 Qwen keeps its non-thinking response prefix. LFM uses its own template without Qwen thought markers. Translation output caches include model identity, so changing models cannot return a cached result from the previous model. Translation and prediction have separate runtime contexts to keep their working state isolated.
 

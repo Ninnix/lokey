@@ -58,7 +58,7 @@
     <string name="ui_apply">"Ilapat ang mga pagbabago"</string>
     <string name="ui_arabic_persian">"Arabic at Persian"</string>
     <string name="ui_arabic_script">"Sulat Arabe"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Awtomatikong pagwawasto"</string>
     <string name="ui_automatic">"Awtomatiko"</string>
     <string name="ui_automatic_keyboard_layout">"Awtomatikong layout ng keyboard"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Mint"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · combo reset %1$s pts"</string>
     <string name="ui_model_action_1_s">"Aksyon ng modelo: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Ang mga pag-download ng modelo ay kumokonekta sa Hugging Face, na tumatanggap ng iyong IP address. Ang pagta-type at audio ay mananatili sa iyong device."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Ang mga pag-download ng modelo ay kumokonekta sa Hugging Face / GitHub, na tumatanggap ng iyong IP address. Ang pagta-type at audio ay mananatili sa iyong device."</string>
     <string name="ui_model_license">"Lisensya ng modelo"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Ang mga timbang ng modelo at inference code ay may magkahiwalay na lisensya. Ang kanilang mga paunawa ay magagamit dito offline."</string>
     <string name="ui_models">"Mga modelo"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Sunod-sunod %1$s"</string>
     <string name="ui_next_goal">"Susunod na layunin · %1$s"</string>
     <string name="ui_manage_languages">"Pamahalaan ang mga wika"</string>
+    <string name="ui_swap_languages">"Pagpalitin ang mga wika"</string>
     <string name="ui_tinyasr">"Pumipili ang TinyLID ng isang pinaganang wika sa bawat recording. Isang beses lang dina-download ang mga nakabahaging pakete."</string>
 </resources>

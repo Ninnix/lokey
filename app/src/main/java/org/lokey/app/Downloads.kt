@@ -131,19 +131,23 @@ class DownloadService:JobService() {
     override fun onDestroy() { transfers.values.forEach { it.stop() };transfers.clear();super.onDestroy() }
 
     private class Transfer(private val context:Context,private val network:Network?) {
-        private data class Part(val title:String,val url:String,val file:File,val model:Boolean,val qwen:Boolean=false,val tiny:TinyAsr.Pack?=null)
+        private data class Part(val title:String,val url:String,val file:File,val model:Boolean,val qwen:Boolean=false,val pack:ModelPack?=null)
         @Volatile var stopped=false
             private set
         @Volatile private var connection:HttpURLConnection?=null
         fun stop() { stopped=true;connection?.disconnect() }
         private fun parts(key:String):List<Part> {
             val id=key.substringAfter(':')
+            if(key==TinyTranslate.key) {
+                val pair=TinyTranslate.request(context)
+                return TinyTranslate.missing(context,pair).map { Part(it.name,it.url,it.file(context),true,pack=it) }
+            }
             if(key.startsWith("model:")) {
                 if(id==Models.tiny.id) {
                     val prefs=Prefs(context)
                     val codes=prefs.tinyRequest.ifEmpty { prefs.tinyLanguages }
                     check(BuildConfig.TINY_ASR && codes.isNotEmpty())
-                    return TinyAsr.missing(context,codes).map { Part(it.name,it.url,it.file(context),true,tiny=it) }
+                    return TinyAsr.missing(context,codes).map { Part(it.name,it.url,it.file(context),true,pack=it) }
                 }
                 val model=(Models.text+Models.voices+Models.qwenEncoder).first { it.id==id }
                 if(model.id=="qwen_asr" || model.id=="qwen_asr_encoder") return listOf(Part(Models.qwenAsr.title,Models.qwenAsr.url,Models.file(context,Models.qwenAsr),true,true))
@@ -156,7 +160,7 @@ class DownloadService:JobService() {
             val parts=parts(key)
             for((index,part) in parts.withIndex()) {
                 val installed=when {
-                    part.tiny!=null -> part.tiny.installed(context)
+                    part.pack!=null -> part.pack.installed(context)
                     part.qwen -> Models.ready(context,Models.qwenAsr)
                     else -> part.file.length()>if(part.model) 1024 else 100
                 }
@@ -167,7 +171,7 @@ class DownloadService:JobService() {
                 val validator=File(partial.path+".validator")
                 var offset=partial.length()
                 // A job can stop after receiving the last byte, before verification.
-                if(part.tiny!=null && offset==part.tiny.bytes) {
+                if(part.pack!=null && offset==part.pack.bytes) {
                     save(part,partial);validator.delete();continue
                 }
                 if(offset>0 && !validator.exists()) offset=0
@@ -176,7 +180,7 @@ class DownloadService:JobService() {
                 connection=link
                 try {
                     link.connectTimeout=20000;link.readTimeout=30000
-                    if(part.tiny!=null) link.setRequestProperty("Accept-Encoding","identity")
+                    if(part.pack!=null) link.setRequestProperty("Accept-Encoding","identity")
                     if(offset>0) { link.setRequestProperty("Range","bytes=$offset-");link.setRequestProperty("If-Range",validator.readText()) }
                     val code=link.responseCode
                     if(code==416 && link.getHeaderField("Content-Range")=="bytes */$offset" && offset>0) {
@@ -187,7 +191,7 @@ class DownloadService:JobService() {
                     else check(link.getHeaderField("Content-Range")?.startsWith("bytes $offset-")==true) { "Invalid resumed response" }
                     val tag=link.getHeaderField("ETag")?.takeUnless { it.startsWith("W/") } ?: link.getHeaderField("Last-Modified")
                     if(tag!=null) validator.writeText(tag) else validator.delete()
-                    val total=if(link.contentLengthLong>0) offset+link.contentLengthLong else 0
+                    val total=part.pack?.bytes ?: if(link.contentLengthLong>0) offset+link.contentLengthLong else 0
                     var bytes=offset;var reported=0L
                     link.inputStream.use { input -> FileOutputStream(partial,offset>0).use { output ->
                         val buffer=ByteArray(262144)
@@ -195,6 +199,7 @@ class DownloadService:JobService() {
                             check(!stopped && key in Downloads.pending(context)) { "Cancelled" }
                             val size=input.read(buffer)
                             if(size<0) break
+                            check(part.pack==null || bytes+size<=total) { "Unexpected pack size" }
                             output.write(buffer,0,size);bytes+=size
                             val now=System.currentTimeMillis()
                             if(now-reported>=250) {
@@ -213,8 +218,8 @@ class DownloadService:JobService() {
             }
         }
         private fun save(part:Part,partial:File) {
-            if(part.tiny!=null) {
-                TinyAsr.install(part.tiny,partial,part.file) { stopped }
+            if(part.pack!=null) {
+                part.pack.install(partial,part.file) { stopped }
                 return
             }
             try { Models.validate(partial) }

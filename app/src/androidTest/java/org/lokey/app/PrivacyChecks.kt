@@ -38,7 +38,7 @@ object PrivacyChecks {
             test.waitForIdleSync()
             test.runOnMainSync {
                 val labels=views(models.window.decorView)
-                check(labels.any { it.text.toString()==context.tr("Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device.") })
+                check(labels.any { it.text.toString()==context.tr("Model downloads send your IP address to Hugging Face or GitHub. Typing and audio stay on your device.") })
                 fun row(name:String)=labels.first { it.text.toString()==context.tr(name) }.parent.parent as View
                 val credits=row("Models & inference credits")
                 val privacy=row("Privacy policy")

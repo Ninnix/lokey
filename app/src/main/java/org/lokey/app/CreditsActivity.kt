@@ -48,7 +48,7 @@ class CreditsActivity:AppScreen() {
                 note(tr("Keyboard icons, alphabets, dictionaries, and conversion data."))
                 notice("Swipe dictionary · FrequencyWords","swipe-words/CREDITS.txt")
                 notice("Offline word context · Universal Dependencies","context/CREDITS.txt")
-                val covered=setOf("lfm-model.txt","qwen-model.txt","qwen3-asr.txt","parakeet-model.txt","cohere-model.txt","tinyasr.txt","loina-core.txt","llama.cpp.txt","whisper.cpp.txt","hexagon-toolchain.txt","android-ndk.txt","rotate-bits.txt","sha256.txt","xxhash.txt")
+                val covered=setOf("lfm-model.txt","qwen-model.txt","qwen3-asr.txt","parakeet-model.txt","cohere-model.txt","tinyasr.txt","tinytranslate.txt","loina-core.txt","llama.cpp.txt","whisper.cpp.txt","hexagon-toolchain.txt","android-ndk.txt","rotate-bits.txt","sha256.txt","xxhash.txt")
                 for(file in assets.list("licenses").orEmpty().filter { it !in covered }.sorted()) notice(file.removeSuffix(".txt"),"licenses/$file")
                 for(file in listOf("input-method-sources.json","pinyin-sources.json","wubi-sources.json","japanese-sources.json")) notice(file.removeSuffix(".json"),file)
             }
@@ -88,6 +88,11 @@ class CreditsActivity:AppScreen() {
         heading(tr("Inference"))
         val inference=body.group()
         val runtimes=JSONObject(assets.open("runtimes.json").bufferedReader().use { it.readText() })
+        inference.disclosure("TinyTranslate","Apache 2.0") {
+            val runtime=runtimes.getJSONObject("tinytranslate")
+            link(tr("Source at this revision"),runtime.getString("url")+"/tree/"+runtime.getString("revision"))
+            notice(tr("License & contributor notices"),"licenses/tinytranslate.txt")
+        }
         if(BuildConfig.TINY_ASR) inference.disclosure("TinyASR","Apache 2.0") {
             val runtime=runtimes.getJSONObject("tinyasr")
             link(tr("Source at this revision"),runtime.getString("url")+"/tree/"+runtime.getString("revision"))

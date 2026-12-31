@@ -1,18 +1,12 @@
 package org.lokey.app
 
 import android.content.Context
-import java.io.File
-import java.security.MessageDigest
-import java.util.zip.GZIPInputStream
 
 internal object TinyAsr {
     const val source="https://huggingface.co/TelegramMessenger/TinyASR"
     private const val base="$source/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/"
-    data class Pack(val name:String,val bytes:Long,val installedBytes:Long,val hash:String) {
-        val url="$base$name.gz"
+    class Pack(name:String,bytes:Long,installedBytes:Long,hash:String):ModelPack(name,bytes,installedBytes,hash,"$base$name.gz") {
         val languages=name.removeSuffix(".tzf").split('-')
-        fun file(context:Context)=File(Models.directory(context),name)
-        fun installed(context:Context)=file(context).length()==installedBytes
     }
     val files=listOf(
         Pack("ar.tzf",31288180,47732701,"ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3"),
@@ -97,38 +91,5 @@ internal object TinyAsr {
     }
     fun config(context:Context)=mapping(context,Prefs(context).tinyLanguages).entries.joinToString(",") {
         "${it.key}=${it.value.name.removeSuffix(".tzf")}"
-    }
-
-    fun install(pack:Pack,partial:File,target:File,cancelled:()->Boolean) {
-        val tmp=File(target.path+".unpack")
-        try {
-            val digest=MessageDigest.getInstance("SHA-256")
-            val buffer=ByteArray(131072)
-            partial.inputStream().use { input ->
-                while(true) {
-                    check(!cancelled()) { "Cancelled" }
-                    val n=input.read(buffer)
-                    if(n<0) break
-                    digest.update(buffer,0,n)
-                }
-            }
-            if(partial.length()!=pack.bytes || digest.digest().joinToString("") { "%02x".format(it) }!=pack.hash) {
-                partial.delete()
-                error("TinyASR checksum mismatch")
-            }
-            GZIPInputStream(partial.inputStream(),buffer.size).use { input ->
-                tmp.outputStream().use { output ->
-                    while(true) {
-                        check(!cancelled()) { "Cancelled" }
-                        val n=input.read(buffer)
-                        if(n<0) break
-                        output.write(buffer,0,n)
-                    }
-                }
-            }
-            check(!cancelled()) { "Cancelled" }
-            check(tmp.length()==pack.installedBytes && tmp.renameTo(target)) { "Could not save TinyASR pack" }
-            partial.delete()
-        } finally { tmp.delete() }
     }
 }

@@ -139,16 +139,18 @@ class KeyboardTest : Instrumentation() {
             if(mode=="probability") report.put("probability",PredictionChecks.run(this,targetContext))
             if(mode=="probabilitylanguages") report.put("probabilitylanguages",PredictionChecks.languages(targetContext))
             if(mode=="translation") report.put("translation",translationTest())
+            if(mode=="translatebench") report.put(mode,TranslationBench.run(targetContext))
+            if(mode=="translationpacks") report.put(mode,TranslationModelChecks.packs(this,targetContext))
             if(mode=="translationmodels") report.put("translationmodels",TranslationModelChecks.run(this,targetContext))
-            if(mode=="translationui") report.put("translationui",translationUiTest())
             if(mode=="tools") report.put("tools",toolsTest())
-            if(mode=="themes" || mode=="navigation" || mode=="modelui") {
+            if(mode=="themes" || mode=="navigation" || mode=="modelui" || mode=="translationui") {
                 val prefs=Prefs(targetContext)
                 val setup=prefs.setupComplete
                 prefs.setupComplete=true
                 try {
                     report.put(mode,when(mode) {
                         "modelui" -> CustomizationUiChecks.models(this,targetContext)
+                        "translationui" -> translationUiTest()
                         "themes" -> themeTest()
                         else -> navigationTest()
                     })
@@ -1265,7 +1267,10 @@ class KeyboardTest : Instrumentation() {
         return result
     }
     private fun translationUiTest():JSONObject {
-        val prefs=Prefs(targetContext);val original=prefs.translationTarget;prefs.translationTarget="English"
+        val ime=android.provider.Settings.Secure.getString(targetContext.contentResolver,android.provider.Settings.Secure.DEFAULT_INPUT_METHOD)
+        check(ime.substringBefore('/')==targetContext.packageName) { "Select this build of Lokey before running translationui" }
+        val prefs=Prefs(targetContext);val original=prefs.translationTarget;val primary=prefs.setupLanguage
+        prefs.translationTarget="English";prefs.setupLanguage="Italian"
         val activity=startActivitySync(android.content.Intent().setClass(targetContext,MainActivity::class.java).putExtra("page","lab")
             .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
         val result=JSONObject()
@@ -1304,6 +1309,28 @@ class KeyboardTest : Instrumentation() {
             waitFor { node(label)!=null }
             check(node(label)!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_TEXT,Bundle().apply { putCharSequence(android.view.accessibility.AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,text) }))
         }
+        fun back(swipe:Boolean=false) {
+            runOnMainSync { check(activity.hasWindowFocus()) }
+            if(swipe) {
+                val screen=activity.resources.displayMetrics
+                val y=screen.heightPixels/3
+                val command="input swipe 1 $y ${screen.widthPixels/3} $y 250"
+                android.os.ParcelFileDescriptor.AutoCloseInputStream(uiAutomation.executeShellCommand(command)).use { it.readBytes() }
+            } else check(uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK))
+            SystemClock.sleep(500)
+        }
+        fun capturePicker(name:String) {
+            runOnMainSync {
+                if(android.os.Build.VERSION.SDK_INT>=29) {
+                    val view=android.view.inspector.WindowInspector.getGlobalWindowViews().flatMap(::all)
+                        .filterIsInstance<TranslationLanguages>().single { it.isShown }
+                    val bitmap=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
+                    view.draw(android.graphics.Canvas(bitmap))
+                    File(targetContext.filesDir,"translation-$name.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                    bitmap.recycle()
+                }
+            }
+        }
         val info=uiAutomation.serviceInfo;info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;uiAutomation.serviceInfo=info
         try {
             awaitFocus(activity)
@@ -1315,26 +1342,53 @@ class KeyboardTest : Instrumentation() {
             runOnMainSync { input.setSelection(7,23) };SystemClock.sleep(200)
             action("?123",android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);action("Translate")
             waitFor { node("Translation source")?.text?.toString()=="Ciao, come stai?" }
-            waitFor { value().contains("hello",true) && node("Translation status")?.text?.toString()=="Translation appears in your app" }
+            fun translated()=node("Translation status")?.text?.toString()?.let { it.endsWith("Translation appears in your app") || it in Models.text.map { model -> model.title } }==true
+            val greeting=Regex("\\b(hello|hi)\\b",RegexOption.IGNORE_CASE)
+            waitFor { greeting.containsMatchIn(value()) && translated() }
             check(value().startsWith("Before ") && value().endsWith(" after")) { value() }
             check(node("Translation source")!!.text.toString()=="Ciao, come stai?")
             result.put("source_inside_target_outside",true).put("selected_span_only",true)
             set("Translation source", "Buonasera.")
-            waitFor { value().contains("evening",true) && node("Translation status")?.text?.toString()=="Translation appears in your app" }
+            waitFor { value().contains("evening",true) && translated() }
             check(value().startsWith("Before ") && value().endsWith(" after"))
             action("Choose translation language")
+            capturePicker("to")
             action("j");action("a");action("p")
             waitFor { node("Search languages")?.text?.toString()?.equals("jap",true)==true }
             uiAutomation.takeScreenshot()?.let { bitmap -> File(targetContext.filesDir,"translation-languages.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle() }
             check(!value().contains("jap",true));result.put("language_search_stays_local",true)
-            action("Back to translation")
+            back()
+            check(node("Translation source")?.text?.toString()=="Buonasera." && node("Search languages")==null)
+            result.put("back_preserves_source_from_picker",true)
+            action("Translation source · Italian (Auto)")
+            capturePicker("from")
+            set("Search languages","French")
+            action("Search")
+            waitFor { node("Translation source · French")!=null }
+            check(prefs.setupLanguage=="Italian" && prefs.translationTarget=="English")
+            action("Translation source · French")
+            set("Search languages","Italian")
+            action("Search")
+            waitFor { node("Translation source · Italian")!=null }
+            result.put("session_source_picker",true)
+            action("Swap languages")
+            check(node("Translation source · English")!=null && node("Choose translation language")?.text=="Italian")
+            check(node("Translation source")?.text?.toString()=="Buonasera.")
+            set("Translation source","Can you send me the address?")
+            waitFor { translated() && value().contains("indirizzo",true) }
+            action("Swap languages")
+            check(node("Translation source · Italian")!=null && node("Choose translation language")?.text=="English")
+            check(node("Translation source")?.text?.toString()=="Can you send me the address?")
+            check(prefs.setupLanguage=="Italian" && prefs.translationTarget=="English")
+            check(value().startsWith("Before ") && value().endsWith(" after"))
+            result.put("swap_preserves_draft_and_settings",true)
             set("Translation source", "")
             waitFor { value()=="Before  after" };result.put("clearing_source_removes_only_translation",true)
             action("h");action("i")
             waitFor { node("Translation source")?.text?.toString()?.equals("hi",true)==true }
             check(!value().startsWith("Before hi",true));result.put("keyboard_keys_edit_source",true)
             set("Translation source","Ciao, come stai?")
-            waitFor { value().contains("hello",true) && node("Translation status")?.text?.toString()=="Translation appears in your app" }
+            waitFor { greeting.containsMatchIn(value()) && translated() }
             var focused=false;runOnMainSync { focused=activity.hasWindowFocus() };check(focused)
             uiAutomation.takeScreenshot()?.let { bitmap -> File(targetContext.filesDir,"translation-source.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle() }
             val unchanged=value()
@@ -1346,16 +1400,51 @@ class KeyboardTest : Instrumentation() {
             SystemClock.sleep(200)
             action("?123",android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);action("Translate")
             waitFor { node("Translation source")?.let { it.isShowingHintText || it.text.isNullOrEmpty() }==true }
-            set("Translation source","Buonasera.");waitFor { value().contains("evening",true) && node("Translation status")?.text?.toString()=="Translation appears in your app" }
+            set("Translation source","Buonasera.");waitFor { value().contains("evening",true) && translated() }
             check(value().startsWith("Keep this. "));result.put("new_draft_inserts_at_caret",true)
-            val translated=value()
+            val committed=value()
             action("Enter")
             waitFor { node("Translation source")==null && node("?123")!=null }
-            check(value()==translated)
+            check(value()==committed)
             action("x")
-            waitFor { value().equals(translated+"x",true) }
+            waitFor { value().equals(committed+"x",true) }
             result.put("enter_keeps_translation_and_keyboard",true)
-        } finally { prefs.translationTarget=original;runOnMainSync { activity.finish() } }
+            val gestures=android.provider.Settings.Secure.getInt(targetContext.contentResolver,"navigation_mode",0)==2
+            for(swipe in if(gestures) listOf(false,true) else listOf(false)) {
+                val before=value()
+                action("?123",android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);action("Translate")
+                set("Translation source","Buonasera.")
+                waitFor { translated() && value().removePrefix(before).contains("evening",true) }
+                val output=value()
+                set("Translation source","Ciao.")
+                back(swipe)
+                check(node("Translation source")==null && node("?123")!=null)
+                check(node("Enter")?.contentDescription?.contains("hold to record")==true)
+                action("x")
+                SystemClock.sleep(900)
+                check(value().equals(output+"x",true)) { "Back changed the app text: ${value()}" }
+                result.put(if(swipe) "edge_swipe_returns_to_keyboard" else "back_returns_to_keyboard",true)
+            }
+            back()
+            check(node("?123")==null)
+            result.put("next_back_hides_keyboard",true)
+            val missing=Translation.languages(targetContext).firstOrNull {
+                it!="Italian" && TinyTranslate.files(targetContext,Translation.Direction("Italian",it))==null
+            }
+            if(missing!=null && Downloads.state(targetContext,TinyTranslate.key)?.active!=true) {
+                val before=value()
+                prefs.translationTarget=missing
+                runOnMainSync { activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java).showSoftInput(input,0) }
+                action("?123",android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);action("Translate")
+                awaitFocus(activity,"TinyTranslate download") {
+                    all(activity.window.decorView).filterIsInstance<android.widget.TextView>().any {
+                        it.text=="Italian → $missing" && it.getLocalVisibleRect(android.graphics.Rect())
+                    }
+                }
+                check(value()==before && Downloads.state(targetContext,TinyTranslate.key)?.active!=true)
+                result.put("missing_pair_opens_models_from_ime",true)
+            }
+        } finally { prefs.translationTarget=original;prefs.setupLanguage=primary;runOnMainSync { activity.finish() } }
         return result
     }
     private fun translationTest():JSONObject {
@@ -1375,7 +1464,7 @@ class KeyboardTest : Instrumentation() {
                 val done=java.util.concurrent.CountDownLatch(1)
                 var answer:Translation.Result?=null;var updates=0
                 val start=SystemClock.elapsedRealtime()
-                runOnMainSync { engine.request(source,target) { result ->
+                runOnMainSync { engine.request(source,target,if(target=="English") "Italian" else "English") { result ->
                     if(result.busy && result.text.isNotEmpty()) updates++
                     if(!result.busy) { answer=result;done.countDown() }
                 } }
@@ -1390,8 +1479,8 @@ class KeyboardTest : Instrumentation() {
             }
             val done=java.util.concurrent.CountDownLatch(1);val completed=ArrayList<String>()
             runOnMainSync {
-                engine.request("This request must be cancelled.","Italian") { if(!it.busy) completed.add(it.source) }
-                engine.request("Bonjour","English") { if(!it.busy) { completed.add(it.source);done.countDown() } }
+                engine.request("This request must be cancelled.","Italian","English") { if(!it.busy) completed.add(it.source) }
+                engine.request("Bonjour","English","French") { if(!it.busy) { completed.add(it.source);done.countDown() } }
             }
             check(done.await(60,java.util.concurrent.TimeUnit.SECONDS))
             check(completed==listOf("Bonjour")) { "Stale translations were delivered: $completed" }

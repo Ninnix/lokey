@@ -58,7 +58,7 @@
     <string name="ui_apply">"Appliquer les modifications"</string>
     <string name="ui_arabic_persian">"Arabe &amp; Persan"</string>
     <string name="ui_arabic_script">"Écriture arabe"</string>
-    <string name="ui_auto_1_s">"Automatique → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Automatique)"</string>
     <string name="ui_autocorrect">"Correction automatique"</string>
     <string name="ui_automatic">"Automatique"</string>
     <string name="ui_automatic_keyboard_layout">"Disposition automatique du clavier"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Menthe"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · réinitialisation du combo %1$s pts"</string>
     <string name="ui_model_action_1_s">"Action du modèle : %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Les téléchargements de modèles se connectent à Hugging Face, qui reçoit votre adresse IP. La saisie et l\'audio restent sur votre appareil."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Les téléchargements de modèles se connectent à Hugging Face / GitHub, qui reçoit votre adresse IP. La saisie et l\'audio restent sur votre appareil."</string>
     <string name="ui_model_license">"Modèle de licence"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Les poids du modèle et le code d\'inférence ont des licences distinctes. Leurs avis sont disponibles ici hors ligne."</string>
     <string name="ui_models">"Modèles"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Série %1$s"</string>
     <string name="ui_next_goal">"Prochain objectif · %1$s"</string>
     <string name="ui_manage_languages">"Gérer les langues"</string>
+    <string name="ui_swap_languages">"Inverser les langues"</string>
     <string name="ui_tinyasr">"TinyLID choisit une langue activée par enregistrement. Les packs partagés ne sont téléchargés qu’une fois."</string>
 </resources>

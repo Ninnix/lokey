@@ -58,7 +58,7 @@
     <string name="ui_apply">"Applika l-bidliet"</string>
     <string name="ui_arabic_persian">"Għarbi u Persjan"</string>
     <string name="ui_arabic_script">"Kitba Għarbija"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Awtokorrezzjoni"</string>
     <string name="ui_automatic">"Awtomatiku"</string>
     <string name="ui_automatic_keyboard_layout">"Tqassim awtomatiku tat-tastiera"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Zekka"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · combo reset %1$s pts"</string>
     <string name="ui_model_action_1_s">"Azzjoni mudell: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"It-tniżżil tal-mudelli jgħaqqad ma\' Hugging Face, li jirċievi l-indirizz IP tiegħek. It-tajpjar u l-awdjo jibqgħu fuq it-tagħmir tiegħek."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"It-tniżżil tal-mudelli jgħaqqad ma\' Hugging Face / GitHub, li jirċievi l-indirizz IP tiegħek. It-tajpjar u l-awdjo jibqgħu fuq it-tagħmir tiegħek."</string>
     <string name="ui_model_license">"Liċenzja mudell"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Il-piżijiet tal-mudell u l-kodiċi tal-inferenza għandhom liċenzji separati. L-avviżi tagħhom huma disponibbli hawn offline."</string>
     <string name="ui_models">"Mudelli"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Serje %1$s"</string>
     <string name="ui_next_goal">"Il-mira li jmiss · %1$s"</string>
     <string name="ui_manage_languages">"Immaniġġja l-lingwi"</string>
+    <string name="ui_swap_languages">"Aqleb il-lingwi"</string>
     <string name="ui_tinyasr">"TinyLID jagħżel waħda mil-lingwi attivati għal kull reġistrazzjoni. Il-pakketti kondiviżi jitniżżlu darba biss."</string>
 </resources>

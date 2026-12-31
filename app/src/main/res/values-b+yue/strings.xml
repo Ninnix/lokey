@@ -58,7 +58,7 @@
     <string name="ui_apply">"應用變更"</string>
     <string name="ui_arabic_persian">"阿拉伯文同波斯文"</string>
     <string name="ui_arabic_script">"阿拉伯文字"</string>
-    <string name="ui_auto_1_s">"自動 → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (自動)"</string>
     <string name="ui_autocorrect">"自動更正"</string>
     <string name="ui_automatic">"自動"</string>
     <string name="ui_automatic_keyboard_layout">"自動鍵盤布局"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"薄荷"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"小姐 · 組合重置 %1$s 分"</string>
     <string name="ui_model_action_1_s">"模型動作： %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"模型下載連接到擁抱臉，而擁抱臉就會接收你嘅 IP 位址。 Typing and audio stay on your device."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"下載模型時，Hugging Face 或 GitHub 會收到你嘅 IP 位址。輸入嘅文字同語音都會留喺你部裝置。"</string>
     <string name="ui_model_license">"模型牌照"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"模型權重同推斷碼有獨立嘅授權。佢哋嘅通知可以喺呢度離線睇到。"</string>
     <string name="ui_models">"模型"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"連擊 %1$s"</string>
     <string name="ui_next_goal">"下個目標 · %1$s"</string>
     <string name="ui_manage_languages">"管理語言"</string>
+    <string name="ui_swap_languages">"對調語言"</string>
     <string name="ui_tinyasr">"每段錄音，TinyLID 會喺已啟用嘅語言中揀一種。共用語言包只需下載一次。"</string>
 </resources>

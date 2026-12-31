@@ -58,7 +58,7 @@
     <string name="ui_apply">"ใช้การเปลี่ยนแปลง"</string>
     <string name="ui_arabic_persian">"อาหรับและเปอร์เซีย"</string>
     <string name="ui_arabic_script">"อักษรอารบิก"</string>
-    <string name="ui_auto_1_s">"อัตโนมัติ → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (อัตโนมัติ)"</string>
     <string name="ui_autocorrect">"แก้ไขอัตโนมัติ"</string>
     <string name="ui_automatic">"อัตโนมัติ"</string>
     <string name="ui_automatic_keyboard_layout">"รูปแบบแป้นพิมพ์อัตโนมัติ"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"มิ้นท์"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"พลาด · รีเซ็ตคอมโบ %1$s pts"</string>
     <string name="ui_model_action_1_s">"การทำงานของโมเดล: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"การดาวน์โหลดโมเดลจะเชื่อมต่อกับ Hugging Face ซึ่งรับที่อยู่ IP ของคุณ การพิมพ์และเสียงจะยังคงอยู่ในอุปกรณ์ของคุณ"</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"การดาวน์โหลดโมเดลจะเชื่อมต่อกับ Hugging Face / GitHub ซึ่งรับที่อยู่ IP ของคุณ การพิมพ์และเสียงจะยังคงอยู่ในอุปกรณ์ของคุณ"</string>
     <string name="ui_model_license">"ใบอนุญาตรุ่น"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"น้ำหนักโมเดลและรหัสการอนุมานมีใบอนุญาตแยกต่างหาก ประกาศของพวกเขามีอยู่ที่นี่แบบออฟไลน์"</string>
     <string name="ui_models">"โมเดล"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"คอมโบ %1$s"</string>
     <string name="ui_next_goal">"เป้าหมายถัดไป · %1$s"</string>
     <string name="ui_manage_languages">"จัดการภาษา"</string>
+    <string name="ui_swap_languages">"สลับภาษา"</string>
     <string name="ui_tinyasr">"TinyLID เลือกภาษาที่เปิดใช้หนึ่งภาษาต่อการบันทึกแต่ละครั้ง ดาวน์โหลดแพ็กที่ใช้ร่วมกันเพียงครั้งเดียว"</string>
 </resources>

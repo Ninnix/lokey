@@ -5,6 +5,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -17,6 +18,8 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
+import android.text.SpannableString
+import android.text.style.RelativeSizeSpan
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -27,6 +30,15 @@ import android.window.OnBackInvokedDispatcher
 import java.text.NumberFormat
 
 class MainActivity : Activity() {
+    companion object {
+        internal fun modelSetup(context:Context,tool:String)=Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra("page","models").putExtra("suggestModel",tool)
+
+        internal fun translationSetup(context:Context,pair:Translation.Direction)=
+            if(TinyTranslate.files(context,pair)==null) modelSetup(context,"translate") else null
+    }
+
     private lateinit var prefs: Prefs
     private lateinit var body: LinearLayout
     private lateinit var tabs: BottomTabs
@@ -46,7 +58,7 @@ class MainActivity : Activity() {
     private var feedback: Feedback? = null
     private var themeSound:ThemeSound?=null
     private val updates=ArrayList<()->Unit>()
-    private var speechPulse:ValueAnimator?=null
+    private var modelPulse:ValueAnimator?=null
     private val main=android.os.Handler(android.os.Looper.getMainLooper())
     private val poll=object:Runnable { override fun run() { refresh();main.postDelayed(this,350) } }
     private val ink get()=if(prefs.appLight) Color.rgb(28,29,30) else Color.rgb(245,240,231)
@@ -86,7 +98,7 @@ class MainActivity : Activity() {
         if (intent.getBooleanExtra("microphone", false)) permission()
         val destination = intent.getStringExtra("page").takeIf { it in listOf("home", "feel", "models", "lab", "theme", "layout") } ?: "home"
         if(destination=="layout") layoutParent="feel"
-        show(destination,intent.getBooleanExtra("suggestSpeech",false))
+        show(destination,if(intent.getBooleanExtra("suggestSpeech",false)) "speech" else intent.getStringExtra("suggestModel"))
     }
     private fun shape(color: Int, radius: Int = 20, border: Int = 0) = GradientDrawable().apply {
         setColor(color); cornerRadius = dp(radius).toFloat(); if (border != 0) setStroke(dp(1), border)
@@ -127,8 +139,8 @@ class MainActivity : Activity() {
     override fun onBackPressed() {
         if(parentPage==null) super.onBackPressed() else navigateUp()
     }
-    private fun show(destination: String, suggestSpeech:Boolean=false) {
-        speechPulse?.cancel()
+    private fun show(destination: String, suggestion:String?=null) {
+        modelPulse?.cancel()
         if(destination!="speed" && destination!="lab") currentFocus?.let {
             getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken,0)
         }
@@ -185,7 +197,7 @@ class MainActivity : Activity() {
             "sound" -> soundSettings()
             "typing" -> typingSettings()
             "tools" -> toolSettings()
-            "models" -> models(scroll,suggestSpeech)
+            "models" -> models(scroll,suggestion)
             "statistics" -> statistics()
             "lab" -> lab()
             "speed" -> {
@@ -238,8 +250,11 @@ class MainActivity : Activity() {
             override fun voice(start: Boolean): Boolean {
                 val language=ModelLanguages.dictationLanguage(this@MainActivity,prefs)
                 if(Models.ready(this@MainActivity,Models.selectedVoice(this@MainActivity,prefs,language))) show("lab")
-                else show("models",suggestSpeech=true)
+                else show("models","speech")
                 return false
+            }
+            override fun tool(name:String) {
+                if(name=="translate") translationSetup(this@MainActivity,Translation.initial(this@MainActivity,prefs))?.let(::openPage)
             }
             override fun cancelVoice() { }
             override fun nextKeyboard() { }
@@ -738,7 +753,7 @@ class MainActivity : Activity() {
         row.addView(bar,LinearLayout.LayoutParams(-1,dp(44)))
         return bar
     }
-    private fun models(scroll:ScrollView,suggestSpeech:Boolean) {
+    private fun models(scroll:ScrollView,suggestion:String?) {
         content.setPadding(dp(20),dp(6),dp(20),dp(16))
         content.clipToPadding=false
         val automatic=settingsGroup().apply { setPadding(dp(16),dp(12),dp(16),dp(16)) }
@@ -797,7 +812,7 @@ class MainActivity : Activity() {
                 if(Build.VERSION.SDK_INT>=30) language.stateDescription=name
             }
         }
-        content.addView(text(tr("Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device."),12f,muted)
+        content.addView(text(tr("Model downloads send your IP address to Hugging Face or GitHub. Typing and audio stay on your device."),12f,muted)
             .apply { setPadding(dp(4),dp(10),dp(4),0) })
 
         fun heading(title:String,icon:FeelIcon.Kind) {
@@ -805,19 +820,21 @@ class MainActivity : Activity() {
             content.addView(text(tr(title),19f,bold=true).apply { setFeelIcon(icon,accent) })
             gap(8)
         }
-        heading("Prediction",FeelIcon.Kind.Suggestion)
-        content.addView(text(tr("The selected text model handles prediction, autocorrection and translation."),12f,muted).apply { setPadding(0,0,0,dp(10)) })
-        Models.text.forEach { modelCard(it) }
-        heading("Speak",FeelIcon.Kind.Speech)
-        val target=if(suggestSpeech) Models.recommended(ModelLanguages.dictationLanguage(this,prefs)).second else null
-        for(model in Models.voices) {
-            val box=modelCard(model,true,target)
-            if(model.id==target) scroll.addOnLayoutChangeListener { _,_,_,_,_,_,oldTop,_,oldBottom ->
+        fun guide(box:View,missing:()->Boolean) {
+            scroll.addOnLayoutChangeListener { _,_,_,_,_,_,oldTop,_,oldBottom ->
                 if(oldTop==oldBottom) {
                     scroll.scrollTo(0,box.top-dp(16))
-                    if(!Models.ready(this,model) && !Models.downloading(this,model)) pulseSpeechModel(box)
+                    if(missing()) pulseModel(box)
                 }
             }
+        }
+        heading("Prediction",FeelIcon.Kind.Suggestion)
+        Models.text.forEach { modelCard(it) }
+        heading("Speak",FeelIcon.Kind.Speech)
+        val target=if(suggestion=="speech") Models.recommended(ModelLanguages.dictationLanguage(this,prefs)).second else null
+        for(model in Models.voices) {
+            val box=modelCard(model,true,target)
+            if(model.id==target) guide(box) { !Models.ready(this,model) && !Models.downloading(this,model) }
         }
         gap(8)
         val microphone=button(tr("Allow microphone")) {
@@ -834,6 +851,12 @@ class MainActivity : Activity() {
                 val color=if(allowed) ink else KeyboardTheme.ink(accent)
                 microphone.setTextColor(color);microphone.setFeelIcon(FeelIcon.Kind.Speech,color)
             }
+        }
+        heading("Translate",FeelIcon.Kind.Globe)
+        val translate=translationCard()
+        if(suggestion=="translate") guide(translate) {
+            !Downloads.deleting(TinyTranslate.key) && Downloads.state(this,TinyTranslate.key)?.active!=true &&
+                TinyTranslate.files(this,Translation.initial(this,prefs))==null
         }
         gap(12)
         val links=settingsGroup()
@@ -982,7 +1005,7 @@ class MainActivity : Activity() {
         val icon=if(downloadIcon) FeelIcon(FeelIcon.Kind.Download,dp(17),color) else null
         action.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,null,null,null)
     }
-    private fun pulseSpeechModel(box:View) {
+    private fun pulseModel(box:View) {
         if(!ValueAnimator.areAnimatorsEnabled()) return
         val normal=box.background
         val base=feelSurface;val color=accent
@@ -999,17 +1022,24 @@ class MainActivity : Activity() {
             addListener(object:AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation:Animator) {
                     box.background=normal;box.isActivated=false
-                    box.scaleX=1f;box.scaleY=1f;speechPulse=null
+                    box.scaleX=1f;box.scaleY=1f;modelPulse=null
                 }
             })
         }
-        speechPulse=pulse;pulse.start()
+        modelPulse=pulse;pulse.start()
     }
     private fun tinyLanguages(languages:List<ModelLanguages.Language>) {
-        val sheet=EditorSheet(this,prefs,"TinyASR · "+tr("Languages"))
+        val count=text("",13f,muted)
+        val download=text("",13f,muted)
+        val status=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            addView(count,LinearLayout.LayoutParams(0,-2,1f))
+            addView(download)
+            setPadding(0,0,0,dp(6))
+        }
+        val sheet=EditorSheet(this,prefs,"TinyASR · "+tr("Languages"),status)
         val enabled=prefs.tinyLanguages.ifEmpty { TinyAsr.initial(this,prefs) }.toMutableSet()
         val local=TinyAsr.files.filter { it.installed(this) }.flatMap { it.languages }.toSet()
-        sheet.body.addView(sheet.text(tr(Models.tiny.detail),14f,sheet.muted))
         sheet.action(tr("Cancel")) { sheet.dismiss() }
         val apply=sheet.action("",true) {
             if(Models.downloading(this,Models.tiny) || Models.deleting(Models.tiny)) return@action
@@ -1018,52 +1048,168 @@ class MainActivity : Activity() {
             refresh()
         }
         fun update() {
+            count.text=tr("Selected")+"  "+enabled.size+" / "+languages.size
             apply.isEnabled=enabled.isNotEmpty()
             apply.alpha=if(apply.isEnabled) 1f else .45f
             val size=TinyAsr.downloadSize(this,enabled.toList())
-            apply.text=if(size.isEmpty()) tr("Save") else tr("Download")+" · "+size
+            download.text=size
+            apply.text=tr(if(size.isEmpty()) "Save" else "Download")
         }
         val config=resources.configuration
-        val columns=((config.screenWidthDp-64)/(144*config.fontScale)).toInt().coerceIn(1,4)
-        val sorted=languages.sortedBy { it.base !in enabled }
+        val columns=((config.screenWidthDp-56)/(98*config.fontScale)).toInt().coerceIn(1,6)
+        val collator=java.text.Collator.getInstance(uiLocale())
+        val sorted=languages.sortedWith(compareBy<ModelLanguages.Language> { it.base !in enabled }
+            .thenComparator { a,b -> collator.compare(tr(a.name),tr(b.name)) })
         for(group in sorted.chunked(columns)) {
             val row=LinearLayout(this)
             for(i in 0 until columns) {
                 val language=group.getOrNull(i)
-                val cell=if(language==null) View(this) else ToggleButton(this).apply {
+                val cell=if(language==null) View(this) else FrameLayout(this).apply {
                     val code=language.base
-                    val label=language.flag()+" "+tr(language.name)
-                    textOn=label;textOff=label;text=label;isAllCaps=false
-                    contentDescription=tr(language.name)
-                    gravity=Gravity.START or Gravity.CENTER_VERTICAL
-                    textSize=14f;setTextColor(sheet.ink)
-                    minWidth=0;minHeight=dp(52);isSoundEffectsEnabled=false
-                    setPaddingRelative(dp(10),dp(8),dp(10),dp(8))
-                    compoundDrawablePadding=dp(4)
+                    val flag=language.flag()
+                    val label=SpannableString(flag+"\n"+tr(language.name)).apply {
+                        setSpan(RelativeSizeSpan(1.7f),0,flag.length,0)
+                    }
+                    val marker=ImageView(context)
+                    val toggle=ToggleButton(context).apply {
+                        textOn=label;textOff=label;text=label;isAllCaps=false
+                        contentDescription=tr(language.name)
+                        gravity=Gravity.CENTER;textSize=13f;setTextColor(sheet.ink)
+                        minWidth=0;minHeight=dp(70);isSoundEffectsEnabled=false
+                        stateListAnimator=null;elevation=0f
+                        setPadding(dp(4),dp(8),dp(4),dp(8))
+                        setLineSpacing(dp(2).toFloat(),1f)
+                        isChecked=code in enabled
+                    }
+                    addView(toggle,FrameLayout.LayoutParams(-1,-1))
+                    addView(marker,FrameLayout.LayoutParams(dp(16),dp(16),Gravity.TOP or Gravity.END).apply {
+                        topMargin=dp(6);marginEnd=dp(6)
+                    })
                     fun paintSelection(checked:Boolean) {
                         val color=if(checked) KeyboardTheme.blend(sheet.surface,sheet.accent,.12f) else sheet.surface
-                        background=shape(color,12,if(checked) sheet.accent else 0)
-                        val icon=when {
-                            checked -> FeelIcon(FeelIcon.Kind.Check,dp(17),sheet.accent)
-                            code !in local -> FeelIcon(FeelIcon.Kind.Download,dp(15),sheet.muted)
+                        toggle.background=shape(color,14,if(checked) sheet.accent else 0)
+                        marker.background=if(checked) shape(sheet.accent,8) else null
+                        marker.setImageDrawable(when {
+                            checked -> FeelIcon(FeelIcon.Kind.Check,dp(14),KeyboardTheme.ink(sheet.accent),2.5f)
+                            code !in local -> FeelIcon(FeelIcon.Kind.Download,dp(14),sheet.muted)
                             else -> null
-                        }
-                        setCompoundDrawablesRelativeWithIntrinsicBounds(null,null,icon,null)
+                        })
                     }
-                    isChecked=code in enabled
-                    paintSelection(isChecked)
-                    setOnCheckedChangeListener { _,checked ->
+                    paintSelection(toggle.isChecked)
+                    toggle.setOnCheckedChangeListener { _,checked ->
                         if(checked) enabled.add(code) else enabled.remove(code)
                         paintSelection(checked)
                         update()
                     }
                 }
-                row.addView(cell,LinearLayout.LayoutParams(0,-1,1f).apply { if(i>0) marginStart=dp(6) })
+                row.addView(cell,LinearLayout.LayoutParams(0,-1,1f).apply { if(i>0) marginStart=dp(8) })
             }
-            sheet.body.addView(row,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(6) })
+            sheet.body.addView(row,LinearLayout.LayoutParams(-1,-2).apply { if(sheet.body.childCount>0) topMargin=dp(8) })
         }
         update()
         sheet.show()
+    }
+    private fun modelHeader(box:LinearLayout,id:String,title:String,subtitle:TextView,action:TextView,details:LinearLayout):View {
+        val arrow=ImageView(this).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Down,dp(15),muted)) }
+        val summary=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL;isFocusable=true;minimumHeight=dp(50)
+            contentDescription=title+" · "+subtitle.text
+            addView(ModelCredits.logo(this@MainActivity,prefs,id),LinearLayout.LayoutParams(dp(31),dp(31)).apply { marginEnd=dp(10) })
+            addView(vertical().apply {
+                addView(LinearLayout(this@MainActivity).apply {
+                    gravity=Gravity.CENTER_VERTICAL
+                    addView(text(title,16f,bold=true),LinearLayout.LayoutParams(-2,-2,1f))
+                    addView(arrow,LinearLayout.LayoutParams(dp(15),dp(15)).apply { marginStart=dp(4) })
+                },LinearLayout.LayoutParams(-2,-2))
+                addView(subtitle)
+            },LinearLayout.LayoutParams(0,-2,1f))
+        }
+        val header=LinearLayout(this).apply {
+            gravity=Gravity.CENTER_VERTICAL
+            addView(summary,LinearLayout.LayoutParams(0,-2,1f).apply { marginEnd=dp(8) })
+            addView(action)
+        }
+        box.addView(header)
+        box.addView(details)
+        summary.setOnClickListener {
+            val expand=details.visibility==View.GONE
+            details.visibility=if(expand) View.VISIBLE else View.GONE
+            arrow.rotation=if(expand) 180f else 0f
+            refresh()
+        }
+        return summary
+    }
+    private fun translationCard():LinearLayout {
+        val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
+        val detail=text("",12f,muted).apply { setPadding(0,dp(3),0,0) }
+        val progress=DownloadProgress(this,accent,muted,compact=true)
+        val key=TinyTranslate.key
+        val action=button(tr("Download")) {
+            if(Downloads.state(this,key)?.active==true) Downloads.cancel(this,key)
+            else TinyTranslate.download(applicationContext,Translation.initial(this,prefs))
+            refresh()
+        }.apply {
+            minHeight=dp(48);minWidth=dp(84);maxWidth=dp(124);textSize=13f
+            setPadding(dp(9),dp(8),dp(9),dp(8))
+        }
+        val red=if(prefs.appLight) 0xffb3261e.toInt() else accent
+        val remove=text(tr("Delete"),14f,red,true).apply {
+            setFeelIcon(FeelIcon.Kind.Trash,red);compoundDrawablePadding=dp(6)
+            gravity=Gravity.CENTER;minHeight=dp(48);isFocusable=true
+            setPadding(dp(8),0,dp(8),0)
+            contentDescription=tr("Delete %1\$s?","TinyTranslate")
+            setOnClickListener {
+                val sheet=EditorSheet(this@MainActivity,prefs,contentDescription.toString())
+                sheet.confirm(tr("Delete"),message="TinyTranslate · "+tr("Languages")) {
+                    TinyTranslate.delete(applicationContext) { success ->
+                        if(!success) Toast.makeText(context,tr("Please retry"),Toast.LENGTH_SHORT).show()
+                        refresh()
+                    }
+                    refresh()
+                }
+            }
+        }
+        val languages=ModelLanguages.all(this)
+        val details=vertical().apply {
+            visibility=View.GONE
+            addView(modelLanguageFlags(languages).apply { setPadding(0,dp(10),0,dp(10)) })
+            addView(View(this@MainActivity).apply { setBackgroundColor(if(prefs.appLight) surface else control) },-1,dp(1))
+            addView(LinearLayout(this@MainActivity).apply {
+                gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(40)
+                addView(text(tr("%1\$s languages",languages.size)+" · GitHub",13f,muted),LinearLayout.LayoutParams(0,-2,1f))
+                addView(remove)
+            })
+        }
+        val summary=modelHeader(box,"tinytranslate","TinyTranslate",detail,action,details)
+        box.addView(progress)
+        updates.add {
+            val state=Downloads.state(this,key)
+            val active=state?.active==true
+            val pair=if(active) TinyTranslate.request(this) else Translation.initial(this,prefs)
+            val size=TinyTranslate.size(this,pair)
+            val ready=size.isEmpty()
+            if(box.isActivated && (active || ready || Downloads.deleting(key))) modelPulse?.cancel()
+            val label=tr(pair.from)+" → "+tr(pair.target)
+            if(detail.text!=label) {
+                detail.text=label
+                summary.contentDescription="TinyTranslate · "+label
+            }
+            action.isEnabled=!ready && !Downloads.deleting(key)
+            modelAction(action,when {
+                active -> tr("Cancel download")
+                ready -> tr("Selected")
+                else -> tr("Download")
+            },ready && !active,false)
+            progress.visibility=if(active || !ready) View.VISIBLE else View.GONE
+            if(progress.visibility==View.VISIBLE) {
+                val idle=!active && state?.message?.startsWith("Download failed")!=true
+                progress.setPaddingRelative(if(idle) dp(41) else 0,0,0,0)
+                progress.update(if(idle) null else state,"$size · GitHub")
+            }
+            remove.visibility=if(!active && TinyTranslate.directory(this).isDirectory) View.VISIBLE else View.GONE
+            remove.isEnabled=!Downloads.deleting(key)
+        }
+        return box
     }
     private fun modelCard(model:Models.Model,voice:Boolean=false,target:String?=null):LinearLayout {
         val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
@@ -1074,20 +1220,6 @@ class MainActivity : Activity() {
         val count=tr("%1\$s languages",languages.size)
         val info=if(tiny) "" else Models.downloadSize(this,model)+" · "+count
         val subtitle=text(info,12f,muted).apply { setPadding(0,dp(3),0,0) }
-        val arrow=ImageView(this).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Down,dp(15),muted)) }
-        val summary=LinearLayout(this).apply {
-            gravity=Gravity.CENTER_VERTICAL;isFocusable=true;minimumHeight=dp(50)
-            contentDescription=model.title+" · "+info
-            addView(ModelCredits.logo(this@MainActivity,prefs,model.id),LinearLayout.LayoutParams(dp(31),dp(31)).apply { marginEnd=dp(10) })
-            addView(vertical().apply {
-                addView(LinearLayout(this@MainActivity).apply {
-                    gravity=Gravity.CENTER_VERTICAL
-                    addView(text(model.title,16f,bold=true),LinearLayout.LayoutParams(-2,-2,1f))
-                    addView(arrow,LinearLayout.LayoutParams(dp(15),dp(15)).apply { marginStart=dp(4) })
-                },LinearLayout.LayoutParams(-2,-2))
-                addView(subtitle)
-            },LinearLayout.LayoutParams(0,-2,1f))
-        }
         val action=button(tr("Download")) {
             if(Models.downloading(this,model)) Downloads.cancel(this,"model:${model.id}")
             else if(tiny && !Models.ready(this,model)) {
@@ -1108,24 +1240,12 @@ class MainActivity : Activity() {
             minHeight=dp(48);minWidth=dp(84);maxWidth=dp(124);textSize=13f
             setPadding(dp(9),dp(8),dp(9),dp(8))
         }
-        val header=LinearLayout(this).apply {
-            gravity=Gravity.CENTER_VERTICAL
-            addView(summary,LinearLayout.LayoutParams(0,-2,1f).apply { marginEnd=dp(8) })
-            addView(action)
-        }
-        box.addView(header)
         val details=vertical().apply {
             visibility=View.GONE
             addView(text(tr(model.detail),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             addView(modelLanguageFlags(languages))
         }
-        box.addView(details)
-        summary.setOnClickListener {
-            val expand=details.visibility==View.GONE
-            details.visibility=if(expand) View.VISIBLE else View.GONE
-            arrow.rotation=if(expand) 180f else 0f
-            refresh()
-        }
+        val summary=modelHeader(box,model.id,model.title,subtitle,action,details)
         val red=if(prefs.appLight) 0xffb3261e.toInt() else 0xfff05c5e.toInt()
         val delete=ImageButton(this).apply {
             setImageDrawable(FeelIcon(FeelIcon.Kind.Trash,dp(18),red))
@@ -1156,13 +1276,25 @@ class MainActivity : Activity() {
             addView(delete,LinearLayout.LayoutParams(dp(48),dp(48)).apply { marginStart=dp(8) })
         }
         box.addView(status)
-        val manage=if(tiny) button(tr("Manage languages"),icon=FeelIcon.Kind.Globe) { tinyLanguages(languages) } else null
-        if(manage!=null) box.addView(manage,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(6) })
+        val manage=if(tiny) text(tr("Manage languages"),14f).apply {
+            gravity=Gravity.CENTER_VERTICAL;minHeight=dp(48);isFocusable=true
+            compoundDrawablePadding=dp(10)
+            val next=FeelIcon(FeelIcon.Kind.Next,dp(17),muted).apply { isAutoMirrored=true }
+            setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(FeelIcon.Kind.Globe,dp(20),accent),null,next,null)
+            setPaddingRelative(dp(5),dp(6),dp(3),dp(6))
+            background=RippleDrawable(android.content.res.ColorStateList.valueOf(control),null,shape(Color.WHITE,12))
+            setOnClickListener { tinyLanguages(languages) }
+        } else null
+        val divider=if(manage!=null) View(this).apply { setBackgroundColor(if(prefs.appLight) surface else control) } else null
+        if(manage!=null) {
+            box.addView(divider,LinearLayout.LayoutParams(-1,dp(1)).apply { topMargin=dp(8) })
+            box.addView(manage,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=-dp(6) })
+        }
         updates.add {
             val ready=Models.ready(this,model)
             val state=Models.downloadState(this,model)?.takeIf { it.active || !ready || tiny && it.message.startsWith("Download failed") }
             val active=state?.active==true
-            if(box.isActivated && (active || ready)) speechPulse?.cancel()
+            if(box.isActivated && (active || ready)) modelPulse?.cancel()
             if(tiny && !ready) initial=if(active) prefs.tinyRequest else TinyAsr.initial(this,prefs)
             val size=if(tiny && !ready) TinyAsr.downloadSize(this,initial) else ""
             val cached=tiny && !ready && initial.isNotEmpty() && size.isEmpty()
@@ -1180,6 +1312,7 @@ class MainActivity : Activity() {
                     summary.contentDescription=model.title+" · "+detail
                 }
                 manage.visibility=if(ready || !active && initial.isNotEmpty() && TinyAsr.installed(this)) View.VISIBLE else View.GONE
+                divider?.visibility=manage.visibility
                 manage.isEnabled=!active && !Models.deleting(model)
             }
             delete.visibility=if(installed && !active) View.VISIBLE else View.GONE
@@ -1288,5 +1421,5 @@ class MainActivity : Activity() {
     }
     override fun onDestroy() { main.removeCallbacks(poll);updates.clear();themeSound?.close();feedback?.close(); super.onDestroy() }
     override fun onResume() { super.onResume();if(page=="layout" || page=="statistics") show(page);main.removeCallbacks(poll);main.post(poll) }
-    override fun onPause() { speechPulse?.cancel();main.removeCallbacks(poll);super.onPause() }
+    override fun onPause() { modelPulse?.cancel();main.removeCallbacks(poll);super.onPause() }
 }

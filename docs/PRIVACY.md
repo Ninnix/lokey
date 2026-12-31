@@ -10,7 +10,7 @@ choose to open have their own privacy policies.
 
 - Lokey processes typing, translation and dictation on your device.
 - The app you type in receives the text you insert and handles it under its own policy.
-- Model downloads share your IP address with Hugging Face and its delivery providers.
+- Model downloads share your IP address with Hugging Face or GitHub and their delivery providers.
 - Learning and typing statistics are off by default. You can erase each separately.
 
 ## Contact
@@ -164,8 +164,10 @@ to read that image. The selected app then handles the shared copy.
 
 ## Network connections and third parties
 
-Downloading a model sends an HTTPS request to Hugging Face and its file
-delivery providers. Requests identify the model file and may include standard
+Downloading TinyTranslate files sends HTTPS requests to GitHub. Pack names
+can identify the requested languages and direction. Other model downloads
+use Hugging Face. These services and their delivery providers receive the
+requested file name. Requests may include standard
 HTTP information such as your IP address, client software information, and
 byte ranges needed to resume a download. These providers can process and
 retain request information under their own policies. Hugging Face's policy

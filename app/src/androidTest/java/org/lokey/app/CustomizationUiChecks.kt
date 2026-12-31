@@ -272,13 +272,13 @@ object CustomizationUiChecks {
         }
         return report
     }
+    private fun capture(view:View,name:String) {
+        val image=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
+        view.draw(android.graphics.Canvas(image))
+        File(view.context.filesDir,name+".png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+        image.recycle()
+    }
     private fun tinyGrid(test:Instrumentation,context:Context,button:TextView) {
-        fun capture(view:View,name:String) {
-            val image=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
-            view.draw(android.graphics.Canvas(image))
-            File(context.filesDir,name+".png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
-            image.recycle()
-        }
         test.runOnMainSync {
             capture(button.parent as View,"tiny-card")
             check(button.isShown && button.performClick())
@@ -293,7 +293,8 @@ object CustomizationUiChecks {
             check(toggles.size==37 && toggles.map { it.contentDescription }.distinct().size==37)
             check(toggles.filter { it.isChecked }.map { it.contentDescription }.toSet()==setOf("English","Italian"))
             if(context.resources.configuration.screenWidthDp>=360 && context.resources.configuration.fontScale<=1f)
-                check(toggles[0].parent==toggles[1].parent)
+                check(toggles[0].parent.parent==toggles[2].parent.parent)
+            check(toggles.all { it.text.contains('\n') && it.lineCount>=2 && it.layout.getLineEnd(it.lineCount-1)==it.text.length })
             val labels=items.filterIsInstance<TextView>()
             check(labels.none { "Filipino" in it.text || "Maltese" in it.text || "Qwen3 ASR" in it.text || "Parakeet" in it.text })
             capture(root,"tiny-grid")
@@ -307,10 +308,31 @@ object CustomizationUiChecks {
             check(Prefs(context).tinyLanguages==listOf("es") && !Models.downloading(context,Models.tiny))
         }
     }
+    private fun guidedModel(test:Instrumentation,action:View) {
+        val guided=action.parent.parent as View
+        check(action.isEnabled && !action.isSelected)
+        if(android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            val end=SystemClock.uptimeMillis()+8000
+            var active=true;var pulsed=false
+            while(active && SystemClock.uptimeMillis()<end) {
+                test.runOnMainSync {
+                    active=guided.isActivated
+                    if(guided.scaleX>1f) pulsed=true
+                }
+                SystemClock.sleep(40)
+            }
+            check(pulsed && !active && guided.scaleX==1f && guided.scaleY==1f)
+        }
+        val visible=android.graphics.Rect()
+        test.runOnMainSync { action.getLocalVisibleRect(visible) }
+        check(visible.height()==action.height && visible.width()==action.width) { "Clipped model action: $visible" }
+    }
     fun models(test:Instrumentation,context:Context):JSONObject {
         Acceleration.await()
+        check(!context.getSystemService(android.app.KeyguardManager::class.java).isKeyguardLocked) { "Unlock the screen for modelui" }
         val prefs=Prefs(context)
         val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
+        val previousTarget=store.getString("translation_target",null)
         val original=listOf("tiny_languages","tiny_request","setup_language","layout","quick_layouts").associateWith { store.getString(it,null) }
         val tiny=BuildConfig.TINY_ASR && !Models.downloading(context,Models.tiny)
         val grid=tiny && android.os.Build.VERSION.SDK_INT>=29 && TinyAsr.missing(context,listOf("it","en")).isEmpty()
@@ -320,6 +342,7 @@ object CustomizationUiChecks {
             prefs.tinyLanguages=emptyList()
         }
         val activity=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","models").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        test.runOnMainSync { activity.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
         fun page()=views(activity.window.decorView)
         try {
             lateinit var views:List<View>
@@ -331,8 +354,26 @@ object CustomizationUiChecks {
             check(actions.toSet()==expected && actions.size==expected.size)
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
-            check(labels.containsAll(listOf("Prediction","Speak","Models & inference credits")))
-            check(views.count { it.contentDescription?.toString()?.endsWith(" logo")==true }==actions.size)
+            check(labels.containsAll(listOf("Prediction","Speak","Translate","TinyTranslate","Models & inference credits")))
+            check(views.count { it.contentDescription?.toString()?.endsWith(" logo")==true }==actions.size+1)
+            val translate=views.single { it.contentDescription?.startsWith("TinyTranslate · ")==true }
+            check(CustomizationUiChecks.views(translate).any { it.contentDescription=="Telegram logo" })
+            val card=translate.parent.parent as View
+            val remove=views.single { it.contentDescription=="Delete TinyTranslate?" }
+            check(!remove.isShown)
+            test.runOnMainSync {
+                capture(card,"translate-card")
+                check(translate.performClick())
+            }
+            test.waitForIdleSync()
+            test.runOnMainSync {
+                if(TinyTranslate.directory(context).isDirectory && Downloads.state(context,TinyTranslate.key)?.active!=true)
+                    check(remove.isShown && remove is TextView && remove.text=="Delete")
+                capture(card,"translate-details")
+                translate.performClick()
+            }
+            test.waitForIdleSync()
+            check(!remove.isShown)
             check(views.any { it.contentDescription=="Cohere Labs logo" })
             val models=Models.text+Models.voices
             for(model in models) {
@@ -395,7 +436,8 @@ object CustomizationUiChecks {
                 val selected=buttons.first { it.isSelected };val available=buttons.first { !it.isSelected }
                 check(selected.currentTextColor!=available.currentTextColor)
             }
-            val ranks=views.filterIsInstance<TextView>().filter { it.text.toString() in listOf("Prediction","Speak") }
+            val ranks=views.filterIsInstance<TextView>().filter { it.text.toString() in listOf("Prediction","Speak","Translate") }
+            check(ranks.map { it.text.toString() }==listOf("Prediction","Speak","Translate"))
             check(ranks.all { it.textSize>=19*context.resources.displayMetrics.density })
             val credits=views.filterIsInstance<TextView>().first { it.text.toString()=="Models & inference credits" }
             val allowed=context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -403,12 +445,12 @@ object CustomizationUiChecks {
             check(mic.isSelected==allowed && mic.isClickable && mic.compoundDrawablesRelative[0] is FeelIcon)
             val language=views.filterIsInstance<TextView>().single { it.contentDescription=="Automatic model language" }
             check(language.text.startsWith(ModelLanguages.selected(context,prefs).flag()))
-            check(views.indexOf(credits)>views.indexOf(mic))
+            check(views.indexOf(mic)<views.indexOf(ranks.last()) && views.indexOf(translate)<views.indexOf(credits))
             SystemClock.sleep(300)
             val bitmap=test.uiAutomation.takeScreenshot() ?: error("Cannot capture model page")
             File(context.filesDir,"models-clean.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
             val pins=JSONObject(context.assets.open("runtimes.json").bufferedReader().use { it.readText() })
-            check(pins.keys().asSequence().toSet()==setOf("loina-core","llama.cpp","whisper.cpp","tinyasr"))
+            check(pins.keys().asSequence().toSet()==setOf("loina-core","llama.cpp","whisper.cpp","tinyasr","tinytranslate"))
             for(name in pins.keys()) check(pins.getJSONObject(name).getString("revision").matches(Regex("[a-f0-9]{40}")))
             for(model in ModelCredits.all) check(context.assets.open("licenses/${model.file}").use { it.readBytes() }.size>1000)
             val creditsActivity=test.startActivitySync(Intent().setClass(context,CreditsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -421,7 +463,7 @@ object CustomizationUiChecks {
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
             val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)","MXC48")
             check(providerLabels.windowed(people.size).contains(people))
-            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp")))
+            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp","TinyTranslate")))
             check("Mechanical switch recordings" !in providerLabels)
             check("Model license" !in providerLabels)
             test.runOnMainSync {
@@ -457,38 +499,52 @@ object CustomizationUiChecks {
                 }
                 test.waitForIdleSync()
                 val target=Models.recommended(ModelLanguages.dictationLanguage(context,prefs)).second
-                lateinit var guided:View
                 lateinit var action:View
                 test.runOnMainSync {
                     action=page().single { it.contentDescription=="Model action: $target" }
-                    guided=action.parent.parent as View
                 }
-                check(!action.isSelected)
-                if(android.animation.ValueAnimator.areAnimatorsEnabled()) {
-                    val end=SystemClock.uptimeMillis()+8000
-                    var active=true;var pulsed=false
-                    while(active && SystemClock.uptimeMillis()<end) {
-                        test.runOnMainSync {
-                            active=guided.isActivated
-                            if(guided.scaleX>1f) pulsed=true
-                        }
-                        SystemClock.sleep(40)
+                guidedModel(test,action)
+            }
+            val from=ModelLanguages.selected(context,prefs).name
+            val missing=Translation.languages(context).firstOrNull { it!=from && TinyTranslate.files(context,Translation.Direction(from,it))==null }
+            val guide=missing!=null && prefs.toolEnabled("translate") && Downloads.state(context,TinyTranslate.key)?.active!=true
+            if(guide) {
+                prefs.translationTarget=checkNotNull(missing)
+                test.runOnMainSync { page().filterIsInstance<TextView>().single { it.text=="Keyboard" }.performClick() }
+                test.waitForIdleSync()
+                test.runOnMainSync {
+                    val keys=page().filterIsInstance<KeyboardView>().single().accessibilityNodeProvider
+                    val tools=(0 until keys.createAccessibilityNodeInfo(View.NO_ID)!!.childCount).first {
+                        keys.createAccessibilityNodeInfo(it)?.contentDescription?.startsWith("?123")==true
                     }
-                    check(pulsed && !active && guided.scaleX==1f && guided.scaleY==1f)
+                    check(keys.performAction(tools,AccessibilityNodeInfo.ACTION_LONG_CLICK,null))
+                    val item=keyboardTools.indices.first { keys.createAccessibilityNodeInfo(2000+it)?.contentDescription=="Translate" }
+                    check(keys.performAction(2000+item,AccessibilityNodeInfo.ACTION_CLICK,null))
                 }
-                val visible=android.graphics.Rect()
-                test.runOnMainSync { action.getLocalVisibleRect(visible) }
-                check(visible.height()==action.height && visible.width()==action.width) { "Clipped speech action: $visible" }
+                test.waitForIdleSync();SystemClock.sleep(400)
+                lateinit var action:TextView
+                test.runOnMainSync {
+                    val summary=page().single { it.contentDescription=="TinyTranslate · $from → $missing" }
+                    val header=CustomizationUiChecks.views(summary.parent as View).filterIsInstance<TextView>()
+                    check(header.any { it.text=="$from → $missing" })
+                    action=header.single { it.text=="Download" }
+                    capture(activity.window.decorView,"translate-guided")
+                }
+                guidedModel(test,action)
+                check(Downloads.state(context,TinyTranslate.key)?.active!=true)
             }
             return JSONObject().put("tiny_language_grid",grid).put("tiny_first_download",first)
                 .put("curated_models",actions.size).put("compact_sizes_and_languages",true).put("expandable_flags",true)
                 .put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)
                 .put(if(installed.isEmpty()) "suggested_text_only" else "selected_and_available_colors_differ",true)
-                .put("provider_logos",actions.size).put("large_section_titles",true).put("credits_below_microphone",true)
+                .put("provider_logos",actions.size+1).put("large_section_titles",true).put("credits_below_microphone",true)
+                .put("translate_below_speak",true).put("translate_tool_highlight",guide)
+                .put("translation_delete_in_details",true)
                 .put("pinned_runtime_sources",pins.length()).put("model_licenses_available_offline",ModelCredits.all.size)
                 .put("developer_and_contributors_separate",true).put("input_and_design_credits_separate",true)
         } finally {
             test.runOnMainSync { activity.finish() }
+            store.edit().putString("translation_target",previousTarget).apply()
             if(grid || first) store.edit().apply { original.forEach { (key,value) -> putString(key,value) } }.apply()
         }
     }

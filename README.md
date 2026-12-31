@@ -29,9 +29,10 @@ and a few small models chosen for work that belongs on a phone.
   Or enable One-tap speech in Feel for a floating microphone with stop and
   pause/resume controls. Grant overlay permission to drag it outside the
   keyboard, or keep it beside predictions without that permission.
-* Translate into another app's text field with LFM or Qwen, using the same
-  text model that supplies prediction and autocorrection. Once translation
-  finishes, press Enter to keep the result and continue typing in the app.
+* Hold **?123** and choose **Translate**. If your language pair needs a
+  download, Lokey highlights TinyTranslate under **Models → Translate**.
+  Tap either language in the translation bar to change it. Press Enter to
+  keep the result and continue typing in the app.
 * Hold Shift for Caps Lock. Tap Shift once to turn it off.
 * Use native script layouts, accent menus and bundled input converters.
 * Change key colors, save designs, create layouts, and choose recorded switch
@@ -65,16 +66,16 @@ remain separate choices. See [supported languages](docs/LANGUAGES.md).
 
 | Model | Use | Approximate download |
 | --- | --- | --- |
-| LFM 2.5 · 350M | Prediction, autocorrection and translation | 230 MB |
-| Qwen 3.5 · 0.8B | Prediction, autocorrection and translation | 533 MB |
+| LFM 2.5 · 350M | Prediction, autocorrection and fallback translation | 230 MB |
+| Qwen 3.5 · 0.8B | Prediction, autocorrection and fallback translation | 533 MB |
+| TinyTranslate | Default translator for 39 languages | 47 MB English → Italian, 62 MB both ways |
 | Parakeet v3 · 0.6B | Dictation in 25 languages | 418 MB |
 | Qwen3 ASR · 0.6B | Dictation in 30 languages | 631 MB download, including its encoder |
 | Cohere Transcribe 2 Nano · 456M | Dictation in 14 languages | 335 MB |
 
-Lokey uses one active text model for prediction, autocorrection and translation,
-and one speech model for dictation. An LFM-only installation uses LFM for all
-three text functions; Qwen is not required. Automatic chooses this pair for
-your language and hardware.
+TinyTranslate runs independently of the text and speech models. If you switch
+languages during a draft, an installed LFM or Qwen can translate offline
+while you get the new packs. Automatic chooses text and speech models for your language and hardware.
 Supported Qualcomm Hexagon devices can use the NPU; CPU execution remains
 available. Model files are downloaded separately from the app.
 
@@ -82,7 +83,7 @@ available. Model files are downloaded separately from the app.
 
 ## Build
 
-Use JDK 17 or later, Android SDK 37, NDK 28.2.13676358 and CMake 3.31.6.
+Use JDK 17 or later, Android SDK 37, NDK 28.2.13676358 CMake 3.31.6 and Rust with the ARM64 Android target.
 
 ```sh
 ./gradlew :app:assembleDebug
@@ -98,7 +99,7 @@ Prediction, translation and speech recognition run locally. The app has no
 advertising or analytics SDK. Clipboard history, settings, custom designs and
 speed-test records use Android's private app storage.
 
-Model downloads contact Hugging Face and its delivery providers, which receive
+Model downloads contact Hugging Face or GitHub and their delivery providers, which receive
 network request information such as your IP address. Text and microphone audio
 are not part of those requests. Opening an external link or sharing a result
 uses the app you choose.
@@ -126,7 +127,8 @@ Italian UI translations and autocorrect.
 Thanks to [MXC48](https://github.com/MXC48) for improving the French AZERTY layout.
 
 Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
-[llama.cpp](https://github.com/Loina-AI/llama.cpp) and
+[llama.cpp](https://github.com/Loina-AI/llama.cpp),
+[TinyTranslate](https://github.com/dkaraush/tinytranslate) and
 [whisper.cpp](https://github.com/Loina-AI/whisper.cpp).
 Their exact revisions are pinned in [runtimes.json](runtimes.json).
 

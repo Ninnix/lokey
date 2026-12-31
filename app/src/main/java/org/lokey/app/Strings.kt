@@ -6,6 +6,7 @@ import java.util.Locale
 object Strings {
     internal val ids=mapOf(
         "Manage languages" to R.string.ui_manage_languages,
+        "Swap languages" to R.string.ui_swap_languages,
         "TinyLID chooses one enabled language per recording. Shared packs download once." to R.string.ui_tinyasr,
         "One-tap speech" to R.string.ui_one_tap_speech,
         "Tap the floating microphone to record hands-free. Pause, resume or stop when ready." to R.string.ui_one_tap_speech_description,
@@ -100,7 +101,7 @@ object Strings {
         "Apply" to R.string.ui_apply,
         "Arabic & Persian" to R.string.ui_arabic_persian,
         "Arabic script" to R.string.ui_arabic_script,
-        "Auto → %1\$s" to R.string.ui_auto_1_s,
+        "%1\$s (Auto)" to R.string.ui_auto_1_s,
         "Autocorrect" to R.string.ui_autocorrect,
         "Automatic" to R.string.ui_automatic,
         "Automatic keyboard layout" to R.string.ui_automatic_keyboard_layout,
@@ -314,7 +315,7 @@ object Strings {
         "Mint" to R.string.ui_mint,
         "Miss · combo reset     %1\$s pts" to R.string.ui_miss_combo_reset_1_s_pts,
         "Model action: %1\$s" to R.string.ui_model_action_1_s,
-        "Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device." to R.string.ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad,
+        "Model downloads send your IP address to Hugging Face or GitHub. Typing and audio stay on your device." to R.string.ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad,
         "Model license" to R.string.ui_model_license,
         "Model weights and inference code have separate licenses. Their notices are available here offline." to R.string.ui_model_weights_and_inference_code_have_separate_licenses_their_not,
         "Models" to R.string.ui_models,

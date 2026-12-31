@@ -28,6 +28,7 @@ object Native {
     external fun transcribe(samples:FloatArray,language:String=""):String
     external fun cancelSpeech()
     external fun loadTranslator(path:String):Boolean
+    external fun loadTinyTranslator(packs:Array<String>,threads:Int,beam:Int):Boolean
     external fun translate(request:String,epoch:Long,sink:Translation.Sink):String
     external fun cancelTranslation():Long
     external fun closeTranslator()

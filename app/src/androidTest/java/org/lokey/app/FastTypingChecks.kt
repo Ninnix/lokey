@@ -401,6 +401,7 @@ object FastTypingChecks {
                 field.context.getSystemService(android.view.inputmethod.InputMethodManager::class.java).restartInput(field)
             }
             val (hostIme,keys)=awaitKeyboard(hostType)
+            val setupIntent=MainActivity.translationSetup(context,Translation.initial(context,prefs))
             test.runOnMainSync {
                 fun findControl(view:View,label:String):View? {
                     if(view.contentDescription==context.tr(label)) return view
@@ -414,19 +415,21 @@ object FastTypingChecks {
                     return (0..60).first { nodes.createAccessibilityNodeInfo(it)?.contentDescription?.startsWith(name)==true }
                 }
                 action("Done")
-                hostIme.tool("translate")
-                val source=control("Translation source") as LocalEditor
-                keys.accessibilityNodeProvider.performAction(action("Enter"),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null)
-                check(source.text.toString()=="\n" && submitted==0 && output.isEmpty())
-                control("Choose translation language").performClick()
-                val search=control("Search languages") as LocalEditor
-                search.setText("jap")
-                check(!keys.speechAllowed)
-                keys.accessibilityNodeProvider.performAction(action("Search"),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null)
-                check(prefs.translationTarget=="Japanese" && source.text.toString()=="\n" && submitted==0)
-                action("Enter")
-                control("Close translation").performClick()
-                action("Done")
+                if(setupIntent==null) {
+                    hostIme.tool("translate")
+                    val source=control("Translation source") as LocalEditor
+                    keys.accessibilityNodeProvider.performAction(action("Enter"),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null)
+                    check(source.text.toString()=="\n" && submitted==0 && output.isEmpty())
+                    control("Choose translation language").performClick()
+                    val search=control("Search languages") as LocalEditor
+                    search.setText("jap")
+                    check(!keys.speechAllowed)
+                    keys.accessibilityNodeProvider.performAction(action("Search"),android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,null)
+                    check(prefs.translationTarget=="Japanese" && source.text.toString()=="\n" && submitted==0)
+                    action("Enter")
+                    control("Close translation").performClick()
+                    action("Done")
+                } else check(setupIntent.getStringExtra("page")=="models" && setupIntent.getStringExtra("suggestModel")=="translate")
                 if(prefs.launcher) {
                     hostIme.tool("apps")
                     val query=control("Search apps") as LocalEditor
@@ -439,7 +442,8 @@ object FastTypingChecks {
                     action("Done")
                 }
             }
-            return JSONObject().put("translation_enter_and_search",true).put("enter_and_done",true).put("neovim_keys",true).put("plain_editor_reads",0).put("unicode_backspace",true).put("enter_and_arrows",true)
+            return JSONObject().put(if(setupIntent==null) "translation_enter_and_search" else "translation_setup_intent",true)
+                .put("enter_and_done",true).put("neovim_keys",true).put("plain_editor_reads",0).put("unicode_backspace",true).put("enter_and_arrows",true)
                 .put("hangul_composition",true).put("dead_keys_and_pending_delete",true).put("text_connection_backspaces",legacyDeletes)
         } finally {
             test.runOnMainSync { prefs.translationTarget=target;prefs.neovim=oldNeovim;prefs.setupComplete=setup;prefs.layout=originalLayout;activity?.finish() }

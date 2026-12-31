@@ -58,7 +58,7 @@
     <string name="ui_apply">"Apply"</string>
     <string name="ui_arabic_persian">"Arabic &amp; Persian"</string>
     <string name="ui_arabic_script">"Arabic script"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Autocorrect"</string>
     <string name="ui_automatic">"Automatic"</string>
     <string name="ui_automatic_keyboard_layout">"Automatic keyboard layout"</string>
@@ -273,7 +273,7 @@
     <string name="ui_mint">"Mint"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · combo reset     %1$s pts"</string>
     <string name="ui_model_action_1_s">"Model action: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Model downloads send your IP address to Hugging Face or GitHub. Typing and audio stay on your device."</string>
     <string name="ui_model_license">"Model license"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Model weights and inference code have separate licenses. Their notices are available here offline."</string>
     <string name="ui_models">"Models"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Combo %1$s"</string>
     <string name="ui_next_goal">"Next goal · %1$s"</string>
     <string name="ui_manage_languages">"Manage languages"</string>
+    <string name="ui_swap_languages">"Swap languages"</string>
     <string name="ui_tinyasr">"TinyLID chooses one enabled language per recording. Shared packs download once."</string>
 </resources>

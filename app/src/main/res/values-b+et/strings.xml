@@ -58,7 +58,7 @@
     <string name="ui_apply">"Rakenda muudatused"</string>
     <string name="ui_arabic_persian">"araabia ja pärsia keel"</string>
     <string name="ui_arabic_script">"araabia kiri"</string>
-    <string name="ui_auto_1_s">"Automaatne → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Automaatne)"</string>
     <string name="ui_autocorrect">"Automaatne parandamine"</string>
     <string name="ui_automatic">"Automaatne"</string>
     <string name="ui_automatic_keyboard_layout">"Automaatne klaviatuuripaigutus"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Mint"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · kombineeritud lähtestamine %1$s punktid"</string>
     <string name="ui_model_action_1_s">"Mudeli tegevus: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Mudeli allalaadimine ühendub Hugging Face\'iga, mis saab teie IP-aadressi. Sisestamine ja heli jäävad teie seadmesse."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Mudeli allalaadimine ühendub Hugging Face / GitHub\'iga, mis saab teie IP-aadressi. Sisestamine ja heli jäävad teie seadmesse."</string>
     <string name="ui_model_license">"Litsentsi näidis"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Mudeli kaaludel ja järelduskoodil on eraldi litsentsid. Nende teated on siin saadaval võrguühenduseta."</string>
     <string name="ui_models">"Mudelid"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Seeria %1$s"</string>
     <string name="ui_next_goal">"Järgmine eesmärk · %1$s"</string>
     <string name="ui_manage_languages">"Halda keeli"</string>
+    <string name="ui_swap_languages">"Vaheta keeled"</string>
     <string name="ui_tinyasr">"TinyLID valib iga salvestise jaoks ühe lubatud keele. Ühised paketid laaditakse alla ainult üks kord."</string>
 </resources>

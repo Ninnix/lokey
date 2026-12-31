@@ -58,7 +58,7 @@
     <string name="ui_apply">"Módosítások alkalmazása"</string>
     <string name="ui_arabic_persian">"arab és perzsa"</string>
     <string name="ui_arabic_script">"Arab írás"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Automatikus javítás"</string>
     <string name="ui_automatic">"Automatikus"</string>
     <string name="ui_automatic_keyboard_layout">"Automatikus billentyűzetkiosztás"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Menta"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · kombinált visszaállítás %1$s pts"</string>
     <string name="ui_model_action_1_s">"Modellművelet: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"A modellletöltések csatlakoznak a Hugging Face-hez, amely megkapja az Ön IP-címét. A gépelés és a hang az eszközön marad."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"A modellletöltések csatlakoznak a Hugging Face / GitHub-hez, amely megkapja az Ön IP-címét. A gépelés és a hang az eszközön marad."</string>
     <string name="ui_model_license">"Licencminta"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"A modellsúlyok és a következtetési kódok külön licenccel rendelkeznek. Értesítéseik itt érhetők el offline módban."</string>
     <string name="ui_models">"Modellek"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Sorozat %1$s"</string>
     <string name="ui_next_goal">"Következő cél · %1$s"</string>
     <string name="ui_manage_languages">"Nyelvek kezelése"</string>
+    <string name="ui_swap_languages">"Nyelvek felcserélése"</string>
     <string name="ui_tinyasr">"A TinyLID felvételenként egy engedélyezett nyelvet választ. A közös csomagokat csak egyszer tölti le."</string>
 </resources>

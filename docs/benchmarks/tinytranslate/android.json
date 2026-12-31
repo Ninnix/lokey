@@ -1,0 +1,362 @@
+{
+  "translation": {
+    "languages": 39,
+    "cases": [
+      {
+        "source": "Ciao, come stai?",
+        "target": "English",
+        "text": "Hi, how are you?",
+        "error": null,
+        "updates": 0,
+        "ms": 738
+      },
+      {
+        "source": "Hello, how are you?",
+        "target": "Italian",
+        "text": "Ciao, come stai?",
+        "error": null,
+        "updates": 0,
+        "ms": 675
+      },
+      {
+        "source": "Good morning, my friend.",
+        "target": "Spanish",
+        "text": "Buenos días, amigo.",
+        "error": null,
+        "updates": 0,
+        "ms": 671
+      },
+      {
+        "source": "Thank you very much.",
+        "target": "French",
+        "text": "Merci beaucoup.",
+        "error": null,
+        "updates": 0,
+        "ms": 688
+      },
+      {
+        "source": "Hello, how are you?",
+        "target": "Japanese",
+        "text": "こんにちは、元気ですか?",
+        "error": null,
+        "updates": 0,
+        "ms": 677
+      }
+    ],
+    "stale_requests_cancelled": true
+  },
+  "translationmodels": {
+    "selected_source": true,
+    "cache_tracks_source": true,
+    "tiny_directions": true,
+    "distinct_greetings": true,
+    "lfm_only_uses_lfm": true,
+    "qwen_only_uses_qwen": true,
+    "shared_text_selection": true,
+    "manual_model_respected": true,
+    "cache_tracks_model": true,
+    "cases": [
+      {
+        "model": "lfm",
+        "source": "Good morning.",
+        "from": "English",
+        "target": "French",
+        "text": "Bonne matinée.",
+        "error": null,
+        "busy_updates": 2,
+        "ms": 2459
+      },
+      {
+        "model": "lfm",
+        "source": "Good morning.",
+        "from": "English",
+        "target": "French",
+        "text": "Bonne matinée.",
+        "error": null,
+        "busy_updates": 0,
+        "ms": 0
+      },
+      {
+        "model": "lfm",
+        "source": "Apri una pull request su GitHub per il ramo tiny-asr.",
+        "from": "Italian",
+        "target": "English",
+        "text": "Open a pull request on GitHub for the tiny-asr branch.",
+        "error": null,
+        "busy_updates": 3,
+        "ms": 1216
+      },
+      {
+        "model": "lfm",
+        "source": "Buonasera.",
+        "from": "Italian",
+        "target": "English",
+        "text": "Good evening.",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 1022
+      },
+      {
+        "model": "lfm",
+        "source": "Ciao, come stai?",
+        "from": "Italian",
+        "target": "English",
+        "text": "Hello, how are you?",
+        "error": null,
+        "busy_updates": 2,
+        "ms": 1082
+      },
+      {
+        "model": "lfm",
+        "source": "Ciao, come va?",
+        "from": "Italian",
+        "target": "English",
+        "text": "Hello, how's it going?",
+        "error": null,
+        "busy_updates": 2,
+        "ms": 1068
+      },
+      {
+        "model": "lfm",
+        "source": "Ciao!",
+        "from": "Italian",
+        "target": "English",
+        "text": "Hello!",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 992
+      },
+      {
+        "model": "lfm",
+        "source": "Ci vediamo alle 8, Luca.",
+        "from": "Italian",
+        "target": "English",
+        "text": "We will meet at 8, Luca.",
+        "error": null,
+        "busy_updates": 3,
+        "ms": 1146
+      },
+      {
+        "model": "qwen",
+        "source": "Apri una pull request su GitHub per il ramo tiny-asr.",
+        "from": "Italian",
+        "target": "English",
+        "text": "Open a pull request on GitHub for the tiny-asr branch.",
+        "error": null,
+        "busy_updates": 6,
+        "ms": 2327
+      },
+      {
+        "model": "qwen",
+        "source": "Ciao, come stai?",
+        "from": "Italian",
+        "target": "English",
+        "text": "Hello, how are you?",
+        "error": null,
+        "busy_updates": 3,
+        "ms": 1596
+      },
+      {
+        "model": "qwen",
+        "source": "Buonasera.",
+        "from": "Italian",
+        "target": "English",
+        "text": "Good evening.",
+        "error": null,
+        "busy_updates": 2,
+        "ms": 1445
+      },
+      {
+        "model": "qwen",
+        "source": "Ti va un caffè?",
+        "from": "Italian",
+        "target": "English",
+        "text": "Do you need a coffee?",
+        "error": null,
+        "busy_updates": 3,
+        "ms": 1601
+      },
+      {
+        "model": "qwen",
+        "source": "Good morning.",
+        "from": "English",
+        "target": "French",
+        "text": "Bonjour.",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 1412
+      },
+      {
+        "model": "lfm",
+        "source": "Good morning.",
+        "from": "English",
+        "target": "French",
+        "text": "Bonne matinée.",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 1166
+      },
+      {
+        "model": "lfm",
+        "source": "Good morning.",
+        "from": "English",
+        "target": "Spanish",
+        "text": "Buenos días.",
+        "error": null,
+        "busy_updates": 2,
+        "ms": 1060
+      },
+      {
+        "model": "lfm",
+        "source": "Thank you.",
+        "from": "English",
+        "target": "French",
+        "text": "Merci.",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 1002
+      },
+      {
+        "model": "tiny",
+        "source": "Apri una pull request su GitHub per il ramo tiny-asr.",
+        "from": "Italian",
+        "target": "English",
+        "text": "Open a pull request on GitHub for the tiny-asr branch.",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 749
+      },
+      {
+        "model": "tiny",
+        "source": "Can you send me the address?",
+        "from": "English",
+        "target": "Italian",
+        "text": "Puoi inviarmi l'indirizzo?",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 693
+      },
+      {
+        "model": "tiny",
+        "source": "Ti va un caffè?",
+        "from": "Italian",
+        "target": "English",
+        "text": "Would you like a coffee?",
+        "error": null,
+        "busy_updates": 1,
+        "ms": 678
+      }
+    ]
+  },
+  "localization": {
+    "passed": true
+  },
+  "tinyasr": {
+    "passed": true
+  },
+  "modelpolicy": {
+    "passed": true
+  },
+  "smoke": {
+    "tiny": {
+      "model": "tiny",
+      "cases": 4,
+      "baseline_kib": 103180,
+      "retained_kib": 200732,
+      "cancellation": true,
+      "recovery": "Ciao!",
+      "peak_kib": 204364,
+      "pss_samples": 6,
+      "released_kib": 104928
+    },
+    "lfm": {
+      "model": "lfm",
+      "cases": 4,
+      "baseline_kib": 102945,
+      "retained_kib": 357226,
+      "peak_kib": 403869,
+      "pss_samples": 25,
+      "released_kib": 60802
+    },
+    "qwen": {
+      "model": "qwen",
+      "cases": 4,
+      "baseline_kib": 103264,
+      "retained_kib": 734379,
+      "peak_kib": 781072,
+      "pss_samples": 50,
+      "released_kib": 61271
+    }
+  },
+  "apk_sha256": {
+    "app-debug-androidTest.apk": "f6c2022cb8d66b20ecc8d9e8bde26b3ffce564334397601cbc058a6cd63363da",
+    "app-debug.apk": "e900319a3496522380155098ed73e053192efb7574f3c78abbdefe02d23ac479",
+    "benchmark-test.apk": "7a2b7d5f801a99c00317b327f8504979406e1f32022071fb6ddc47b14aa3396c",
+    "benchmark.apk": "c49885fc4370e17c7af4bbdd304d491c2a1b309dffda99233da14833d6c53f43"
+  },
+  "liblokey_sha256": "1e4d818b12ab10b660e5553d023f885cc31b87560819c37f7ec060064828396c",
+  "default_build": {
+    "translationpacks": {
+      "languages": 39,
+      "packs": 118,
+      "initial": 0,
+      "reverse": 0,
+      "shared_files_unchanged": true
+    },
+    "tinyasr": {
+      "passed": true
+    },
+    "localization": {
+      "passed": true
+    },
+    "modelpolicy": {
+      "passed": true
+    },
+    "privacy": {
+      "passed": true
+    },
+    "modelui": {
+      "tiny_language_grid": true,
+      "tiny_first_download": false,
+      "curated_models": 6,
+      "compact_sizes_and_languages": true,
+      "expandable_flags": true,
+      "setup_and_import_controls_removed": true,
+      "concise_automatic_description": true,
+      "selected_and_available_colors_differ": true,
+      "provider_logos": 6,
+      "large_section_titles": true,
+      "credits_below_microphone": true,
+      "pinned_runtime_sources": 5,
+      "model_licenses_available_offline": 6,
+      "developer_and_contributors_separate": true,
+      "input_and_design_credits_separate": true
+    },
+    "first_install": {
+      "languages": 39,
+      "packs": 118,
+      "initial": 5,
+      "reverse": 2,
+      "shared_files_unchanged": true
+    },
+    "apk_sha256": {
+      "app-debug.apk": "78fe3b9e292f2990bec24deab995a2f1900b6a1bb0691fcfa9d812cd4c610e99",
+      "app-debug-androidTest.apk": "4f7d7147c766c2439892a7c7aee7713c55e96c535fa1cd59d5a4481da48f2678"
+    },
+    "translationmodels": {
+      "selected_source": true,
+      "cache_tracks_source": true,
+      "tiny_directions": true,
+      "distinct_greetings": true,
+      "lfm_only_uses_lfm": true,
+      "qwen_only_uses_qwen": true,
+      "shared_text_selection": true,
+      "manual_model_respected": true,
+      "cache_tracks_model": true
+    },
+    "translation": {
+      "passed": true,
+      "stale_requests_cancelled": true
+    }
+  }
+}

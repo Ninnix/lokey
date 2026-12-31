@@ -391,6 +391,11 @@ locale and screen-awake setting. Keep the phone unlocked for these UI checks.
 The privacy check opens the policy through the Models screen, checks the
 packaged contact and content, and verifies that setup links to it as well.
 
+`modelui` checks that Translate follows Speak and uses the Telegram logo.
+With the Translate tool enabled and a missing language pair, it opens the
+tool from the keyboard preview, checks the card highlight and verifies
+that Download is visible and no transfer starts.
+
 ## Model correctness
 
 `probability` checks token-matched RAM checkpoints against fresh prompt
@@ -399,11 +404,20 @@ editor windows and stale-result rejection. `probabilitylanguages` uses 20
 hand-picked fixtures across nine languages. Those reference hits are fixture
 results, not a language-quality benchmark.
 
-`translationmodels` isolates model availability in a test-only directory, exercises LFM-only translation, and switches between LFM and Qwen to check cache identity. It checks source-language hints, ambiguous input, Italian greetings and preservation of a name and a number. It does not remove or replace the user’s installed model files.
+`translationmodels` isolates model availability in a test-only directory, exercises LFM-only translation and switches between LFM and Qwen. It checks the source picker, cache invalidation for source and model changes, an Italian message misclassified by the old detector, greetings and preservation of a name and a number. With both Italian and English directions installed, it verifies TinyTranslate takes priority even when a text model is installed, switches directions without either GGUF and removes the isolated copy to check fallback. The installed model files are unchanged.
+
+`translationpacks` checks the 39-language manifest, download queue, cancellation and pack reuse. In a disposable debug install, copy the seven pinned compressed files (`core`, `en`, `it`, `en_in`, `it_in`, `en_out`, `it_out`) from `models/NAME.ttpack.gz` into `files/models/tinytranslate/NAME.ttpack.part` before the first run. The job resumes these complete downloads without an HTTP transfer. Existing complete packs are reused. The test leaves both directions installed.
+
+`translatebench` runs one batch of the [matched translation comparison](TINYTRANSLATE-BENCHMARK.md#reproduction) from a host-generated plan. Its legacy automatic-source diagnostic is separate from the selected-language results.
 
 `correction` checks real replacements and undo as well as words that should
 remain unchanged. `translation` and `translationui` cover generated output,
-cancellation and selection/cursor guards. Speech and model checks require
+cancellation and selection/cursor guards. For `translationui`, select the
+test keyboard and install both English and Italian directions. It checks swapping
+languages during a draft, Back in the language
+picker and source editor, typing after exit, and regular keyboard dismissal.
+On phones using gesture navigation it also tests an edge swipe.
+Speech and model checks require
 the corresponding weights and fixtures; do not redownload large files just
 to rerun a UI-only change.
 

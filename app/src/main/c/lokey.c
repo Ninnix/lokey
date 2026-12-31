@@ -21,6 +21,11 @@
 #include "cohere.h"
 #include "loina.h"
 #include "qwen-repack.h"
+#ifdef LOKEY_TINYTRANSLATE
+#include "tinytranslate.h"
+static tinytranslate_translator *tiny_translator;
+static unsigned tiny_beam;
+#endif
 
 extern struct parakeet_context *loina_parakeet_load(const char *, unsigned, loina_job *);
 
@@ -1149,6 +1154,10 @@ JNIEXPORT jlong JNICALL Java_org_lokey_app_Native_cancelTranslation(JNIEnv *env,
     return (jlong)(atomic_fetch_add(&translation_epoch,1)+1);
 }
 static void free_translator(void) {
+#ifdef LOKEY_TINYTRANSLATE
+    tinytranslate_free(tiny_translator);
+    tiny_translator=NULL;
+#endif
     if(translation_ctx) llama_free(translation_ctx);
     if(translation_model) llama_model_free(translation_model);
     translation_ctx=NULL;translation_model=NULL;
@@ -1185,6 +1194,47 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTranslator(JNIEnv *env,
     model_changed(env,self);
     return ready;
 }
+JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTinyTranslator(JNIEnv *env,jobject self,jobjectArray files,jint threads,jint beam) {
+#ifdef LOKEY_TINYTRANSLATE
+    if((*env)->GetArrayLength(env,files)!=5 || threads<1 || threads>16 || beam<1 || beam>8) return false;
+    char *paths[5]={0},error[256]="";
+    pthread_mutex_lock(&translation_mutex);
+    free_translator();
+    for(int i=0;i<5;i++) {
+        jstring path=(*env)->GetObjectArrayElement(env,files,i);
+        if(!path) goto done;
+        paths[i]=utf(env,path);
+        (*env)->DeleteLocalRef(env,path);
+        if(!paths[i]) goto done;
+    }
+    tinytranslate_core *core=tinytranslate_core_load_file(paths[0],error,sizeof(error));
+    if(!core) goto done;
+    tiny_translator=tinytranslate_load_file(core,paths[1],paths[2],paths[3],paths[4],error,sizeof(error));
+    tinytranslate_core_free(core);
+    if(tiny_translator) {
+        tinytranslate_set_threads(tiny_translator,threads);
+        tiny_beam=beam;
+        model_loaded(MODEL_TRANSLATION,paths[0]);
+        paths[0]=NULL;
+    }
+done:
+    for(int i=0;i<5;i++) free(paths[i]);
+    jboolean ready=tiny_translator!=NULL;
+    pthread_mutex_unlock(&translation_mutex);
+    model_changed(env,self);
+    return ready;
+#else
+    (void)env;(void)self;(void)files;(void)threads;(void)beam;
+    return false;
+#endif
+}
+static bool translation_partial(JNIEnv *env,jobject sink,jmethodID emit,const char *output,double *sent) {
+    if(milliseconds()-*sent<60) return true;
+    jstring value=java_string(env,output);
+    if(value) { (*env)->CallVoidMethod(env,sink,emit,value);(*env)->DeleteLocalRef(env,value); }
+    *sent=milliseconds();
+    return !(*env)->ExceptionCheck(env);
+}
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobject self,jstring input,jlong epoch,jobject sink) {
     (void)self;
     pthread_mutex_lock(&translation_mutex);
@@ -1192,8 +1242,31 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobjec
     llama_token *tokens=NULL;
     char output[16384]="";size_t used=0;
     jstring result=NULL;
-    if(!translation_ctx || !request || (uint64_t)epoch!=atomic_load(&translation_epoch)) goto done;
+    if(!request || (uint64_t)epoch!=atomic_load(&translation_epoch)) goto done;
     translation_active=(uint64_t)epoch;
+    jclass type=(*env)->GetObjectClass(env,sink);
+    jmethodID emit=(*env)->GetMethodID(env,type,"text","(Ljava/lang/String;)V");
+    (*env)->DeleteLocalRef(env,type);
+    if(!emit) goto done;
+#ifdef LOKEY_TINYTRANSLATE
+    if(tiny_translator) {
+        tinytranslate_stream *stream=tinytranslate_stream_new(tiny_translator,request,strlen(request),0,tiny_beam,0);
+        if(!stream) { fail(env,"Could not start translation");goto done; }
+        double sent=milliseconds();
+        while(!abort_translation(NULL)) {
+            const char *part=tinytranslate_stream_next(stream);
+            if(!part || abort_translation(NULL)) break;
+            size_t length=strlen(part);
+            if(length>=sizeof(output)) { fail(env,"Translation is too long");break; }
+            memcpy(output,part,length+1);
+            if(!translation_partial(env,sink,emit,output,&sent)) break;
+        }
+        tinytranslate_stream_free(stream);
+        if(!abort_translation(NULL) && !(*env)->ExceptionCheck(env)) result=java_string(env,output);
+        goto done;
+    }
+#endif
+    if(!translation_ctx) goto done;
     // Short messages can make the smaller model repeat an example verbatim.
     const char *instruction="You are a translator. Translate the entire message, including questions, without answering it. "
         "Keep names, numbers, punctuation and line breaks. Output only the translation.";
@@ -1222,10 +1295,6 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobjec
         int batch=n-offset;if(batch>512) batch=512;
         if(abort_translation(NULL) || llama_decode(translation_ctx,llama_batch_get_one(tokens+offset,batch))) goto done;
     }
-    jclass type=(*env)->GetObjectClass(env,sink);
-    jmethodID emit=(*env)->GetMethodID(env,type,"text","(Ljava/lang/String;)V");
-    (*env)->DeleteLocalRef(env,type);
-    if(!emit) goto done;
     int vocabulary=llama_vocab_n_tokens(vocab);
     double sent=milliseconds();
     bool ended=false;
@@ -1239,12 +1308,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobjec
         size_t length=strlen(part);
         if(used+length>=sizeof(output)) { free(part);fail(env,"Translation is too long");goto done; }
         memcpy(output+used,part,length+1);used+=length;free(part);
-        if(milliseconds()-sent>=60) {
-            jstring value=java_string(env,output);
-            if(value) { (*env)->CallVoidMethod(env,sink,emit,value);(*env)->DeleteLocalRef(env,value); }
-            if((*env)->ExceptionCheck(env)) goto done;
-            sent=milliseconds();
-        }
+        if(!translation_partial(env,sink,emit,output,&sent)) goto done;
         if(llama_decode(translation_ctx,llama_batch_get_one(&token,1))) goto done;
     }
     if(!abort_translation(NULL)) {

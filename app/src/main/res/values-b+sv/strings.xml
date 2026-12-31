@@ -58,7 +58,7 @@
     <string name="ui_apply">"Tillämpa ändringar"</string>
     <string name="ui_arabic_persian">"Arabiska och persiska"</string>
     <string name="ui_arabic_script">"Arabisk skrift"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Autokorrigering"</string>
     <string name="ui_automatic">"Automatisk"</string>
     <string name="ui_automatic_keyboard_layout">"Automatisk tangentbordslayout"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Mint"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · combo reset %1$s pts"</string>
     <string name="ui_model_action_1_s">"Modellåtgärd: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Modellnedladdningar ansluter till Hugging Face, som tar emot din IP-adress. Inmatning och ljud finns kvar på din enhet."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Modellnedladdningar ansluter till Hugging Face / GitHub, som tar emot din IP-adress. Inmatning och ljud finns kvar på din enhet."</string>
     <string name="ui_model_license">"Modelllicens"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Modellvikter och slutledningskod har separata licenser. Deras meddelanden är tillgängliga här offline."</string>
     <string name="ui_models">"Modeller"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Svit %1$s"</string>
     <string name="ui_next_goal">"Nästa mål · %1$s"</string>
     <string name="ui_manage_languages">"Hantera språk"</string>
+    <string name="ui_swap_languages">"Byt plats på språken"</string>
     <string name="ui_tinyasr">"TinyLID väljer ett av de aktiverade språken per inspelning. Delade paket hämtas bara en gång."</string>
 </resources>

@@ -58,7 +58,7 @@
     <string name="ui_apply">"Aplicar cambios"</string>
     <string name="ui_arabic_persian">"Árabe y persa"</string>
     <string name="ui_arabic_script">"Escritura árabe"</string>
-    <string name="ui_auto_1_s">"Automático → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Automático)"</string>
     <string name="ui_autocorrect">"Autocorrección"</string>
     <string name="ui_automatic">"Automático"</string>
     <string name="ui_automatic_keyboard_layout">"Distribución automática del teclado"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Menta"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · combo reset %1$s pts"</string>
     <string name="ui_model_action_1_s">"Acción modelo: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Las descargas de modelos se conectan a Hugging Face, que recibe su dirección IP. La escritura y el audio permanecen en su dispositivo."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Las descargas de modelos se conectan a Hugging Face / GitHub, que recibe su dirección IP. La escritura y el audio permanecen en su dispositivo."</string>
     <string name="ui_model_license">"Licencia de modelo"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Los pesos de los modelos y el código de inferencia tienen licencias independientes. Sus avisos están disponibles aquí sin conexión."</string>
     <string name="ui_models">"Modelos"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Racha %1$s"</string>
     <string name="ui_next_goal">"Próxima meta · %1$s"</string>
     <string name="ui_manage_languages">"Gestionar idiomas"</string>
+    <string name="ui_swap_languages">"Intercambiar idiomas"</string>
     <string name="ui_tinyasr">"TinyLID elige un idioma activo por grabación. Los paquetes compartidos se descargan una sola vez."</string>
 </resources>

@@ -58,7 +58,7 @@
     <string name="ui_apply">"Прилагане на промените"</string>
     <string name="ui_arabic_persian">"Арабски и персийски"</string>
     <string name="ui_arabic_script">"Арабски шрифт"</string>
-    <string name="ui_auto_1_s">"Автоматично → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Автоматично)"</string>
     <string name="ui_autocorrect">"Автокорекция"</string>
     <string name="ui_automatic">"Автоматично"</string>
     <string name="ui_automatic_keyboard_layout">"Автоматична клавиатурна подредба"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Мента"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Мис · комбо нулиране %1$s т"</string>
     <string name="ui_model_action_1_s">"Действие на модела: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Изтеглянията на модели се свързват с Hugging Face, който получава вашия IP адрес. Въвеждането и аудиото остават на вашето устройство."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Изтеглянията на модели се свързват с Hugging Face / GitHub, който получава вашия IP адрес. Въвеждането и аудиото остават на вашето устройство."</string>
     <string name="ui_model_license">"Образец на лиценз"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Теглата на модела и кодът за извод имат отделни лицензи. Техните известия са достъпни тук офлайн."</string>
     <string name="ui_models">"Модели"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Серия %1$s"</string>
     <string name="ui_next_goal">"Следваща цел · %1$s"</string>
     <string name="ui_manage_languages">"Управление на езиците"</string>
+    <string name="ui_swap_languages">"Размяна на езиците"</string>
     <string name="ui_tinyasr">"TinyLID избира един от включените езици за всеки запис. Споделените пакети се изтеглят веднъж."</string>
 </resources>

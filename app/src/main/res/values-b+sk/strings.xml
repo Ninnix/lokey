@@ -58,7 +58,7 @@
     <string name="ui_apply">"Použiť zmeny"</string>
     <string name="ui_arabic_persian">"Arabčina a perzština"</string>
     <string name="ui_arabic_script">"Arabské písmo"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Automatická oprava"</string>
     <string name="ui_automatic">"Automaticky"</string>
     <string name="ui_automatic_keyboard_layout">"Automatické rozloženie klávesnice"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Mincovňa"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Slečna · kombinovaný reset %1$s bodov"</string>
     <string name="ui_model_action_1_s">"Akcia modelu: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Sťahovanie modelov sa pripája k Hugging Face, ktorý prijíma vašu IP adresu. Písanie a zvuk zostávajú na vašom zariadení."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Sťahovanie modelov sa pripája k Hugging Face / GitHub, ktorý prijíma vašu IP adresu. Písanie a zvuk zostávajú na vašom zariadení."</string>
     <string name="ui_model_license">"Modelová licencia"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Modelové váhy a odvodený kód majú samostatné licencie. Ich oznámenia sú tu dostupné offline."</string>
     <string name="ui_models">"Modely"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Séria %1$s"</string>
     <string name="ui_next_goal">"Ďalší cieľ · %1$s"</string>
     <string name="ui_manage_languages">"Spravovať jazyky"</string>
+    <string name="ui_swap_languages">"Zameniť jazyky"</string>
     <string name="ui_tinyasr">"TinyLID pre každú nahrávku vyberie jeden zo zapnutých jazykov. Spoločné balíky sa stiahnu iba raz."</string>
 </resources>

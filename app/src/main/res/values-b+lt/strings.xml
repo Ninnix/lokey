@@ -58,7 +58,7 @@
     <string name="ui_apply">"Taikyti pakeitimus"</string>
     <string name="ui_arabic_persian">"arabų ir persų"</string>
     <string name="ui_arabic_script">"Arabų raštas"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Automatinis taisymas"</string>
     <string name="ui_automatic">"Automatinis"</string>
     <string name="ui_automatic_keyboard_layout">"Automatinis klaviatūros išdėstymas"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Mint"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · Combo Reset %1$s ts"</string>
     <string name="ui_model_action_1_s">"Modelio veiksmas: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Modelių atsisiuntimai prisijungia prie Hugging Face, kuris gauna jūsų IP adresą. Rašymas ir garsas lieka jūsų įrenginyje."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Modelių atsisiuntimai prisijungia prie Hugging Face / GitHub, kuris gauna jūsų IP adresą. Rašymas ir garsas lieka jūsų įrenginyje."</string>
     <string name="ui_model_license">"Licencijos pavyzdys"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Modelių svoriai ir išvados kodas turi atskiras licencijas. Jų pranešimai pasiekiami čia neprisijungus."</string>
     <string name="ui_models">"Modeliai"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Serija %1$s"</string>
     <string name="ui_next_goal">"Kitas tikslas · %1$s"</string>
     <string name="ui_manage_languages">"Tvarkyti kalbas"</string>
+    <string name="ui_swap_languages">"Sukeisti kalbas"</string>
     <string name="ui_tinyasr">"TinyLID kiekvienam įrašui parenka vieną iš įjungtų kalbų. Bendri paketai atsisiunčiami tik kartą."</string>
 </resources>

@@ -1,0 +1,281 @@
+{
+  "tiny": {
+    "all": 59.6,
+    "by_pair": {
+      "ar-en": 62.3,
+      "de-en": 66.8,
+      "en-ar": 45.74,
+      "en-de": 71.62,
+      "en-es": 47.21,
+      "en-fil": 59.5,
+      "en-fr": 65.4,
+      "en-it": 66.83,
+      "en-ja": 31.62,
+      "en-ko": 21.72,
+      "en-mt": 55.55,
+      "en-pt": 64.78,
+      "en-yue": 25.12,
+      "en-zh": 56.25,
+      "es-en": 60.38,
+      "fil-en": 56.45,
+      "fr-en": 50.81,
+      "fr-it": 63.81,
+      "it-en": 69.74,
+      "it-fr": 56.56,
+      "ja-en": 45.43,
+      "ko-en": 61.41,
+      "mt-en": 57.67,
+      "pt-en": 65.16,
+      "yue-en": 44.05,
+      "zh-en": 56.24
+    },
+    "keyboard": 80.94,
+    "bilingual": 68.28,
+    "bilingual_flores": 55.63,
+    "other": 53.82,
+    "failures": {
+      "msg-21": [
+        "16:00"
+      ]
+    },
+    "empty": 0,
+    "copied": [],
+    "warm_ms": [
+      30.4,
+      55.0
+    ],
+    "first_visible_ms": [
+      30.4,
+      55.0
+    ],
+    "warm_messages_ms": [
+      20.5,
+      47.3
+    ],
+    "cold_ms": [
+      97.3,
+      123.8
+    ],
+    "load_ms": [
+      65.8,
+      68.6
+    ],
+    "pss_mib": {
+      "baseline": 100.0,
+      "peak": 171.2,
+      "retained": 131.8,
+      "released": 56.5
+    },
+    "repeated_differences": 0
+  },
+  "lfm": {
+    "all": 47.32,
+    "by_pair": {
+      "ar-en": 56.86,
+      "de-en": 54.85,
+      "en-ar": 36.43,
+      "en-de": 56.93,
+      "en-es": 41.47,
+      "en-fil": 26.46,
+      "en-fr": 42.52,
+      "en-it": 53.84,
+      "en-ja": 24.62,
+      "en-ko": 24.48,
+      "en-mt": 12.08,
+      "en-pt": 59.58,
+      "en-yue": 4.63,
+      "en-zh": 19.99,
+      "es-en": 61.19,
+      "fil-en": 39.88,
+      "fr-en": 47.95,
+      "fr-it": 61.37,
+      "it-en": 63.42,
+      "it-fr": 49.34,
+      "ja-en": 36.27,
+      "ko-en": 50.54,
+      "mt-en": 21.52,
+      "pt-en": 41.14,
+      "yue-en": 33.94,
+      "zh-en": 50.72
+    },
+    "keyboard": 69.03,
+    "bilingual": 58.63,
+    "bilingual_flores": 48.23,
+    "other": 39.78,
+    "failures": {},
+    "empty": 0,
+    "copied": [
+      "flores-341-mt-en"
+    ],
+    "warm_ms": [
+      667.1,
+      1039.2
+    ],
+    "first_visible_ms": [
+      490.4,
+      647.2
+    ],
+    "warm_messages_ms": [
+      538.3,
+      865.4
+    ],
+    "cold_ms": [
+      654.1,
+      741.2
+    ],
+    "load_ms": [
+      90.8,
+      130.9
+    ],
+    "pss_mib": {
+      "baseline": 100.2,
+      "peak": 395.1,
+      "retained": 350.3,
+      "released": 59.4
+    },
+    "repeated_differences": 0
+  },
+  "qwen": {
+    "all": 49.41,
+    "by_pair": {
+      "ar-en": 55.06,
+      "de-en": 55.06,
+      "en-ar": 29.72,
+      "en-de": 54.5,
+      "en-es": 44.37,
+      "en-fil": 24.09,
+      "en-fr": 63.02,
+      "en-it": 55.33,
+      "en-ja": 27.03,
+      "en-ko": 15.98,
+      "en-mt": 8.75,
+      "en-pt": 55.98,
+      "en-yue": 21.87,
+      "en-zh": 38.29,
+      "es-en": 52.02,
+      "fil-en": 42.71,
+      "fr-en": 50.73,
+      "fr-it": 55.09,
+      "it-en": 64.43,
+      "it-fr": 48.26,
+      "ja-en": 45.74,
+      "ko-en": 55.1,
+      "mt-en": 22.44,
+      "pt-en": 54.46,
+      "yue-en": 46.62,
+      "zh-en": 51.56
+    },
+    "keyboard": 73.03,
+    "bilingual": 59.88,
+    "bilingual_flores": 46.72,
+    "other": 42.44,
+    "failures": {
+      "msg-14": [
+        "\n"
+      ],
+      "msg-20": [
+        "?"
+      ]
+    },
+    "empty": 3,
+    "copied": [
+      "flores-308-it-en",
+      "flores-651-pt-en",
+      "flores-769-mt-en"
+    ],
+    "warm_ms": [
+      1621.7,
+      2300.5
+    ],
+    "first_visible_ms": [
+      987.5,
+      1226.3
+    ],
+    "warm_messages_ms": [
+      1165.2,
+      2065.6
+    ],
+    "cold_ms": [
+      1615.7,
+      1761.2
+    ],
+    "load_ms": [
+      317.2,
+      521.7
+    ],
+    "pss_mib": {
+      "baseline": 100.5,
+      "peak": 763.0,
+      "retained": 717.6,
+      "released": 59.4
+    },
+    "repeated_differences": 0
+  },
+  "auto-lfm": {
+    "bilingual": 58.63,
+    "failures": {},
+    "warm_ms": [
+      670.7,
+      996.1
+    ]
+  },
+  "auto-qwen": {
+    "bilingual": 59.62,
+    "failures": {
+      "msg-14": [
+        "\n"
+      ],
+      "msg-20": [
+        "?"
+      ]
+    },
+    "warm_ms": [
+      1528.2,
+      2273.1
+    ]
+  },
+  "beam-1": {
+    "bilingual": 67.27,
+    "failures": {
+      "msg-04": [
+        "€"
+      ],
+      "msg-21": [
+        "16:00"
+      ]
+    },
+    "warm_ms": [
+      20.4,
+      34.0
+    ]
+  },
+  "beam-2": {
+    "bilingual": 68.0,
+    "failures": {
+      "msg-21": [
+        "16:00"
+      ]
+    },
+    "warm_ms": [
+      23.9,
+      39.5
+    ]
+  },
+  "intervals": {
+    "lfm": [
+      12.28,
+      9.17,
+      15.37
+    ],
+    "qwen": [
+      10.19,
+      7.21,
+      13.34
+    ]
+  },
+  "complete_cases": {
+    "tiny": 59.67,
+    "lfm": 48.22,
+    "qwen": 50.68
+  }
+}

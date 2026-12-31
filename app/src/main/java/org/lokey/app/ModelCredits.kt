@@ -14,7 +14,7 @@ object ModelCredits {
     )+if(BuildConfig.TINY_ASR) listOf(Credit("tinyasr","Telegram","Apache 2.0 · Silero VAD MIT","tinyasr.txt",TinyAsr.source,"Telegram","INT4 · TinyLID · Silero VAD")) else emptyList()
     fun logo(context:Context,prefs:Prefs,id:String)=ImageView(context).apply {
         val icon=when(id) {
-            "tinyasr" -> R.drawable.model_telegram
+            "tinyasr","tinytranslate" -> R.drawable.model_telegram
             "lfm" -> R.drawable.model_liquid
             "parakeet" -> R.drawable.model_nvidia
             "cohere" -> R.drawable.model_cohere
@@ -23,6 +23,6 @@ object ModelCredits {
         setImageResource(icon)
         scaleType=ImageView.ScaleType.FIT_CENTER
         if(id=="lfm") imageTintList=android.content.res.ColorStateList.valueOf(if(prefs.appLight) 0xff1c1d1e.toInt() else 0xfff5f0e7.toInt())
-        contentDescription=all.first { it.id==id }.provider+" logo"
+        contentDescription=if(icon==R.drawable.model_telegram) "Telegram logo" else all.first { it.id==id }.provider+" logo"
     }
 }

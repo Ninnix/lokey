@@ -58,7 +58,7 @@
     <string name="ui_apply">"اعمال تغییرات"</string>
     <string name="ui_arabic_persian">"عربی و فارسی"</string>
     <string name="ui_arabic_script">"خط عربی"</string>
-    <string name="ui_auto_1_s">"خودکار → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (خودکار)"</string>
     <string name="ui_autocorrect">"تصحیح خودکار"</string>
     <string name="ui_automatic">"خودکار"</string>
     <string name="ui_automatic_keyboard_layout">"طرح بندی خودکار صفحه کلید"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"ضرابخانه"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"خانم · بازنشانی ترکیبی %1$s امتیاز"</string>
     <string name="ui_model_action_1_s">"عملکرد مدل: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"دانلودهای مدل به Hugging Face متصل می شوند که آدرس IP شما را دریافت می کند. تایپ و صدا در دستگاه شما باقی می ماند."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"دانلودهای مدل به Hugging Face / GitHub متصل می شوند که آدرس IP شما را دریافت می کند. تایپ و صدا در دستگاه شما باقی می ماند."</string>
     <string name="ui_model_license">"پروانه نمونه"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"وزن مدل و کد استنتاج مجوز جداگانه دارند. اعلامیه های آنها در اینجا به صورت آفلاین در دسترس است."</string>
     <string name="ui_models">"مدل‌ها"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"زنجیره %1$s"</string>
     <string name="ui_next_goal">"هدف بعدی · %1$s"</string>
     <string name="ui_manage_languages">"مدیریت زبان‌ها"</string>
+    <string name="ui_swap_languages">"جابه‌جایی زبان‌ها"</string>
     <string name="ui_tinyasr">"‏TinyLID برای هر ضبط یکی از زبان‌های فعال را انتخاب می‌کند. بسته‌های مشترک فقط یک بار دانلود می‌شوند."</string>
 </resources>

@@ -58,7 +58,7 @@
     <string name="ui_apply">"Ota muutokset käyttöön"</string>
     <string name="ui_arabic_persian">"arabia ja persia"</string>
     <string name="ui_arabic_script">"Arabialainen kirjoitus"</string>
-    <string name="ui_auto_1_s">"Auto → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Auto)"</string>
     <string name="ui_autocorrect">"Automaattinen korjaus"</string>
     <string name="ui_automatic">"Automaattinen"</string>
     <string name="ui_automatic_keyboard_layout">"Automaattinen näppäimistöasettelu"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Mint"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · yhdistelmänollaus %1$s pts"</string>
     <string name="ui_model_action_1_s">"Mallitoiminta: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Mallilataukset muodostavat yhteyden Hugging Faceen, joka vastaanottaa IP-osoitteesi. Kirjoitus ja ääni pysyvät laitteellasi."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Mallilataukset muodostavat yhteyden Hugging Face / GitHuben, joka vastaanottaa IP-osoitteesi. Kirjoitus ja ääni pysyvät laitteellasi."</string>
     <string name="ui_model_license">"Lisenssimalli"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Mallipainoilla ja päättelykoodilla on erilliset lisenssit. Heidän ilmoituksensa ovat saatavilla täällä offline-tilassa."</string>
     <string name="ui_models">"Mallit"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Sarja %1$s"</string>
     <string name="ui_next_goal">"Seuraava tavoite · %1$s"</string>
     <string name="ui_manage_languages">"Hallitse kieliä"</string>
+    <string name="ui_swap_languages">"Vaihda kielten paikkaa"</string>
     <string name="ui_tinyasr">"TinyLID valitsee kullekin tallenteelle yhden käytössä olevista kielistä. Jaetut paketit ladataan vain kerran."</string>
 </resources>

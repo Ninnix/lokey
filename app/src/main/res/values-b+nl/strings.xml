@@ -58,7 +58,7 @@
     <string name="ui_apply">"Wijzigingen toepassen"</string>
     <string name="ui_arabic_persian">"Arabisch en Perzisch"</string>
     <string name="ui_arabic_script">"Arabisch schrift"</string>
-    <string name="ui_auto_1_s">"Automatisch → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Automatisch)"</string>
     <string name="ui_autocorrect">"Autocorrectie"</string>
     <string name="ui_automatic">"Automatisch"</string>
     <string name="ui_automatic_keyboard_layout">"Automatische toetsenbordindeling"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Munt"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Miss · combo reset %1$s punten"</string>
     <string name="ui_model_action_1_s">"Modelactie: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Modeldownloads maken verbinding met Hugging Face, die uw IP-adres ontvangt. Typen en audio blijven op uw apparaat."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Modeldownloads maken verbinding met Hugging Face / GitHub, die uw IP-adres ontvangt. Typen en audio blijven op uw apparaat."</string>
     <string name="ui_model_license">"Modellicentie"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Modelgewichten en gevolgcodes hebben afzonderlijke licenties. Hun mededelingen zijn hier offline beschikbaar."</string>
     <string name="ui_models">"Modellen"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Reeks %1$s"</string>
     <string name="ui_next_goal">"Volgend doel · %1$s"</string>
     <string name="ui_manage_languages">"Talen beheren"</string>
+    <string name="ui_swap_languages">"Talen omwisselen"</string>
     <string name="ui_tinyasr">"TinyLID kiest per opname één van de ingeschakelde talen. Gedeelde pakketten worden maar één keer gedownload."</string>
 </resources>

@@ -13,6 +13,8 @@ import android.view.inputmethod.InputConnection
 import android.widget.Toast
 import android.widget.LinearLayout
 import android.view.KeyEvent
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 
 class LokeyService : InputMethodService(), KeyboardView.Listener {
     private lateinit var prefs: Prefs
@@ -47,6 +49,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var editorAction="↵"
     private var translationBar:TranslationBar?=null
     private var sourceEditor:LocalEditor?=null
+    private var translationBack:OnBackInvokedCallback?=null
     private var translationTarget:TranslationTarget?=null
     private var languagePicker:TranslationLanguages?=null
     private var outputPaused=false
@@ -85,7 +88,8 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun numberField()=editor()==null && currentInputEditorInfo?.inputType?.and(InputType.TYPE_MASK_CLASS) in listOf(InputType.TYPE_CLASS_NUMBER,InputType.TYPE_CLASS_PHONE)
     private var translationResult:Translation.Result?=null
     private var translationSource:String?=null
-    private var translationLanguage=""
+    private lateinit var direction:Translation.Direction
+    private var choosingSource=false
     private var lastClipboardStamp=-1L
     private val deadKeys=DeadKeys()
     private var deadConnection:InputConnection?=null
@@ -296,6 +300,11 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         window?.window?.let { AppWindow.keyboard(it,color,split || launcher!=null) }
     }
     private fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
+    private fun changeDirection(pair:Translation.Direction) {
+        translation.cancel();translationSource=null;translationResult=null
+        direction=pair
+        toolMode="translate";clearGlide();correction.reset();renderTool();refresh()
+    }
     private fun renderTool() {
         if(!::root.isInitialized) return
         root.removeAllViews();translationBar=null;languagePicker=null;launcher=null
@@ -325,8 +334,10 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
                 toolMode=if(sourceEditor!=null) "translate" else "";renderTool();refresh()
             },::text),LinearLayout.LayoutParams(-1,height))
             "languages" -> {
-                val picker=TranslationLanguages(this,prefs,{ toolMode="translate";renderTool();refresh() }) { language ->
-                    prefs.translationTarget=language;toolMode="translate";translationSource=null;clearGlide();correction.reset();renderTool();refresh()
+                val picker=TranslationLanguages(this,prefs,direction,choosingSource,{ toolMode="translate";renderTool();refresh() }) { language ->
+                    val pair=direction.choose(choosingSource,language,ModelLanguages.selected(this,prefs).name)
+                    if(!choosingSource) prefs.translationTarget=pair.target
+                    changeDirection(pair)
                 }
                 languagePicker=picker
                 val filter=picker.search.changed
@@ -337,14 +348,18 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
             }
             else -> {
                 sourceEditor?.takeIf { toolMode=="translate" }?.let { source ->
-                    val bar=TranslationBar(this,prefs,source,{
-                        if(!recording && !processing) { translation.cancel();translationSource=null;clearGlide();correction.reset();toolMode="languages";renderTool();refresh() }
-                    },{ endTool() },{
-                        if(translationResult?.error!=null && !Models.ready(this,Models.selectedText(this,prefs))) startActivity(Intent(this,MainActivity::class.java).putExtra("page","models").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        else {
-                            if(outputPaused) translationTarget=currentInputConnection?.let { TranslationTarget.capture(it) }
-                            outputPaused=false;translationSource=null;updateTranslation()
+                    val bar=TranslationBar(this,prefs,source,direction,{ from ->
+                        if(!recording && !processing) {
+                            choosingSource=from;translation.cancel();translationSource=null;translationResult=null
+                            clearGlide();correction.reset();toolMode="languages";renderTool();refresh()
                         }
+                    },{
+                        if(!recording && !processing) changeDirection(direction.swapped())
+                    },{ endTool() },{
+                        if(outputPaused) translationTarget=currentInputConnection?.let { TranslationTarget.capture(it) }
+                        outputPaused=false;translationSource=null;updateTranslation()
+                    },{
+                        translationSource=null;updateTranslation()
                     })
                     translationBar=bar;root.addView(bar)
                     translationResult?.let { bar.update(it) }
@@ -355,12 +370,33 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         }
         keyboardBackground()
     }
+    // Predictive Back can dismiss the whole IME without sending KEYCODE_BACK.
+    private fun watchTranslationBack(source:LocalEditor?) {
+        if(android.os.Build.VERSION.SDK_INT<33) return
+        val dispatcher=window?.onBackInvokedDispatcher ?: return
+        translationBack?.let { dispatcher.unregisterOnBackInvokedCallback(it) }
+        translationBack=if(source==null) null else OnBackInvokedCallback {
+            if(inputVisible && sourceEditor===source) backTool()
+        }.also { dispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY,it) }
+    }
+    private fun backTool() {
+        val layouts=root.getChildAt(0) as? LayoutTool
+        if(layouts!=null) layouts.back()
+        else if(sourceEditor!=null && toolMode!="translate") { toolMode="translate";renderTool();refresh() }
+        else endTool()
+    }
     private fun endTool(update:Boolean=true) {
         resetLearning()
         clearDead()
         resetComposition()
         if(toolMode=="apps") keyboard?.resetLayer()
-        toolMode="";translation.cancel();sourceEditor?.changed=null;sourceEditor=null;translationTarget=null;translationResult=null;translationSource=null;outputPaused=false
+        toolMode=""
+        if(sourceEditor!=null) {
+            watchTranslationBack(null)
+            if(recording || processing) cancelVoice()
+            editorConnection?.invalidate()
+        }
+        translation.cancel();sourceEditor?.changed=null;sourceEditor=null;translationTarget=null;translationResult=null;translationSource=null;outputPaused=false
         main.removeCallbacks(localRefresh);clearGlide();correction.reset()
         renderTool();if(update) refresh()
     }
@@ -403,12 +439,15 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         else if(name=="emoji") { translation.cancel();translationSource=null;toolMode="emoji";renderTool();refresh() }
         else if(name=="translate") {
             if(sourceEditor==null) {
+                direction=Translation.initial(this,prefs)
+                MainActivity.translationSetup(this,direction)?.let { startActivity(it);return }
                 translationTarget=currentInputConnection?.let { TranslationTarget.capture(it) }
                 if(translationTarget==null) { message(tr("This app does not support translation editing"));return }
                 sourceEditor=LocalEditor(this).apply {
                     setText(translationTarget!!.source);setSelection(length())
                     changed={ main.removeCallbacks(localRefresh);main.post(localRefresh) }
                 }
+                watchTranslationBack(sourceEditor)
             }
             toolMode="translate";translationSource=null;renderTool();refresh()
         }
@@ -443,11 +482,13 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(!inputVisible || toolMode!="translate" || privateField || recording || processing || composeDraft.isNotEmpty() && phonetic()) return
         val host=currentInputConnection ?: return
         val source=sourceEditor?.text?.toString() ?: return
-        if(translationSource==source && translationLanguage==prefs.translationTarget) return
-        translationSource=source;translationLanguage=prefs.translationTarget;translationResult=null
+        if(translationSource==source) return
+        val pair=direction
+        translationSource=source;translationResult=null
         val token=session
-        translation.request(source,prefs.translationTarget) { result ->
-            if(token!=session || toolMode!="translate" || host!==currentInputConnection || source!=sourceEditor?.text?.toString()) return@request
+        translation.request(source,pair.target,pair.from) { result ->
+            if(token!=session || toolMode!="translate" || host!==currentInputConnection || pair!=direction ||
+                source!=sourceEditor?.text?.toString()) return@request
             var shown=result
             if(result.error==null && (result.text.isNotEmpty() || source.isEmpty())) {
                 if(!outputPaused) {
@@ -671,10 +712,9 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun finishTranslation():Boolean {
         val result=translationResult ?: return false
         if(toolMode!="translate" || result.busy || result.error!=null || result.text.isBlank() || outputPaused ||
-            recording || processing || result.target!=prefs.translationTarget || result.source!=translationSource ||
+            recording || processing || result.target!=direction.target || result.source!=translationSource ||
             result.source!=sourceEditor?.text?.toString()) return false
         // The live translation is already in the host. Don't send Enter or insert it again.
-        editorConnection?.invalidate()
         endTool()
         return true
     }
@@ -908,9 +948,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val language=ModelLanguages.dictationLanguage(this,prefs)
         val model=Models.selectedVoice(this,prefs,language)
         if(!Models.ready(this,model)) {
-            startActivity(Intent(this,MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                .putExtra("page","models").putExtra("suggestSpeech",true))
+            startActivity(MainActivity.modelSetup(this,"speech"))
             return false
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -922,7 +960,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if (currentInputEditorInfo?.privateImeOptions == "org.lokey.app.speedtest")
             currentInputConnection?.performPrivateCommand("org.lokey.app.VOICE", null)
         voiceConnection = connection(); voiceSession = session; recording = true; clearPrediction()
-        if(toolMode=="translate") { translation.cancel();translationSource=null;translationBar?.update(Translation.Result("",prefs.translationTarget,busy=true)) }
+        if(toolMode=="translate") { translation.cancel();translationSource=null;translationBar?.update(Translation.Result("",direction.target,busy=true)) }
         keyboard?.voiceState = "Listening"
         updateFloatingSpeech()
         voice.start({ level, millis ->
@@ -993,10 +1031,8 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
             return true
         }
         if(keyCode==KeyEvent.KEYCODE_BACK && toolMode.isNotEmpty()) {
-            val layouts=root.getChildAt(0) as? LayoutTool
-            if(layouts!=null) layouts.back()
-            else if(toolMode=="languages" || toolMode in listOf("clipboard","emoji") && sourceEditor!=null) { toolMode="translate";renderTool();refresh() }
-            else endTool()
+            handledDown=event.downTime
+            backTool()
             return true
         }
         return super.onKeyDown(keyCode,event)
@@ -1007,7 +1043,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     }
     override fun onWindowHidden() {
         inputVisible=false
-        if(toolMode=="apps") endTool(false)
+        if(toolMode=="apps" || sourceEditor!=null) endTool(false)
         keyboard?.removeCallbacks(inputRefresh);editorConnection?.invalidate();resetLearning();cancelVoice();floatingSpeech.hide();stats.flush();super.onWindowHidden()
     }
     override fun onFinishInputView(finishingInput: Boolean) { inputVisible=false;session++; clearGlide(); cancelVoice(); clearPrediction(); correction.reset(); keyboard?.cancelTouches();endTool(false); super.onFinishInputView(finishingInput) }

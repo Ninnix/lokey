@@ -1,0 +1,402 @@
+{
+  "revision": "7a5531ca12c0712394664dd7dc9f94d888c9a6c5",
+  "coverage": {
+    "ar": [
+      "ar.ttpack.gz",
+      "ar_in.ttpack.gz",
+      "ar_out.ttpack.gz"
+    ],
+    "bg": [
+      "bg.ttpack.gz",
+      "bg_in.ttpack.gz",
+      "bg_out.ttpack.gz"
+    ],
+    "yue": [
+      "yue.ttpack.gz",
+      "yue_in.ttpack.gz",
+      "yue_out.ttpack.gz"
+    ],
+    "zh": [
+      "zh.ttpack.gz",
+      "zh_in.ttpack.gz",
+      "zh_out.ttpack.gz"
+    ],
+    "hr": [
+      "hr.ttpack.gz",
+      "hr_in.ttpack.gz",
+      "hr_out.ttpack.gz"
+    ],
+    "cs": [
+      "cs.ttpack.gz",
+      "cs_in.ttpack.gz",
+      "cs_out.ttpack.gz"
+    ],
+    "da": [
+      "da.ttpack.gz",
+      "da_in.ttpack.gz",
+      "da_out.ttpack.gz"
+    ],
+    "nl": [
+      "nl.ttpack.gz",
+      "nl_in.ttpack.gz",
+      "nl_out.ttpack.gz"
+    ],
+    "en": [
+      "en.ttpack.gz",
+      "en_in.ttpack.gz",
+      "en_out.ttpack.gz"
+    ],
+    "et": [
+      "et.ttpack.gz",
+      "et_in.ttpack.gz",
+      "et_out.ttpack.gz"
+    ],
+    "fil": [
+      "tl.ttpack.gz",
+      "tl_in.ttpack.gz",
+      "tl_out.ttpack.gz"
+    ],
+    "fi": [
+      "fi.ttpack.gz",
+      "fi_in.ttpack.gz",
+      "fi_out.ttpack.gz"
+    ],
+    "fr": [
+      "fr.ttpack.gz",
+      "fr_in.ttpack.gz",
+      "fr_out.ttpack.gz"
+    ],
+    "de": [
+      "de.ttpack.gz",
+      "de_in.ttpack.gz",
+      "de_out.ttpack.gz"
+    ],
+    "el": [
+      "el.ttpack.gz",
+      "el_in.ttpack.gz",
+      "el_out.ttpack.gz"
+    ],
+    "hi": [
+      "hi.ttpack.gz",
+      "hi_in.ttpack.gz",
+      "hi_out.ttpack.gz"
+    ],
+    "hu": [
+      "hu.ttpack.gz",
+      "hu_in.ttpack.gz",
+      "hu_out.ttpack.gz"
+    ],
+    "id": [
+      "id.ttpack.gz",
+      "id_in.ttpack.gz",
+      "id_out.ttpack.gz"
+    ],
+    "it": [
+      "it.ttpack.gz",
+      "it_in.ttpack.gz",
+      "it_out.ttpack.gz"
+    ],
+    "ja": [
+      "ja.ttpack.gz",
+      "ja_in.ttpack.gz",
+      "ja_out.ttpack.gz"
+    ],
+    "ko": [
+      "ko.ttpack.gz",
+      "ko_in.ttpack.gz",
+      "ko_out.ttpack.gz"
+    ],
+    "lv": [
+      "lv.ttpack.gz",
+      "lv_in.ttpack.gz",
+      "lv_out.ttpack.gz"
+    ],
+    "lt": [
+      "lt.ttpack.gz",
+      "lt_in.ttpack.gz",
+      "lt_out.ttpack.gz"
+    ],
+    "mk": [
+      "mk.ttpack.gz",
+      "mk_in.ttpack.gz",
+      "mk_out.ttpack.gz"
+    ],
+    "ms": [
+      "ms.ttpack.gz",
+      "ms_in.ttpack.gz",
+      "ms_out.ttpack.gz"
+    ],
+    "mt": [
+      "mt.ttpack.gz",
+      "mt_in.ttpack.gz",
+      "mt_out.ttpack.gz"
+    ],
+    "fa": [
+      "fa.ttpack.gz",
+      "fa_in.ttpack.gz",
+      "fa_out.ttpack.gz"
+    ],
+    "pl": [
+      "pl.ttpack.gz",
+      "pl_in.ttpack.gz",
+      "pl_out.ttpack.gz"
+    ],
+    "pt": [
+      "pt.ttpack.gz",
+      "pt_in.ttpack.gz",
+      "pt_out.ttpack.gz"
+    ],
+    "ro": [
+      "ro.ttpack.gz",
+      "ro_in.ttpack.gz",
+      "ro_out.ttpack.gz"
+    ],
+    "ru": [
+      "ru.ttpack.gz",
+      "ru_in.ttpack.gz",
+      "ru_out.ttpack.gz"
+    ],
+    "sk": [
+      "sk.ttpack.gz",
+      "sk_in.ttpack.gz",
+      "sk_out.ttpack.gz"
+    ],
+    "sl": [
+      "sl.ttpack.gz",
+      "sl_in.ttpack.gz",
+      "sl_out.ttpack.gz"
+    ],
+    "es": [
+      "es.ttpack.gz",
+      "es_in.ttpack.gz",
+      "es_out.ttpack.gz"
+    ],
+    "sv": [
+      "sv.ttpack.gz",
+      "sv_in.ttpack.gz",
+      "sv_out.ttpack.gz"
+    ],
+    "th": [
+      "th.ttpack.gz",
+      "th_in.ttpack.gz",
+      "th_out.ttpack.gz"
+    ],
+    "tr": [
+      "tr.ttpack.gz",
+      "tr_in.ttpack.gz",
+      "tr_out.ttpack.gz"
+    ],
+    "uk": [
+      "uk.ttpack.gz",
+      "uk_in.ttpack.gz",
+      "uk_out.ttpack.gz"
+    ],
+    "vi": [
+      "vi.ttpack.gz",
+      "vi_in.ttpack.gz",
+      "vi_out.ttpack.gz"
+    ]
+  },
+  "packs": {
+    "ar.ttpack": {
+      "download": 3380796,
+      "bytes": 4086708,
+      "sha256": "d9597043ab1a6c246eda7187b94615397a3b23e1608ff27937f6f8bcd5fee32b"
+    },
+    "ar_in.ttpack": {
+      "download": 7006533,
+      "bytes": 8017375,
+      "sha256": "fa06d057a3fbc5d9eaaae372454194c330ae926169b546b0a30cc8df7601bab0"
+    },
+    "ar_out.ttpack": {
+      "download": 7463199,
+      "bytes": 8545108,
+      "sha256": "867d36bebbee281b4a6f1fdf3beb434e0a5e956de205a320c0dd067aa9383bab"
+    },
+    "core.ttpack": {
+      "download": 25417297,
+      "bytes": 28372828,
+      "sha256": "2cc9aa2b5a71791b7abc46d939a826d4b9138fbefb9d4973a119be2f41370c9a"
+    },
+    "de.ttpack": {
+      "download": 3385888,
+      "bytes": 4029415,
+      "sha256": "8a3acffc177286bb656a53038ac65dd62720a9627ffb1f0f090fbb29d72f028d"
+    },
+    "de_in.ttpack": {
+      "download": 7011897,
+      "bytes": 8017375,
+      "sha256": "6defb7d423753edd80377d906ec0d48f248f41e7887a0f2b55e953ea7bd8e480"
+    },
+    "de_out.ttpack": {
+      "download": 7467510,
+      "bytes": 8545108,
+      "sha256": "f8b8fe2b573a9f8a6ee2ec582dce4460016c112a47d0da0f592709502e019927"
+    },
+    "en.ttpack": {
+      "download": 3379341,
+      "bytes": 4025060,
+      "sha256": "66ab41e23f772ad1ef1215c373d822c4066f79dbf778d64371a3cfb05c2e96e7"
+    },
+    "en_in.ttpack": {
+      "download": 7045355,
+      "bytes": 8017375,
+      "sha256": "b30be5c10c32ccf21616d0eabb28e008ea3539e1d3b98421f195008776bd211b"
+    },
+    "en_out.ttpack": {
+      "download": 7479962,
+      "bytes": 8545108,
+      "sha256": "705733907fa68270a3f83ee4c8308050eafd3c6c4b67d08819111dba028c0168"
+    },
+    "es.ttpack": {
+      "download": 3374850,
+      "bytes": 4037224,
+      "sha256": "a0e781c2783d3bd3ef2205668db524ff30ecd915ad4f239578b930820a684ac8"
+    },
+    "es_in.ttpack": {
+      "download": 7002879,
+      "bytes": 8017375,
+      "sha256": "6c8da46090de7007ba80b74543d3bdc77025c817a2c58fb8fad5f17ce742b2e5"
+    },
+    "es_out.ttpack": {
+      "download": 7457022,
+      "bytes": 8545108,
+      "sha256": "672f7c0032c0d67f013a379f5961222ae2e35fa8e4e980f2213b4c74986699f1"
+    },
+    "fr.ttpack": {
+      "download": 3375121,
+      "bytes": 4031552,
+      "sha256": "ee99d0988495fd7f095a8a10b605300ba4021376953b837c2ed822fa8a4e139b"
+    },
+    "fr_in.ttpack": {
+      "download": 7010033,
+      "bytes": 8017375,
+      "sha256": "53a4766d7455e2bb6d83964880fc5afbcbe824d057a4519d25d53f205d353165"
+    },
+    "fr_out.ttpack": {
+      "download": 7452482,
+      "bytes": 8545108,
+      "sha256": "c7673dfaaf7534e480a0cd8fccbd03efd1fe449fbb0438ad630d3b3e9b173b37"
+    },
+    "it.ttpack": {
+      "download": 3382260,
+      "bytes": 4035442,
+      "sha256": "20c824e6c2ef994eff4cd6aa4a2ca1822fb8e3d5e5853b952d005d58ade440e6"
+    },
+    "it_in.ttpack": {
+      "download": 7019381,
+      "bytes": 8017375,
+      "sha256": "d5326b4c9ec98c8572d040dd50107b768435f31580c3bda96688a97c0fe134c7"
+    },
+    "it_out.ttpack": {
+      "download": 7459229,
+      "bytes": 8545108,
+      "sha256": "36b31ae1c92ad9f2a7938fe7583ef2c870935e4280ac91850dcd1c164eb08cd6"
+    },
+    "ja.ttpack": {
+      "download": 3390188,
+      "bytes": 4020900,
+      "sha256": "e4e428f856cd12bcced8892f8d2bfc7922be6e2e449cf852fe590b8f456a8fa1"
+    },
+    "ja_in.ttpack": {
+      "download": 7017503,
+      "bytes": 8017375,
+      "sha256": "5555d8b5f1774f85584238e545291b5435a0b079e27262956688296bf750f90f"
+    },
+    "ja_out.ttpack": {
+      "download": 7403329,
+      "bytes": 8545108,
+      "sha256": "1c43f5c9c065619cceeea26b6d7df4fd456914567a30e20e304ae9eecf5d378b"
+    },
+    "ko.ttpack": {
+      "download": 3385690,
+      "bytes": 4030973,
+      "sha256": "29ed50798b815f4a3ed871a5b8755367417fc46b571fd0a77d2718871bd7760b"
+    },
+    "ko_in.ttpack": {
+      "download": 6992363,
+      "bytes": 8017375,
+      "sha256": "327e92b586a31eb051970fc0bdbe29fa0e9a9e66c49c631e1c405c1224f970d2"
+    },
+    "ko_out.ttpack": {
+      "download": 7397950,
+      "bytes": 8545108,
+      "sha256": "a95dd7a451a59c2b800e876f8d6a8ff32d0150206523ab62258f6ca3eb4052f2"
+    },
+    "mt.ttpack": {
+      "download": 3383308,
+      "bytes": 4015025,
+      "sha256": "b866cd0796b06789b5f4216c0ae180a43d0c2d35b64364c7aa6b7eebbbaddd9c"
+    },
+    "mt_in.ttpack": {
+      "download": 7009613,
+      "bytes": 8017375,
+      "sha256": "bbc3f1d1e13dbd5db29daa7a59617cc0ca9768e6aa9bddc767da6668f8593a2e"
+    },
+    "mt_out.ttpack": {
+      "download": 7460085,
+      "bytes": 8545108,
+      "sha256": "8244ec0e800e24b6a01d3331985bd45cbfedbd25b28a8081229ab220533c64a3"
+    },
+    "pt.ttpack": {
+      "download": 3380506,
+      "bytes": 4038966,
+      "sha256": "c17016d5d06a120028e41d8242ff6abcbf10270bd26771af193dd0958d2e541f"
+    },
+    "pt_in.ttpack": {
+      "download": 7018898,
+      "bytes": 8017375,
+      "sha256": "1d54d813035c22b439d6a70aa7f5817222c87a8a39f7991bf949b64cecf65662"
+    },
+    "pt_out.ttpack": {
+      "download": 7459707,
+      "bytes": 8545108,
+      "sha256": "f1ad4240f36b8219387e2f4729e93598b387dcbc3eff78c8dc6ed3188d296785"
+    },
+    "tl.ttpack": {
+      "download": 3377164,
+      "bytes": 4022886,
+      "sha256": "a92b8339e1da853bba38c85ce673cacfc4b32e5bcb6255f447da966c17e93f20"
+    },
+    "tl_in.ttpack": {
+      "download": 7002192,
+      "bytes": 8017375,
+      "sha256": "d38c06db7e3566a8dc0806bc78a178dae08a5ec41eef0a89d78935c94cf5bb1f"
+    },
+    "tl_out.ttpack": {
+      "download": 7400382,
+      "bytes": 8545108,
+      "sha256": "ac38570679cfb476cc7b90fc513151fa917be5e22201a4e08fc897153724cfe5"
+    },
+    "yue.ttpack": {
+      "download": 3371774,
+      "bytes": 3958626,
+      "sha256": "50d635073af768aa81741204ed6f78e2bd33b534cd061e79ac01c8c5f0af45b2"
+    },
+    "yue_in.ttpack": {
+      "download": 6975699,
+      "bytes": 8017376,
+      "sha256": "f196ba8895ab87eb32dd36a644665c40916d2ba6129029bc09da6d11a4965178"
+    },
+    "yue_out.ttpack": {
+      "download": 7418168,
+      "bytes": 8545109,
+      "sha256": "f4694308437dc66b754ccca454b36013b9c2361651afa2518a1ef000602667d7"
+    },
+    "zh.ttpack": {
+      "download": 3374439,
+      "bytes": 3958770,
+      "sha256": "59f6eb6d43d866681237bff266658df9afa619df83c8b06e1cfc562a2da21709"
+    },
+    "zh_in.ttpack": {
+      "download": 7000540,
+      "bytes": 8017375,
+      "sha256": "76539c7d52986739fefa0a7cc3ccaf78fe8fcbce13929ba9b7cf655e2461575e"
+    },
+    "zh_out.ttpack": {
+      "download": 7429201,
+      "bytes": 8545108,
+      "sha256": "ec9535b155d47388062dfbb4eb5fc98c907e5b8c399e69d5d9c55bfdaeb1cd49"
+    }
+  }
+}

@@ -150,7 +150,7 @@ object MemoryChecks {
             try {
                 fun translate(source:String):String {
                     val done=CountDownLatch(1);var result:Translation.Result?=null
-                    test.runOnMainSync { translation.request(source,"Italian") { if(!it.busy) { result=it;done.countDown() } } }
+                    test.runOnMainSync { translation.request(source,"Italian","English") { if(!it.busy) { result=it;done.countDown() } } }
                     check(done.await(60,TimeUnit.SECONDS));check(result!!.error==null) { result!!.error!! };check(result!!.text.isNotBlank())
                     return result!!.text
                 }

@@ -14,5 +14,9 @@
   "whisper.cpp": {
     "url": "https://github.com/Loina-AI/whisper.cpp",
     "revision": "c700fb6849f940ffc334899e34adf951f03bfa7b"
+  },
+  "tinytranslate": {
+    "url": "https://github.com/dkaraush/tinytranslate",
+    "revision": "7a5531ca12c0712394664dd7dc9f94d888c9a6c5"
   }
 }

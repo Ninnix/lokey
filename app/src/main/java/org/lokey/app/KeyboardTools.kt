@@ -52,6 +52,11 @@ object ToolIcons {
                 pen.style=Paint.Style.FILL;pen.textSize=15f;pen.typeface=Typeface.create("sans-serif",Typeface.NORMAL)
                 canvas.drawText("A",1f,15f,pen);canvas.drawText("文",10f,22f,pen)
             }
+            "swap" -> repeat(2) {
+                canvas.drawLine(3f,8f,21f,8f,pen)
+                canvas.drawLine(17f,4f,21f,8f,pen)
+                canvas.rotate(180f,12f,12f)
+            }
             "pin" -> {
                 val path=Path().apply { moveTo(7f,3f);lineTo(17f,3f);lineTo(15f,7f);lineTo(15f,12f);lineTo(19f,16f);lineTo(5f,16f);lineTo(9f,12f);lineTo(9f,7f);close() }
                 canvas.drawPath(path,pen);canvas.drawLine(12f,16f,12f,22f,pen)
@@ -85,16 +90,33 @@ class ToolStyle(val context:Context,prefs:Prefs) {
     fun action(value:String,run:()->Unit)=text(value,13f,colors.accent).apply { gravity=Gravity.CENTER;minHeight=dp(44);isClickable=true;isFocusable=true;isSoundEffectsEnabled=false;setOnClickListener { run() } }
 }
 @android.annotation.SuppressLint("ViewConstructor")
-class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,target:()->Unit,close:()->Unit,retry:()->Unit):LinearLayout(context) {
+class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val pair:Translation.Direction,
+                     choose:(Boolean)->Unit,swap:()->Unit,close:()->Unit,retry:()->Unit,private val ready:()->Unit):LinearLayout(context) {
     private val style=ToolStyle(context,prefs)
-    private val language=style.action(context.tr("Auto → %1\$s",context.tr(prefs.translationTarget)),target).apply { maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END;contentDescription=context.tr("Choose translation language") }
+    private var result=Translation.Result("",pair.target)
+    private var size=TinyTranslate.size(context,pair)
+    private val poll=Runnable { refreshPacks() }
+    private val download=style.action("") {
+        if(Downloads.state(context,TinyTranslate.key)?.active==true) Downloads.cancel(context,TinyTranslate.key)
+        else TinyTranslate.download(context,pair)
+        refreshPacks()
+    }
     private val status=style.text(context.tr("Translation appears in your app"),12f,style.colors.muted).apply { contentDescription=context.tr("Translation status");accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE }
     private val retryButton=style.action(context.tr("Retry"),retry).apply { contentDescription=context.tr("Retry translation") }
     init {
         orientation=VERTICAL;setPadding(style.dp(6),0,style.dp(6),style.dp(4));setBackgroundColor(style.colors.background)
         val row=LinearLayout(context).apply { gravity=Gravity.CENTER_VERTICAL }
-        row.addView(language,LayoutParams(0,style.dp(36),1f))
-        row.addView(ToolButton(context,"close",context.tr("Close translation"),style.colors.ink,close),LayoutParams(style.dp(40),style.dp(36)))
+        fun language(button:TextView) {
+            button.maxLines=1;button.ellipsize=android.text.TextUtils.TruncateAt.END
+            button.setPaddingRelative(style.dp(2),0,style.dp(2),0)
+            row.addView(button,LayoutParams(0,style.dp(44),1f))
+        }
+        val name=context.tr(pair.from)
+        val label=if(pair.automatic) context.tr("%1\$s (Auto)",name) else name
+        language(style.action(label) { choose(true) }.apply { contentDescription=context.tr("Translation source")+" · "+label })
+        row.addView(ToolButton(context,"swap",context.tr("Swap languages"),style.colors.ink,swap),LayoutParams(style.dp(48),style.dp(44)))
+        language(style.action(context.tr(pair.target)) { choose(false) }.apply { contentDescription=context.tr("Choose translation language") })
+        row.addView(ToolButton(context,"close",context.tr("Close translation"),style.colors.ink,close),LayoutParams(style.dp(40),style.dp(44)))
         addView(row)
         (editor.parent as? ViewGroup)?.removeView(editor)
         editor.apply {
@@ -105,12 +127,45 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,target:()->U
         }
         addView(editor,LayoutParams(-1,style.dp(68)))
         val footer=LinearLayout(context).apply { gravity=Gravity.CENTER_VERTICAL }
-        footer.addView(status,LayoutParams(0,-2,1f));footer.addView(retryButton,LayoutParams(-2,style.dp(30)));addView(footer)
-        update(Translation.Result("",prefs.translationTarget))
+        footer.addView(status,LayoutParams(0,-2,1f))
+        footer.addView(download,LayoutParams(-2,style.dp(34)))
+        footer.addView(retryButton,LayoutParams(-2,style.dp(34)))
+        addView(footer)
+        update(result)
+    }
+    override fun onAttachedToWindow() { super.onAttachedToWindow();refreshPacks() }
+    override fun onDetachedFromWindow() { removeCallbacks(poll);super.onDetachedFromWindow() }
+    private fun refreshPacks() {
+        removeCallbacks(poll)
+        val missing=size.isNotEmpty()
+        size=TinyTranslate.size(context,pair)
+        update(result)
+        if(Downloads.state(context,TinyTranslate.key)?.active==true && isAttachedToWindow) postDelayed(poll,350)
+        if(missing && size.isEmpty() && isAttachedToWindow) ready()
     }
     fun update(result:Translation.Result) {
-        language.text=context.tr("Auto → %1\$s",context.tr(result.target))
-        status.text=result.error?.let { context.tr(it) } ?: if(result.busy) context.tr("Translating…") else context.tr("Translation appears in your app")
+        this.result=result
+        val state=if(size.isEmpty()) null else Downloads.state(context,TinyTranslate.key)
+        val active=state?.active==true
+        val other=if(active) TinyTranslate.request(context).takeIf { it.from!=pair.from || it.target!=pair.target } else null
+        download.isEnabled=other==null && !Downloads.deleting(TinyTranslate.key)
+        download.visibility=if(size.isEmpty()) GONE else VISIBLE
+        download.text=when {
+            other!=null -> context.tr("Downloading…")
+            active -> context.tr("Cancel")
+            result.engine.isNotEmpty() -> "↓ TinyTranslate · $size"
+            else -> context.tr("Download")+" "+size
+        }
+        download.contentDescription=if(active) download.text.toString()+" · TinyTranslate" else context.tr("Download")+" TinyTranslate · "+size
+        status.text=when {
+            result.error!=null -> context.tr(result.error)
+            other!=null -> context.tr(other.from)+" → "+context.tr(other.target)
+            active -> "TinyTranslate · "+context.tr(state.message)
+            state?.message?.startsWith("Download failed")==true -> context.tr("Download failed")
+            result.busy -> context.tr("Translating…")
+            size.isNotEmpty() -> result.engine.ifEmpty { "TinyTranslate · GitHub" }
+            else -> "TinyTranslate · "+context.tr("Translation appears in your app")
+        }
         retryButton.visibility=if(result.error!=null) VISIBLE else GONE
     }
 }
@@ -151,17 +206,19 @@ class ClipboardPanel(context:Context,prefs:Prefs,private val history:ClipboardHi
     }
 }
 @android.annotation.SuppressLint("ViewConstructor")
-class TranslationLanguages(context:Context,prefs:Prefs,close:()->Unit,private val selected:(String)->Unit):LinearLayout(context) {
+class TranslationLanguages(context:Context,prefs:Prefs,pair:Translation.Direction,source:Boolean,close:()->Unit,private val selected:(String?)->Unit):LinearLayout(context) {
     val search=LocalEditor(context)
     private val style=ToolStyle(context,prefs)
-    private val common=listOf("English","Italian","Spanish","French","German","Portuguese","Japanese","Korean","Simplified Chinese","Standard Arabic")
-    private val languages=Translation.languages(context).let { all -> common.filter { it in all }+all.filter { it !in common }.sorted() }
+    private val common=listOf("English","Italian","Spanish","French","German","Portuguese","Japanese","Korean","Chinese","Arabic")
+    private val flags=ModelLanguages.all(context).associate { it.name to it.flag() }
+    private val languages=common.filter { it in flags }+flags.keys.filter { it !in common }.sorted()
     private var filtered=languages
     private val adapter=object:ArrayAdapter<String>(context,android.R.layout.simple_list_item_1,ArrayList(languages)) {
         override fun getView(position:Int,convertView:View?,parent:ViewGroup):View = (super.getView(position,convertView,parent) as TextView).apply {
             val name=getItem(position)!!
-            val label=context.tr(name)
-            isSelected=name==prefs.translationTarget
+            val label=context.getString(R.string.flag_label,flags.getValue(name),context.tr(name))
+            contentDescription=context.tr(name)
+            isSelected=name==(if(source) pair.from else pair.target)
             text=if(isSelected) context.getString(R.string.selected_language,label) else label
             textSize=15f;setTextColor(style.colors.ink);setBackgroundColor(style.colors.background)
         }
@@ -170,7 +227,9 @@ class TranslationLanguages(context:Context,prefs:Prefs,close:()->Unit,private va
         orientation=VERTICAL;setBackgroundColor(style.colors.background)
         val header=LinearLayout(context).apply { gravity=Gravity.CENTER_VERTICAL }
         header.addView(ToolButton(context,"back",context.tr("Back to translation"),style.colors.ink,close),LayoutParams(style.dp(44),style.dp(40)))
-        header.addView(style.text(context.tr("Translate to"),18f));addView(header)
+        header.addView(style.text(context.tr(if(source) "Translation source" else "Translate to"),16f),LayoutParams(0,-2,1f))
+        if(source) header.addView(style.action(context.tr("Automatic")) { selected(null) }.apply { isSelected=pair.automatic })
+        addView(header)
         search.apply {
             setSingleLine();hint=context.tr("Search languages");contentDescription=context.tr("Search languages");textSize=15f
             inputType=android.text.InputType.TYPE_CLASS_TEXT

@@ -79,7 +79,7 @@ class SetupActivity:AppScreen() {
             content.addView(text(tr("One for text, one for voice. Suggested for %1\$s.",tr(language.name)),13f,muted).apply { setPadding(0,dp(8),0,dp(16)) })
             content.addView(button(tr("Language · %1\$s",tr(language.name))) { chooseLanguage() },LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
             modelChoice(content,false);modelChoice(content,true)
-            content.addView(text(tr("Model downloads connect to Hugging Face, which receives your IP address. Typing and audio stay on your device."),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
+            content.addView(text(tr("Model downloads send your IP address to Hugging Face or GitHub. Typing and audio stay on your device."),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             content.addView(text(tr("Suggested for your language and device. Downloads stay on your device. Qwen ASR includes its audio encoder."),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             content.addView(button(tr("See all supported languages")) { startActivity(Intent(this,LanguageActivity::class.java)) }
                 .apply { setFeelIcon(FeelIcon.Kind.Globe,accent);gravity=Gravity.START or Gravity.CENTER_VERTICAL })

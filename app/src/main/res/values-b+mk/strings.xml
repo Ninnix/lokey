@@ -58,7 +58,7 @@
     <string name="ui_apply">"Примени ги промените"</string>
     <string name="ui_arabic_persian">"арапски и персиски"</string>
     <string name="ui_arabic_script">"Арапско писмо"</string>
-    <string name="ui_auto_1_s">"Автоматски → %1$s"</string>
+    <string name="ui_auto_1_s">"%1$s (Автоматски)"</string>
     <string name="ui_autocorrect">"Автоматска корекција"</string>
     <string name="ui_automatic">"Автоматски"</string>
     <string name="ui_automatic_keyboard_layout">"Автоматски распоред на тастатурата"</string>
@@ -272,7 +272,7 @@
     <string name="ui_mint">"Нане"</string>
     <string name="ui_miss_combo_reset_1_s_pts">"Мис · комбо ресетирање %1$s поени"</string>
     <string name="ui_model_action_1_s">"Акција на моделот: %1$s"</string>
-    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Преземањата на модели се поврзуваат со Hugging Face, кој ја прима вашата IP адреса. Пишувањето и аудиото остануваат на вашиот уред."</string>
+    <string name="ui_model_downloads_connect_to_hugging_face_which_receives_your_ip_ad">"Преземањата на модели се поврзуваат со Hugging Face / GitHub, кој ја прима вашата IP адреса. Пишувањето и аудиото остануваат на вашиот уред."</string>
     <string name="ui_model_license">"Модел лиценца"</string>
     <string name="ui_model_weights_and_inference_code_have_separate_licenses_their_not">"Тежините на моделот и кодот за заклучување имаат посебни лиценци. Нивните известувања се достапни овде офлајн."</string>
     <string name="ui_models">"Модели"</string>
@@ -579,5 +579,6 @@
     <string name="ui_combo">"Серија %1$s"</string>
     <string name="ui_next_goal">"Следна цел · %1$s"</string>
     <string name="ui_manage_languages">"Управување со јазиците"</string>
+    <string name="ui_swap_languages">"Замени ги јазиците"</string>
     <string name="ui_tinyasr">"TinyLID избира еден од вклучените јазици за секоја снимка. Заедничките пакети се преземаат само еднаш."</string>
 </resources>

@@ -28,6 +28,9 @@ The policy URL is https://github.com/Ninnix/lokey/blob/main/docs/PRIVACY.md. Use
 
 ## Data types for model downloads
 
+TinyTranslate downloads use GitHub. The requested pack names can indicate
+source and target languages. Other model downloads use Hugging Face.
+
 Hugging Face's policy describes automatically recorded IP, usage, location and
 device information. Its policy does not give Lokey a guarantee that download
 logs are anonymous or immediately erased. The classification here is a
@@ -89,7 +92,8 @@ or unconditional deletion of third-party security logs.
 
 * `app/src/main/java/org/lokey/app/Downloads.kt`: HTTPS model file requests,
   byte-range resume headers, and persistent download queue.
-* `Models.kt`: the curated Hugging Face download URLs and matching encoders.
+* `Models.kt` contains the Hugging Face URLs and matching encoders.
+* `TinyTranslate.kt` constructs GitHub pack URLs from the bundled catalog and revision.
 * `Voice.kt`, `Translation.kt`, `Prediction.kt`, and `app/src/main/c/lokey.c`:
   local model execution and working state.
 * `ClipboardHistory.kt` and `LokeyService.kt`: clipboard limits, sensitive-clip

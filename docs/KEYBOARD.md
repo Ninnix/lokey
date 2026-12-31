@@ -127,13 +127,21 @@ Open **Your palette** to change the background, keys, accent or whole rows. Each
 
 Hold ?123 and choose Clipboard or Translate. Clipboard shows copied text directly: tap to paste, pin to keep, or delete a clip. Recent clips expire after one hour; pinned clips persist. Android copy actions populate history while Lokey can access the clipboard. Sensitive clips and private fields are excluded.
 
-Translate provides a source editor above predictions. Type, use suggestions, swipe, or dictate into that box. The active text model translates automatically into the external app’s text field. Once translation finishes, press **Enter** to keep the result and continue typing in the app with the keyboard open. This does not submit the field or add a new line.
+If the starting language pair is missing, **Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate. Tap **Download**, then return to your app and choose **Translate** again.
+
+Translate provides a source editor above predictions. Type, use suggestions, swipe, or dictate into that box. Lokey writes the translation into the external app’s text field. Once translation finishes, press **Enter** to keep the result and continue typing in the app with the keyboard open. This does not submit the field or add a new line.
+
+Use the **Back** gesture or button to leave the source editor and keep typing or dictating in your app. This keeps the text already inserted and cancels pending translation or dictation. From a language picker, **Back** returns to the draft first. Press **Back** again after leaving Translate to hide the keyboard.
 
 Selected external text becomes the initial source and only that selection is replaced. Without a selection, translation starts with an empty draft at the current caret. Moving the external cursor pauses insertion until Retry, so subsequent results cannot replace unrelated text. Closing the mode keeps the current translated text.
 
-Choose a target with Auto → language. The searchable picker lists Lokey’s 39 supported speech-model languages. Lokey uses its offline dictionaries to identify the source language when it can. For ambiguous text or languages outside those dictionaries, the model infers the source.
+Translate opens with your Lokey language as the source, for example **English (Auto) → Italian**. Auto follows your language choice in Lokey. If you have no saved choice, it uses the device language when available and English otherwise. A new draft starts with the saved target or, if that matches your source, Italian for English and English for other languages.
 
-Translation runs locally after a short typing pause. Prediction, autocorrection and translation share the selected text model. Either LFM 2.5 or Qwen 3.5 must be installed. Translation quality varies by model and language. Check the result before sending, especially for short questions.
+Tap **Swap languages** between the two names to reverse the direction for this draft. Lokey keeps your source text and translates it again. Swapping leaves your saved language choices unchanged.
+
+Tap either language to search all 39 languages by name. Both lists show flags and mark the current language with a check. A manual source applies to this draft. Tap **Automatic** in the source picker to return to your Lokey language. Lokey remembers the target you pick. Mixed text and technical terms cannot switch the source automatically.
+
+TinyTranslate runs locally after a short typing pause. If you change languages during a draft, tap **Download** in the translation bar to install any missing files without leaving the editor. While a pack is missing, Lokey uses an installed LFM or Qwen when available. Check translations before sending, especially short questions and idioms.
 
 ## Keyboard layouts
 
