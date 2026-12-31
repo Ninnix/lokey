@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"정확도 90% 이상으로 기록에 도전하세요"</string>
     <string name="ui_combo">"콤보 %1$s"</string>
     <string name="ui_next_goal">"다음 목표 · %1$s"</string>
+    <string name="ui_manage_languages">"언어 관리"</string>
+    <string name="ui_tinyasr">"TinyLID는 녹음마다 활성화된 언어 중 하나를 선택합니다. 공용 팩은 한 번만 다운로드합니다."</string>
 </resources>

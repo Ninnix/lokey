@@ -61,13 +61,7 @@ class SetupActivity:AppScreen() {
             if(language.mapping?.status!="available") content.addView(text(tr(language.keyboardDescription)+"\n"+tr(language.mapping?.note.orEmpty()),12f,muted))
             content.addView(LayoutPicker(this,prefs,automaticChoice=false) {
                 val id=prefs.layout
-                val code=when(id) {
-                    "spanish" -> "es";"portuguese" -> "pt";"turkish" -> "tr";"vietnamese" -> "vi";"azerty" -> "fr";"qwertz" -> "de"
-                    "cyrillic" -> "ru";"ukrainian" -> "uk";"arabic" -> "ar";"persian" -> "fa";"greek" -> "el";"hindi","hindi_phonetic","bolnagri" -> "hi"
-                    "korean" -> "ko";"japanese" -> "ja";"pinyin","wubi86","wubi98" -> "zh";"jyutping" -> "yue"
-                    "cangjie","sucheng" -> if(language.base in listOf("zh","yue")) language.base else "yue"
-                    "thai" -> "th";else -> ""
-                }
+                val code=if(id=="intl" || id=="qwerty") "" else ModelLanguages.layoutCode(prefs.currentLayout,language)
                 if(prefs.automaticLayout || code.isNotEmpty() && language.layout!=id) {
                     prefs.setupLanguage=ModelLanguages.forLocale(this,if(prefs.automaticLayout) KeyboardLayouts.deviceLocale() else java.util.Locale.forLanguageTag(code)).name
                     manualModels=false;syncModels();languageButton.text=tr("Language · %1\$s",tr(language.name))
@@ -113,8 +107,13 @@ class SetupActivity:AppScreen() {
         box(parent).apply {
             addView(text(if(voice) tr("Voice") else tr("Prediction & correction"),18f,bold=true))
             val models=if(voice) Models.voices else Models.text.filter { it.id in listOf("lfm","qwen") }
-            val choices=LinearLayout(this@SetupActivity)
+            val columns=if(models.size==4) 2 else models.size
+            lateinit var choices:LinearLayout
             models.forEachIndexed { index,model ->
+                if(index%columns==0) {
+                    choices=LinearLayout(this@SetupActivity)
+                    addView(choices,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
+                }
                 val id=if(voice) voiceChoice else textChoice
                 val languages=ModelLanguages.forModel(this@SetupActivity,model.id)
                 val supported=language in languages
@@ -141,12 +140,12 @@ class SetupActivity:AppScreen() {
                         if(badge.text.toString()!=label) { badge.text=label;badge.setTextColor(if(preferred) accent else muted) }
                     }
                     addView(text(tr("%1\$s languages",languages.size),11f,muted))
-                    addView(text(Models.downloadSize(this@SetupActivity,model),11f,muted))
+                    val size=Models.downloadSize(this@SetupActivity,model)
+                    if(size.isNotEmpty()) addView(text(size,11f,muted))
                     addView(modelLanguageFlags(languages,centered=true),LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
                 }
-                choices.addView(option,LinearLayout.LayoutParams(0,-1,1f).apply { if(index<models.lastIndex) marginEnd=dp(6) })
+                choices.addView(option,LinearLayout.LayoutParams(0,-1,1f).apply { if(index%columns<columns-1) marginEnd=dp(6) })
             }
-            addView(choices,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
             val info=DownloadProgress(this@SetupActivity,accent,muted).apply { setPadding(0,dp(10),0,0) }
             addView(info);if(voice) voiceState=info else textState=info
             if(voice && language.voiceModel==null) addView(text(tr("Neither speech model lists %1\$s. You can continue with text only.",tr(language.name)),12f,muted))

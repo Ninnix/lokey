@@ -878,12 +878,39 @@ static void free_asr(void) {
     asr_audio=NULL;asr_ctx=NULL;asr_model=NULL;
     speech_accelerator=0;
 }
+#ifdef LOKEY_SPEECH_PROBE
+static char detected[64];
+#endif
+#ifdef LOKEY_TINYASR
+#include "tiny-speech.h"
+#endif
+
 static void close_speech(void) {
+#ifdef LOKEY_TINYASR
+    tiny_close();
+#endif
     if(speech_ctx) parakeet_free(speech_ctx);
     cohere_free(cohere_session);
     cohere_session=NULL;
     speech_ctx=NULL;free_asr();model_closed(MODEL_SPEECH);
 }
+#ifdef LOKEY_TINYASR
+JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTiny(JNIEnv *env,jobject self,jstring path,jstring packs) {
+    pthread_mutex_lock(&speech_mutex);
+    atomic_store(&speech_cancelled,false);
+    close_speech();
+    char *filename=utf(env,path),*mapping=utf(env,packs);
+    bool loaded=filename && tiny_open(filename,mapping);
+    free(mapping);
+    if(loaded) {
+        speech_accelerator=1;
+        model_loaded(MODEL_SPEECH,filename);
+    } else { free(filename);close_speech(); }
+    pthread_mutex_unlock(&speech_mutex);
+    model_changed(env,self);
+    return loaded;
+}
+#endif
 static bool load_cohere(const char *path,int accelerator) {
     const char *device=NULL;
 #ifdef LOKEY_HEXAGON
@@ -1044,6 +1071,10 @@ static jstring transcribe_qwen(JNIEnv *env,const float *samples,int n,const char
     }
     if(ended && !atomic_load(&speech_cancelled)) {
         char *text=strstr(output,"<asr_text>");
+#ifdef LOKEY_SPEECH_PROBE
+        if(!hinted && text && text>=output+9 && !strncmp(output,"language ",9))
+            snprintf(detected,sizeof(detected),"%.*s",(int)(text-output-9),output+9);
+#endif
         result=java_string(env,text?text+10:output);
     }
 done:
@@ -1057,7 +1088,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_transcribe(JNIEnv *env,jobje
     (void)self;
     pthread_mutex_lock(&speech_mutex);
     jstring result=NULL;
-    if(!speech_ctx && !asr_audio && !cohere_session) { fail(env,"Load a voice model first");goto done; }
+    if(!model_paths[MODEL_SPEECH]) { fail(env,"Load a voice model first");goto done; }
     atomic_store(&speech_cancelled,false);
     int n=(*env)->GetArrayLength(env,input);
     if(n==0) { result=java_string(env,"");goto done; }
@@ -1067,6 +1098,16 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_transcribe(JNIEnv *env,jobje
     double energy=0;
     for(int i=0;i<n;i++) energy+=(double)samples[i]*samples[i];
     if(energy<n*1e-10) { free(samples);result=java_string(env,"");goto done; }
+#ifdef LOKEY_TINYASR
+    if(tiny.lid) {
+        char *text=tiny_transcribe(samples,n);
+        free(samples);
+        if(abort_speech(NULL)) fail(env,"Transcription cancelled");
+        else if(!text) fail(env,"TinyASR transcription failed");
+        else result=java_string(env,text);
+        free(text);goto done;
+    }
+#endif
     if(cohere_session) {
         char *language=utf(env,hint);
         const char *text=cohere_transcribe(cohere_session,samples,n,language,abort_speech,NULL);

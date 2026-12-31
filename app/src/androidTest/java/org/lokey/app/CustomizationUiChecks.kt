@@ -272,8 +272,53 @@ object CustomizationUiChecks {
         }
         return report
     }
+    private fun tinyGrid(test:Instrumentation,context:Context,button:TextView) {
+        fun capture(view:View,name:String) {
+            val image=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(image))
+            File(context.filesDir,name+".png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+            image.recycle()
+        }
+        test.runOnMainSync {
+            capture(button.parent as View,"tiny-card")
+            check(button.isShown && button.performClick())
+        }
+        test.waitForIdleSync()
+        test.runOnMainSync {
+            val root=android.view.inspector.WindowInspector.getGlobalWindowViews().single { root ->
+                views(root).any { it is android.widget.ToggleButton }
+            }
+            val items=views(root)
+            val toggles=items.filterIsInstance<android.widget.ToggleButton>()
+            check(toggles.size==37 && toggles.map { it.contentDescription }.distinct().size==37)
+            check(toggles.filter { it.isChecked }.map { it.contentDescription }.toSet()==setOf("English","Italian"))
+            if(context.resources.configuration.screenWidthDp>=360 && context.resources.configuration.fontScale<=1f)
+                check(toggles[0].parent==toggles[1].parent)
+            val labels=items.filterIsInstance<TextView>()
+            check(labels.none { "Filipino" in it.text || "Maltese" in it.text || "Qwen3 ASR" in it.text || "Parakeet" in it.text })
+            capture(root,"tiny-grid")
+            val save=labels.single { it.text=="Save" }
+            for(toggle in toggles.filter { it.isChecked }) toggle.performClick()
+            check(!save.isEnabled)
+            toggles.single { it.contentDescription=="Spanish" }.performClick()
+            check(save.isEnabled && save.text=="Save")
+            check(Prefs(context).tinyLanguages.isEmpty())
+            save.performClick()
+            check(Prefs(context).tinyLanguages==listOf("es") && !Models.downloading(context,Models.tiny))
+        }
+    }
     fun models(test:Instrumentation,context:Context):JSONObject {
         Acceleration.await()
+        val prefs=Prefs(context)
+        val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
+        val original=listOf("tiny_languages","tiny_request","setup_language","layout","quick_layouts").associateWith { store.getString(it,null) }
+        val tiny=BuildConfig.TINY_ASR && !Models.downloading(context,Models.tiny)
+        val grid=tiny && android.os.Build.VERSION.SDK_INT>=29 && TinyAsr.missing(context,listOf("it","en")).isEmpty()
+        val first=tiny && !TinyAsr.installed(context)
+        if(grid || first) {
+            prefs.setupLanguage="Italian";prefs.layout="qwerty";prefs.quickLayouts=listOf("intl")
+            prefs.tinyLanguages=emptyList()
+        }
         val activity=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).putExtra("page","models").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         fun page()=views(activity.window.decorView)
         try {
@@ -282,20 +327,44 @@ object CustomizationUiChecks {
             val labels=views.filterIsInstance<TextView>().map { it.text.toString() }
             val buttons=views.filterIsInstance<TextView>().filter { it.contentDescription?.startsWith("Model action: ")==true }
             val actions=buttons.map { it.contentDescription.toString().removePrefix("Model action: ") }
-            check(actions.toSet()==setOf("lfm","qwen","parakeet","qwen_asr","cohere") && actions.size==5)
+            val expected=setOf("lfm","qwen","parakeet","qwen_asr","cohere")+if(BuildConfig.TINY_ASR) setOf("tinyasr") else emptySet()
+            check(actions.toSet()==expected && actions.size==expected.size)
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
             check(labels.containsAll(listOf("Prediction","Speak","Models & inference credits")))
-            check(views.filter { it.contentDescription?.toString()?.endsWith(" logo")==true }.size==5)
+            check(views.count { it.contentDescription?.toString()?.endsWith(" logo")==true }==actions.size)
             check(views.any { it.contentDescription=="Cohere Labs logo" })
             val models=Models.text+Models.voices
             for(model in models) {
+                if(model==Models.tiny) {
+                    check(views.any { it.contentDescription=="Telegram logo" } && "TinyASR" in labels)
+                    val manage=views.filterIsInstance<TextView>().single { it.text=="Manage languages" }
+                    if(grid) {
+                        check("CPU · IT, EN" in labels && manage.isShown)
+                        tinyGrid(test,context,manage)
+                        check(manage.isShown && page().filterIsInstance<TextView>().any { it.text=="CPU · ES" })
+                    } else if(first) {
+                        val download=buttons.single { it.contentDescription=="Model action: tinyasr" }
+                        check(!manage.isShown && download.text=="Download")
+                        test.runOnMainSync {
+                            try {
+                                download.performClick()
+                                check(Models.downloading(context,model) && prefs.tinyRequest==listOf("it","en"))
+                                check(download.text=="Cancel download")
+                                download.performClick()
+                                check(!Models.downloading(context,model) && prefs.tinyRequest.isEmpty() && prefs.tinyLanguages.isEmpty())
+                            } finally {
+                                if(Models.downloading(context,model)) Downloads.cancel(context,"model:${model.id}")
+                            }
+                        }
+                    }
+                    continue
+                }
                 val count=ModelLanguages.forModel(context,model.id).size
                 check(Models.downloadSize(context,model)+" · "+context.tr("%1\$s languages",count) in labels)
             }
             SetupChecks.checkModelFlags(test,activity)
             val installed=models.filter { Models.ready(context,it) }
-            val prefs=Prefs(context)
             if(installed.isEmpty()) {
                 check(buttons.none { it.isSelected } && labels.none { it.endsWith("●") })
                 val id=Models.recommended(ModelLanguages.selected(context,prefs)).first
@@ -339,7 +408,7 @@ object CustomizationUiChecks {
             val bitmap=test.uiAutomation.takeScreenshot() ?: error("Cannot capture model page")
             File(context.filesDir,"models-clean.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
             val pins=JSONObject(context.assets.open("runtimes.json").bufferedReader().use { it.readText() })
-            check(pins.keys().asSequence().toSet()==setOf("loina-core","llama.cpp","whisper.cpp"))
+            check(pins.keys().asSequence().toSet()==setOf("loina-core","llama.cpp","whisper.cpp","tinyasr"))
             for(name in pins.keys()) check(pins.getJSONObject(name).getString("revision").matches(Regex("[a-f0-9]{40}")))
             for(model in ModelCredits.all) check(context.assets.open("licenses/${model.file}").use { it.readBytes() }.size>1000)
             val creditsActivity=test.startActivitySync(Intent().setClass(context,CreditsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -411,12 +480,16 @@ object CustomizationUiChecks {
                 test.runOnMainSync { action.getLocalVisibleRect(visible) }
                 check(visible.height()==action.height && visible.width()==action.width) { "Clipped speech action: $visible" }
             }
-            return JSONObject().put("curated_models",actions.size).put("compact_sizes_and_languages",true).put("expandable_flags",true)
+            return JSONObject().put("tiny_language_grid",grid).put("tiny_first_download",first)
+                .put("curated_models",actions.size).put("compact_sizes_and_languages",true).put("expandable_flags",true)
                 .put("setup_and_import_controls_removed",true).put("concise_automatic_description",true)
                 .put(if(installed.isEmpty()) "suggested_text_only" else "selected_and_available_colors_differ",true)
                 .put("provider_logos",actions.size).put("large_section_titles",true).put("credits_below_microphone",true)
                 .put("pinned_runtime_sources",pins.length()).put("model_licenses_available_offline",ModelCredits.all.size)
                 .put("developer_and_contributors_separate",true).put("input_and_design_credits_separate",true)
-        } finally { test.runOnMainSync { activity.finish() } }
+        } finally {
+            test.runOnMainSync { activity.finish() }
+            if(grid || first) store.edit().apply { original.forEach { (key,value) -> putString(key,value) } }.apply()
+        }
     }
 }

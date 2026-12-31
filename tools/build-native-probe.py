@@ -22,7 +22,7 @@ compile[compile.index('-c')+1]=str(args.source.resolve())
 subprocess.run(compile,cwd=build,check=True)
 link=subprocess.check_output(['ninja','-C',str(build),'-t','commands','lokey']).decode().splitlines()[-1]
 parts=shlex.split(link)
-libraries=[str(build/p) for p in parts if p.endswith('.a')]
+libraries=[str(build/p) for p in parts if p.endswith('.a') and not p.startswith('-')]
 compiler=compile[0]+'++'
 target=[p for p in compile if p.startswith(('--target=','--sysroot='))]
 subprocess.run([compiler,*target,'-static-libstdc++','-Wl,--gc-sections','-Wl,-z,max-page-size=16384',

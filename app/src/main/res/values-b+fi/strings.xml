@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"Ennätys vaatii 90 % tarkkuuden"</string>
     <string name="ui_combo">"Sarja %1$s"</string>
     <string name="ui_next_goal">"Seuraava tavoite · %1$s"</string>
+    <string name="ui_manage_languages">"Hallitse kieliä"</string>
+    <string name="ui_tinyasr">"TinyLID valitsee kullekin tallenteelle yhden käytössä olevista kielistä. Jaetut paketit ladataan vain kerran."</string>
 </resources>

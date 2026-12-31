@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"रिकॉर्ड के लिए 90% सटीकता ज़रूरी है"</string>
     <string name="ui_combo">"कॉम्बो %1$s"</string>
     <string name="ui_next_goal">"अगला लक्ष्य · %1$s"</string>
+    <string name="ui_manage_languages">"भाषाएँ प्रबंधित करें"</string>
+    <string name="ui_tinyasr">"TinyLID हर रिकॉर्डिंग के लिए चालू भाषाओं में से एक चुनता है। साझा पैक सिर्फ़ एक बार डाउनलोड होते हैं।"</string>
 </resources>

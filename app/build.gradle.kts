@@ -10,6 +10,9 @@ val checkReleaseSigning=tasks.register("checkReleaseSigning") {
 }
 tasks.matching { it.name=="preReleaseBuild" }.configureEach { dependsOn(checkReleaseSigning) }
 val hexagonSdk=providers.gradleProperty("lokeyHexagonSdk").orNull
+val tinyAsr=providers.gradleProperty("lokeyTinyAsr").orNull
+    ?: rootProject.file(providers.gradleProperty("lokeyRuntimeRoot").getOrElse(".."))
+        .resolve("tinyasr").takeIf { it.resolve("Cargo.toml").isFile }?.absolutePath
 val swipeAssets=layout.buildDirectory.dir("generated/swipeAssets")
 val prepareSwipe=tasks.register<Exec>("prepareSwipe") {
     inputs.files(rootProject.file("tools/prepare-swipe.py"),file("src/main/assets/swipe-words/sources.json"))
@@ -43,6 +46,7 @@ val privacyPolicy=tasks.register("prepareAppNotices") {
 }
 tasks.matching { it.name=="preBuild" }.configureEach { dependsOn(runtimeCredits,privacyPolicy,prepareSwipe,prepareContext) }
 android {
+    buildFeatures { buildConfig=true }
     namespace = "org.lokey.app"
     sourceSets["main"].assets.directories += listOf(
         layout.buildDirectory.dir("generated/runtimeCredits"),privacyAssets,swipeAssets,contextAssets
@@ -57,6 +61,7 @@ android {
         versionCode = 19
         versionName = "0.1.18"
         testInstrumentationRunner = "org.lokey.app.KeyboardTest"
+        buildConfigField("boolean","TINY_ASR",(tinyAsr!=null).toString())
         // Lokey ships only the ARM64 inference runtimes.
         //noinspection ChromeOsAbiSupport
         ndk { abiFilters += "arm64-v8a" }
@@ -64,6 +69,7 @@ android {
             arguments += listOf("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release",
                 "-DCMAKE_JOB_POOLS=compile=4", "-DCMAKE_JOB_POOL_COMPILE=compile")
             providers.gradleProperty("lokeyRuntimeRoot").orNull?.let { arguments += "-DLOKEY_RUNTIME_ROOT=$it" }
+            tinyAsr?.let { arguments += "-DLOKEY_TINYASR="+rootProject.file(it).absolutePath }
             targets += "lokey"
             if(hexagonSdk!=null) {
                 arguments += listOf("-DLOKEY_HEXAGON=ON","-DHEXAGON_SDK_ROOT=$hexagonSdk","-DPREBUILT_LIB_DIR=android_aarch64",

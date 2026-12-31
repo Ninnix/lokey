@@ -19,7 +19,13 @@ object ModelLanguages {
         val qwenVoice get()=base in qwenVoiceCodes
         val cohere get()=base in cohereCodes
         val base get()=code.substringBefore('-')
-        fun supportsVoice(id:String)=when(id) { "parakeet" -> parakeet;"qwen_asr" -> qwenVoice;"cohere" -> cohere;else -> false }
+        fun supportsVoice(id:String)=when(id) {
+            "parakeet" -> parakeet
+            "qwen_asr" -> qwenVoice
+            "cohere" -> cohere
+            "tinyasr" -> BuildConfig.TINY_ASR && TinyAsr.supports(base)
+            else -> false
+        }
         val textModel get()=if(lfm && base!="zh") "lfm" else "qwen"
         val voiceModel get()=when { parakeet -> "parakeet";qwenVoice -> "qwen_asr";else -> null }
         val textDescription get()=if(lfm) "LFM 2.5 · Qwen 3.5" else "Qwen 3.5"
@@ -65,6 +71,22 @@ object ModelLanguages {
     fun selected(context:Context,prefs:Prefs):Language {
         val language=prefs.setupLanguage
         return all(context).firstOrNull { it.name==language } ?: forLocale(context,KeyboardLayouts.deviceLocale())
+    }
+    // Shared layouts belong to the selected language when it uses one.
+    // A shortcut to a different layout adds only its primary language.
+    internal fun layoutCode(layout:KeyboardLayouts.Layout,primary:Language):String {
+        val id=layout.behaviorId
+        if(id==primary.layout) return primary.base
+        return when(id) {
+            "intl","qwerty" -> "en"
+            "azerty" -> "fr"
+            "qwertz" -> "de"
+            "spanish" -> "es"
+            "portuguese" -> "pt"
+            "turkish" -> "tr"
+            "cangjie","sucheng" -> if(primary.base=="zh") "zh" else "yue"
+            else -> layout.language?.let(::code).orEmpty().substringBefore('-')
+        }
     }
     internal fun dictationLanguage(context:Context,prefs:Prefs):Language {
         if(prefs.automaticLayout) return selected(context,prefs)

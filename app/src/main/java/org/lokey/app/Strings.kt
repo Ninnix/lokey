@@ -5,6 +5,8 @@ import java.util.Locale
 
 object Strings {
     internal val ids=mapOf(
+        "Manage languages" to R.string.ui_manage_languages,
+        "TinyLID chooses one enabled language per recording. Shared packs download once." to R.string.ui_tinyasr,
         "One-tap speech" to R.string.ui_one_tap_speech,
         "Tap the floating microphone to record hands-free. Pause, resume or stop when ready." to R.string.ui_one_tap_speech_description,
         "Learn from typing" to R.string.ui_learn_from_typing,

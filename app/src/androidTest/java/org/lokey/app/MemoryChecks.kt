@@ -88,15 +88,14 @@ object MemoryChecks {
                 empty();rows.put(row)
             }
             val samples=SpeechChecks.audio(File(context.filesDir,"jfk.wav"))
-            val speechModels=Models.voices.filter { it!=Models.cohere || Models.ready(context,it) }
+            val speechModels=SpeechChecks.englishModels(context).filter { it!=Models.cohere || Models.ready(context,it) }
             for(model in speechModels) {
                 check(Models.ready(context,model))
-                val path=Models.file(context,model).path;val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path } ?: ""
-                val selected=if(accelerator==1) 1 else 3
+                val selected=if(accelerator==1 || model==Models.tiny) 1 else 3
                 val row=JSONObject().put("model",model.id).put("before",snapshot());val start=SystemClock.elapsedRealtime()
                 using(ModelMemory.SPEECH) {
-                    check(Native.loadSpeech(path,encoder,selected));val backend=Native.speechBackend()
-                    check(if(accelerator==1) backend=="CPU" else backend.startsWith("HTP0"))
+                    check(SpeechChecks.load(context,model,selected));val backend=Native.speechBackend()
+                    check(if(selected==1) backend=="CPU" else backend.startsWith("HTP0"))
                     row.put("load_ms",SystemClock.elapsedRealtime()-start).put("backend",backend)
                     val text=Native.transcribe(samples);check(text.contains("country",true) && text.contains("ask",true))
                     row.put("loaded",snapshot());check(Native.trimModels(ModelMemory.IDLE_MS)==0)
@@ -105,7 +104,7 @@ object MemoryChecks {
                 released(row,accelerator)
                 val reload=SystemClock.elapsedRealtime()
                 using(ModelMemory.SPEECH) {
-                    check(Native.loadSpeech(path,encoder,selected))
+                    check(SpeechChecks.load(context,model,selected))
                     val again=Native.transcribe(samples);check(again.contains("country",true) && again.contains("ask",true))
                 }
                 row.put("reload_and_transcribe_ms",SystemClock.elapsedRealtime()-reload)

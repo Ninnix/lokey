@@ -123,6 +123,7 @@ class KeyboardTest : Instrumentation() {
             if(mode=="insets") report.put("insets",InsetsChecks.run(this,targetContext))
             if(mode=="activityinsets") report.put("activityinsets",InsetsChecks.activities(this,targetContext))
             if(mode=="layoutpicker") report.put("layoutpicker",LayoutChecks.picker(this,targetContext))
+            if(mode=="tinyasr") report.put("tinyasr",TinyAsrChecks.run(this,targetContext))
             if(mode=="speech") report.put("speech",SpeechChecks.run(this,targetContext,speechModel,speechAccelerator))
             if(mode=="speechcorpus") report.put("speechcorpus",SpeechChecks.corpus(targetContext,speechAccelerator))
             if(mode=="setup") report.put("setup",SetupChecks.run(this,targetContext))
@@ -141,16 +142,21 @@ class KeyboardTest : Instrumentation() {
             if(mode=="translationmodels") report.put("translationmodels",TranslationModelChecks.run(this,targetContext))
             if(mode=="translationui") report.put("translationui",translationUiTest())
             if(mode=="tools") report.put("tools",toolsTest())
-            if(mode=="themes" || mode=="navigation") {
+            if(mode=="themes" || mode=="navigation" || mode=="modelui") {
                 val prefs=Prefs(targetContext)
                 val setup=prefs.setupComplete
                 prefs.setupComplete=true
-                try { report.put(mode,if(mode=="themes") themeTest() else navigationTest()) } finally { prefs.setupComplete=setup }
+                try {
+                    report.put(mode,when(mode) {
+                        "modelui" -> CustomizationUiChecks.models(this,targetContext)
+                        "themes" -> themeTest()
+                        else -> navigationTest()
+                    })
+                } finally { prefs.setupComplete=setup }
             }
             if(mode=="images") report.put("images",CustomizationChecks.images(targetContext))
             if(mode=="customization") report.put("customization",CustomizationChecks.run(this,targetContext))
             if(mode in listOf("customizationui","layouteditor","appearance")) report.put(mode,CustomizationUiChecks.run(this,targetContext,mode))
-            if(mode=="modelui") report.put("modelui",CustomizationUiChecks.models(this,targetContext))
             if(mode=="homespeed") report.put("homespeed",HomeSpeedChecks.run(this,targetContext))
             if(mode=="automatic") report.put("automatic",AutomaticChecks.run(this,targetContext))
             if(mode=="modelpolicy") report.put("modelpolicy",AutomaticChecks.run(this,targetContext,false))

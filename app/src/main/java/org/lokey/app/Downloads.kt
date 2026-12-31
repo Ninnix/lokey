@@ -29,7 +29,15 @@ object Downloads {
     private val callbacks=HashMap<String,MutableList<(String?)->Unit>>()
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
     @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() }
-    @Synchronized internal fun remove(context:Context,key:String) { store(context).edit().putString("queue",pending(context).filter { it!=key }.joinToString("\n")).apply() }
+    @Synchronized internal fun remove(context:Context,key:String,success:Boolean=false) {
+        if(key=="model:${Models.tiny.id}") {
+            val prefs=Prefs(context)
+            val codes=prefs.tinyRequest
+            if(success && codes.isNotEmpty()) prefs.tinyLanguages=codes
+            else prefs.tinyRequest=emptyList()
+        }
+        store(context).edit().putString("queue",pending(context).filter { it!=key }.joinToString("\n")).apply()
+    }
     fun state(context:Context,key:String)=states[key] ?: if(key in pending(context)) State("Queued",active=true) else null
     fun deleting(key:String)=key in deleting
     @Synchronized internal fun beginDelete(context:Context,keys:List<String>):Boolean {
@@ -104,7 +112,10 @@ class DownloadService:JobService() {
                 }
                 if(transfers[params.jobId]!==transfer) return@post
                 transfers.remove(params.jobId)
-                if(key in Downloads.pending(this)) { Downloads.remove(this,key);Downloads.finish(key,error) }
+                if(key in Downloads.pending(this)) {
+                    Downloads.remove(this,key,success=error==null)
+                    Downloads.finish(key,error)
+                }
                 jobFinished(params,false)
             }
         }
@@ -120,7 +131,7 @@ class DownloadService:JobService() {
     override fun onDestroy() { transfers.values.forEach { it.stop() };transfers.clear();super.onDestroy() }
 
     private class Transfer(private val context:Context,private val network:Network?) {
-        private data class Part(val title:String,val url:String,val file:File,val model:Boolean,val qwen:Boolean=false)
+        private data class Part(val title:String,val url:String,val file:File,val model:Boolean,val qwen:Boolean=false,val tiny:TinyAsr.Pack?=null)
         @Volatile var stopped=false
             private set
         @Volatile private var connection:HttpURLConnection?=null
@@ -128,6 +139,12 @@ class DownloadService:JobService() {
         private fun parts(key:String):List<Part> {
             val id=key.substringAfter(':')
             if(key.startsWith("model:")) {
+                if(id==Models.tiny.id) {
+                    val prefs=Prefs(context)
+                    val codes=prefs.tinyRequest.ifEmpty { prefs.tinyLanguages }
+                    check(BuildConfig.TINY_ASR && codes.isNotEmpty())
+                    return TinyAsr.missing(context,codes).map { Part(it.name,it.url,it.file(context),true,tiny=it) }
+                }
                 val model=(Models.text+Models.voices+Models.qwenEncoder).first { it.id==id }
                 if(model.id=="qwen_asr" || model.id=="qwen_asr_encoder") return listOf(Part(Models.qwenAsr.title,Models.qwenAsr.url,Models.file(context,Models.qwenAsr),true,true))
                 return (listOf(model)+model.parts).map { Part(it.title,it.url,Models.file(context,it),true) }
@@ -138,22 +155,31 @@ class DownloadService:JobService() {
         fun download(key:String) {
             val parts=parts(key)
             for((index,part) in parts.withIndex()) {
-                if(if(part.qwen) Models.ready(context,Models.qwenAsr) else part.file.length()>if(part.model) 1024 else 100) continue
+                val installed=when {
+                    part.tiny!=null -> part.tiny.installed(context)
+                    part.qwen -> Models.ready(context,Models.qwenAsr)
+                    else -> part.file.length()>if(part.model) 1024 else 100
+                }
+                if(installed) continue
                 check(!stopped && key in Downloads.pending(context)) { "Cancelled" }
                 part.file.parentFile!!.mkdirs()
                 val partial=File(part.file.path+".part")
                 val validator=File(partial.path+".validator")
                 var offset=partial.length()
+                // A job can stop after receiving the last byte, before verification.
+                if(part.tiny!=null && offset==part.tiny.bytes) {
+                    save(part,partial);validator.delete();continue
+                }
                 if(offset>0 && !validator.exists()) offset=0
                 val url=URL(part.url)
                 val link=(network?.openConnection(url) ?: url.openConnection()) as HttpURLConnection
                 connection=link
                 try {
                     link.connectTimeout=20000;link.readTimeout=30000
+                    if(part.tiny!=null) link.setRequestProperty("Accept-Encoding","identity")
                     if(offset>0) { link.setRequestProperty("Range","bytes=$offset-");link.setRequestProperty("If-Range",validator.readText()) }
                     val code=link.responseCode
                     if(code==416 && link.getHeaderField("Content-Range")=="bytes */$offset" && offset>0) {
-                        Models.validate(partial)
                         save(part,partial);validator.delete();continue
                     }
                     check(code==200 || code==206) { "HTTP $code" }
@@ -181,14 +207,18 @@ class DownloadService:JobService() {
                         check(total<=0 || bytes==total) { "Incomplete download; tap Download to resume" }
                     } }
                     check(!stopped && key in Downloads.pending(context)) { "Cancelled" }
-                    try { Models.validate(partial) }
-                    catch(error:Exception) { partial.delete();validator.delete();throw error }
                     save(part,partial)
                     validator.delete()
                 } finally { link.disconnect();connection=null }
             }
         }
         private fun save(part:Part,partial:File) {
+            if(part.tiny!=null) {
+                TinyAsr.install(part.tiny,partial,part.file) { stopped }
+                return
+            }
+            try { Models.validate(partial) }
+            catch(error:Exception) { partial.delete();File(partial.path+".validator").delete();throw error }
             if(part.qwen) Models.installQwen(context,partial)
             else check(partial.renameTo(part.file)) { "Could not save download" }
         }

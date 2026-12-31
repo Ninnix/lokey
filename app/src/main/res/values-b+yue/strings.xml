@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"準確度達 90% 就可以創紀錄"</string>
     <string name="ui_combo">"連擊 %1$s"</string>
     <string name="ui_next_goal">"下個目標 · %1$s"</string>
+    <string name="ui_manage_languages">"管理語言"</string>
+    <string name="ui_tinyasr">"每段錄音，TinyLID 會喺已啟用嘅語言中揀一種。共用語言包只需下載一次。"</string>
 </resources>

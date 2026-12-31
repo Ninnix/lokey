@@ -11,9 +11,10 @@ object ModelCredits {
         Credit("parakeet","NVIDIA","CC BY 4.0","parakeet-model.txt","https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3","cstr","Q4_K"),
         Credit("qwen_asr","Qwen Team · Alibaba Cloud","Apache 2.0","qwen3-asr.txt","https://huggingface.co/Qwen/Qwen3-ASR-0.6B","cstr · repacked for llama.cpp by Lokey","Q4_K model and Q8_0 audio encoder"),
         Credit("cohere","Cohere Labs","Apache 2.0","cohere-model.txt","https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano","handy-computer","Q4_K_M")
-    )
+    )+if(BuildConfig.TINY_ASR) listOf(Credit("tinyasr","Telegram","Apache 2.0 · Silero VAD MIT","tinyasr.txt",TinyAsr.source,"Telegram","INT4 · TinyLID · Silero VAD")) else emptyList()
     fun logo(context:Context,prefs:Prefs,id:String)=ImageView(context).apply {
         val icon=when(id) {
+            "tinyasr" -> R.drawable.model_telegram
             "lfm" -> R.drawable.model_liquid
             "parakeet" -> R.drawable.model_nvidia
             "cohere" -> R.drawable.model_cohere

@@ -11,7 +11,12 @@ root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial',required=True)
 parser.add_argument('--label',required=True)
-parser.add_argument('--model',choices=['qwen','parakeet','cohere'],default='qwen')
+parser.add_argument('--model',choices=['qwen','parakeet','cohere','tinyasr'],default='qwen')
+parser.add_argument('--packs',default='it=en-es-it-pt,en=en-es-it-pt')
+parser.add_argument('--threads',type=int,default=2)
+parser.add_argument('--beam',type=int,default=4)
+parser.add_argument('--stream',action='store_true')
+parser.add_argument('--mask',default='ff')
 parser.add_argument('--remote',default='/data/local/tmp/lokey-hexagon')
 parser.add_argument('--passes',type=int,default=2)
 parser.add_argument('--profile',action='store_true')
@@ -32,7 +37,13 @@ adb=str(Path.home()/'Android/Sdk/platform-tools/adb');remote=args.remote
 def run(*command):
     return subprocess.run([adb,'-s',args.serial,*command],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=300)
 model,encoder=('asr.gguf','encoder.gguf') if args.model=='qwen' else (args.model+'.gguf','')
-command=['env',f'ADSP_LIBRARY_PATH={remote}',f'CDSP_LIBRARY_PATH={remote}','GGML_HEXAGON_POWER_MODE=balanced',
+tiny=args.model=='tinyasr'
+if tiny:
+    if args.backend!='cpu': parser.error('TinyASR requires --backend cpu')
+    if not (1<=args.threads<=8 and 1<=args.beam<=16): parser.error('Invalid threads or beam')
+    model,encoder='tinylid.bin',args.packs
+command=(['taskset',args.mask] if tiny else [])+['env',f'ADSP_LIBRARY_PATH={remote}',f'CDSP_LIBRARY_PATH={remote}','GGML_HEXAGON_POWER_MODE=balanced',
+         f'LOKEY_TINY_THREADS={args.threads}',f'LOKEY_TINY_BEAM={args.beam}',f'LOKEY_TINY_STREAM={int(args.stream)}',
          f'GGML_HEXAGON_DMA64={args.dma64}',
          f'LOKEY_SPEECH_PASSES={args.passes}',f'GGML_HEXAGON_PROFILE={int(args.profile)}',
          *([f'LOKEY_ENCODER_DUMP={args.label}.f32'] if args.capture else []),

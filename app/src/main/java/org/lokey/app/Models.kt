@@ -17,8 +17,11 @@ object Models {
     val qwenAsr=Model("qwen_asr","Qwen3 ASR","0.6B · 30 languages, including Chinese and Arabic","Qwen3-ASR-0.6B-Q4_K.gguf","https://huggingface.co/cstr/qwen3-asr-0.6b-GGUF/resolve/58bd3202f835f46b24b17142cb503b0860c737a5/qwen3-asr-0.6b-q4_k.gguf",listOf(qwenEncoder))
     val cohere=Model("cohere","Cohere Transcribe 2 Nano","456M · on-device dictation in 14 languages","cohere-transcribe-2.0-nano-Q4_K_M.gguf","https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf")
     private val oldQwenFiles=listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf")
-    val voices=listOf(speech,qwenAsr,cohere)
+    val tiny=Model("tinyasr","TinyASR","TinyLID chooses one enabled language per recording. Shared packs download once.","tinylid.bin",TinyAsr.source)
+    val standardVoices=listOf(speech,qwenAsr,cohere)
+    val voices=if(BuildConfig.TINY_ASR) standardVoices+tiny else standardVoices
     fun downloadSize(context:Context,model:Model):String {
+        if(model==tiny) return TinyAsr.downloadSize(context,TinyAsr.initial(context,Prefs(context)))
         val mb=when(model.id) { "lfm" -> 230;"qwen" -> 533;"parakeet" -> 418;"qwen_asr" -> 631;"cohere" -> 335;else -> return "" }
         return context.tr("~%1\$d MB",mb)
     }
@@ -54,7 +57,7 @@ object Models {
     fun downloading(context:Context,model:Model)=downloadState(context,model)?.active==true
     private fun voiceChoices(language:ModelLanguages.Language,npu:Boolean):List<Model> =
         (if(npu) hexagonVoiceOrder[language.base] else null)
-            ?: cpuVoiceOrder[language.base] ?: voices.filter { language.supportsVoice(it.id) }
+            ?: cpuVoiceOrder[language.base] ?: standardVoices.filter { language.supportsVoice(it.id) }
     fun recommended(language:ModelLanguages.Language,npu:Boolean=Acceleration.npu)=
         (if(npu) "qwen" else language.textModel) to voiceChoices(language,npu).firstOrNull()?.id
     fun predictor(context: Context, selected: String, language: String): Model {
@@ -82,11 +85,14 @@ object Models {
     fun directory(context: Context) = File(context.filesDir, "models").apply { mkdirs() }
     fun file(context: Context, model: Model) = File(directory(context), model.filename)
     fun deleting(model:Model)=Downloads.deleting("model:${model.id}")
-    fun ready(context: Context, model: Model) = !deleting(model) && (listOf(model)+model.parts).all { file(context,it).length()>1024 }
+    fun ready(context:Context,model:Model)=!deleting(model) && if(model==tiny)
+        BuildConfig.TINY_ASR && TinyAsr.ready(context)
+    else (listOf(model)+model.parts).all { file(context,it).length()>1024 }
     private fun downloadFiles(context:Context,model:Model):List<File> {
-        val names=(listOf(model)+model.parts).map { it.filename } + if(model==qwenAsr) oldQwenFiles else emptyList()
+        val names=if(model==tiny) TinyAsr.files.map { it.name }
+            else (listOf(model)+model.parts).map { it.filename } + if(model==qwenAsr) oldQwenFiles else emptyList()
         val dir=directory(context)
-        return names.flatMap { name -> listOf("",".part",".part.validator",".repack").map { File(dir,name+it) } }
+        return names.flatMap { name -> listOf("",".part",".part.validator",".repack",".unpack").map { File(dir,name+it) } }
     }
     fun delete(context:Context,model:Model,complete:(Boolean)->Unit) {
         val key="model:${model.id}"
@@ -105,6 +111,7 @@ object Models {
             }.getOrDefault(false)
             Handler(Looper.getMainLooper()).post {
                 Downloads.finishDelete(keys)
+                if(success && model==tiny) Prefs(context).tinyLanguages=emptyList()
                 if(!ready(context,model)) {
                     val prefs=Prefs(context)
                     if(prefs.model==model.id) text.firstOrNull { ready(context,it) }?.let { prefs.model=it.id }
@@ -119,6 +126,7 @@ object Models {
     }
     fun download(context: Context, model: Model, progress: (String) -> Unit) {
         if(ready(context,model)) { progress("Ready");return }
+        if(model==tiny) return TinyAsr.enable(context,TinyAsr.initial(context,Prefs(context)),progress)
         progress("Queued")
         Downloads.start(context,"model:${model.id}") { error -> progress(error ?: "Ready") }
     }

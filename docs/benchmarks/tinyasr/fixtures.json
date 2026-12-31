@@ -1,0 +1,1380 @@
+[
+ {
+  "file": "ar-00.wav",
+  "lang": "ar",
+  "config": "ar_eg",
+  "source_id": 1993,
+  "reference": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مُسماة لموسم الأعاصير الأطلسية، العاصفة شبه الاستوائية جيري.",
+  "wav_sha256": "b8855323de4eeaa0c7a29f707e2df531be1ccbeea446010b5faab3699d146c05",
+  "seconds": 8.16,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ar-01.wav",
+  "lang": "ar",
+  "config": "ar_eg",
+  "source_id": 1730,
+  "reference": "تغادر الحافلات المحطة الداخلية بين المناطق (عبر النهر) في خلال اليوم على الرغم من أن معظمها وخاصة المتجهة منها إلى الشرق وجاكار/بومثانج تغادر بين 06:30 و 07:30.",
+  "wav_sha256": "0ee9f608c072d733aff94f95116ad477daa22d82164a3e600b6e99e21c28a33e",
+  "seconds": 14.16,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ar-02.wav",
+  "lang": "ar",
+  "config": "ar_eg",
+  "source_id": 1995,
+  "reference": "يتمُّ دعْم التعلُّم التفاعليّ في البرنامج داخليًا ويهدف إلى طرح الأسئلة والتحفيز وشرح الإجراءاتِ التي قد يكون من الصعب على الطالب التعامل معها بمفرده.",
+  "wav_sha256": "85957c83434bd91bb7abf0df622aa84cf973eea786e930a029e43de4f5aa1114",
+  "seconds": 16.02,
+  "kind": "fleurs"
+ },
+ {
+  "file": "bg-00.wav",
+  "lang": "bg",
+  "config": "bg_bg",
+  "source_id": "1960",
+  "reference": "Съобщава се, че е бил на около 20 години. В изявление Бийбър заяви, че „докато не съм присъствал, нито пряко замесен в този трагичен инцидент, мислите и молитвите ми са със семейството на жертвата.“",
+  "source_audio": "10006190615151687504.wav",
+  "seconds": 13.86,
+  "wav_sha256": "060a0cd217ab9e92fdbfe1ee02465eaff5229f95920b32d40727a5abb1a907fe",
+  "kind": "fleurs"
+ },
+ {
+  "file": "bg-01.wav",
+  "lang": "bg",
+  "config": "bg_bg",
+  "source_id": "1662",
+  "reference": "Сплавите са смес от два или повече метала. Не забравяйте, че има много елементи в периодичната таблица.",
+  "source_audio": "10026340873934421146.wav",
+  "seconds": 8.94,
+  "wav_sha256": "e0a67ac4a7e25d96565fb79c1349ae60a33b654b96c4caa4b684d3b5178827e5",
+  "kind": "fleurs"
+ },
+ {
+  "file": "bg-02.wav",
+  "lang": "bg",
+  "config": "bg_bg",
+  "source_id": "1865",
+  "reference": "Круизите до Санкт Петербург включват и време в града. Пътниците в круиза са освободени от изискването за виза (вижте условията).",
+  "source_audio": "10037057946974231568.wav",
+  "seconds": 8.34,
+  "wav_sha256": "797bdfd412513bfbbed5180d02554682e3d9471ef704e5d3abc437d3012a156d",
+  "kind": "fleurs"
+ },
+ {
+  "file": "cs-00.wav",
+  "lang": "cs",
+  "config": "cs_cz",
+  "source_id": 1758,
+  "reference": "souostroví leží 120 km severně od pevniny největší je ostrov krále jiřího s osadou villa las estrellas",
+  "wav_sha256": "2e11060640de9a538d85c4e9e21dcee4f15a2a9312cf801368cf9cda1ef88892",
+  "seconds": 13.5,
+  "kind": "fleurs"
+ },
+ {
+  "file": "cs-01.wav",
+  "lang": "cs",
+  "config": "cs_cz",
+  "source_id": 1900,
+  "reference": "ve skutečnosti není vůbec snadné ji najít i kdyby se vědělo že existuje uvnitř jeskyně je v naprosté izolaci",
+  "wav_sha256": "ec754eddfa5275c40606b5af46b048f8827df576eb8da00f403a8c0b37caba1f",
+  "seconds": 12.72,
+  "kind": "fleurs"
+ },
+ {
+  "file": "cs-02.wav",
+  "lang": "cs",
+  "config": "cs_cz",
+  "source_id": 1872,
+  "reference": "během snah o nezávislost organizovaných hnutím mau vyústilo pokojné shromáždění ve městě v zabití nejvyššího předsedy jménem tupua tamasese lealofi iii",
+  "wav_sha256": "8d86d72537757bbee17ecfaf2e4ded46261addd4c53158ec5449fbb2102ba507",
+  "seconds": 10.14,
+  "kind": "fleurs"
+ },
+ {
+  "file": "da-00.wav",
+  "lang": "da",
+  "config": "da_dk",
+  "source_id": 1919,
+  "reference": "byen er også base for bestigning af nyiragongo-vulkanen samt et af de billigste steder at spore bjerggorillaer i afrika",
+  "wav_sha256": "6deee2b1195ec2d322cf0d05355f60eebebd31d9e6dc6b8c7455cbde8f75eb36",
+  "seconds": 8.76,
+  "kind": "fleurs"
+ },
+ {
+  "file": "da-01.wav",
+  "lang": "da",
+  "config": "da_dk",
+  "source_id": 1828,
+  "reference": "en søgning på internettet efter kursus i fjendtligt miljø vil sandsynligvis give adressen på en lokal virksomhed",
+  "wav_sha256": "906e260d1ab41f0467da86ab866d46e4b108845a5d6a35e7a8ecd1defe10acb7",
+  "seconds": 10.98,
+  "kind": "fleurs"
+ },
+ {
+  "file": "da-02.wav",
+  "lang": "da",
+  "config": "da_dk",
+  "source_id": 1787,
+  "reference": "blogging er et værktøj der inspirerer til samarbejde og tilskynder studerende til at udvide deres læring langt ud over den traditionelle skoledag",
+  "wav_sha256": "9abe38ced6e776d44ee8650d699e1b429d86e5133c1c2090f02d7eff077c4e79",
+  "seconds": 13.32,
+  "kind": "fleurs"
+ },
+ {
+  "file": "de-00.wav",
+  "lang": "de",
+  "config": "de_de",
+  "source_id": 2003,
+  "reference": "Für die besten Aussichten auf Hongkong sollten Sie die Insel verlassen und zum gegenüberliegenden Ufer von Kowloon fahren.",
+  "wav_sha256": "4f41113cb09c9fa6c3450231289fdfbda5673866b36673d254ff8d8cac70635b",
+  "seconds": 17.94,
+  "kind": "fleurs"
+ },
+ {
+  "file": "de-01.wav",
+  "lang": "de",
+  "config": "de_de",
+  "source_id": 1738,
+  "reference": "Er griff auch alles an, was ins Wasser kam; selbst ein großer Dinosaurier wie der T. Rex war ihm nicht gewachsen.",
+  "wav_sha256": "74e70a12e5d29054c09310d97a41047f94ef71180132e86afe4047bdbf214306",
+  "seconds": 11.16,
+  "kind": "fleurs"
+ },
+ {
+  "file": "de-02.wav",
+  "lang": "de",
+  "config": "de_de",
+  "source_id": 1849,
+  "reference": "Wenn Sie den Film „Das Vermächtnis der Tempelritter“ gesehen haben, denken Sie vielleicht, dass auf die Rückseite der Unabhängigkeitserklärung eine Schatzkarte gezeichnet wurde.",
+  "wav_sha256": "bce0ac13e21463c12a689f0640af5236bb3cb3a9eb20476d0efd52c9bc32c278",
+  "seconds": 12.42,
+  "kind": "fleurs"
+ },
+ {
+  "file": "el-00.wav",
+  "lang": "el",
+  "config": "el_gr",
+  "source_id": 1759,
+  "reference": "η 29χρονη γιατρός malar balasubramanian βρέθηκε νεκρή στο blue ash του οχάιο 15 μίλια από το σινσινάτι σε έναν δρόμο φορώντας μια κοντομάνικη μπλούζα και εσώρουχα και καθώς φαίνεται υπό την επήρεια φαρμάκων",
+  "wav_sha256": "2848b81f248635c0fd3604f42ac915b6d285ab96df898d9a3f56ab9752742ede",
+  "seconds": 17.52,
+  "kind": "fleurs"
+ },
+ {
+  "file": "el-01.wav",
+  "lang": "el",
+  "config": "el_gr",
+  "source_id": 1715,
+  "reference": "τυπικές ανακοινώσεις στον υπόγειο σιδηρόδρομο πραγματοποιούνται μόνο στα καταλανικά όμως οι μη τυπικές αναταραχές εκφωνούνται από ένα αυτόματο μηχάνημα που διαθέτει εύρος γλωσσών μεταξύ άλλων ισπανικά αγγλικά γαλλικά αραβικά και ιαπωνικά",
+  "wav_sha256": "0b124ee3b439aea7140f7481131cfa9537068c1c614bcfd0f12f83f1b483cc5e",
+  "seconds": 15.72,
+  "kind": "fleurs"
+ },
+ {
+  "file": "el-02.wav",
+  "lang": "el",
+  "config": "el_gr",
+  "source_id": 1854,
+  "reference": "το ίδιο το όχημα απομακρύνθηκε από το σημείο του ατυχήματος περίπου στις 12:00 ώρα γκρίνουιτς την ίδια μέρα",
+  "wav_sha256": "d72ffe8d402ed138b9c515b96f94faf7e15ce2dded2b151715879ff1f892eddf",
+  "seconds": 8.58,
+  "kind": "fleurs"
+ },
+ {
+  "file": "en-00.wav",
+  "lang": "en",
+  "config": "en_us",
+  "source_id": 1904,
+  "reference": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+  "wav_sha256": "e75eb1e87be3a065e713a4463803ff39c214fe0c2b8917f7dda06dcff7adde20",
+  "seconds": 10.56,
+  "kind": "fleurs"
+ },
+ {
+  "file": "en-01.wav",
+  "lang": "en",
+  "config": "en_us",
+  "source_id": 1675,
+  "reference": "All nouns, alongside the word Sie for you, always begin with a capital letter, even in the middle of a sentence.",
+  "wav_sha256": "90d7c6429169bdf82537de0ec4f1a08fefb1c5e7a27516d8dcf03e4a7213afcf",
+  "seconds": 8.76,
+  "kind": "fleurs"
+ },
+ {
+  "file": "en-02.wav",
+  "lang": "en",
+  "config": "en_us",
+  "source_id": 1950,
+  "reference": "To the north and within easy reach is the romantic and fascinating town of Sintra and which was made famous to foreigners after a glowing account of its splendours recorded by Lord Byron.",
+  "wav_sha256": "5299a7282f1231ae65c8df2711bffcbec30e36969857f5333d3bf89c18227556",
+  "seconds": 11.46,
+  "kind": "fleurs"
+ },
+ {
+  "file": "es-00.wav",
+  "lang": "es",
+  "config": "es_419",
+  "source_id": 2001,
+  "reference": "Se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo de clima extremo en el área que visitan, dado que ello puede afectar sus planes de viaje.",
+  "wav_sha256": "b8a3dfa11ed9868f7cdb752694629295f8124a4ac456670c61553ac6de8ed3f7",
+  "seconds": 12.84,
+  "kind": "fleurs"
+ },
+ {
+  "file": "es-01.wav",
+  "lang": "es",
+  "config": "es_419",
+  "source_id": 1852,
+  "reference": "El uso adecuado de los blogs «puede empoderar a los alumnos para que sean más analíticos y críticos, a través de la respuesta activa a los contenidos de internet, pueden definir sus posturas en el contexto de los escritos de otros, además de establecer sus perspectivas sobre temas específicos» (Oravec, 2002).",
+  "wav_sha256": "40eb84cf4cd3167c65932a0a7474ca48a87041dedf7448d1323f34a253f63882",
+  "seconds": 21.36,
+  "kind": "fleurs"
+ },
+ {
+  "file": "es-02.wav",
+  "lang": "es",
+  "config": "es_419",
+  "source_id": 1764,
+  "reference": "Fue tanta la cantidad de gente que se concentró, que no todos pudieron acceder al funeral en la Plaza de San Pedro.",
+  "wav_sha256": "65998d6c19b31fd26142a05715edc7d30c671fa0ba72bd8cac179c54b29c38c5",
+  "seconds": 9.72,
+  "kind": "fleurs"
+ },
+ {
+  "file": "et-00.wav",
+  "lang": "et",
+  "config": "et_ee",
+  "source_id": "1831",
+  "reference": "Plitvice järvede rahvuspark on kaetud tihedate metsadega, põhiliselt pöökide, kuuskede ja nulgedega, ning seal kasvab mägi- ja vahemeretaimestike segu.",
+  "source_audio": "10017682066430689137.wav",
+  "seconds": 14.1,
+  "wav_sha256": "bff706f76974c196a49467674e642bff0e44fe98c2044bc6a843340ec57dc25c",
+  "kind": "fleurs"
+ },
+ {
+  "file": "et-01.wav",
+  "lang": "et",
+  "config": "et_ee",
+  "source_id": "1868",
+  "reference": "Spektri teises otsas on inimene, kes muutub tundmatuseni, tundes, et ta peab muutma kõike, mida meeskond on seni teinud, ja tegema selle enda omaks.",
+  "source_audio": "10034108821418789037.wav",
+  "seconds": 11.94,
+  "wav_sha256": "1db3cdfc6162733f2443b81884a7ab03a75723a7ceda380284b039b3190ea3db",
+  "kind": "fleurs"
+ },
+ {
+  "file": "et-02.wav",
+  "lang": "et",
+  "config": "et_ee",
+  "source_id": "1759",
+  "reference": "Dr Malar Balasubramanian, 29, leiti Ohios Blue Ashist, äärelinnast, mis on umbes 15 miili Cincinnatist põhjapool, tee kõrval maas lamamas T-särgi ja aluspesu väel, ilmselt tugevalt ravimite mõju all.",
+  "source_audio": "10050422685588710874.wav",
+  "seconds": 19.32,
+  "wav_sha256": "a2786763a4b340dbd9745bfc0aaf1dc4fd6a8f2ecc145fb897dd8f910460dc95",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fa-00.wav",
+  "lang": "fa",
+  "config": "fa_ir",
+  "source_id": "1665",
+  "reference": "این سند بر اساس این درز اطلاعاتی است و به اختلاف مرزی مربوط می‌شود، که در آن فلسطین خواستار مرزبندی طبق شرایط قبل از جنگ شش‌روزه 1967 است.",
+  "source_audio": "10039392309700583023.wav",
+  "seconds": 16.98,
+  "wav_sha256": "a2f53c91178ace3daa7f4cdc2cad84c8b0e8c6561341cf681872a92bed3403bf",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fa-01.wav",
+  "lang": "fa",
+  "config": "fa_ir",
+  "source_id": "1966",
+  "reference": "این کمیسیون پاسخ مارتلی بود به اعتراضات گسترده ضدحکومتی که در ماه اکتبر آغاز شد.",
+  "source_audio": "10051486205118679596.wav",
+  "seconds": 11.22,
+  "wav_sha256": "ce3b72a7d07e8fa0734c8d0f3a1da895450aeceaa84204d47ee91a067282f437",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fa-02.wav",
+  "lang": "fa",
+  "config": "fa_ir",
+  "source_id": "1903",
+  "reference": "زمانی که از همه منابع موجود به شکلی مؤثر در واحدهای عملیاتی سازمانی استفاده شود، خلاقیت و نبوغ می‌تواند اتفاق افتد.",
+  "source_audio": "1010306930168345338.wav",
+  "seconds": 13.8,
+  "wav_sha256": "744afae66b66c95fafe449d866c6da28d8432fc68addb49b64ba16be5967d78b",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fi-00.wav",
+  "lang": "fi",
+  "config": "fi_fi",
+  "source_id": 1801,
+  "reference": "hongkongin siluetin muodostavaa rakennusten kulkuetta on verrattu kimaltavaan pylväskaavioon joka tulee parhaiten ilmi victorian sataman vedessä",
+  "wav_sha256": "1cad0d9e66297f10d9fc751ebbc9da8f5351ae0ab313e7aa48bfe7b0e43e0859",
+  "seconds": 15.84,
+  "kind": "fleurs"
+ },
+ {
+  "file": "fi-01.wav",
+  "lang": "fi",
+  "config": "fi_fi",
+  "source_id": 1673,
+  "reference": "yhdysvaltain vapaussodan aikana kolmetoista osavaltiota muodostivat ensin heikon keskushallinnon jonka ainoa osa oli kongressi konfederaatioartiklojen perusteella",
+  "wav_sha256": "e758ff3c746268b18263a015090e32662935d8f2675b9c7aee3835485ac9a444",
+  "seconds": 16.44,
+  "kind": "fleurs"
+ },
+ {
+  "file": "fi-02.wav",
+  "lang": "fi",
+  "config": "fi_fi",
+  "source_id": 1724,
+  "reference": "sen maine ylellisyyden keskipisteenä alkoi noin vuonna 400 jkr ja jatkui noin vuoteen 1100 asti",
+  "wav_sha256": "2b619897e9dd3ed77a63246f036ee4d6bc6a1a0921cb56004223297e25fe8ad2",
+  "seconds": 9.6,
+  "kind": "fleurs"
+ },
+ {
+  "file": "fil-00.wav",
+  "lang": "fil",
+  "config": "fil_ph",
+  "source_id": "1869",
+  "reference": "Ang mahahaba nitong mga panga ay may 70 na mga matutulis na ngipin, kasama na ang ekstrang hanay sa itaas ng bunganga nito, nangangahulugan na walang matatakasan ang sinuman na makasalubong nito.",
+  "source_audio": "10016150700374001635.wav",
+  "seconds": 24.42,
+  "wav_sha256": "508eb7d6182806a442d8335489df540e64bdb397bd90d3869fe4bd20464221d3",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fil-01.wav",
+  "lang": "fil",
+  "config": "fil_ph",
+  "source_id": "1930",
+  "reference": "Anim na bihag, kabilang ang mga bata at matatanda, ang maagang pinakawalan, gayon din ang mga Pilipinong potograpo.",
+  "source_audio": "10030073068120699612.wav",
+  "seconds": 12.3,
+  "wav_sha256": "da6f405164f269f481dad411dfd71bc44fbd5426577a7472a1ce3cf69a2023a4",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fil-02.wav",
+  "lang": "fil",
+  "config": "fil_ph",
+  "source_id": "1830",
+  "reference": "Napanatili rin ng namumunong partido, ang South West Africa People's Organisation (SWAPO), ang mayorya sa parlamentaryong eleksyon.",
+  "source_audio": "10030206832484796793.wav",
+  "seconds": 20.34,
+  "wav_sha256": "0a8970d43773315c40272863b1635adb7e5d7de689dfdfacadb4bafd6c091986",
+  "kind": "fleurs"
+ },
+ {
+  "file": "fr-00.wav",
+  "lang": "fr",
+  "config": "fr_fr",
+  "source_id": 1987,
+  "reference": "L’accident a eu lieu en terrain montagneux, et il semblerait que cela ait été causé par un incendie malveillant.",
+  "wav_sha256": "9deff27009a368dfe11739192ff5e9feb725f9c4a7520d5e2942036a55abcecf",
+  "seconds": 10.2,
+  "kind": "fleurs"
+ },
+ {
+  "file": "fr-01.wav",
+  "lang": "fr",
+  "config": "fr_fr",
+  "source_id": 1690,
+  "reference": "Nous sommes d'accord avec la déclaration de l'USOC (Comité olympique des États-Unis) selon laquelle les intérêts de nos athlètes et de nos clubs, ainsi que de leur sport, pourraient être mieux servis. Cela peut être fait en allant de l'avant et en procédant plutôt à des changements significatifs au sein de notre organisation, qu'à la révocation d'accréditation.",
+  "wav_sha256": "f8959bdb68c74e7aa6164d05dd3b596a9d18d565a90b60d258d7af68aad03453",
+  "seconds": 23.4,
+  "kind": "fleurs"
+ },
+ {
+  "file": "fr-02.wav",
+  "lang": "fr",
+  "config": "fr_fr",
+  "source_id": 1857,
+  "reference": "Il a ajouté qu’« on ne devrait cependant pas leur demander d’assumer des obligations qui dépassent leur stade de développement, leur responsabilité et leurs capacités. »",
+  "wav_sha256": "76cd57e84a7c221f68a6b821f667e86eafbb95c118495e055a8869fd5fbead9e",
+  "seconds": 8.28,
+  "kind": "fleurs"
+ },
+ {
+  "file": "hi-00.wav",
+  "lang": "hi",
+  "config": "hi_in",
+  "source_id": 1766,
+  "reference": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+  "wav_sha256": "979760b6b79353b5f6ff36741474b03114a3227444581b38ed6ab6c5c7643398",
+  "seconds": 9.12,
+  "kind": "fleurs"
+ },
+ {
+  "file": "hi-01.wav",
+  "lang": "hi",
+  "config": "hi_in",
+  "source_id": 1784,
+  "reference": "ग्रीनलैंड को बहुत कम जगह बसाया गया था. नॉर्स सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था, और आगे पश्चिम की यात्रा करते समय, ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया.",
+  "wav_sha256": "1d593523853d55e157bc17c14b8ef98918a8cc610a63e38e06c790ad5db480e9",
+  "seconds": 13.8,
+  "kind": "fleurs"
+ },
+ {
+  "file": "hi-02.wav",
+  "lang": "hi",
+  "config": "hi_in",
+  "source_id": 1718,
+  "reference": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं. कुछ कर एजेंसियाँ 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं.",
+  "wav_sha256": "b731debc94af62f773bd7c0c63116b27eb9ef465adeec65218a6f7e4a758ecbc",
+  "seconds": 15.0,
+  "kind": "fleurs"
+ },
+ {
+  "file": "hiss.wav",
+  "lang": "none",
+  "kind": "hiss",
+  "reference": "",
+  "seconds": 4.0,
+  "wav_sha256": "8820ce8ff8b558768413cfbacaf5c528c34138cec61ccf1254e0f81d0b5ac672"
+ },
+ {
+  "file": "hr-00.wav",
+  "lang": "hr",
+  "config": "hr_hr",
+  "source_id": "1776",
+  "reference": "Tijekom noći izrađeno je između 150 i 200 kopija koje su sada poznate pod nazivom „Dunlap broadsides“.",
+  "source_audio": "10055598453054034810.wav",
+  "seconds": 8.04,
+  "wav_sha256": "ca38665128d79a1276f1a01493202532807457202bd6c572fc52e236a8771dc8",
+  "kind": "fleurs"
+ },
+ {
+  "file": "hr-01.wav",
+  "lang": "hr",
+  "config": "hr_hr",
+  "source_id": "1812",
+  "reference": "Iako se pokazalo da jedno eksperimentalno cjepivo može smanjiti smrtnost od ebole, dosad nijedan lijek nije dokazano prikladan za liječenje postojeće infekcije.",
+  "source_audio": "10062459603603837042.wav",
+  "seconds": 11.94,
+  "wav_sha256": "b40b0c75d0eb4de1c028037261c4cc87cc107be9b90aecb699e8a0d34ae5a55a",
+  "kind": "fleurs"
+ },
+ {
+  "file": "hr-02.wav",
+  "lang": "hr",
+  "config": "hr_hr",
+  "source_id": "1758",
+  "reference": "Arhipelag se nalazi 120 km sjeverno od poluotoka. Najveći je otok King George na kojem je smješteno naselje Villa Las Estrellas.",
+  "source_audio": "10070533005472730625.wav",
+  "seconds": 10.14,
+  "wav_sha256": "87a5bb785ad86055d379b3439cec4b813685f55937f9d1d0461f2c22dcf711a3",
+  "kind": "fleurs"
+ },
+ {
+  "file": "hu-00.wav",
+  "lang": "hu",
+  "config": "hu_hu",
+  "source_id": 1996,
+  "reference": "az ausztrál mitchell gourley tizenegyedik helyen végzett a férfi álló szuper g ben oldrich jelinek cseh versenyző tizenhatodik lett a férfi ülő szuper g számban",
+  "wav_sha256": "c72a27dd79a9bbe973222ffd6b8622b73344b318676eebcd804e485ec4bf0947",
+  "seconds": 14.34,
+  "kind": "fleurs"
+ },
+ {
+  "file": "hu-01.wav",
+  "lang": "hu",
+  "config": "hu_hu",
+  "source_id": 1940,
+  "reference": "mindent figyelembe véve nem lenne meglepő ha őseink a fehérjeproblémát hasonlóképpen oldották volna meg mint a mai csimpánzok a szavannán",
+  "wav_sha256": "5fcf1904c0af75bc16825340a3760396bee5649fa7317cf64de4ab1213727f31",
+  "seconds": 10.92,
+  "kind": "fleurs"
+ },
+ {
+  "file": "hu-02.wav",
+  "lang": "hu",
+  "config": "hu_hu",
+  "source_id": 1904,
+  "reference": "azonban a lassú kommunikációs módszerek miatt a stílusok nyugaton 25-30 évvel is hátramaradhattak",
+  "wav_sha256": "c2cef08c43cf9eb61e198cbfdac5d2d17d0bff9486a1ce7d0204b75da8e2d03f",
+  "seconds": 8.64,
+  "kind": "fleurs"
+ },
+ {
+  "file": "id-00.wav",
+  "lang": "id",
+  "config": "id_id",
+  "source_id": "1909",
+  "reference": "Tim-tim virtual memiliki standar keunggulan yang sama dengan tim konvensional, tetapi ada sedikit perbedaan.",
+  "source_audio": "10000183170391984234.wav",
+  "seconds": 8.58,
+  "wav_sha256": "508034d23a8089ac16eec6916ec87664948de1006e0a336bc1eaaab828ec4e7b",
+  "kind": "fleurs"
+ },
+ {
+  "file": "id-01.wav",
+  "lang": "id",
+  "config": "id_id",
+  "source_id": "1907",
+  "reference": "Segera setelah permusuhan pecah, Britania memulai blokade laut Jerman.",
+  "source_audio": "10002490060307670158.wav",
+  "seconds": 7.68,
+  "wav_sha256": "3688a2622f3700ff71d5fd8bc1ce428a47eedff7c3af7bbbfc9b6818138eb179",
+  "kind": "fleurs"
+ },
+ {
+  "file": "id-02.wav",
+  "lang": "id",
+  "config": "id_id",
+  "source_id": "1675",
+  "reference": "Semua nomina, di samping kata Sie untuk Anda, selalu dimulai dengan huruf kapital, bahkan di tengah kalimat.",
+  "source_audio": "10030207972417551421.wav",
+  "seconds": 9.48,
+  "wav_sha256": "fb5aa9ce7506575bafaa2934dac99d0a1570807f242062d33002992079a93c88",
+  "kind": "fleurs"
+ },
+ {
+  "file": "it-00.wav",
+  "lang": "it",
+  "config": "it_it",
+  "source_id": 1787,
+  "reference": "Il blog è uno strumento che si prefigge di incoraggiare la collaborazione e sviluppare l'apprendimento degli studenti ben oltre la giornata scolastica normale.",
+  "wav_sha256": "3178ce7a05d94acdd311419e29d1307c53960fcc57685bd34d19ed4b1368b2cf",
+  "seconds": 11.52,
+  "kind": "fleurs"
+ },
+ {
+  "file": "it-01.wav",
+  "lang": "it",
+  "config": "it_it",
+  "source_id": 1883,
+  "reference": "Sotto il ponte lo spazio in verticale libero è di 15 metri. La costruzione è terminata nell'agosto del 2011, ma l'apertura al traffico è avvenuta solo nel marzo 2017.",
+  "wav_sha256": "869932b3384c94704f1d2789040a64d3221c0626d73414111803d8b5c16fa473",
+  "seconds": 16.08,
+  "kind": "fleurs"
+ },
+ {
+  "file": "it-02.wav",
+  "lang": "it",
+  "config": "it_it",
+  "source_id": 1849,
+  "reference": "Se avete visto il film \"Il mistero dei Templari\", potreste pensare che sul retro della Dichiarazione d'Indipendenza sia disegnata una mappa del tesoro.",
+  "wav_sha256": "e5df7b6196a143ca4ae41cfe510794faa2e86776d3a6070a93a69ac42aa3d5d6",
+  "seconds": 11.4,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ja-00.wav",
+  "lang": "ja",
+  "config": "ja_jp",
+  "source_id": 1828,
+  "reference": "インターネットで「敵対的環境コース」について検索すると、おそらく現地企業の住所が出てくるでしょう。",
+  "wav_sha256": "40dde75bf2655be14277234722de078fa16cdca169038e62d359130c2dcfed52",
+  "seconds": 10.44,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ja-01.wav",
+  "lang": "ja",
+  "config": "ja_jp",
+  "source_id": 1834,
+  "reference": "また、北側に行くなら世界的に有名なマリア像の聖地であるファティマの聖母の聖域（神社）を訪れましょう。",
+  "wav_sha256": "08177bb6d2fa6a0b476d7fdd948704dc19f6e73bcb91f23c53ff366181a2ab54",
+  "seconds": 14.22,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ja-02.wav",
+  "lang": "ja",
+  "config": "ja_jp",
+  "source_id": 1813,
+  "reference": "バルセロナの公用語はカタルーニャ語とスペイン語です。約半数がカタルーニャ語を好み、大多数がカタルーニャ語を理解し、ほぼ全員がスペイン語を知っています。",
+  "wav_sha256": "df5d0c24030759df1dc82532a10fc8875a262e2dc0c92a86a2895ef4e382f159",
+  "seconds": 12.84,
+  "kind": "fleurs"
+ },
+ {
+  "file": "keys.wav",
+  "lang": "none",
+  "kind": "keys",
+  "reference": "",
+  "seconds": 4.375,
+  "wav_sha256": "c43cd5874aeed72d93a7d9935d7b215e8981848ef14286a00a12adbaabcf1100"
+ },
+ {
+  "file": "ko-00.wav",
+  "lang": "ko",
+  "config": "ko_kr",
+  "source_id": 1883,
+  "reference": "다리 밑 수직 간격은 15미터이며, 공사는 2011년 8월에 마무리되었으며, 해당 다리의 통행금지는 2017년 3월까지이다.",
+  "wav_sha256": "353bd463b9f51b720bd7f557d4be03cf33ee98e2649036852843c5afab3135de",
+  "seconds": 12.48,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ko-01.wav",
+  "lang": "ko",
+  "config": "ko_kr",
+  "source_id": 1929,
+  "reference": "델 포트로가 2세트에서 먼저 어드밴티지를 얻었지만 6 대 6이 된 후 다시 타이 브레이크가 필요했다.",
+  "wav_sha256": "e89334cbfb68636ee4f241bdc2a7202381369f688ab1c4f72e59e85462c329e3",
+  "seconds": 10.8,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ko-02.wav",
+  "lang": "ko",
+  "config": "ko_kr",
+  "source_id": 1701,
+  "reference": "염소 사육은 대략 일만 년 전에 이란의 자그로스산맥에서 시작한 것으로 보입니다.",
+  "wav_sha256": "af2a14495f334f046717862360f7d01ee5bebc255fccf07b2f67d901cdfe8a86",
+  "seconds": 8.94,
+  "kind": "fleurs"
+ },
+ {
+  "file": "long-it.wav",
+  "lang": "it",
+  "kind": "long",
+  "reference": "Il blog è uno strumento che si prefigge di incoraggiare la collaborazione e sviluppare l'apprendimento degli studenti ben oltre la giornata scolastica normale. Sotto il ponte lo spazio in verticale libero è di 15 metri. La costruzione è terminata nell'agosto del 2011, ma l'apertura al traffico è avvenuta solo nel marzo 2017. Se avete visto il film \"Il mistero dei Templari\", potreste pensare che sul retro della Dichiarazione d'Indipendenza sia disegnata una mappa del tesoro.",
+  "seconds": 39.0,
+  "wav_sha256": "66cab56274649e3c87a9e3e77ce6a9a56516113b819bf49ed4f2d3ba37d9f418"
+ },
+ {
+  "file": "lt-00.wav",
+  "lang": "lt",
+  "config": "lt_lt",
+  "source_id": "1870",
+  "reference": "Ant piramidžių rodomos scenos, o skirtingos piramidės apšviečiamos.",
+  "source_audio": "10000766337781289513.wav",
+  "seconds": 5.76,
+  "wav_sha256": "723c002320de3e6b17940e901eab178ba861dae004aac61f327be717c1bdbeb7",
+  "kind": "fleurs"
+ },
+ {
+  "file": "lt-01.wav",
+  "lang": "lt",
+  "config": "lt_lt",
+  "source_id": "1686",
+  "reference": "Todėl organizacija dirba kartu, kad įveiktų kliūtį ir sukurtų naują procesą, patenkinantį kliento poreikį.",
+  "source_audio": "10003789304193650483.wav",
+  "seconds": 8.64,
+  "wav_sha256": "7e2daef9f5030b84530f7d8d1ff5f4d0481b1d71848ebf97603424a7041abb69",
+  "kind": "fleurs"
+ },
+ {
+  "file": "lt-02.wav",
+  "lang": "lt",
+  "config": "lt_lt",
+  "source_id": "1822",
+  "reference": "Maroko sultonas atstatė miestą kaip Daru l-Badya, o Kasablankos pavadinimą jam suteikė Ispanijos pirkliai, įkūrę čia prekybos bazes.",
+  "source_audio": "10011954128909197028.wav",
+  "seconds": 8.52,
+  "wav_sha256": "f84d381fe1715fa771dfefef0ca1105b1e66aa8e5a38f3695f271ccd856c32fb",
+  "kind": "fleurs"
+ },
+ {
+  "file": "lv-00.wav",
+  "lang": "lv",
+  "config": "lv_lv",
+  "source_id": "1951",
+  "reference": "2002. gadā Gomu iznīcināja lava no Njiragongo vulkāna, kas apraka vairumu pilsētas ielu, jo īpaši tās centrā.",
+  "source_audio": "10056229872667344281.wav",
+  "seconds": 12.12,
+  "wav_sha256": "cedf81b647e176b04a31be4eb0b2141b47f0099d59a1c681f905b7b1ae75ba75",
+  "kind": "fleurs"
+ },
+ {
+  "file": "lv-01.wav",
+  "lang": "lv",
+  "config": "lv_lv",
+  "source_id": "1833",
+  "reference": "Filozofs Aristotelis izteica teoriju, ka viss sastāv no viena vai vairāku noteiktu elementu sajaukuma. Šie elementi bija zeme, ūdens, gaiss un uguns.",
+  "source_audio": "10084029663799822047.wav",
+  "seconds": 12.0,
+  "wav_sha256": "00621e9a771ac8dc1bf58e37740767282a8c8c0440905f581ac0e693b5815434",
+  "kind": "fleurs"
+ },
+ {
+  "file": "lv-02.wav",
+  "lang": "lv",
+  "config": "lv_lv",
+  "source_id": "1932",
+  "reference": "Piecas minūtes pēc šova sākuma sacēlās vējš un minūti vēlāk tas sasniedza 70km/h... tad nāca lietus, taču tik spēcīgs un apjomīgs, ka tas sit pa ādu kā ar adatām; tad no debesīm sāka krist krusa un cilvēki krita panikā, kliedzot un gāžot viens otru nost no kājām.",
+  "source_audio": "10119014080103100467.wav",
+  "seconds": 21.84,
+  "wav_sha256": "711e0f8ea40579754c8b298a890b70c9519b193a75dffa70f4c691240be4c6dc",
+  "kind": "fleurs"
+ },
+ {
+  "file": "message-en.wav",
+  "lang": "en",
+  "kind": "message",
+  "reference": "I left my keys on the kitchen table. Can you grab them?",
+  "seconds": 3.25075,
+  "wav_sha256": "bbab1a4ad1ba813b8486bf9f38787405e5158c48089bd0e75c45ea84acc7d8aa"
+ },
+ {
+  "file": "message-it.wav",
+  "lang": "it",
+  "kind": "message",
+  "reference": "Sono sul treno, ti richiamo appena arrivo a casa.",
+  "seconds": 2.5890625,
+  "wav_sha256": "3b4abee017d556962fc4cfb5aa1891c3a7293f2293a8e24dc003647f72eac2ed"
+ },
+ {
+  "file": "mixed-en.wav",
+  "lang": "mix",
+  "kind": "mixed",
+  "reference": "Please tell Giulia ci vediamo domani after the meeting.",
+  "seconds": 3.018625,
+  "wav_sha256": "99fe85259b17242d97b6bf4df3b09487e6d59ea896f0865fb06f2ec694055a85"
+ },
+ {
+  "file": "mixed-it.wav",
+  "lang": "mix",
+  "kind": "mixed",
+  "reference": "Mi mandi il link alla pull request prima della riunione?",
+  "seconds": 2.74,
+  "wav_sha256": "558aa37afacfb83609242594bfbf096921baa969e9b67e3522e232a94b7eadf4"
+ },
+ {
+  "file": "mk-00.wav",
+  "lang": "mk",
+  "config": "mk_mk",
+  "source_id": "1845",
+  "reference": "Со кочија се вратиле во Париз, опкружени од толпи народ што врескале и им се заканувале на кралот и кралицата.",
+  "source_audio": "1002469418638940319.wav",
+  "seconds": 9.72,
+  "wav_sha256": "656378d88f2c3c2c7e917a9b91cc454ee28a2a56c077036aaa24e3a2eb16ea8f",
+  "kind": "fleurs"
+ },
+ {
+  "file": "mk-01.wav",
+  "lang": "mk",
+  "config": "mk_mk",
+  "source_id": "1672",
+  "reference": "Внимавајте материјалот да не стане премногу жежок (што пак може да предизвика смалување, или во екстремни случаи, горење).",
+  "source_audio": "1006652434810983850.wav",
+  "seconds": 8.34,
+  "wav_sha256": "d44d05f57edd24fbc00ce4a10834480b7cb801ffc91befcadf2e4cdbe331dfca",
+  "kind": "fleurs"
+ },
+ {
+  "file": "mk-02.wav",
+  "lang": "mk",
+  "config": "mk_mk",
+  "source_id": "1899",
+  "reference": "Мухамед бил многу заинтересиран за работи надвор од овој земски живот. Тој често  одел во една  пештера што станала позната како „Хира“ на планината „Нур“ (светлина) за да размислува.",
+  "source_audio": "10103125997603521841.wav",
+  "seconds": 15.42,
+  "wav_sha256": "7aff6b7bfd99d59eab7bf22e64891bb133518db041c76dd6c2c1bbf7e21106c6",
+  "kind": "fleurs"
+ },
+ {
+  "file": "ms-00.wav",
+  "lang": "ms",
+  "config": "ms_my",
+  "source_id": "1697",
+  "reference": "Beliau tidak dapat mengambil ubat yang diperlukan untuk menahan sakitnya kerana ia telah diharamkan dari Perlawanan.",
+  "source_audio": "10036180243499437190.wav",
+  "seconds": 7.92,
+  "wav_sha256": "a83fa95b3b5b7bad3b3b3d6b5286b0068885c782e72753375922fa0e344422c6",
+  "kind": "fleurs"
+ },
+ {
+  "file": "ms-01.wav",
+  "lang": "ms",
+  "config": "ms_my",
+  "source_id": "1920",
+  "reference": "Mereka biasnya mempunyai makanan istemewa, minuman dan tawaran hiburan, untuk memastikan tetamu berada dalam mood yang baik dan mengekalkan mereka di premis.",
+  "source_audio": "10047730829962269301.wav",
+  "seconds": 8.58,
+  "wav_sha256": "dbe16849009be2494f857d764a10326d65b0e2cdc7ad18be9303b1c4fec02ea0",
+  "kind": "fleurs"
+ },
+ {
+  "file": "ms-02.wav",
+  "lang": "ms",
+  "config": "ms_my",
+  "source_id": "1677",
+  "reference": "Kini, satu-satunya serangga yang tidak boleh melipat sayapnya adalah pepatung dan lalat mayfly.",
+  "source_audio": "10062125627022651783.wav",
+  "seconds": 9.12,
+  "wav_sha256": "d34459aaf5d5253404cd2eae6ff17cbff97ce308e2b48f7b1a01d327898aebcb",
+  "kind": "fleurs"
+ },
+ {
+  "file": "mt-00.wav",
+  "lang": "mt",
+  "config": "mt_mt",
+  "source_id": "1920",
+  "reference": "Ġeneralment huma jkollhom offerti ta' ikel, xorb u divertiment speċjali, biex iżommu lill-mistiednin f'burdata tajba, u jżommuhom fuq il-post.",
+  "source_audio": "10011477559153786610.wav",
+  "seconds": 13.74,
+  "wav_sha256": "7d1dcba2ddfe62e57f9aa51cc2614b666415f68996e371aa37929494e7c2b543",
+  "kind": "fleurs"
+ },
+ {
+  "file": "mt-01.wav",
+  "lang": "mt",
+  "config": "mt_mt",
+  "source_id": "1871",
+  "reference": "Fil-klima sħuna tal-Lvant Nofsani, id-dar ma kinitx daqshekk importanti.",
+  "source_audio": "10026088202593065486.wav",
+  "seconds": 8.4,
+  "wav_sha256": "98dddddf43d995391b618024a4742bb62a226ca751ee3c1efe126d06546851e4",
+  "kind": "fleurs"
+ },
+ {
+  "file": "mt-02.wav",
+  "lang": "mt",
+  "config": "mt_mt",
+  "source_id": "1785",
+  "reference": "L-iscaffolding mhuwiex metodu ta’ tagħlim iżda, pjuttost, għajnuna li tipprovdi appoġġ lil individwi li għaddejjin minn esperjenza ta’ tagħlim ġdida bħall-użu ta’ programm ġdid tal-kompjuter jew il-bidu ta’ proġett ġdid.",
+  "source_audio": "10027256811124032896.wav",
+  "seconds": 18.54,
+  "wav_sha256": "3154e05489947d7344d439888b1da5529df114af3c457b486c3cc7c7e26385a7",
+  "kind": "fleurs"
+ },
+ {
+  "file": "nl-00.wav",
+  "lang": "nl",
+  "config": "nl_nl",
+  "source_id": 1668,
+  "reference": "het kan ook handig zijn om een wild card te kopen deze bieden of toegang tot bepaalde delen van parken in zuid-afrika of tot alle nationale parken in zuid-afrika",
+  "wav_sha256": "394898b9c58d3e8337eea913fcef270734a12bb5441a8d63b64f73de7c272fc5",
+  "seconds": 8.52,
+  "kind": "fleurs"
+ },
+ {
+  "file": "nl-01.wav",
+  "lang": "nl",
+  "config": "nl_nl",
+  "source_id": 1987,
+  "reference": "de helikopter crashte hoog in bergachtig terrein en het wordt vermoed dat deze veroorzaakt is door vijandig vuur",
+  "wav_sha256": "6daa24202b9c66e5a352120f97e32e8baca7f2f32a6316af5d380717725a6142",
+  "seconds": 6.48,
+  "kind": "fleurs"
+ },
+ {
+  "file": "nl-02.wav",
+  "lang": "nl",
+  "config": "nl_nl",
+  "source_id": 1983,
+  "reference": "van het latijnse civilis wat burgerlijk betekent komt de term beschaving gerelateerd aan het latijnse civis wat dan weer voor burger staat en civitas hetgeen stad of stadstaat inhoudt en dat definieert ook op een bepaalde wijze het formaat van de samenleving",
+  "wav_sha256": "c428b2a35f2b68e242f937e31a7924ab7cae018d48bafbb040a278a6cf15f57a",
+  "seconds": 23.1,
+  "kind": "fleurs"
+ },
+ {
+  "file": "noise-en.wav",
+  "lang": "en",
+  "kind": "noise",
+  "reference": "I left my keys on the kitchen table. Can you grab them?",
+  "seconds": 3.25075,
+  "wav_sha256": "4e95385d2b086d4fe69a2e190c191900ac303f28a3d2d43e9ce41094314977aa"
+ },
+ {
+  "file": "noise-it.wav",
+  "lang": "it",
+  "kind": "noise",
+  "reference": "Sono sul treno, ti richiamo appena arrivo a casa.",
+  "seconds": 2.5890625,
+  "wav_sha256": "430fd52510ede6fcf3dd33847817ad955817bddc228588335ebf28555e4ac715"
+ },
+ {
+  "file": "pl-00.wav",
+  "lang": "pl",
+  "config": "pl_pl",
+  "source_id": "1948",
+  "reference": "Epoka Trzech Królestw zapisała się w dziejach starożytnych Chin jako okres wielkiego rozlewu krwi; tysiące ludzi poniosło śmierć, walcząc o najwyższy tron w wielkim pałacu w Xi'an.",
+  "wav_sha256": "3815412354a777ecf10184f1711721a605985155550d59a162af41270a4baeb6",
+  "seconds": 12.24,
+  "kind": "fleurs"
+ },
+ {
+  "file": "pl-01.wav",
+  "lang": "pl",
+  "config": "pl_pl",
+  "source_id": "1861",
+  "reference": "W rezultacie wykonawcy palą na scenie skręty z konopi, a teatr zachęca publiczność, by się przyłączyła.",
+  "wav_sha256": "64dc9ef0109fe19892f4fcc3fb841e34c569302f781fc83f473ae02e01806d31",
+  "seconds": 8.22,
+  "kind": "fleurs"
+ },
+ {
+  "file": "pl-02.wav",
+  "lang": "pl",
+  "config": "pl_pl",
+  "source_id": "1881",
+  "reference": "Udostępniając wycieczkę terenową w trybie wirtualnym, można stymulować refleksje na jej temat i podzielić się doświadczeniami z kolejnymi klasami.",
+  "wav_sha256": "4979c084a816ac9b153c3a3df5c5217a3bd3fb42f3dce3a90e3e0d2911289846",
+  "seconds": 9.84,
+  "kind": "fleurs"
+ },
+ {
+  "file": "pt-00.wav",
+  "lang": "pt",
+  "config": "pt_br",
+  "source_id": 1960,
+  "reference": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, \"embora eu não estivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima\".",
+  "wav_sha256": "a5298011da2e3f6d4482e640249e187643e5aee2a7222176935fc04c5265cbdc",
+  "seconds": 17.76,
+  "kind": "fleurs"
+ },
+ {
+  "file": "pt-01.wav",
+  "lang": "pt",
+  "config": "pt_br",
+  "source_id": 1769,
+  "reference": "Construída pelos egípcios no século 3 A.C., a Grande Pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos.",
+  "wav_sha256": "9bd5869013b6dddd60afd44df8d7e7017c5450720516c4cdf7c731b1caf613dd",
+  "seconds": 13.62,
+  "kind": "fleurs"
+ },
+ {
+  "file": "pt-02.wav",
+  "lang": "pt",
+  "config": "pt_br",
+  "source_id": 1853,
+  "reference": "Giancarlo Fisichella perdeu o controle do carro e acabou a corrida logo após a largada.",
+  "wav_sha256": "d82f74286924d12e40ed780a61e7fd3d4b1b0a7cd3e5c348c9d11756fd89e461",
+  "seconds": 8.4,
+  "kind": "fleurs"
+ },
+ {
+  "file": "punctuation-en.wav",
+  "lang": "en",
+  "kind": "punctuation",
+  "reference": "Hey Sam, can we meet after lunch?",
+  "seconds": 1.9853125,
+  "wav_sha256": "f8c95f9488aaf1cfdf2c7dadb0b53a3265de483cca2f8a4e2f1e9c857e21dead"
+ },
+ {
+  "file": "punctuation-it.wav",
+  "lang": "it",
+  "kind": "punctuation",
+  "reference": "Ciao Marco, hai ricevuto il messaggio?",
+  "seconds": 2.055,
+  "wav_sha256": "a0298860f4d0ae42fa314410fc0adc6638a0bfd82394b419bb4111a6153cdf68"
+ },
+ {
+  "file": "ro-00.wav",
+  "lang": "ro",
+  "config": "ro_ro",
+  "source_id": 1800,
+  "reference": "podul este programat a fi pe deplin funcțional în septembrie 2017 când punctele de control vamal braziliene se așteaptă să fie terminate",
+  "wav_sha256": "23b048899157fdca0fa9b794e951e22be9e37b828bfbc6c0d91ba51e659a64b2",
+  "seconds": 9.78,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ro-01.wav",
+  "lang": "ro",
+  "config": "ro_ro",
+  "source_id": 1897,
+  "reference": "la nord regiunea se învecinează cu sahel iar la sud și vest cu oceanul atlantic",
+  "wav_sha256": "631f75d52b92b1cacf26a7bfb77f2387f4bb40e5c611765b0a1e363db97e0ca8",
+  "seconds": 7.14,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ro-02.wav",
+  "lang": "ro",
+  "config": "ro_ro",
+  "source_id": 1709,
+  "reference": "raportul este extrem de critic cu privire la aproape fiecare aspect al politicii actuale a executivului față de irak și solicită o schimbare imediată de direcție",
+  "wav_sha256": "2649c7aa91438be9a374ee7a25a3f38dd2a04871da087b90204a0057eca439b3",
+  "seconds": 10.5,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ru-00.wav",
+  "lang": "ru",
+  "config": "ru_ru",
+  "source_id": 1819,
+  "reference": "В древнем Китае использовали уникальный способ обозначения периодов времени; каждый этап Китая или каждая семья, находившаяся у власти, были особой династией.",
+  "wav_sha256": "a694e4846cc10718a5756cfd0035c851491f89b3abcebc78e20fdfa3e977e39d",
+  "seconds": 16.92,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ru-01.wav",
+  "lang": "ru",
+  "config": "ru_ru",
+  "source_id": 1781,
+  "reference": "Мадагаскар намного больше других и  является самобытным континентом в том, что касается дикой природы.",
+  "wav_sha256": "5d66004de263e158222a7c8d1cb595065b140308b5f71bd74a56c2e00429d750",
+  "seconds": 11.52,
+  "kind": "fleurs"
+ },
+ {
+  "file": "ru-02.wav",
+  "lang": "ru",
+  "config": "ru_ru",
+  "source_id": 1926,
+  "reference": "Во всех научных вопросах, включая психологию, были приняты взгляды Аристотеля.",
+  "wav_sha256": "26ab9f2fc64d329bfce18fd51c9adbf03c33ed48a65e829f86b59cf6273a3c52",
+  "seconds": 8.64,
+  "kind": "fleurs"
+ },
+ {
+  "file": "short-en.wav",
+  "lang": "en",
+  "kind": "short",
+  "reference": "See you tonight.",
+  "seconds": 0.8243125,
+  "wav_sha256": "e81eca855259e4b5e7e213a9ac5628479c606be3fd6e69d102364181aa552b2e"
+ },
+ {
+  "file": "short-it.wav",
+  "lang": "it",
+  "kind": "short",
+  "reference": "Arrivo tra cinque minuti.",
+  "seconds": 1.66025,
+  "wav_sha256": "984d1452295e053b68a69f1f29e1552a497aff85761babd3158f78c009546db1"
+ },
+ {
+  "file": "silence.wav",
+  "lang": "none",
+  "kind": "silence",
+  "reference": "",
+  "seconds": 3.0,
+  "wav_sha256": "d303811b8c84619667cd0501342f84ec6cbe69f7aa3856dcf52fabda374c92b8"
+ },
+ {
+  "file": "sk-00.wav",
+  "lang": "sk",
+  "config": "sk_sk",
+  "source_id": "1781",
+  "reference": "Madagaskar je zďaleka tým najväčším a je sám o sebe kontinentom, keď ide o divokú prírodu.",
+  "source_audio": "10051555811813730705.wav",
+  "seconds": 9.84,
+  "wav_sha256": "30c257f02bf7c19767574ae0e145e6b90e5704d3e10cf473f72d9c7ecb4f86d4",
+  "kind": "fleurs"
+ },
+ {
+  "file": "sk-01.wav",
+  "lang": "sk",
+  "config": "sk_sk",
+  "source_id": "1961",
+  "reference": "Jedna z najbežnejších metód, ktorá sa používa na ilustráciu dôležitosti socializácie, čerpá z niekoľkých nešťastných prípadov detí, ktoré boli zanedbávané, nešťastné alebo úmyselne týrané a pri dospievaní neboli socializované dospelými.",
+  "source_audio": "10061728035188482066.wav",
+  "seconds": 16.74,
+  "wav_sha256": "8ba8026f01e69e8ddf34fa9add6e82d2675770d1e0875609a8895ab1df2a5713",
+  "kind": "fleurs"
+ },
+ {
+  "file": "sk-02.wav",
+  "lang": "sk",
+  "config": "sk_sk",
+  "source_id": "1773",
+  "reference": "Prerušenie spánku je proces, ktorý spočíva v zámernom prebudení sa počas zvyčajnej doby spánku a následnom zaspaní krátko nato (10–60 minút).",
+  "source_audio": "10064840935903578302.wav",
+  "seconds": 12.3,
+  "wav_sha256": "85440ab1145e5cb92d06e78207d67830c6fd7d03fdd21b691d0cc2ae3bcc23e6",
+  "kind": "fleurs"
+ },
+ {
+  "file": "sl-00.wav",
+  "lang": "sl",
+  "config": "sl_si",
+  "source_id": "1738",
+  "reference": "Napadel je tudi vsa bitja, ki so stopila v vodo; niti ogromni dinozavri, kot so tiranozavri, mu niso bili kos.",
+  "source_audio": "10005375387265624885.wav",
+  "seconds": 7.5,
+  "wav_sha256": "9ca9eb1c170e42897dc0d866ba1c45eef1fac71a3603cbe2190d8027aafa7941",
+  "kind": "fleurs"
+ },
+ {
+  "file": "sl-01.wav",
+  "lang": "sl",
+  "config": "sl_si",
+  "source_id": "1886",
+  "reference": "Starodavne kulture in plemena so jih začela gojiti za enostaven dostop do mleka, dlake, mesa ter kože.",
+  "source_audio": "10100905563182366013.wav",
+  "seconds": 8.76,
+  "wav_sha256": "8fa9f8a4690923ea56108094afdc72a0b5a331ad0597ebe4448d907d41c4d677",
+  "kind": "fleurs"
+ },
+ {
+  "file": "sl-02.wav",
+  "lang": "sl",
+  "config": "sl_si",
+  "source_id": "1894",
+  "reference": "Kari je jed na osnovi zelišč in začimb v kombinaciji z mesom ali zelenjavo.",
+  "source_audio": "10110158131410829906.wav",
+  "seconds": 5.82,
+  "wav_sha256": "879eeaad9c5c90628bdad9aaa9225f60fd34379670d42e7b9f25011b13be9837",
+  "kind": "fleurs"
+ },
+ {
+  "file": "splice-en.wav",
+  "lang": "mix",
+  "kind": "splice",
+  "reference": "Can you bring il caricatore del telefono?",
+  "seconds": 2.44975,
+  "wav_sha256": "ba8a2353bb9966277395a7c35ebcc5223c40aa8aa6760feaf1852d0f02e184ba"
+ },
+ {
+  "file": "splice-it.wav",
+  "lang": "mix",
+  "kind": "splice",
+  "reference": "Per favore, send me the latest build.",
+  "seconds": 2.252375,
+  "wav_sha256": "43da521ea11da89c3ac126ae2740585feadbc84877a432521b13c69553dc5881"
+ },
+ {
+  "file": "sv-00.wav",
+  "lang": "sv",
+  "config": "sv_se",
+  "source_id": 1880,
+  "reference": "därför var blyertspennan en trogen följeslagare för många människor när den kom ut",
+  "wav_sha256": "fc4b8d76aa630dd2956dd2857a47e44b6222a98c23ec35cfa88f0cc6ba152a71",
+  "seconds": 7.68,
+  "kind": "fleurs"
+ },
+ {
+  "file": "sv-01.wav",
+  "lang": "sv",
+  "config": "sv_se",
+  "source_id": 1661,
+  "reference": "han sa att nedskärningarna skulle baseras på kinas ekonomiska styrka och gav inte några siffror för dem",
+  "wav_sha256": "b60896a099a80e7c334a80e9689cfc4acf66142581560645285497efea14102d",
+  "seconds": 9.36,
+  "kind": "fleurs"
+ },
+ {
+  "file": "sv-02.wav",
+  "lang": "sv",
+  "config": "sv_se",
+  "source_id": 1755,
+  "reference": "en bomb exploderade utanför generalguvernörens kontor",
+  "wav_sha256": "d87f8e030db969d088959e4cdf4ac9479acde045e27e97ea5fe5ee0ebc4c3ba7",
+  "seconds": 4.56,
+  "kind": "fleurs"
+ },
+ {
+  "file": "technical-en.wav",
+  "lang": "en",
+  "kind": "technical",
+  "reference": "Push the Docker image to GitHub and restart the API server.",
+  "seconds": 3.517875,
+  "wav_sha256": "eab0004f2bf63d445e03aa26f24136c40a5dc70fff343881c1b20288fbd04323"
+ },
+ {
+  "file": "technical-it.wav",
+  "lang": "it",
+  "kind": "technical",
+  "reference": "Apri GitHub e controlla la versione di Kotlin su Android.",
+  "seconds": 3.007,
+  "wav_sha256": "564d9090d0aa0a2d640b9ff1b480ce3bdcab2b78caef0403cc50796dce156a0d"
+ },
+ {
+  "file": "th-00.wav",
+  "lang": "th",
+  "config": "th_th",
+  "source_id": "1858",
+  "reference": "Danielle Lantagne ผู้เชี่ยวชาญด้านโรคภัยประจำสหประชาชาติแถลงว่า เป็นไปได้ที่การระบาดของโรคในครั้งนี้เกิดจากเจ้าหน้าที่รักษาความสงบ",
+  "source_audio": "10021525843523202225.wav",
+  "seconds": 8.82,
+  "wav_sha256": "2d3542f82e6f0d5193d28233a69228dd03a81cc10931ef1de6482fce0b9031cb",
+  "kind": "fleurs"
+ },
+ {
+  "file": "th-01.wav",
+  "lang": "th",
+  "config": "th_th",
+  "source_id": "1792",
+  "reference": "สิ่งนี้เรียกว่าค่า pH ของสารเคมี คุณสามารถสร้างตัวระบุได้โดยใช้น้ำกะหล่ำปลีแดง",
+  "source_audio": "10026868752543983818.wav",
+  "seconds": 7.2,
+  "wav_sha256": "81148153a324289a222537ba8a22d2e4c7313ec07b037ed44342c0fbfe49c9a5",
+  "kind": "fleurs"
+ },
+ {
+  "file": "th-02.wav",
+  "lang": "th",
+  "config": "th_th",
+  "source_id": "1940",
+  "reference": "เมื่อพิจารณาทุกสิ่งแล้วก็ไม่น่าแปลกใจเลย หากบรรพบุรุษของเราจะแก้ไข \"ปัญหาเรื่องโปรตีน\" ด้วยวิธีที่เหมือนกันอยู่บ้างกับที่ชิมแปนซีในทุ่งหญ้าสะวันนาทำในปัจจุบัน",
+  "source_audio": "10039458165040799931.wav",
+  "seconds": 9.54,
+  "wav_sha256": "ab9a8fee8ccf0b66a909ce77a3a7436c680fcbc1ccea8ffa96ec28c50e65a92a",
+  "kind": "fleurs"
+ },
+ {
+  "file": "tr-00.wav",
+  "lang": "tr",
+  "config": "tr_tr",
+  "source_id": 2004,
+  "reference": "Aynı ay, başka bir yolcu uçağı Meşhed'deki bir pisti aşarak bir duvara çarptı ve on yedi kişinin ölümüne neden oldu.",
+  "wav_sha256": "9a912fab9db1127b53cab1b63eb0891e95c16e5dbc407928f2dac7d4aaf8943c",
+  "seconds": 14.16,
+  "kind": "fleurs"
+ },
+ {
+  "file": "tr-01.wav",
+  "lang": "tr",
+  "config": "tr_tr",
+  "source_id": 1660,
+  "reference": "Romantizm; Goethe, Fichte ve Schlegel gibi yazarlardan geçen geniş bir kültürel determinizm özelliği taşıyordu.",
+  "wav_sha256": "6f55f06f635e35d03705a4a7d10a072d52dc36b176c32adafbc6daf62a6e4c32",
+  "seconds": 12.36,
+  "kind": "fleurs"
+ },
+ {
+  "file": "tr-02.wav",
+  "lang": "tr",
+  "config": "tr_tr",
+  "source_id": 1692,
+  "reference": "Japonya'nın nükleer ajansına göre, tesiste radyoaktif sezyum ve iyodin tespit edildi.",
+  "wav_sha256": "e75b5e0fe9ee4f2125170d05082cdef29025a7ef0a88d5fd06942fab56af7576",
+  "seconds": 11.1,
+  "kind": "fleurs"
+ },
+ {
+  "file": "typing-en.wav",
+  "lang": "en",
+  "kind": "typing",
+  "reference": "I left my keys on the kitchen table. Can you grab them?",
+  "seconds": 3.25075,
+  "wav_sha256": "83c770dd3dbced4f05041a321b72a5598cd3bab5a094755cc25dc2700f3e0c9c"
+ },
+ {
+  "file": "typing-it.wav",
+  "lang": "it",
+  "kind": "typing",
+  "reference": "Sono sul treno, ti richiamo appena arrivo a casa.",
+  "seconds": 2.5890625,
+  "wav_sha256": "9fd9844746a0b45973167745cc1752b6709870e3ab6c90d76b74055a14f49354"
+ },
+ {
+  "file": "uk-00.wav",
+  "lang": "uk",
+  "config": "uk_ua",
+  "source_id": "1982",
+  "reference": "Жінки: усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану.",
+  "source_audio": "10021730821550109934.wav",
+  "seconds": 7.38,
+  "wav_sha256": "19830c05a1fb1f5c9300b89e4c705df8aaa28f211c5850c3d630f03837831b0f",
+  "kind": "fleurs"
+ },
+ {
+  "file": "uk-01.wav",
+  "lang": "uk",
+  "config": "uk_ua",
+  "source_id": "1941",
+  "reference": "Такі батьки можуть вирішити створити для своєї дитини план всиновлення.",
+  "source_audio": "10046655283476675991.wav",
+  "seconds": 7.08,
+  "wav_sha256": "ca7669bd9c91b133f7e0bc0457dda51942de89eb29797e0a270310ce25e0623a",
+  "kind": "fleurs"
+ },
+ {
+  "file": "uk-02.wav",
+  "lang": "uk",
+  "config": "uk_ua",
+  "source_id": "1827",
+  "reference": "Місячна кора становить приблизно 70 км у товщину на ближній стороні та 100 км у товщину на дальній стороні.",
+  "source_audio": "10095052411990461296.wav",
+  "seconds": 9.48,
+  "wav_sha256": "91ac9ab37f77163b8db5008e3943a03af09b971eca3ffa42bca32a2c27111e67",
+  "kind": "fleurs"
+ },
+ {
+  "file": "vi-00.wav",
+  "lang": "vi",
+  "config": "vi_vn",
+  "source_id": 1828,
+  "reference": "tìm kiếm khóa học về môi trường thù địch trên internet có thể sẽ cung cấp cho bạn địa chỉ của một công ty địa phương",
+  "wav_sha256": "0831ceb24e60e4421f8b05f5b271073fb4de8b9d738304dafddcb8236b24f70b",
+  "seconds": 10.74,
+  "kind": "fleurs"
+ },
+ {
+  "file": "vi-01.wav",
+  "lang": "vi",
+  "config": "vi_vn",
+  "source_id": 1798,
+  "reference": "trong những ngày đầu chương trình chỉ được giới thiệu trên trang web phát thanh dài hạn internet toginet radio một trang web tập trung vào chương trình truyền thanh đối thoại",
+  "wav_sha256": "2d2628fc060b040032767267803474a95db2bf51089435960b26ed88e474c7f7",
+  "seconds": 15.72,
+  "kind": "fleurs"
+ },
+ {
+  "file": "vi-02.wav",
+  "lang": "vi",
+  "config": "vi_vn",
+  "source_id": 1888,
+  "reference": "sốc tái hòa nhập xảy ra sớm hơn so với sốc văn hóa ít giai đoạn trăng mật hơn lâu hơn và có thể còn nghiêm trọng hơn",
+  "wav_sha256": "384d6c9bcf101d90d2212b3d9c3159b53fb0dd6702584098a2eb6b2024d79ea0",
+  "seconds": 14.82,
+  "kind": "fleurs"
+ },
+ {
+  "file": "yue-00.wav",
+  "lang": "yue",
+  "config": "yue_hant_hk",
+  "source_id": "1702",
+  "reference": "在短短兩週內，美軍和自由法國軍就解放了南法，並轉向德國。",
+  "source_audio": "10006915745726529860.wav",
+  "seconds": 7.26,
+  "wav_sha256": "f19764f5292fb35b15b36dbf53352a0a9ad68e496fc2b6ca1e8163eecf4fdf13",
+  "kind": "fleurs"
+ },
+ {
+  "file": "yue-01.wav",
+  "lang": "yue",
+  "config": "yue_hant_hk",
+  "source_id": "1678",
+  "reference": "奧利佛‧薩克斯在他的文章〈總統的演講〉中，指出因為腦部受損而無法理解演講內容的人，仍然可以準確感受到演講者的誠意。",
+  "source_audio": "1003282807420591297.wav",
+  "seconds": 13.2,
+  "wav_sha256": "956ee6e424c415c8f3e1e0ee5405b86f32eae87172daa2ad32c9effc2bbb334c",
+  "kind": "fleurs"
+ },
+ {
+  "file": "yue-02.wav",
+  "lang": "yue",
+  "config": "yue_hant_hk",
+  "source_id": "1761",
+  "reference": "兩名攝影師後來與一名需要如廁的老婦人交換。最後曼多薩被擊斃。",
+  "source_audio": "10115432746173245930.wav",
+  "seconds": 10.26,
+  "wav_sha256": "b55c832b2fa7c4df4ef7d89e6780f0e741dd1a1154fe59ca28fff7a865d1c474",
+  "kind": "fleurs"
+ },
+ {
+  "file": "zh-00.wav",
+  "lang": "zh",
+  "config": "cmn_hans_cn",
+  "source_id": 1906,
+  "reference": "“这并不是告别。这是一个篇章的结束，也是新篇章的开始。”",
+  "wav_sha256": "3334a40878b6560f3e6518b79b9e34eb79f794ce46fcaa1e4766063eaacd4c30",
+  "seconds": 10.38,
+  "kind": "fleurs"
+ },
+ {
+  "file": "zh-01.wav",
+  "lang": "zh",
+  "config": "cmn_hans_cn",
+  "source_id": 2006,
+  "reference": "钙、钾等元素属于金属，银和金等元素当然也是金属。",
+  "wav_sha256": "1ed64b5ac8a5815ed5950b0cd6ff675de792e78f211852ab6e3f5c3135984256",
+  "seconds": 8.28,
+  "kind": "fleurs"
+ },
+ {
+  "file": "zh-02.wav",
+  "lang": "zh",
+  "config": "cmn_hans_cn",
+  "source_id": 1883,
+  "reference": "桥下垂直净空 15 米。该项目于 2011 年 8 月完工，但直到 2017 年 3 月才开始通车。",
+  "wav_sha256": "b67f8d924b89d8edc22d7ee31e697ac7dae54ca8cd536b686f32edd4af003546",
+  "seconds": 13.86,
+  "kind": "fleurs"
+ }
+]

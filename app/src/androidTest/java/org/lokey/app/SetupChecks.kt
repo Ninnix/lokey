@@ -19,7 +19,8 @@ import java.io.File
 import java.util.Locale
 
 object SetupChecks {
-    private val flagCounts=mapOf("lfm" to 9,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14)
+    private val flagCounts=mapOf("lfm" to 9,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14)+
+        if(BuildConfig.TINY_ASR) mapOf("tinyasr" to 37) else emptyMap()
     private fun checkFlags(card:ViewGroup,id:String) {
         val label=card.context.tr("Supported languages")+" · "
         val strip=(0 until card.childCount).map(card::getChildAt).filterIsInstance<TextView>()
@@ -79,7 +80,7 @@ object SetupChecks {
         info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
         test.uiAutomation.serviceInfo=info
         val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
-        val keys=listOf("setup_complete","setup_language","multilingual_v1","model","speech_model","layout","app_light")
+        val keys=listOf("setup_complete","setup_language","multilingual_v1","model","speech_model","layout","quick_layouts","app_light")
         val original=keys.associateWith { store.all[it] }
         val prefs=Prefs(context)
         var activity:Activity?=null

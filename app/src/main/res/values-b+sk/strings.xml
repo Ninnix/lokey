@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"Na rekord potrebujete 90 % presnosť"</string>
     <string name="ui_combo">"Séria %1$s"</string>
     <string name="ui_next_goal">"Ďalší cieľ · %1$s"</string>
+    <string name="ui_manage_languages">"Spravovať jazyky"</string>
+    <string name="ui_tinyasr">"TinyLID pre každú nahrávku vyberie jeden zo zapnutých jazykov. Spoločné balíky sa stiahnu iba raz."</string>
 </resources>

@@ -256,6 +256,12 @@ class Prefs(context: Context) {
         }
         return name.takeIf { it in LanguageLayouts.all } ?: fallback
     }
+    internal var tinyLanguages:List<String>
+        get()=store.getString("tiny_languages","").orEmpty().split(',').filter { TinyAsr.supports(it) }.distinct()
+        set(value) { store.edit().putString("tiny_languages",value.distinct().joinToString(",")).remove("tiny_request").apply() }
+    internal var tinyRequest:List<String>
+        get()=store.getString("tiny_request","").orEmpty().split(',').filter { TinyAsr.supports(it) }.distinct()
+        set(value) { store.edit().putString("tiny_request",value.joinToString(",")).apply() }
     var speechModel:String
         get()=store.getString("speech_model","parakeet")!!
         set(value) { store.edit().putString("speech_model",value).apply() }

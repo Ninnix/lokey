@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"90% точност за личен рекорд"</string>
     <string name="ui_combo">"Серия %1$s"</string>
     <string name="ui_next_goal">"Следваща цел · %1$s"</string>
+    <string name="ui_manage_languages">"Управление на езиците"</string>
+    <string name="ui_tinyasr">"TinyLID избира един от включените езици за всеки запис. Споделените пакети се изтеглят веднъж."</string>
 </resources>

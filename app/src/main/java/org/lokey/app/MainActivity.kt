@@ -1005,11 +1005,75 @@ class MainActivity : Activity() {
         }
         speechPulse=pulse;pulse.start()
     }
+    private fun tinyLanguages(languages:List<ModelLanguages.Language>) {
+        val sheet=EditorSheet(this,prefs,"TinyASR · "+tr("Languages"))
+        val enabled=prefs.tinyLanguages.ifEmpty { TinyAsr.initial(this,prefs) }.toMutableSet()
+        val local=TinyAsr.files.filter { it.installed(this) }.flatMap { it.languages }.toSet()
+        sheet.body.addView(sheet.text(tr(Models.tiny.detail),14f,sheet.muted))
+        sheet.action(tr("Cancel")) { sheet.dismiss() }
+        val apply=sheet.action("",true) {
+            if(Models.downloading(this,Models.tiny) || Models.deleting(Models.tiny)) return@action
+            sheet.dismiss()
+            TinyAsr.enable(applicationContext,enabled.toList())
+            refresh()
+        }
+        fun update() {
+            apply.isEnabled=enabled.isNotEmpty()
+            apply.alpha=if(apply.isEnabled) 1f else .45f
+            val size=TinyAsr.downloadSize(this,enabled.toList())
+            apply.text=if(size.isEmpty()) tr("Save") else tr("Download")+" · "+size
+        }
+        val config=resources.configuration
+        val columns=((config.screenWidthDp-64)/(144*config.fontScale)).toInt().coerceIn(1,4)
+        val sorted=languages.sortedBy { it.base !in enabled }
+        for(group in sorted.chunked(columns)) {
+            val row=LinearLayout(this)
+            for(i in 0 until columns) {
+                val language=group.getOrNull(i)
+                val cell=if(language==null) View(this) else ToggleButton(this).apply {
+                    val code=language.base
+                    val label=language.flag()+" "+tr(language.name)
+                    textOn=label;textOff=label;text=label;isAllCaps=false
+                    contentDescription=tr(language.name)
+                    gravity=Gravity.START or Gravity.CENTER_VERTICAL
+                    textSize=14f;setTextColor(sheet.ink)
+                    minWidth=0;minHeight=dp(52);isSoundEffectsEnabled=false
+                    setPaddingRelative(dp(10),dp(8),dp(10),dp(8))
+                    compoundDrawablePadding=dp(4)
+                    fun paintSelection(checked:Boolean) {
+                        val color=if(checked) KeyboardTheme.blend(sheet.surface,sheet.accent,.12f) else sheet.surface
+                        background=shape(color,12,if(checked) sheet.accent else 0)
+                        val icon=when {
+                            checked -> FeelIcon(FeelIcon.Kind.Check,dp(17),sheet.accent)
+                            code !in local -> FeelIcon(FeelIcon.Kind.Download,dp(15),sheet.muted)
+                            else -> null
+                        }
+                        setCompoundDrawablesRelativeWithIntrinsicBounds(null,null,icon,null)
+                    }
+                    isChecked=code in enabled
+                    paintSelection(isChecked)
+                    setOnCheckedChangeListener { _,checked ->
+                        if(checked) enabled.add(code) else enabled.remove(code)
+                        paintSelection(checked)
+                        update()
+                    }
+                }
+                row.addView(cell,LinearLayout.LayoutParams(0,-1,1f).apply { if(i>0) marginStart=dp(6) })
+            }
+            sheet.body.addView(row,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(6) })
+        }
+        update()
+        sheet.show()
+    }
     private fun modelCard(model:Models.Model,voice:Boolean=false,target:String?=null):LinearLayout {
         val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
         gap(8)
         val languages=ModelLanguages.forModel(this,model.id)
-        val info=Models.downloadSize(this,model)+" · "+tr("%1\$s languages",languages.size)
+        val tiny=model==Models.tiny
+        var initial=emptyList<String>()
+        val count=tr("%1\$s languages",languages.size)
+        val info=if(tiny) "" else Models.downloadSize(this,model)+" · "+count
+        val subtitle=text(info,12f,muted).apply { setPadding(0,dp(3),0,0) }
         val arrow=ImageView(this).apply { setImageDrawable(FeelIcon(FeelIcon.Kind.Down,dp(15),muted)) }
         val summary=LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL;isFocusable=true;minimumHeight=dp(50)
@@ -1021,11 +1085,18 @@ class MainActivity : Activity() {
                     addView(text(model.title,16f,bold=true),LinearLayout.LayoutParams(-2,-2,1f))
                     addView(arrow,LinearLayout.LayoutParams(dp(15),dp(15)).apply { marginStart=dp(4) })
                 },LinearLayout.LayoutParams(-2,-2))
-                addView(text(info,12f,muted).apply { setPadding(0,dp(3),0,0) })
+                addView(subtitle)
             },LinearLayout.LayoutParams(0,-2,1f))
         }
         val action=button(tr("Download")) {
             if(Models.downloading(this,model)) Downloads.cancel(this,"model:${model.id}")
+            else if(tiny && !Models.ready(this,model)) {
+                if(initial.isEmpty()) tinyLanguages(languages)
+                else {
+                    Models.download(applicationContext,model) {}
+                    if(Models.ready(this,model)) Models.select(this,prefs,model.id,true)
+                }
+            }
             else if(Models.ready(this,model)) {
                 val selected=if(voice) Models.selectedVoice(this,prefs) else Models.selectedText(this,prefs)
                 if(selected.id!=model.id) Models.select(this,prefs,model.id,voice)
@@ -1085,17 +1156,40 @@ class MainActivity : Activity() {
             addView(delete,LinearLayout.LayoutParams(dp(48),dp(48)).apply { marginStart=dp(8) })
         }
         box.addView(status)
+        val manage=if(tiny) button(tr("Manage languages"),icon=FeelIcon.Kind.Globe) { tinyLanguages(languages) } else null
+        if(manage!=null) box.addView(manage,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(6) })
         updates.add {
             val ready=Models.ready(this,model)
-            val state=Models.downloadState(this,model)?.takeIf { it.active || !ready }
+            val state=Models.downloadState(this,model)?.takeIf { it.active || !ready || tiny && it.message.startsWith("Download failed") }
             val active=state?.active==true
             if(box.isActivated && (active || ready)) speechPulse?.cancel()
-            delete.visibility=if(ready && !active) View.VISIBLE else View.GONE
+            if(tiny && !ready) initial=if(active) prefs.tinyRequest else TinyAsr.initial(this,prefs)
+            val size=if(tiny && !ready) TinyAsr.downloadSize(this,initial) else ""
+            val cached=tiny && !ready && initial.isNotEmpty() && size.isEmpty()
+            val installed=ready || tiny && TinyAsr.files.any { it.installed(this) }
+            if(manage!=null) {
+                val codes=if(ready) prefs.tinyLanguages else initial
+                val names=when {
+                    codes.isEmpty() -> count
+                    codes.size>4 -> tr("%1\$s languages",codes.size)
+                    else -> codes.joinToString(", ").uppercase()
+                }
+                val detail=size.ifEmpty { "CPU" }+" · "+names
+                if(subtitle.text!=detail) {
+                    subtitle.text=detail
+                    summary.contentDescription=model.title+" · "+detail
+                }
+                manage.visibility=if(ready || !active && initial.isNotEmpty() && TinyAsr.installed(this)) View.VISIBLE else View.GONE
+                manage.isEnabled=!active && !Models.deleting(model)
+            }
+            delete.visibility=if(installed && !active) View.VISIBLE else View.GONE
             action.isEnabled=!Models.deleting(model)
             val language=if(voice) ModelLanguages.selected(this,prefs) else null
             val selected=ready && (if(language!=null) Models.selectedVoice(this,prefs,language) else Models.selectedText(this,prefs)).id==model.id
             val label=when {
                 active -> tr("Cancel download")
+                tiny && !ready && initial.isEmpty() -> tr("Languages")
+                cached -> tr("Use model")
                 !ready -> tr("Download")
                 !selected -> tr("Use model")
                 else -> tr("Selected")
@@ -1106,7 +1200,7 @@ class MainActivity : Activity() {
             status.visibility=if(show) View.VISIBLE else View.GONE
             if(show) progress.update(state,when {
                 selected && prefs.model=="auto" -> tr("Selected automatically")
-                ready -> tr("Ready on this device")
+                ready || cached -> tr("Ready on this device")
                 suggested -> tr("Suggested")+" · "+tr("Not downloaded")
                 else -> tr("Not downloaded")
             })

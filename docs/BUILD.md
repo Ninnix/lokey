@@ -39,6 +39,7 @@ Inference dependencies:
 - [loina-core](https://github.com/Loina-AI/loina-core)
 - [llama.cpp](https://github.com/Loina-AI/llama.cpp)
 - [whisper.cpp](https://github.com/Loina-AI/whisper.cpp) for Parakeet and Cohere Transcribe 2 Nano
+- [TinyASR](#tinyasr) for modular CPU dictation
 
 Runtime revisions are pinned in [runtimes.json](../runtimes.json).
 
@@ -47,6 +48,32 @@ Runtime revisions are pinned in [runtimes.json](../runtimes.json).
 ```
 
 For another runtime location, add `-PlokeyRuntimeRoot=/path/to/parent`. For a separately installed NDK, add `-PlokeyNdkPath=/path/to/ndk`.
+
+### TinyASR
+
+Gradle includes TinyASR when it finds `tinyasr/Cargo.toml` beside the other
+runtimes. For a separate checkout, pass `-PlokeyTinyAsr=/path/to/tinyasr`.
+Builds without that checkout keep the other three speech backends and need
+no Rust toolchain. To include TinyASR, put Cargo on
+the Gradle process's PATH and install the ARM64 Android Rust standard library.
+The [pinned runtime](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84)
+uses Rust 2024 and has no Cargo dependencies. A sparse checkout avoids the model files.
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/dkaraush/tinyasr.git ../tinyasr
+git -C ../tinyasr sparse-checkout set src include
+git -C ../tinyasr checkout c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+rustup target add aarch64-linux-android
+./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+```
+
+CMake builds the release static library offline with `--features c-api`
+under the ABI build directory in `cargo/aarch64-linux-android/release`.
+The NDK links it into `liblokey.so`. The bridge calls the v10 C API and
+TinyLID. The runtime chooses ARM kernels at run time, including i8mm and
+dot product on supporting CPUs. The Hexagon build option still applies to
+the other runtimes. See the [OnePlus benchmark](TINYASR-BENCHMARK.md) for
+the device tests and replay procedure.
 
 For a Hexagon-enabled APK, install Qualcomm Hexagon SDK 6.7.0.0 (tools 21.0.04) and add `-PlokeyHexagonSdk=/path/to/6.7.0.0`. The build compiles and packages DSP kernels for v73, v75, v79, v81, and v85. An optional `-PlokeyHexagonLibs=/path/to/prebuilt/kernels` reuses kernels built from the same pinned llama.cpp revision. CPU-only builds do not need the SDK. The OnePlus test APK packages v81.
 

@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"Għal rekord trid preċiżjoni ta’ 90%"</string>
     <string name="ui_combo">"Serje %1$s"</string>
     <string name="ui_next_goal">"Il-mira li jmiss · %1$s"</string>
+    <string name="ui_manage_languages">"Immaniġġja l-lingwi"</string>
+    <string name="ui_tinyasr">"TinyLID jagħżel waħda mil-lingwi attivati għal kull reġistrazzjoni. Il-pakketti kondiviżi jitniżżlu darba biss."</string>
 </resources>

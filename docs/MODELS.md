@@ -12,6 +12,28 @@ Use the red trash icon on an installed model’s card to remove its download. De
 
 Qwen ASR uses the recording language for Hindi and Spanish, and for Arabic and Mandarin when the Hexagon backend is active. Cohere uses the recording language as a hint when it supports that language and detects the language otherwise.
 
+With [TinyASR](BUILD.md#tinyasr) installed in the build, tap **Download** on
+**Models → Speak → TinyASR**. The first download includes the selected language
+and languages inferred from the current layout and saved layout shortcuts.
+Automatic layouts follow the device language. Shared layouts use the selected
+language if it matches, otherwise their default language. If none are supported,
+**Languages** opens the picker. Choose **Use model** to switch to TinyASR.
+Automatic recommendations stay unchanged.
+
+Open **Manage languages** to add or disable languages. Checked tiles are enabled.
+A download arrow marks a missing pack. The button shows the combined download
+size or **Save** if all the files are local. Current languages stay active until
+the transfer succeeds. English and Italian share a single pack.
+Adding Spanish or Portuguese to that pair needs no extra download. English can
+also reuse the Russian and Ukrainian pack. Disabled packs remain available for
+reuse until you delete TinyASR, which removes all its packs, TinyLID and Silero VAD.
+
+TinyLID chooses one enabled language for each recording. You can change languages
+between messages. Words from a second language within the same recording can be
+misheard. TinyASR uses full-context CPU recognition on release and keeps one
+recognizer resident. For Filipino use Qwen3 ASR. For Maltese use Parakeet v3.
+See [coverage and measurements](TINYASR-BENCHMARK.md).
+
 Prediction still follows the language of recent text without changing the selected model; a new or ambiguous message may need several words to identify its language. The spacebar has no language label. Capability detection runs in the background; inference initialization retains CPU fallback.
 
 Models → Statistics for nerds lets you turn on Record statistics. It starts off. While recording is on, the page also shows the fastest qualifying speed test completed with recording enabled. Turning recording off pauses collection, hides that record and keeps earlier results. Reset statistics clears the local totals, model timings and recorded speed test whether recording is on or off. The game's own personal bests stay in Try it.

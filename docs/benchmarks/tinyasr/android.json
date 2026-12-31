@@ -1,0 +1,715 @@
+{
+  "tinyasr": {
+    "initialFiles": 3,
+    "cancelledAddition": true,
+    "additionalFiles": 1,
+    "parakeetRoundTrip": true,
+    "switching": [
+      "Il blog è uno strumento che si prefigge di incoraggiare la collaborazione e sviluppare l'apprendimento degli studenti ben oltre alla giornata scolastica normale.",
+      "However, due to the slow communication channels, styles in the West could lag behind by 25 to 30 years.",
+      "Il blog è uno strumento che si prefigge di incoraggiare la collaborazione e sviluppare l'apprendimento degli studenti ben oltre alla giornata scolastica normale."
+    ],
+    "crossPack": "Für die besten Aussichten auf Hongkong sollten sie die Insel verlassen und zum gegenüberliegenden Ufer von Kovlum fahren.",
+    "cancellation": true,
+    "reuse": true,
+    "unload": true
+  },
+  "modelui": {
+    "tiny_language_grid": true,
+    "tiny_first_download": false,
+    "curated_models": 6,
+    "compact_sizes_and_languages": true,
+    "expandable_flags": true,
+    "setup_and_import_controls_removed": true,
+    "concise_automatic_description": true,
+    "selected_and_available_colors_differ": true,
+    "provider_logos": 6,
+    "large_section_titles": true,
+    "credits_below_microphone": true,
+    "pinned_runtime_sources": 4,
+    "model_licenses_available_offline": 6,
+    "developer_and_contributors_separate": true,
+    "input_and_design_credits_separate": true
+  },
+  "modelpolicy": {
+    "npu_available": true,
+    "languages": [
+      {
+        "language": "Arabic",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Bulgarian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Cantonese",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Chinese",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Croatian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Czech",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Danish",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Dutch",
+        "cpu_text": "qwen",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "English",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Estonian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Filipino",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Finnish",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "French",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "German",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Greek",
+        "cpu_text": "qwen",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Hindi",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Hungarian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Indonesian",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Italian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Japanese",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Korean",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Latvian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Lithuanian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Macedonian",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Malay",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Maltese",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Persian",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Polish",
+        "cpu_text": "qwen",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Portuguese",
+        "cpu_text": "lfm",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Romanian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Russian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Slovak",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Slovenian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Spanish",
+        "cpu_text": "lfm",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      },
+      {
+        "language": "Swedish",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Thai",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Turkish",
+        "cpu_text": "qwen",
+        "cpu_speech": "qwen_asr",
+        "npu_text": "qwen",
+        "npu_speech": "qwen_asr"
+      },
+      {
+        "language": "Ukrainian",
+        "cpu_text": "qwen",
+        "cpu_speech": "parakeet",
+        "npu_text": "qwen",
+        "npu_speech": "parakeet"
+      },
+      {
+        "language": "Vietnamese",
+        "cpu_text": "qwen",
+        "cpu_speech": "cohere",
+        "npu_text": "qwen",
+        "npu_speech": "cohere"
+      }
+    ],
+    "configured_language_controls_both_models": true,
+    "dictation_follows_active_layout": true,
+    "device_language_fallback": true
+  },
+  "localization": {
+    "languages": 39,
+    "locales": [
+      {
+        "locale": "ar",
+        "rtl": true,
+        "strings": 563,
+        "unchanged": 4,
+        "welcome": "مرحبًا بك في Lokey"
+      },
+      {
+        "locale": "bg",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 14,
+        "welcome": "Добре дошли в Lokey"
+      },
+      {
+        "locale": "yue",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 3,
+        "welcome": "歡迎來到 Lokey"
+      },
+      {
+        "locale": "zh",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 1,
+        "welcome": "欢迎来到Lokey"
+      },
+      {
+        "locale": "hr",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 19,
+        "welcome": "Dobro došli u Lokey"
+      },
+      {
+        "locale": "cs",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 20,
+        "welcome": "Vítejte v Lokey"
+      },
+      {
+        "locale": "da",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 36,
+        "welcome": "Velkommen til Lokey"
+      },
+      {
+        "locale": "nl",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 19,
+        "welcome": "Welkom bij Lokey"
+      },
+      {
+        "locale": "en",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 563,
+        "welcome": "Welcome to Lokey"
+      },
+      {
+        "locale": "et",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 19,
+        "welcome": "Tere tulemast Lokey-sse"
+      },
+      {
+        "locale": "fil",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 49,
+        "welcome": "Maligayang pagdating sa Lokey"
+      },
+      {
+        "locale": "fi",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 22,
+        "welcome": "Tervetuloa Lokey:ään"
+      },
+      {
+        "locale": "fr",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 13,
+        "welcome": "Bienvenue chez Lokey"
+      },
+      {
+        "locale": "de",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 32,
+        "welcome": "Willkommen bei Lokey"
+      },
+      {
+        "locale": "el",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 17,
+        "welcome": "Καλώς ήρθατε στο Lokey"
+      },
+      {
+        "locale": "hi",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 7,
+        "welcome": "Lokey में आपका स्वागत है"
+      },
+      {
+        "locale": "hu",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 21,
+        "welcome": "Üdvözöljük a Lokey-ben"
+      },
+      {
+        "locale": "id",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 18,
+        "welcome": "Selamat datang di Lokey"
+      },
+      {
+        "locale": "it",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 18,
+        "welcome": "Benvenuti in Lokey"
+      },
+      {
+        "locale": "ja",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 7,
+        "welcome": "Lokeyへようこそ"
+      },
+      {
+        "locale": "ko",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 5,
+        "welcome": "Lokey에 오신 것을 환영합니다"
+      },
+      {
+        "locale": "lv",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 20,
+        "welcome": "Laipni lūdzam Lokey"
+      },
+      {
+        "locale": "lt",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 18,
+        "welcome": "Sveiki atvykę į Lokey"
+      },
+      {
+        "locale": "mk",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 9,
+        "welcome": "Добредојдовте во Lokey"
+      },
+      {
+        "locale": "ms",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 27,
+        "welcome": "Selamat datang ke Lokey"
+      },
+      {
+        "locale": "mt",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 25,
+        "welcome": "Merħba għal Lokey"
+      },
+      {
+        "locale": "fa",
+        "rtl": true,
+        "strings": 563,
+        "unchanged": 9,
+        "welcome": "به Lokey خوش آمدید"
+      },
+      {
+        "locale": "pl",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 17,
+        "welcome": "Witamy w Lokey"
+      },
+      {
+        "locale": "pt",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 14,
+        "welcome": "Bem-vindo ao Lokey"
+      },
+      {
+        "locale": "ro",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 30,
+        "welcome": "Bun venit la Lokey"
+      },
+      {
+        "locale": "ru",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 6,
+        "welcome": "Добро пожаловать в Lokey"
+      },
+      {
+        "locale": "sk",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 21,
+        "welcome": "Vitajte v Lokey"
+      },
+      {
+        "locale": "sl",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 19,
+        "welcome": "Dobrodošli v Lokey"
+      },
+      {
+        "locale": "es",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 14,
+        "welcome": "Bienvenido a Lokey"
+      },
+      {
+        "locale": "sv",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 30,
+        "welcome": "Välkommen till Lokey"
+      },
+      {
+        "locale": "th",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 8,
+        "welcome": "ยินดีต้อนรับสู่ Lokey"
+      },
+      {
+        "locale": "tr",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 14,
+        "welcome": "Lokey'ye hoş geldiniz"
+      },
+      {
+        "locale": "uk",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 12,
+        "welcome": "Ласкаво просимо до Lokey"
+      },
+      {
+        "locale": "vi",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 15,
+        "welcome": "Chào mừng đến với Lokey"
+      },
+      {
+        "locale": "zh-Hant",
+        "rtl": false,
+        "strings": 563,
+        "unchanged": 3,
+        "welcome": "歡迎來到Lokey"
+      }
+    ],
+    "english_fallback": true,
+    "formatted_strings_valid": true,
+    "keyboard_geometry_preserved": true,
+    "user_text_preserved": true,
+    "bottom_tabs_320dp": true
+  },
+  "qwen-cpu": {
+    "models": [
+      {
+        "model": "qwen_asr",
+        "load_ms": 394,
+        "backend": "CPU",
+        "filename": "Qwen3-ASR-0.6B-Q4_K.gguf",
+        "model_bytes": 636904384,
+        "cases": [
+          {
+            "fixture": "jfk",
+            "pass": 0,
+            "ms": 3523,
+            "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+          },
+          {
+            "fixture": "jfk",
+            "pass": 1,
+            "ms": 3513,
+            "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+          },
+          {
+            "fixture": "asr-zh.wav",
+            "ms": 1495,
+            "audio_seconds": 4.2039375,
+            "text": "甚至出现交易几乎停滞的情况。"
+          },
+          {
+            "fixture": "asr-en.wav",
+            "ms": 4934,
+            "audio_seconds": 15.0511875,
+            "text": "Oh yeah, yeah. He wasn't even that big when I started listening to him. But and his solo music didn't do overly well, but he did very well when he started writing for other people."
+          }
+        ],
+        "pss_kb": 1430885
+      }
+    ],
+    "silence": true,
+    "qwen_quantization": "Q4_K"
+  },
+  "qwen-hexagon": {
+    "models": [
+      {
+        "model": "qwen_asr",
+        "load_ms": 1016,
+        "backend": "HTP0 encoder + decoder",
+        "filename": "Qwen3-ASR-0.6B-Q4_K.gguf",
+        "model_bytes": 636904384,
+        "cases": [
+          {
+            "fixture": "jfk",
+            "pass": 0,
+            "ms": 1459,
+            "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+          },
+          {
+            "fixture": "jfk",
+            "pass": 1,
+            "ms": 1351,
+            "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+          },
+          {
+            "fixture": "asr-zh.wav",
+            "ms": 555,
+            "audio_seconds": 4.2039375,
+            "text": "甚至出现交易几乎停滞的情况。"
+          },
+          {
+            "fixture": "asr-en.wav",
+            "ms": 2262,
+            "audio_seconds": 15.0511875,
+            "text": "Oh yeah, yeah. He wasn't even that big when I started listening to him. But and his solo music didn't do overly well, but he did very well when he started writing for other people."
+          }
+        ],
+        "pss_kb": 247599
+      }
+    ],
+    "silence": true,
+    "qwen_quantization": "Q4_K"
+  },
+  "modelui-first-download": {
+    "tiny_language_grid": false,
+    "tiny_first_download": true,
+    "curated_models": 6,
+    "compact_sizes_and_languages": true,
+    "expandable_flags": true,
+    "setup_and_import_controls_removed": true,
+    "concise_automatic_description": true,
+    "selected_and_available_colors_differ": true,
+    "provider_logos": 6,
+    "large_section_titles": true,
+    "credits_below_microphone": true,
+    "pinned_runtime_sources": 4,
+    "model_licenses_available_offline": 6,
+    "developer_and_contributors_separate": true,
+    "input_and_design_credits_separate": true
+  },
+  "setup": {
+    "text_catalog": 39,
+    "voice_languages": 39,
+    "coverage_matches_model_cards": true,
+    "flags_on_setup_and_models": true,
+    "recommendations": true,
+    "first_run_and_completion": true,
+    "existing_preferences_preserved": true,
+    "two_models_only": true,
+    "dark_and_light": true,
+    "searchable_languages": true,
+    "dead_key_cases": 11
+  }
+}

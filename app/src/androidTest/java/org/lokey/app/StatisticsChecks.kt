@@ -208,11 +208,10 @@ object StatisticsChecks {
             val wav=File(fixtures,"jfk.wav")
             if(wav.isFile) {
                 val audio=SpeechChecks.audio(wav)
-                for(model in Models.voices) {
-                    stage(model)
+                for(model in SpeechChecks.englishModels(context)) {
+                    if(model!=Models.tiny) stage(model)
                     if(!Models.ready(context,model)) continue
-                    val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path }.orEmpty()
-                    check(Native.loadSpeech(Models.file(context,model).path,encoder)) { "Could not load ${model.id}" }
+                    check(SpeechChecks.load(context,model)) { "Could not load ${model.id}" }
                     val transcript=Voice.transcribe(audio) { stats.speechSample(model.id,audio.size,it) }
                     check(transcript.contains("country",true) && transcript.contains("ask",true)) { "Voice fixture failed for ${model.id}" }
                     val timing=stats.snapshot().models.getValue(model.id)

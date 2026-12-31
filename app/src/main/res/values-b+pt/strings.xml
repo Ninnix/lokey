@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"Atinja 90% de precisão para bater um recorde"</string>
     <string name="ui_combo">"Combo %1$s"</string>
     <string name="ui_next_goal">"Próxima meta · %1$s"</string>
+    <string name="ui_manage_languages">"Gerir idiomas"</string>
+    <string name="ui_tinyasr">"O TinyLID escolhe um dos idiomas ativos por gravação. Os pacotes partilhados são transferidos apenas uma vez."</string>
 </resources>

@@ -10,6 +10,17 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 object SpeechChecks {
+    internal fun load(context:Context,model:Models.Model,accelerator:Int=0):Boolean {
+        val path=Models.file(context,model).path
+        if(model==Models.tiny) return Native.loadTiny(path,TinyAsr.config(context))
+        val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path }.orEmpty()
+        return Native.loadSpeech(path,encoder,accelerator)
+    }
+
+    internal fun englishModels(context:Context)=Models.voices.filter {
+        it!=Models.tiny || Models.ready(context,it) && "en" in Prefs(context).tinyLanguages
+    }
+
     fun corpus(context:Context,accelerator:Int):JSONObject {
         val root=File(context.filesDir,"speech-corpus")
         val fixtures=JSONArray(File(root,"fixtures.json").readText())
@@ -21,13 +32,13 @@ object SpeechChecks {
         }
         val cases=JSONArray()
         try {
+            val enabled=Prefs(context).tinyLanguages
             for(model in Models.voices) {
-                if(model==Models.cohere && !Models.ready(context,model)) continue
-                val supported=recordings.filter { (_,language) -> language.supportsVoice(model.id) }
+                if((model==Models.cohere || model==Models.tiny) && !Models.ready(context,model)) continue
+                val supported=recordings.filter { (_,language) -> language.supportsVoice(model.id) && (model!=Models.tiny || language.base in enabled) }
                 if(supported.isEmpty()) continue
                 check(Models.ready(context,model))
-                val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path }.orEmpty()
-                check(Native.loadSpeech(Models.file(context,model).path,encoder,accelerator))
+                check(load(context,model,accelerator))
                 val backend=Native.speechBackend()
                 for((name,language) in supported) {
                     val samples=audio(File(root,name))
@@ -68,7 +79,7 @@ object SpeechChecks {
             if(source.exists()) Models.installQwen(context,source)
             val jfk=audio(File(context.filesDir,"jfk.wav"))
             val models=when(selected) {
-                null -> Models.voices.filter { it!=Models.cohere || Models.ready(context,it) }
+                null -> englishModels(context).filter { it!=Models.cohere || Models.ready(context,it) }
                 "selected" -> listOf(Models.selectedVoice(context,Prefs(context)))
                 "qwen_asr_q8" -> listOf(Models.qwenAsr.copy(filename="Qwen3-ASR-0.6B-Q8_0.gguf",parts=listOf(Models.qwenEncoder.copy(filename="mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"))))
                 else -> Models.voices.filter { it.id==selected }
@@ -76,14 +87,14 @@ object SpeechChecks {
             check(models.isNotEmpty()) { "Unknown speech model: $selected" }
             for(model in models) {
                 check(Models.ready(context,model)) { "Missing ${model.title}" }
-                val encoder=model.parts.firstOrNull()?.let { Models.file(context,it).path } ?: ""
                 val start=SystemClock.elapsedRealtime()
-                check(Native.loadSpeech(Models.file(context,model).path,encoder,accelerator)) { "Load failed: ${model.title}" }
+                check(load(context,model,accelerator)) { "Load failed: ${model.title}" }
                 val backend=Native.speechBackend()
                 if(model==Models.cohere && accelerator!=0) check(if(accelerator==1) backend=="CPU" else backend.startsWith("HTP0"))
                 val row=JSONObject().put("model",model.id).put("load_ms",SystemClock.elapsedRealtime()-start).put("backend",backend)
                     .put("filename",model.filename)
-                    .put("model_bytes",(listOf(model)+model.parts).sumOf { Models.file(context,it).length() })
+                    .put("model_bytes",if(model==Models.tiny) TinyAsr.required(context).sumOf { it.installedBytes }
+                        else (listOf(model)+model.parts).sumOf { Models.file(context,it).length() })
                 val cases=JSONArray();row.put("cases",cases);result.put(row)
                 for(pass in 0..1) {
                     val hint=if(model==Models.cohere && pass==1) "en" else ""

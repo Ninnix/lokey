@@ -1,6 +1,26 @@
+#define LOKEY_SPEECH_PROBE
 #define main keyboard_probe_main
 #include "hexagon-keyboard-bench.c"
 #undef main
+
+static atomic_bool sampling;
+static long peak;
+static long pss(void) {
+    FILE *f=fopen("/proc/self/smaps_rollup","r");
+    if(!f) return -1;
+    char line[256];long kb=-1;
+    while(fgets(line,sizeof(line),f) && sscanf(line,"Pss: %ld",&kb)!=1) {}
+    fclose(f);return kb;
+}
+static void *sample_memory(void *unused) {
+    (void)unused;
+    while(atomic_load(&sampling)) {
+        long kb=pss();
+        if(kb>peak) peak=kb;
+        usleep(50000);
+    }
+    return NULL;
+}
 
 struct audio { jsize count;float *samples; };
 static jsize audio_length(JNIEnv *env,jarray value) { (void)env;return ((struct audio *)value)->count; }
@@ -62,7 +82,19 @@ int main(int argc,char **argv) {
     int accelerator=!strcmp(argv[3],"auto")?0:!strcmp(argv[3],"cpu")?1:!strcmp(argv[3],"decoder")?2:3;
     const struct JNINativeInterface table={.GetStringChars=path_chars,.GetStringLength=path_length,.ReleaseStringChars=path_release,
         .NewString=new_string,.FindClass=find_class,.ThrowNew=throw_new,.DeleteLocalRef=delete_ref,.GetArrayLength=audio_length,.GetFloatArrayRegion=audio_region};
+    pthread_t sampler;
+    bool measure=getenv("LOKEY_MEASURE_PSS")!=NULL;
+    if(measure) {
+        atomic_store(&sampling,true);
+        if(pthread_create(&sampler,NULL,sample_memory,NULL)) return 1;
+    }
+    printf("{\"start_boot_ms\":%llu,",(unsigned long long)model_millis());
     JNIEnv env=&table;double start=now_ms();
+#ifdef LOKEY_TINYASR
+    if(!strcmp(argv[1],"tinylid.bin")) {
+        if(accelerator!=1 || !Java_org_lokey_app_Native_loadTiny(&env,NULL,(jstring)argv[1],(jstring)argv[2])) return 1;
+    } else
+#endif
     if(!Java_org_lokey_app_Native_loadSpeech(&env,NULL,(jstring)argv[1],(jstring)argv[2],accelerator)) return 1;
     const char *dump=getenv("LOKEY_ENCODER_DUMP");FILE *capture=dump?fopen(dump,"wb"):NULL;
     if(capture && asr_audio) {
@@ -72,8 +104,23 @@ int main(int argc,char **argv) {
         params.cb_eval=capture_encoder;params.cb_eval_user_data=capture;
         asr_audio=mtmd_init_from_file(argv[2],asr_model,params);if(!asr_audio) return 1;
     }
-    printf("{\"load_ms\":%.3f,\"backend\":",now_ms()-start);
+    printf("\"load_ms\":%.3f,\"backend\":",now_ms()-start);
     char *backend=(char *)Java_org_lokey_app_Native_speechBackend(&env,NULL);json_string(backend);free(backend);
+#ifdef LOKEY_TINYASR
+    if(tiny.model) {
+        printf(",\"pack_codes\":[");
+        for(uint32_t i=0;i<tinyasr_lang_count(tiny.model);i++) {
+            if(i) putchar(',');
+            json_string(tinyasr_lang(tiny.model,i));
+        }
+        printf("],\"lid_codes\":[");
+        for(uint32_t i=0;i<tinylid_num_languages(tiny.lid);i++) {
+            if(i) putchar(',');
+            json_string(tinylid_language(tiny.lid,i));
+        }
+        putchar(']');
+    }
+#endif
     printf(",\"trials\":[");fflush(stdout);
     int trial=0;
     const char *repeats=getenv("LOKEY_SPEECH_PASSES");
@@ -84,12 +131,32 @@ int main(int argc,char **argv) {
         char *hint=strchr(fixture,'=');
         if(hint) *hint++=0;
         struct audio audio=read_audio(fixture);if(!audio.samples) return 2;
+        detected[0]=0;
+#ifdef LOKEY_TINYASR
+        lid_ms=first_ms=finish_ms=0;first_samples=0;
+#endif
+        uint64_t boot=model_millis();
         start=now_ms();char *text=(char *)Java_org_lokey_app_Native_transcribe(&env,NULL,(jfloatArray)&audio,(jstring)(hint?hint:""));
-        if(!text) return 1;
-        if(trial++) putchar(',');printf("{\"pass\":%d,\"ms\":%.3f,\"fixture\":",pass,now_ms()-start);json_string(fixture);
-        printf(",\"audio_seconds\":%.5f,\"text\":",audio.count/16000.);json_string(text);putchar('}');fflush(stdout);
+        double ms=now_ms()-start;
+        if(!text && !getenv("LOKEY_KEEP_FAILURES")) return 1;
+        if(trial++) putchar(',');printf("{\"pass\":%d,\"ms\":%.3f,\"fixture\":",pass,ms);json_string(fixture);
+        printf(",\"boot_ms\":%llu,\"detected\":",(unsigned long long)boot);json_string(detected);
+#ifdef LOKEY_TINYASR
+        if(tiny.lid) printf(",\"lid_ms\":%.3f",lid_ms);
+        if(tiny.stream) printf(",\"first_ms\":%.3f,\"first_audio_ms\":%.3f,\"finish_ms\":%.3f",first_ms,first_samples/16.,finish_ms);
+#endif
+        if(!text) printf(",\"failed\":true");
+        printf(",\"audio_seconds\":%.5f,\"text\":",audio.count/16000.);json_string(text?text:"");putchar('}');fflush(stdout);
         free(fixture);free(text);free(audio.samples);
     }
-    puts("]}");close_speech();if(capture) fclose(capture);
+    printf("],\"end_boot_ms\":%llu",(unsigned long long)model_millis());
+    if(measure) {
+        atomic_store(&sampling,false);pthread_join(sampler,NULL);
+        long retained=pss();
+        printf(",\"peak_kib\":%ld,\"retained_kib\":%ld",peak>retained?peak:retained,retained);
+    }
+    close_speech();purge_models();
+    if(measure) printf(",\"released_kib\":%ld",pss());
+    puts("}");if(capture) fclose(capture);
     return 0;
 }

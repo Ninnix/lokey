@@ -18,6 +18,24 @@ add_library(lokey SHARED lokey.c qwen-repack.c)
 target_include_directories(lokey PRIVATE "${LOKEY_RUNTIME_ROOT}/llama.cpp/include" "${LOKEY_RUNTIME_ROOT}/whisper.cpp/include")
 target_link_libraries(lokey PRIVATE loina-core llama parakeet mtmd log m)
 target_link_options(lokey PRIVATE "-Wl,-z,max-page-size=16384")
+if(LOKEY_TINYASR)
+    find_program(CARGO cargo REQUIRED)
+    set(tiny_target aarch64-linux-android)
+    set(tiny_lib "${CMAKE_CURRENT_BINARY_DIR}/cargo/${tiny_target}/release/libtinyasr.a")
+    file(GLOB_RECURSE tiny_sources CONFIGURE_DEPENDS "${LOKEY_TINYASR}/src/*.rs")
+    add_custom_command(OUTPUT "${tiny_lib}"
+        COMMAND "${CARGO}" build --offline --release --features c-api --target ${tiny_target}
+            --target-dir "${CMAKE_CURRENT_BINARY_DIR}/cargo"
+        WORKING_DIRECTORY "${LOKEY_TINYASR}"
+        DEPENDS "${LOKEY_TINYASR}/Cargo.toml" ${tiny_sources}
+        VERBATIM)
+    add_custom_target(tinyasr DEPENDS "${tiny_lib}")
+    add_dependencies(lokey tinyasr)
+    target_compile_definitions(lokey PRIVATE LOKEY_TINYASR)
+    target_include_directories(lokey PRIVATE "${LOKEY_TINYASR}/include")
+    target_link_libraries(lokey PRIVATE "${tiny_lib}" dl)
+    target_link_options(lokey PRIVATE "-Wl,--exclude-libs,libtinyasr.a")
+endif()
 if(LOKEY_HEXAGON)
     target_compile_definitions(lokey PRIVATE LOKEY_HEXAGON)
     if(LOKEY_HTP_LIB_DIR)

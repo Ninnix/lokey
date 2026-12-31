@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"พิมพ์ให้แม่นยำ 90% เพื่อสร้างสถิติ"</string>
     <string name="ui_combo">"คอมโบ %1$s"</string>
     <string name="ui_next_goal">"เป้าหมายถัดไป · %1$s"</string>
+    <string name="ui_manage_languages">"จัดการภาษา"</string>
+    <string name="ui_tinyasr">"TinyLID เลือกภาษาที่เปิดใช้หนึ่งภาษาต่อการบันทึกแต่ละครั้ง ดาวน์โหลดแพ็กที่ใช้ร่วมกันเพียงครั้งเดียว"</string>
 </resources>

@@ -578,4 +578,6 @@
     <string name="ui_speed_goal" formatted="false">"Raih akurasi 90% untuk mencetak rekor"</string>
     <string name="ui_combo">"Kombo %1$s"</string>
     <string name="ui_next_goal">"Target berikutnya · %1$s"</string>
+    <string name="ui_manage_languages">"Kelola bahasa"</string>
+    <string name="ui_tinyasr">"TinyLID memilih satu bahasa yang aktif untuk tiap rekaman. Paket bersama hanya diunduh sekali."</string>
 </resources>

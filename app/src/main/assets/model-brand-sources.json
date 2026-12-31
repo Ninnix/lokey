@@ -21,5 +21,11 @@
     "page": "https://cohere.com/newsroom",
     "artwork": "cohere_symbol_colour_rgb.svg from the Cohere press kit",
     "sha256": "1365bb692dce95ad7bbb49e4e245bc27af5547139c1cec66ec8977741403a497"
+  },
+  {
+    "provider": "Telegram",
+    "page": "https://telegram.org/press",
+    "artwork": "Logo.svg from the Telegram logos archive, converted to an Android vector for TinyASR",
+    "sha256": "54842d414c100f0110f90caf09ff58cd0d229629820e4576bd70befca88befd5"
   }
 ]

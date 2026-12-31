@@ -23,11 +23,13 @@ class Voice(private val context: Context) {
         check(Models.ready(context,model)) { context.tr("Add %1\$s in Lokey → Models",model.title) }
         val file=Models.file(context,model)
         val encoder=model.parts.firstOrNull()?.let { Models.file(context,it) }
-        val identity="${model.id}:${file.length()}:${file.lastModified()}:${encoder?.length()}:${encoder?.lastModified()}"
+        val packs=if(model==Models.tiny) TinyAsr.config(context) else ""
+        val identity="${model.id}:${file.length()}:${file.lastModified()}:${encoder?.length()}:${encoder?.lastModified()}:$packs"
         if(identity!=loaded || loadedGeneration!=Native.modelGeneration(ModelMemory.SPEECH)) {
             loaded=""
-            check(Native.loadSpeech(file.path,encoder?.path ?: "")) { context.tr("Could not load %1\$s",model.title) }
-            Acceleration.observed(Native.speechBackend())
+            val ok=if(model==Models.tiny) Native.loadTiny(file.path,packs) else Native.loadSpeech(file.path,encoder?.path ?: "")
+            check(ok) { context.tr("Could not load %1\$s",model.title) }
+            if(model!=Models.tiny) Acceleration.observed(Native.speechBackend())
             loaded=identity
             loadedGeneration=Native.modelGeneration(ModelMemory.SPEECH)
         }

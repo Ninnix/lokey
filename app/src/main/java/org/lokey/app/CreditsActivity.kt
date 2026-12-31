@@ -48,7 +48,7 @@ class CreditsActivity:AppScreen() {
                 note(tr("Keyboard icons, alphabets, dictionaries, and conversion data."))
                 notice("Swipe dictionary · FrequencyWords","swipe-words/CREDITS.txt")
                 notice("Offline word context · Universal Dependencies","context/CREDITS.txt")
-                val covered=setOf("lfm-model.txt","qwen-model.txt","qwen3-asr.txt","parakeet-model.txt","cohere-model.txt","loina-core.txt","llama.cpp.txt","whisper.cpp.txt","hexagon-toolchain.txt","android-ndk.txt","rotate-bits.txt","sha256.txt","xxhash.txt")
+                val covered=setOf("lfm-model.txt","qwen-model.txt","qwen3-asr.txt","parakeet-model.txt","cohere-model.txt","tinyasr.txt","loina-core.txt","llama.cpp.txt","whisper.cpp.txt","hexagon-toolchain.txt","android-ndk.txt","rotate-bits.txt","sha256.txt","xxhash.txt")
                 for(file in assets.list("licenses").orEmpty().filter { it !in covered }.sorted()) notice(file.removeSuffix(".txt"),"licenses/$file")
                 for(file in listOf("input-method-sources.json","pinyin-sources.json","wubi-sources.json","japanese-sources.json")) notice(file.removeSuffix(".json"),file)
             }
@@ -78,15 +78,21 @@ class CreditsActivity:AppScreen() {
         for(credit in ModelCredits.all) {
             val model=(Models.text+Models.voices).first { it.id==credit.id }
             models.disclosure(model.title,credit.provider+" · "+credit.license,ModelCredits.logo(this,prefs,credit.id)) {
-                note(tr("%1\$s\nGGUF conversion: %2\$s\n%3\$s",credit.format,credit.conversion,model.filename)+(if(model.parts.isNotEmpty()) "\n${model.parts.joinToString("\n") { it.filename }}" else ""))
+                if(model==Models.tiny) note(credit.format)
+                else note(tr("%1\$s\nGGUF conversion: %2\$s\n%3\$s",credit.format,credit.conversion,model.filename)+(if(model.parts.isNotEmpty()) "\n${model.parts.joinToString("\n") { it.filename }}" else ""))
                 link(tr("Original model & provider"),credit.source)
-                link(tr("GGUF source"),model.url.substringBefore("/resolve/"))
+                if(model!=Models.tiny) link(tr("GGUF source"),model.url.substringBefore("/resolve/"))
                 notice(tr("Model license"),"licenses/${credit.file}")
             }
         }
         heading(tr("Inference"))
         val inference=body.group()
         val runtimes=JSONObject(assets.open("runtimes.json").bufferedReader().use { it.readText() })
+        if(BuildConfig.TINY_ASR) inference.disclosure("TinyASR","Apache 2.0") {
+            val runtime=runtimes.getJSONObject("tinyasr")
+            link(tr("Source at this revision"),runtime.getString("url")+"/tree/"+runtime.getString("revision"))
+            notice(tr("License & contributor notices"),"licenses/tinyasr.txt")
+        }
         val roles=mapOf("loina-core" to tr("Loina AI · C inference API and speech adapters."),"llama.cpp" to tr("ggml authors and Loina AI contributors · text inference, Qwen ASR and acceleration."),"whisper.cpp" to tr("ggml authors and Loina AI contributors · Parakeet speech inference in the Loina fork.") + " · Cohere Transcribe 2 Nano")
         for(name in roles.keys) {
             val runtime=runtimes.getJSONObject(name);val revision=runtime.getString("revision");val url=runtime.getString("url")
