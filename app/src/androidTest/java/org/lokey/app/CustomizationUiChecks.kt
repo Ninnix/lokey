@@ -350,7 +350,7 @@ object CustomizationUiChecks {
                 if(view is ViewGroup) for(i in 0 until view.childCount) collect(view.getChildAt(i),labels)
             }
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
-            val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)")
+            val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)","MXC48")
             check(providerLabels.windowed(people.size).contains(people))
             check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp")))
             check("Mechanical switch recordings" !in providerLabels)

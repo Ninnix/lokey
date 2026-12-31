@@ -147,12 +147,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         if(!shift && !caps) return key.primary
         return layout.shifted[key.primary] ?: if(layout.cased) key.primary.uppercase(java.util.Locale.forLanguageTag(if(layout.behaviorId=="turkish") "tr" else "und")) else key.primary
     }
-    private fun variants(code:String):List<String> {
-        val native=if(numeric) emptyList() else layout.variants(code)
-        if(native.isNotEmpty()) return native
-        if(layout.composer=="dead") return emptyList()
-        return if(layout.latin && !layout.phonetic) code.singleOrNull()?.let { LatinAccents.options(it,accentLanguage ?: prefs.setupLanguage) }.orEmpty() else emptyList()
-    }
+    private fun variants(code:String)=if(numeric) emptyList() else layout.variants(code,accentLanguage ?: prefs.setupLanguage)
     private fun secondaryLabel(key:Key):String {
         if(key.code=="symbols") return if(superSpace || superApps) "tools/super" else "tools"
         key.custom?.let { return it.secondary.joinToString(" ") }
@@ -514,15 +509,16 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             }
             return
         }
+        val language=accentLanguage ?: prefs.setupLanguage
         fun nativeLetters(items:List<String>)=items.map { code ->
-            var secondary=if(layout.composer in listOf("cangjie","sucheng")) KeyboardLayouts.radical(code) else variants(code).firstOrNull().orEmpty()
+            var secondary=if(layout.composer in listOf("cangjie","sucheng")) KeyboardLayouts.radical(code) else layout.variants(code,language).firstOrNull().orEmpty()
             if(shift && layout.cased) secondary=uppercaseVariant(secondary)
             Key(layout.label(code,shift || caps),secondary,code=code,native=true)
         }
         val showNumbers=symbols || prefs.numberRow
         if(showNumbers) row("1234567890".mapIndexed { i,c ->
             val code=c.toString()
-            if(symbols) digit(c) else Key(code,variants(code).firstOrNull() ?: "!@#$%^&*()"[i].toString())
+            if(symbols) digit(c) else Key(code,layout.variants(code,language).firstOrNull() ?: "!@#$%^&*()"[i].toString())
         },48*u)
         // Keep saved row colors tied to their original rows when the number row is hidden.
         if(!showNumbers) rowIndex++

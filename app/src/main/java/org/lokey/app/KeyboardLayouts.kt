@@ -33,12 +33,25 @@ object KeyboardLayouts {
             return if(cased) code.uppercase(Locale.forLanguageTag(if(behaviorId=="turkish") "tr" else "und")) else punctuation(code)
         }
         fun label(code:String,shift:Boolean)=display(output(code,shift))
-        fun variants(code:String):List<String> = alternates[code] ?: if(!cased) shifted[code]?.let { listOf(it) }.orEmpty() else emptyList()
+        fun variants(code:String,language:String=""):List<String> {
+            alternates[code]?.let { return it }
+            if(!cased) return shifted[code]?.let { listOf(it) }.orEmpty()
+            if(!latin || phonetic || composer=="dead") return emptyList()
+            val letter=code.singleOrNull() ?: return emptyList()
+            val accents=LatinAccents.options(letter,language)
+            if(behaviorId!="azerty" && behaviorId!="qwerty") return accents
+            // French and Italian share both accents but use different flick defaults.
+            val frenchE=letter=='e' && (language=="French" || language.substringBefore('-')=="fr")
+            val ordered=if(frenchE) listOf("é")+(accents-"é") else accents
+            val index=if(behaviorId=="azerty") azertyTop.indexOf(letter) else -1
+            return if(index<0) ordered else ordered+"1234567890"[index].toString()
+        }
     }
     data class Family(val id:String,val title:String,val note:String)
     private fun rows(vararg values:String)=values.map { row -> row.map { it.toString() } }
     private fun variants(vararg entries:Pair<String,String>)=entries.associate { it.first to it.second.map { c -> c.toString() } }
     private val latinRows=rows("qwertyuiop","asdfghjkl","zxcvbnm")
+    private const val azertyTop="azertyuiop"
     private val radicals="日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜重"
     fun radical(code:String)=code.singleOrNull()?.takeIf { it in 'a'..'z' }?.let { radicals[it-'a'].toString() }.orEmpty()
     private val arabicMarks=mapOf("ض" to "َ","ص" to "ً","ث" to "ُ","ق" to "ٌ","ف" to "ِ","غ" to "ٍ","ع" to "ْ","ه" to "ّ","ا" to "أ","ل" to "إ","لا" to "لآ","ى" to "ٰ","ج" to "]","د" to "[","ح" to "؛","ك" to ":","ط" to "\"")
@@ -54,7 +67,9 @@ object KeyboardLayouts {
         Layout("portuguese","Português · Portuguese",rows("qwertyuiop","asdfghjklç","zxcvbnm"),family="qwerty",variant="Portuguese",alternates=variants("a" to "áàâãä","e" to "éêèë","o" to "óôõòö")),
         Layout("turkish","Türkçe · Turkish",rows("qwertyuıopğü","asdfghjklşi","zxcvbnmöç"),family="qwerty",variant="Turkish"),
         Layout("vietnamese","Tiếng Việt · Vietnamese",latinRows,"Vietnamese",family="qwerty",variant="Vietnamese Telex",composer="vietnamese"),
-        Layout("azerty","AZERTY",rows("azertyuiop","qsdfghjklm","wxcvbn")),
+        // Disposition informed by FUTO Keyboard and HeliBoard: layout facts re-implemented, no code copied.
+        Layout("azerty","AZERTY",rows(azertyTop,"qsdfghjklm","wxcvbn'"),
+            shifted=mapOf("'" to "?"),alternates=variants("'" to "‘’“”«»")),
         Layout("qwertz","QWERTZ",rows("qwertzuiopü","asdfghjklöä","yxcvbnm")),
         Layout("cyrillic","Русский · Russian",rows("йцукенгшщзхъ","фывапролджэ","ячсмитьбю"),"Russian",false,"cyrillic","Russian",alternates=cyrillic),
         Layout("ukrainian","Українська · Ukrainian",rows("йцукенгшщзхї","фівапролджє","ячсмитьбюґ"),"Ukrainian",false,"cyrillic","Ukrainian",alternates=cyrillic),

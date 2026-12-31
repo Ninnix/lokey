@@ -72,9 +72,7 @@ object PopupChecks {
                     for((rowIndex,row) in layout.rows.withIndex()) {
                         if(rowIndex==layout.rows.lastIndex) id++
                         for(code in row) {
-                            val options=layout.variants(code).ifEmpty {
-                                if(layout.latin && !layout.phonetic && layout.composer!="dead") code.singleOrNull()?.let { LatinAccents.options(it,"English") }.orEmpty() else emptyList()
-                            }
+                            val options=layout.variants(code,"English")
                             if(options.isNotEmpty()) {
                                 val indices=if(width==320) options.indices.toList() else listOf(options.lastIndex)
                                 for(index in indices) select(id,options,index,if(width==320 && layout.id=="qwerty" && code=="o" && options[index]=="ó") "o-acute" else null)

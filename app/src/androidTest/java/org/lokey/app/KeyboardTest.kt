@@ -670,7 +670,34 @@ class KeyboardTest : Instrumentation() {
             runOnMainSync { repeat(60) { i -> view.audioLevel((i % 11 + 1) / 180f, i * 125L) } }
             capture("compact-recording.png")
             tap(record.exactCenterX(), record.exactCenterY())
-            runOnMainSync { view.voiceState = "" }
+            runOnMainSync {
+                view.voiceState = ""
+                prefs.setupLanguage="French"
+                view.editor(false,"Done",false)
+            }
+            flick(12,0f,-18f)
+            runOnMainSync { view.prediction(emptyList(),FloatArray(26),false,"it") }
+            flick(12,0f,-18f)
+            runOnMainSync { view.prediction(emptyList(),FloatArray(26),false,"fr") }
+            flick(12,0f,-18f)
+            check(typed.endsWith("éèé")) { "QWERTY Accent language changes: $typed" }
+            result.put("accent_language_switch",true)
+            runOnMainSync {
+                settings.edit().putString("layout","azerty").apply()
+                view.editor(false,"Done",false)
+            }
+            flick(12,0f,-18f);holdKey(12)
+            tapKey(30);flick(12,0f,-18f)
+            tapKey(37);tapKey(30);tapKey(37)
+            check(typed.endsWith("ééÉ'?")) { "French AZERTY: $typed" }
+            holdKey(37);holdKey(19)
+            check(typed.endsWith("‘0")) { "AZERTY quote and digit: $typed" }
+            val copy=CustomLayouts.create(prefs)
+            check(copy.rows[1][2].secondary.joinToString("")=="éèêëēėęě3")
+            runOnMainSync { view.previewLayout=copy.layout();view.editor(false,"Done",false) }
+            flick(12,0f,-18f);tapKey(30);tapKey(37)
+            check(typed.endsWith("é?")) { "Custom AZERTY: $typed" }
+            result.put("french_azerty",true)
             return result
         } finally {
             prefs.height = height; prefs.adaptive = adaptive;prefs.setupLanguage=language

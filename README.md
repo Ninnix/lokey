@@ -123,6 +123,8 @@ translations still need full native-speaker review.
 Thanks to [Federico](https://github.com/federicoguastella0) for improving the
 Italian UI translations and autocorrect.
 
+Thanks to [MXC48](https://github.com/MXC48) for improving the French AZERTY layout.
+
 Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
 [llama.cpp](https://github.com/Loina-AI/llama.cpp) and
 [whisper.cpp](https://github.com/Loina-AI/whisper.cpp).
