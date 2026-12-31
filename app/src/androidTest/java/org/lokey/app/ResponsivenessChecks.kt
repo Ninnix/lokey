@@ -10,6 +10,57 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 object ResponsivenessChecks {
+    fun phrases(test:Instrumentation,context:Context):JSONObject {
+        val sandbox=object:ContextWrapper(context) {
+            override fun getApplicationContext():Context=this
+            override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("phrase-check-$name",mode)
+        }
+        val store=sandbox.getSharedPreferences("lokey",0)
+        store.edit().clear().commit()
+        val prefs=Prefs(sandbox)
+        check(!prefs.multiWord)
+        prefs.model="qwen";prefs.setupLanguage="English"
+        check(Models.ready(context,Models.selectedText(context,prefs)))
+        val engine=Prediction(sandbox,prefs)
+        val worker=Prediction::class.java.getDeclaredField("worker").run { isAccessible=true;get(engine) as ModelMemory.Worker }
+        val stem="I am looking forward "
+        fun predict(before:String,disable:Boolean=false):List<Prediction.Result> {
+            val done=CountDownLatch(1)
+            val seen=ArrayList<Prediction.Result>()
+            test.runOnMainSync {
+                engine.clear()
+                engine.request(before,stable=true) { value ->
+                    if(value.neural) {
+                        if(disable) prefs.multiWord=false
+                        if(seen.isEmpty()) worker.execute(false) { done.countDown() }
+                        seen.add(value)
+                    }
+                }
+            }
+            check(done.await(15,TimeUnit.SECONDS))
+            test.waitForIdleSync()
+            return seen
+        }
+        try {
+            fun singles(values:List<Prediction.Result>)=values.all { row -> row.words.none { ' ' in it } }
+            check(singles(predict(stem)))
+            prefs.multiWord=true
+            check(Prefs(sandbox).multiWord)
+            val shown=predict(stem)
+            val words=shown.last().words
+            check(words.last().startsWith(words.first()+" ") && words.last().split(' ').size in 2..3)
+            check(shown.size<=2 && shown.first().words.take(2)==words.take(2))
+            check(singles(predict(stem+"t")))
+            check(singles(predict(stem,disable=true)) && !prefs.multiWord)
+            check(singles(predict(stem)))
+            Native.cancelText()
+            check(Native.phrase(stem.trimEnd(),"English","to").isEmpty())
+            Native.resetText()
+            return JSONObject().put("default_off",true).put("enabled",true).put("disabled",true)
+                .put("cancelled",true).put("first_preserved",true).put("backend",Native.textBackend())
+        } finally { test.runOnMainSync { engine.close() };store.edit().clear().commit() }
+    }
+
     fun stable(test:Instrumentation,context:Context):JSONObject {
         val prefs=Prefs(context);val oldModel=prefs.model;val oldCorrection=prefs.autocorrect
         prefs.model="qwen";prefs.autocorrect=false

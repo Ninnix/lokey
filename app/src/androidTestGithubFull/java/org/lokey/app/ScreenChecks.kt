@@ -265,6 +265,14 @@ object ScreenChecks {
             SystemClock.sleep(40)
             val second=awaitResult("Can you bring the pizza?")
             check(!stale && first.before==second.before && first.words!=second.words)
+            // A phrase queued after a settled result belongs to that conversation too.
+            prefs.multiWord=true
+            test.runOnMainSync {
+                engine.request(stem,stable=true) { if(it.words.any { word -> ' ' in word }) stale=true }
+                engine.clear(chat)
+            }
+            awaitResult(chat)
+            check(!stale)
             check(stats.snapshot()==old)
             test.runOnMainSync { engine.clear() }
             SystemClock.sleep(150)

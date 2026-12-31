@@ -78,10 +78,13 @@ class KeyboardTest : Instrumentation() {
             if (mode == "all" || mode == "gestures") report.put("gestures", gestures())
             if (mode == "all" || mode == "models") report.put("models", benchmark())
             if(mode=="nativelibrary") {
-                check(Native.optimized==(BuildConfig.DOTPROD && Native.dotprod()))
+                val features=java.io.File("/proc/cpuinfo").useLines { lines -> lines.firstOrNull { it.startsWith("Features") } }
+                if(features!=null) check(Native.dotprod()==(BuildConfig.DOTPROD && "asimddp" in features.split(' ')))
                 Native.modelGeneration(ModelMemory.TEXT)
-                report.put("nativelibrary",if(Native.optimized) "lokey-dotprod" else "lokey")
+                report.put("nativelibrary",JSONObject().put("dotprod",Native.dotprod()))
             }
+            if(mode=="phrases") report.put(mode,ResponsivenessChecks.phrases(this,targetContext))
+            if(mode=="phrasecpu") report.put(mode,PredictionChecks.phraseCpu(targetContext))
             if(mode=="recordings") report.put("recordings",recordingsTest())
             if (mode == "all" || mode == "feedback") report.put("feedback", feedbackTest())
             if(mode=="feedbackready") report.put("feedbackready",feedbackTest())
@@ -117,7 +120,7 @@ class KeyboardTest : Instrumentation() {
             if(mode.startsWith("screenmatrix-")) report.put(mode,ScreenMatrix.run(targetContext,mode))
             if(mode.startsWith("screenbench-") || mode.startsWith("screenlong-"))
                 report.put(mode,ScreenBench.run(this,targetContext,mode.substringAfter("-").toInt(),mode.startsWith("screenlong-")))
-            if(mode=="fasttyping") report.put("fasttyping",FastTypingChecks.run(this,targetContext))
+            if(mode=="fasttyping" || mode=="fasttouch") report.put(mode,FastTypingChecks.run(this,targetContext,mode=="fasttyping"))
             if(mode=="fasttypingprofile") {
                 check(targetContext.packageName.startsWith("org.lokey.app.fasttyping"))
                 Prefs(targetContext).apply { setupComplete=true;setupLanguage="English";layout="qwerty";flow=true;adaptive=true;autocorrect=true;learning=true }

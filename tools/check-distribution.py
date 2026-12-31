@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the service boundary in a built APK or AAB, including the merged manifest."""
+"""Check the native runtime and service boundary in a built APK or AAB."""
 import argparse
 import zipfile
 
@@ -16,6 +16,9 @@ def check(name,present):
 with zipfile.ZipFile(args.artifact) as package:
     files=package.namelist()
     bundle='base/manifest/AndroidManifest.xml' in files
+    runtimes=[name for name in files if '/liblokey' in name and name.endswith('.so')]
+    if runtimes!=[('base/' if bundle else '')+'lib/arm64-v8a/liblokey.so']:
+        raise SystemExit(f'Expected one Lokey runtime, found {runtimes}')
     manifest=package.read('base/manifest/AndroidManifest.xml' if bundle else 'AndroidManifest.xml')
     for key in ['android.permission.BIND_ACCESSIBILITY_SERVICE','android.accessibilityservice.AccessibilityService',
                 'android.accessibilityservice','org.lokey.app.ScreenContextService']:
@@ -26,4 +29,4 @@ with zipfile.ZipFile(args.artifact) as package:
     check('service class',any(b'Lorg/lokey/app/ScreenContextService;' in package.read(name) for name in dex))
     if not full:
         check('service configuration',any(name.endswith('/screen_context.xml') for name in files))
-print(f'{args.artifact}: {args.flavor} service boundary verified')
+print(f'{args.artifact}: {args.flavor} single runtime and service boundary verified')

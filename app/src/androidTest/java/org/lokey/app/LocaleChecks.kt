@@ -27,7 +27,7 @@ object LocaleChecks {
         val prefs=Prefs(context);val setup=prefs.setupComplete
         val strength=prefs.vibration;val weight=prefs.hapticWeight;val release=prefs.returnHaptics
         val soundEnabled=prefs.soundEnabled;val volume=prefs.volume;val releaseVolume=prefs.returnVolume
-        val labels=listOf("Swipe to type","Autocorrect","Adaptive letter sizes","One-tap speech","Learn from typing")
+        val labels=listOf("Swipe to type","Autocorrect","Multi-word suggestions","Adaptive letter sizes","One-tap speech","Learn from typing")
         val rows=JSONArray()
         prefs.setupComplete=true
         prefs.vibration=45;prefs.returnHaptics=true
@@ -78,6 +78,15 @@ object LocaleChecks {
                     }
                     check(views(root).single { it.contentDescription==activity.tr("Typing features") }.performClick())
                     val features=labels.map(::control)
+                    val multi=control("Multi-word suggestions")
+                    val enabled=prefs.multiWord
+                    check(multi.isChecked==enabled)
+                    try {
+                        multi.performClick()
+                        check(prefs.multiWord!=enabled)
+                        multi.performClick()
+                        check(prefs.multiWord==enabled)
+                    } finally { prefs.multiWord=enabled }
                     val card=features.first().parent as View
                     check(views(root).filterIsInstance<BackButton>().single().performClick())
                     check(label(root,activity.getString(R.string.ui_adjust)).performClick())

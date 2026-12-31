@@ -20,7 +20,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 object FastTypingChecks {
-    fun run(test:Instrumentation,context:Context):JSONObject {
+    fun run(test:Instrumentation,context:Context,includeTerminal:Boolean=true):JSONObject {
         val report=JSONObject()
         test.runOnMainSync {
             if(android.os.Build.VERSION.SDK_INT>=31) {
@@ -116,6 +116,23 @@ object FastTypingChecks {
                 view.prediction(emptyList(),FloatArray(26),false)
                 check(keys.all { it.rect==it.anchor }) { "Clearing priors left expanded geometry" }
                 report.put("adaptive_geometry_freezes_and_flushes_after_cancel",true)
+                var releases=0
+                event(MotionEvent.ACTION_DOWN,'a')
+                view.whenReleased { releases++ }
+                check(releases==0)
+                event(MotionEvent.ACTION_UP,'a')
+                check(releases==1)
+                event(MotionEvent.ACTION_DOWN,'b')
+                view.whenReleased { releases++ }
+                view.prediction(emptyList(),FloatArray(26),false)
+                event(MotionEvent.ACTION_UP,'b')
+                event(MotionEvent.ACTION_DOWN,'c')
+                view.whenReleased { releases++ }
+                event(MotionEvent.ACTION_CANCEL,'c')
+                event(MotionEvent.ACTION_DOWN,'a');event(MotionEvent.ACTION_UP,'a')
+                check(releases==1)
+                typed.clear()
+                report.put("late_suggestions_wait_for_release",true)
                 repeat(100) {
                     event(MotionEvent.ACTION_DOWN,'a')
                     event(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),'a','b')
@@ -210,7 +227,7 @@ object FastTypingChecks {
         }
         localPredictions(test,context)
         report.put("local_predictions_yield_to_touches",true)
-        report.put("terminal",terminal(test,context))
+        if(includeTerminal) report.put("terminal",terminal(test,context))
         return report
     }
     private fun localPredictions(test:Instrumentation,context:Context) {

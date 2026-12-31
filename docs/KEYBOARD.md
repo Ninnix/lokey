@@ -2,6 +2,18 @@
 
 Commands and repository paths below are relative to the repository root.
 
+## Multi-word suggestions
+
+In **Feel → Typing features**, switch **Multi-word suggestions** on or
+off. It starts off in both builds and requires a downloaded text model.
+It works independently of Screen context and needs no additional permissions.
+
+After you type a space, Lokey may offer a two- or three-word continuation
+in the last suggestion slot. Tap it to insert the whole phrase. The first
+slot keeps the best single word, including for the Prediction spacebar
+action. The phrase can arrive after the single words. Holding a key
+defers the update, and typing new text discards it.
+
 ## Enter and Done
 
 Tap the bottom-right key for the action shown. **Enter** sends Return in a terminal or inserts a new line in a text box. **Done** tells the app you’ve finished editing, which may close the keyboard. **Send**, **Search**, **Next** and **Go** follow the active field. The small microphone indicates that holding the same key starts dictation when available.

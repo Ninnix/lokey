@@ -403,9 +403,59 @@ that Download is visible and no transfer starts.
 
 ## Model correctness
 
+`nativelibrary` verifies the loaded ARM64 runtime. `phrases` checks the
+default-off preference, enabling, disabling during a request, prefix
+filtering and cancellation with Qwen installed. `feel` exercises the
+translated switch. `fasttyping` covers deferred updates across release,
+cancellation and a newer prediction. `fasttouch` runs the same touch and
+local prediction checks headlessly, omitting the live terminal editor.
+
+With both LFM2.5 350M and Qwen3.5 0.8B installed, `phrasecpu` runs the
+same twelve English prompts on each model. It compares the KV state
+after a continuation against the same incremental input without one.
+Each row reports prefill, first result, full search and extra phrase
+time in milliseconds, the first word, the continuation and the maximum
+absolute log probability difference from a cold prompt. Build with
+`-PlokeyDotprod=false` to repeat on the portable CPU path.
+
+On a OnePlus 15 (CPH2747, Android 37), the
+[Play debug measurements](benchmarks/phrase-cpu.json) used Q4_K_M weights,
+one warm-up per model load and a cache reset before each prompt. The
+order was portable, two runtimes, single runtime, then the reverse.
+Medians below pool both passes, 24 trials per model and build.
+The first result is the time after prefill until three words settle or
+the search finishes. The search has a 240 ms budget. The optional
+phrase runs afterwards for up to 120 ms plus the last decode and
+state handling. Times exclude UI scheduling and drawing.
+
+| Model | CPU build | Prefill ms | First ms | Full search ms | Extra phrase ms |
+|---|---|---:|---:|---:|---:|
+| LFM | Portable | 62.66 | 41.94 | 246.66 | 33.46 |
+| LFM | Two runtimes | 43.88 | 30.39 | 247.49 | 27.28 |
+| LFM | Single runtime | 41.17 | 36.23 | 247.70 | 28.31 |
+| Qwen | Portable | 129.81 | 114.10 | 256.53 | 97.49 |
+| Qwen | Two runtimes | 105.01 | 100.45 | 254.01 | 83.88 |
+| Qwen | Single runtime | 103.34 | 102.18 | 252.11 | 79.71 |
+
+The single runtime matched the portable first word and continuation
+in all 48 comparisons. LFM offered a phrase on 8 of 12 prompts and
+Qwen on 11. The two-runtime experiment changed one Qwen ending from
+“to the day” to “to the new”. Incremental scores after speculative
+decoding matched both the control and cold scores within each build.
+These short English fixtures test consistency and timing. They cannot
+establish a gain in language quality.
+
+Fresh isolated Play debug APKs measured 41,299,080 bytes with the
+portable build and 41,302,752 bytes with dispatch (+3,672 bytes).
+The discarded two-runtime build added 11,062,976 native bytes over its
+portable control. The JSON uses `baseline`, `dual` and `single` for
+these variants and a `2` suffix for the second pass. Its byte counts
+separate fresh packaging from the native code in the timed builds.
+
 `probability` checks token-matched RAM checkpoints against fresh prompt
 execution, speculative-state isolation, immediate prefix filtering, bounded
-editor windows and stale-result rejection. `probabilitylanguages` uses 20
+editor windows and stale-result rejection. Both probability checks
+exercise CPU and also Hexagon when available. `probabilitylanguages` uses 20
 hand-picked fixtures across nine languages. Those reference hits are fixture
 results, not a language-quality benchmark.
 
@@ -428,6 +478,22 @@ to rerun a UI-only change.
 
 The C11 boundary check in `tools/native-word-test.c` can be built with address
 and undefined-behavior sanitizers without loading a model.
+
+After a default CPU build, use its CMake build directory and matching
+output directory to run the optional vector test. Replace `HASH` with
+the directory whose `CMakeCache.txt` has `LOKEY_DOTPROD` enabled.
+
+```sh
+cmake --build app/.cxx/Release/HASH/arm64-v8a --target dotprod-test
+adb push app/build/intermediates/cxx/Release/HASH/obj/arm64-v8a/dotprod-test /data/local/tmp/lokey-dotprod-test
+adb shell /data/local/tmp/lokey-dotprod-test
+adb shell unlink /data/local/tmp/lokey-dotprod-test
+```
+
+The test verifies that GGML's function pointers reach the dispatch code.
+It forces the portable path and then restores hardware selection on
+1,024 synthetic vectors. It exercises both paths on an ASIMDDP device
+and only the portable path on older CPUs.
 
 ## Recorded devices
 

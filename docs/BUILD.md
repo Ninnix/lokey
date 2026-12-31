@@ -56,15 +56,22 @@ rustup target add aarch64-linux-android
 ./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
-CPU builds package a baseline `liblokey.so` and `liblokey-dotprod.so`.
-The local `native-dotprod` module builds the same runtimes with
-`-march=armv8-a+dotprod+fp16` for the GGML CPU backend. A baseline
-probe checks [Android hardware capabilities](https://developer.android.com/ndk/guides/cpu-features)
-for ASIMDDP, FPHP and ASIMDHP before loading the optimized library.
-Missing features or load errors fall back to the baseline. Hexagon
-builds skip the probe and the extra runtime. Set `-PlokeyDotprod=false`
-for a smaller CPU build or a controlled baseline. Run the `nativelibrary`
-instrumentation mode to verify which library loaded.
+CPU builds ship a single `liblokey.so`. CMake also compiles GGML's ARM
+quantization routines with `-march=armv8-a+dotprod` and keeps only the
+Q4_K, Q5_K, Q6_K and Q8_0 vector products from this copy. The linker
+routes calls through [cpu.c](../app/src/main/c/cpu.c), which checks
+[Android hardware capabilities](https://developer.android.com/ndk/guides/cpu-features)
+for ASIMDDP at load time. Other CPUs use the original functions. This
+keeps GGML's baseline weight layout for both prefill and incremental
+decoding. Enabling dot product across the entire backend also changed
+weight repacking and caused different scores on the same prompt.
+
+Hexagon builds retain their original CPU fallback. Set
+`-PlokeyDotprod=false` for a portable CPU comparison. Run the
+`nativelibrary` instrumentation mode to verify dispatch and
+`phrasecpu` to [compare predictions and timing](TESTING.md#model-correctness).
+When updating the pinned GGML revision, verify these four C symbols
+and their signatures.
 
 For another runtime location, add `-PlokeyRuntimeRoot=/path/to/parent`. For a separately installed NDK, add `-PlokeyNdkPath=/path/to/ndk`.
 

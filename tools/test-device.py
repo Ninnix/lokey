@@ -21,7 +21,7 @@ parser.add_argument('--speech-accelerator',choices=['auto','cpu','decoder','hexa
 parser.add_argument('modes',nargs='+')
 args=parser.parse_args()
 if args.headless:
-    assert set(args.modes)<={'battery','memory','memoryidle','probability','probabilitylanguages','speech','languagemap','local','responsiveness'},'This mode opens a screen'
+    assert set(args.modes)<={'battery','memory','memoryidle','probability','probabilitylanguages','speech','languagemap','local','responsiveness','nativelibrary','phrases','phrasecpu','fasttouch'},'This mode opens a screen'
 device_lock=open('/tmp/lokey-inference-'+args.serial.replace('/','_')+'.lock','w')
 fcntl.flock(device_lock,fcntl.LOCK_EX)
 assert all(c.isalnum() or c in '-_' for c in args.label)

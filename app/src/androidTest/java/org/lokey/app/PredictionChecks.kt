@@ -12,6 +12,53 @@ import kotlin.math.abs
 import kotlin.math.exp
 
 object PredictionChecks {
+    private fun accelerators()=if(Native.npuAvailable()) listOf(1,2) else listOf(1)
+
+    fun phraseCpu(context:Context):JSONObject {
+        val report=JSONObject().put("dotprod",Native.dotprod())
+        val prompts=listOf("I am looking forward","Thank you very","I will see you","Have a nice",
+            "The best way to","Let me know if","I would like to","It was nice to",
+            "I don't know what","I will be there","We need to talk","Please let me")
+        val choices=arrayOf("the","to","you","me","it")
+        for(model in Models.text) {
+            check(Native.loadText(Models.file(context,model).path,1) && Native.textBackend()=="CPU")
+            Native.complete("Hello","English","")
+            val rows=JSONArray()
+            for(prompt in prompts) {
+                Native.resetText()
+                val start=SystemClock.elapsedRealtimeNanos()
+                check(Native.prefill(prompt,"English"))
+                val ready=SystemClock.elapsedRealtimeNanos()
+                var early=0L
+                val words=Native.complete(prompt,"English","") { early=SystemClock.elapsedRealtimeNanos() }
+                val full=SystemClock.elapsedRealtimeNanos()
+                val first=words.substringBefore('\n')
+                val phrase=Native.phrase(prompt,"English",first)
+                val end=SystemClock.elapsedRealtimeNanos()
+                if(phrase.isNotEmpty()) {
+                    val parts=phrase.split(' ')
+                    check(parts.size in 2..3 && parts.first()==first && parts.all { Languages.valid(it) })
+                    check(parts.distinctBy { Languages.lower(it) }.size==parts.size)
+                }
+                // Extending the stem exercises the actual KV state, beyond the cached logits.
+                val after=Native.rank("$prompt again","English",choices)
+                Native.resetText()
+                check(Native.prefill(prompt,"English"))
+                val control=Native.rank("$prompt again","English",choices)
+                check(after.contentEquals(control)) { "Continuation changed the KV state for ${model.id}" }
+                Native.resetText()
+                val cold=Native.rank("$prompt again","English",choices)
+                check(cold.size==choices.size && after.size==cold.size)
+                val error=cold.indices.maxOf { abs(cold[it]-after[it]) }
+                check(error<.001f) { "Incremental and cold scores differ for ${model.id} by $error" }
+                rows.put(JSONArray(listOf((ready-start)/1e6,((if(early!=0L) early else full)-ready)/1e6,
+                    (full-ready)/1e6,(end-full)/1e6,first,phrase,error)))
+            }
+            report.put(model.id,rows)
+        }
+        return report
+    }
+
     fun languages(context:Context):JSONObject {
         data class Case(val language:String,val context:String,val prefix:String,val expected:List<String>)
         val prefixes=listOf(
@@ -34,7 +81,7 @@ object PredictionChecks {
         )
         val models=Models.text
         val rows=JSONArray();val profiles=JSONArray()
-        for(model in models) for(accelerator in listOf(1,2)) {
+        for(model in models) for(accelerator in accelerators()) {
             val loading=SystemClock.elapsedRealtimeNanos()
             check(Models.ready(context,model) && Native.loadText(Models.file(context,model).path,accelerator))
             profiles.put(JSONObject().put("model",model.filename).put("backend",Native.textBackend())
@@ -63,7 +110,7 @@ object PredictionChecks {
         val report=JSONObject();val native=JSONArray()
         for(model in Models.text) {
             check(Models.ready(context,model)) { "Missing ${model.filename}" }
-            for(accelerator in listOf(1,2)) {
+            for(accelerator in accelerators()) {
                 check(Native.loadText(Models.file(context,model).path,accelerator))
                 val words=arrayOf("tomorrow","today","there","at","soon","later","?",".")
                 fun rank(text:String)=Native.rank(text,"English",words).also { check(it.size==words.size && it.all(Float::isFinite)) }

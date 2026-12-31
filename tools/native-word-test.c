@@ -68,6 +68,25 @@ int main(void) {
     assert(found==2 && !strcmp(ranked[0].word,"Tomorrow") && ranked[0].score==-1);
     struct word_path pending[2]={0};
     assert(!words_settled(ranked,found,pending,0));
+    struct phrase p={.word="See"};
+    assert(phrase_word(&p) && phrase_piece(&p," you") && phrase_piece(&p," tom"));
+    assert(p.words==2 && !strcmp(p.text,"See you")); // No boundary yet for "tom".
+    assert(phrase_piece(&p,"orrow") && !phrase_piece(&p,"."));
+    assert(p.words==3 && !strcmp(p.text,"See you tomorrow"));
+    p=(struct phrase){.word="suo"};
+    assert(phrase_word(&p) && phrase_piece(&p," SUO") && !phrase_piece(&p," suo") && p.words==1);
+    p=(struct phrase){.word="nice"};
+    assert(phrase_word(&p) && phrase_piece(&p," day") && !phrase_piece(&p,"day") && p.words==1);
+    p=(struct phrase){.word="con"};
+    assert(phrase_word(&p) && phrase_piece(&p," l’") && !phrase_piece(&p," amico") && p.words==1);
+    p=(struct phrase){.word="con"};
+    assert(phrase_word(&p) && phrase_piece(&p," l'") && !phrase_piece(&p,"amico,") && !strcmp(p.text,"con l'amico"));
+    p=(struct phrase){.word="un"};
+    assert(phrase_word(&p) && phrase_piece(&p," caff\xc3") && !phrase_piece(&p,"\xa8!") && !strcmp(p.text,"un caffè"));
+    p=(struct phrase){.word="un"};
+    assert(phrase_word(&p) && phrase_piece(&p," caff\xc3") && !phrase_piece(&p," ") && p.words==1);
+    p=(struct phrase){.word="to"};
+    assert(phrase_word(&p) && !phrase_piece(&p,"day") && p.words==1);
     struct word_step third={.word="today",.score=-2};
     keep_word(ranked,&found,&third,third.score);
     pending[0].step.score=-10;

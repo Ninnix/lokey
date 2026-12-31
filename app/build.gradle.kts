@@ -76,6 +76,7 @@ android {
         externalNativeBuild { cmake {
             arguments += listOf("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release",
                 "-DCMAKE_JOB_POOLS=compile=4", "-DCMAKE_JOB_POOL_COMPILE=compile")
+            if(dotprod) arguments += "-DLOKEY_DOTPROD=ON"
             providers.gradleProperty("lokeyRuntimeRoot").orNull?.let { arguments += "-DLOKEY_RUNTIME_ROOT=$it" }
             arguments += "-DLOKEY_TINYTRANSLATE="+rootProject.file(tinyTranslate).absolutePath
             tinyAsr?.let { arguments += "-DLOKEY_TINYASR="+rootProject.file(it).absolutePath }
@@ -107,8 +108,6 @@ android {
         packaging.jniLibs { useLegacyPackaging=true;keepDebugSymbols.add("**/libggml-htp-*.so") }
     }
 }
-// Hexagon builds keep a single library for the DSP kernels.
-dependencies { if(dotprod) implementation(project(":native-dotprod")) }
 if(hexagonSdk!=null) for(variant in listOf("PlayDebug","PlayRelease","GithubFullDebug","GithubFullRelease")) {
     tasks.matching { it.name=="merge${variant}JniLibFolders" }.configureEach { dependsOn("externalNativeBuild$variant") }
 }

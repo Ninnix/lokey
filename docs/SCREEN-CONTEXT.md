@@ -74,7 +74,9 @@ actions or extra libraries are used.
 
 ### Prediction
 
-Only neural suggestion generation and ranking get the prefix. Language
+Only neural suggestion generation and ranking get the prefix, including
+short continuations if [Multi-word suggestions](KEYBOARD.md#multi-word-suggestions)
+is also enabled. The two switches are independent. Language
 selection, spelling, automatic correction and swipe decoding continue to
 use the editor. The model sees its usual language header, the most recent
 32 tokens of screen text, a newline, and the typed stem. The existing
@@ -237,9 +239,9 @@ and follow-ups `5bb3028`, `d69d9b0`, `37ed500`, `4a7ea0c`, `c323d62`
 and [`2c698ba`](https://github.com/vekexasia/lokey/commit/2c698ba1a736333841c369a7a3f792334a4f97cb)
 were selectively cherry-picked with attribution. The integration uses
 Lokey's current editor and prediction lifecycle. Multi-word suggestions
-and other fork changes are excluded.
+were integrated separately in the common keyboard code.
 
 The early single-word callback and touch deferral come from Andrea Baccega's
 [`5060a6f`](https://github.com/vekexasia/lokey/commit/5060a6ff10045c2c184bf3b972c431bae69d44f0).
-The adaptation retains the same editor generations and excludes the phrase
-decoder.
+The early callback publishes single words. The optional phrase decoder
+uses the same session checks after the model settles on those words.
