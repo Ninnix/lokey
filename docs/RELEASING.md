@@ -41,18 +41,23 @@ these files from its secret store; do not create a new key on each build.
 ## Build
 
 ```sh
-./gradlew :app:assembleRelease :app:bundleRelease
+./gradlew :app:assembleGithubFullRelease :app:bundlePlayRelease
 ```
 
 Release builds fail if signing is not configured. Debug builds do not require
 a release key. The outputs are:
 
-* `app/build/outputs/apk/release/app-release.apk`
-* `app/build/outputs/bundle/release/app-release.aab`
+* `app/build/outputs/apk/githubFull/release/app-githubFull-release.apk`
+* `app/build/outputs/bundle/playRelease/app-play-release.aab`
+
+Only distribute the `playRelease` AAB on Google Play. The `githubFullRelease`
+APK includes an optional accessibility service. Verify both artifacts with
+the [distribution check](SCREEN-CONTEXT.md#distribution-check). Keep the
+Full APK on GitHub, including during testing.
 
 Release builds use R8 code and resource optimization. Native callback rules are
 in `app/src/main/keepRules/native.keep`. Archive
-`app/build/outputs/mapping/release/mapping.txt` with each release so optimized
+`app/build/outputs/mapping/<variant>/mapping.txt` with each release so optimized
 crash reports can be traced back to the source.
 
 Use the runtime and optional Hexagon settings described in [BUILD.md](BUILD.md).
@@ -64,8 +69,8 @@ versions. Unsupported devices must retain CPU fallback.
 With Android SDK Build Tools on your path:
 
 ```sh
-apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
-jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+apksigner verify --verbose --print-certs app/build/outputs/apk/githubFull/release/app-githubFull-release.apk
+jarsigner -verify app/build/outputs/bundle/playRelease/app-play-release.aab
 ```
 
 The signer must match the certificate you retain in `.local/signing/`. A

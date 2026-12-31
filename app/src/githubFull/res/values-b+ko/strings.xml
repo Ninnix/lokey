@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"기기에서 다음 단어를 추천하기 위해 다른 앱에 보이는 텍스트를 읽습니다"</string>
     <string name="ui_screen_apps">"읽을 앱"</string>
     <string name="ui_screen_apps_help">"Lokey는 선택한 앱만 읽으며, 해당 앱의 비밀 대화도 포함됩니다. 처음에는 선택된 앱이 없습니다."</string>
+    <string name="screen_agree">"동의합니다"</string>
+    <string name="screen_permission">"접근성 설정 열기"</string>
+    <string name="screen_disclosure">"키보드가 열려 있으면 Lokey가 Android 접근성 서비스를 통해 선택한 앱에 표시된 텍스트를 비공개 채팅까지 읽을 수 있습니다. 추천 단어에 기밀 정보가 다시 나타날 수 있습니다. 텍스트는 RAM에만 남으며 Lokey는 이를 저장하거나 공유하거나 학습에 사용하지 않습니다. 접근 권한을 철회하려면 여기에서 기능을 끄세요."</string>
 </resources>

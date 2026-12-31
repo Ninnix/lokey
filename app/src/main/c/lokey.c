@@ -327,11 +327,14 @@ static char *prompt_for(const char *context,const char *language) {
     if(!prompt) return NULL;
     snprintf(prompt,size,"%s text:\n%s",language,context);
     size_t n=strlen(prompt);
+    // Keep the separator on an empty reply. A newline can merge with the
+    // previous punctuation token, breaking prefix reuse on the first word.
+    if(*context && prompt[n-1]=='\n') return prompt;
     while(n && isspace((unsigned char)prompt[n-1])) prompt[--n]=0;
     return prompt;
 }
 static bool rank_context(const char *prompt) {
-    if(!text_ctx) return false;
+    if(!text_ctx || atomic_load(&cancelled)) return false;
     if(rank_prompt && rank_logits && !strcmp(prompt,rank_prompt)) return true;
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     int n=-llama_tokenize(vocab,prompt,(int)strlen(prompt),NULL,0,true,false);
@@ -389,7 +392,53 @@ static bool rank_context(const char *prompt) {
 }
 JNIEXPORT void JNICALL Java_org_lokey_app_Native_resetText(JNIEnv *env,jobject self) {
     (void)env;(void)self;
-    pthread_mutex_lock(&text_mutex);reset_text();pthread_mutex_unlock(&text_mutex);
+    pthread_mutex_lock(&text_mutex);
+    reset_text();clear_word_cache();
+    memset(rank_tokens,0,sizeof(rank_tokens));
+    memset(letter_probs,0,sizeof(letter_probs));
+    atomic_store(&cancelled,false);
+    pthread_mutex_unlock(&text_mutex);
+}
+// The IME cannot wait on text_mutex. Keep cancellation set across JNI calls
+// until the prediction worker has discarded the old editor's checkpoints.
+JNIEXPORT void JNICALL Java_org_lokey_app_Native_cancelText(JNIEnv *env,jobject self) {
+    (void)env;(void)self;
+    atomic_store(&cancelled,true);
+}
+JNIEXPORT jint JNICALL Java_org_lokey_app_Native_promptTokens(JNIEnv *env,jobject self,jstring context,jstring language) {
+    (void)self;
+    char *text=utf(env,context),*lang=utf(env,language);
+    char *prompt=text && lang?prompt_for(text,lang):NULL;
+    pthread_mutex_lock(&text_mutex);
+    int n=model && prompt?-llama_tokenize(llama_model_get_vocab(model),prompt,(int)strlen(prompt),NULL,0,true,false):0;
+    pthread_mutex_unlock(&text_mutex);
+    free(text);free(lang);free(prompt);
+    return n;
+}
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_tokenSuffix(JNIEnv *env,jobject self,jstring value,jint budget) {
+    (void)self;
+    char *text=utf(env,value),*start=NULL;
+    pthread_mutex_lock(&text_mutex);
+    if(text && model && budget>0) {
+        const struct llama_vocab *vocab=llama_model_get_vocab(model);
+        int size=(int)strlen(text);
+        llama_token *tokens=malloc((size+1)*sizeof(*tokens));
+        int n=tokens?llama_tokenize(vocab,text,size,tokens,size+1,false,false):0;
+        if(n>0 && n<=budget) start=text;
+        else if(n>budget) {
+            int len=llama_detokenize(vocab,tokens+n-budget,budget,text,size,false,false);
+            if(len>0) {
+                text[len]=0;start=text;
+                // A byte token can start partway through a UTF-8 character.
+                while((*start&0xc0)==0x80) start++;
+            }
+        }
+        free(tokens);
+    }
+    pthread_mutex_unlock(&text_mutex);
+    jstring result=java_string(env,start?start:"");
+    free(text);
+    return result;
 }
 static bool word_part(const char *raw,char word[128],bool *done);
 JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadText(JNIEnv *env,jobject self,jstring path,jint accelerator) {
@@ -453,7 +502,6 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_textBackend(JNIEnv *env,jobj
 JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_rank(JNIEnv *env,jobject self,jstring context,jstring language,jobjectArray words) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
-    atomic_store(&cancelled,false);
     int n=(*env)->GetArrayLength(env,words);
     float *scores=malloc((size_t)(n+1)*sizeof(*scores));
     char *text=utf(env,context),*lang=utf(env,language);
@@ -693,7 +741,7 @@ static void complete(const char *context,const char *language,const char *prefix
     free(prompt);
     uint32_t key[128];int prefix_size=word_key(prefix,key);
     struct word_step roots[COMPLETION_WORDS];
-    bool boundary=*context && strcmp(language,"Chinese") && strcmp(language,"Cantonese") && strcmp(language,"Japanese") && strcmp(language,"Thai");
+    bool boundary=*context && context[strlen(context)-1]!='\n' && strcmp(language,"Chinese") && strcmp(language,"Cantonese") && strcmp(language,"Japanese") && strcmp(language,"Thai");
     int count=word_steps("",key,prefix_size,rank_logits,roots,COMPLETION_WORDS,edits,boundary);
     size_t state_size=llama_state_get_size(text_ctx);
     uint8_t *state=malloc(state_size);
@@ -753,7 +801,6 @@ static void complete(const char *context,const char *language,const char *prefix
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
-    atomic_store(&cancelled,false);
     char *text=utf(env,context),*lang=utf(env,language),*start=utf(env,prefix),output[COMPLETION_BYTES]="";
     if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,output);
     jstring result=java_string(env,output);
@@ -765,7 +812,6 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject
 JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_score(JNIEnv *env,jobject self,jstring context,jstring language,jobjectArray words) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
-    atomic_store(&cancelled,false);
     int count=(*env)->GetArrayLength(env,words);
     float scores[8];uint8_t *state=NULL;size_t state_size=0;bool saved=false;
     char *text=utf(env,context),*lang=utf(env,language);
@@ -831,7 +877,6 @@ done:
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_predict(JNIEnv *env,jobject self,jstring input) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
-    atomic_store(&cancelled,false);
     char *text=utf(env,input),output[COMPLETION_BYTES]="";
     memset(letter_probs,0,sizeof(letter_probs));
     if(text && text_ctx) {

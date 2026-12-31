@@ -25,6 +25,8 @@ and a few small models chosen for work that belongs on a phone.
 ## What you can do
 
 * Get up to three complete-word suggestions, ranked from model probabilities.
+* In GitHub Full, optionally use visible messages in selected apps to guide
+  suggestions. [Screen context](docs/SCREEN-CONTEXT.md) is off by default.
 * Hold Enter to dictate; slide up to keep recording or left to cancel.
   Or enable One-tap speech in Feel for a floating microphone with stop and
   pause/resume controls. Grant overlay permission to drag it outside the
@@ -86,10 +88,10 @@ available. Model files are downloaded separately from the app.
 Use JDK 17 or later, Android SDK 37, NDK 28.2.13676358 CMake 3.31.6 and Rust with the ARM64 Android target.
 
 ```sh
-./gradlew :app:assembleDebug
+./gradlew :app:assemblePlayDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The APK is written to `app/build/outputs/apk/play/debug/app-play-debug.apk`.
 The [build guide](docs/BUILD.md) covers runtime checkouts and optional Hexagon
 support. The [release guide](docs/RELEASING.md) covers signing and distribution.
 

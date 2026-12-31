@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial',required=True)
 parser.add_argument('--label',required=True)
+parser.add_argument('--flavor',choices=['play','githubFull'],default='play')
 parser.add_argument('--install-tests',action='store_true')
 parser.add_argument('--headless',action='store_true',help='Run background checks without waking or unlocking the screen')
 parser.add_argument('--speech-model',choices=['selected','parakeet','qwen_asr','qwen_asr_q8','cohere'],default='selected')
@@ -34,7 +35,7 @@ preferences=ET.fromstring(run('exec-out','run-as','org.lokey.app','cat','shared_
 prefs={node.attrib['name']:node.attrib.get('value',node.text) for node in preferences}
 assert prefs.get('setup_complete')=='true' or set(args.modes)<= {'setup','languagemap'},'Finish setup on the phone before running these tests'
 if args.install_tests:
-    apk=ROOT/'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk'
+    apk=ROOT/f'app/build/outputs/apk/androidTest/{args.flavor}/debug/app-{args.flavor}-debug-androidTest.apk'
     print(run('install','-r',str(apk),timeout=180).decode().strip(),flush=True)
 voice=args.speech_model
 failures=[]

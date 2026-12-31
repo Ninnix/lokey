@@ -38,7 +38,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun resetLearning() { learningDraft.clear();learningCaret=-1 }
     private fun learningField():Boolean {
         val info=currentInputEditorInfo ?: return false
-        return prefs.learning && !privateField && toolMode.isEmpty() && !speedTestEditor() && inputLayout().wordSpaces &&
+        return prefs.learning && !screenActive && !privateField && toolMode.isEmpty() && !speedTestEditor() && inputLayout().wordSpaces &&
             inputLayout().composer in listOf("","dead") && UsageLearning.allowed(info.inputType,info.imeOptions)
     }
     private fun learningScope()=UsageLearning.scope(prefs.layout,displayedPrediction?.language ?: ModelLanguages.code(inputHint() ?: "English"))
@@ -121,6 +121,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(key in listOf("learning","learning_revision","one_tap_speech","adaptive","autocorrect","model")) {
             resetLearning();clearPrediction();refresh();keyboard?.invalidate()
         }
+        if(key==null || key.startsWith("screen_") || key=="model") { watchScreen();refresh() }
         if(key=="layout" && keyboard!=null) {
             resetLearning()
             clearDead(true)
@@ -143,8 +144,20 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var composePage=0
     private var composeWaiting=false
     private val composeQueued=ArrayList<String?>()
+    private var screenActive=false
+    private fun watchScreen() {
+        val editor=if(inputVisible && !privateField && toolMode.isEmpty() && !recording && !processing) currentInputEditorInfo else null
+        ScreenContext.watch(prefs,editor,::screenChanged)
+    }
+    internal fun screenChanged(label:String,text:String?) {
+        screenActive=label.isNotEmpty()
+        keyboard?.contextLabel=label
+        resetLearning();clearGlide();correction.reset();editorConnection?.invalidate()
+        clearPrediction(text.orEmpty())
+        if(text!=null) refresh()
+    }
     private fun speedTestEditor()=currentInputEditorInfo?.let { it.packageName==packageName && it.privateImeOptions=="org.lokey.app.speedtest" }==true
-    private fun statsAllowed()=stats.enabled && !privateField && toolMode.isEmpty() && !speedTestEditor()
+    private fun statsAllowed()=stats.enabled && !screenActive && !privateField && toolMode.isEmpty() && !speedTestEditor()
     private fun inputLayout()=prefs.currentLayout
     private fun inputHint()=if(speedTestEditor()) ModelLanguages.selected(this,prefs).name else ModelLanguages.inputHint(this,prefs)
     private fun composeKind()=if(toolMode=="languages" || privateField) "" else inputLayout().composer
@@ -253,9 +266,9 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var requestedPrediction:String?=null
     private var requestedNeural=false
     private var requestedSuggestions=0
-    private fun clearPrediction() {
+    private fun clearPrediction(screen:String="") {
         requestedPrediction=null;displayedPrediction=null
-        prediction.clear();keyboard?.prediction(emptyList(),FloatArray(26),false)
+        prediction.clear(screen);keyboard?.prediction(emptyList(),FloatArray(26),false)
     }
     private fun clearGlide() { pendingGlide = null; glideQueue.clear(); glideWords = emptyList(); autoSpace = null }
     private var privateField = false
@@ -307,6 +320,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     }
     private fun renderTool() {
         if(!::root.isInitialized) return
+        watchScreen()
         root.removeAllViews();translationBar=null;languagePicker=null;launcher=null
         keyboard?.superEnabled=toolMode.isEmpty() || toolMode=="apps"
         keyboard?.searchingApps=toolMode=="apps"
@@ -503,7 +517,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     override fun onEvaluateFullscreenMode() = false
     override fun onStartInput(info: EditorInfo, restarting: Boolean) {
         super.onStartInput(info, restarting)
-        inputVisible=false;floatingSpeech.hide();keyboard?.floatingSpeech=false
+        inputVisible=false;watchScreen();floatingSpeech.hide();keyboard?.floatingSpeech=false
         keyboard?.removeCallbacks(inputRefresh);lastInputRefresh=0;inputRefreshUrgent=false
         editorConnection?.invalidate();editorConnection=null
         endTool(false)
@@ -525,7 +539,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     }
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
-        inputVisible=true
+        inputVisible=true;clearPrediction();watchScreen()
         keyboard?.spacePredictionsAllowed=AdaptiveKeys.allowed(info.inputType,info.imeOptions)
         val action = when (enterAction(info)) {
             EditorInfo.IME_ACTION_SEARCH -> "⌕"
@@ -919,6 +933,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(requestedPrediction==before && requestedNeural==neural && requestedSuggestions==limit) { keyboard?.status("");return }
         requestedPrediction=before;requestedNeural=neural;requestedSuggestions=limit;displayedPrediction=null
         prediction.request(before,neural,inputHint(),learningField(),stable=true,limit=limit,trackTiming=statsAllowed()) { result ->
+            if(displayedPrediction!=null && keyboard?.touching==true) return@request
             displayedPrediction=result;keyboard?.prediction(result.words,result.letters,result.letters.any { it>0f },result.language)
         }
         if(displayedPrediction==null) keyboard?.prediction(emptyList(),FloatArray(26),false)
@@ -959,7 +974,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         clearGlide(); correction.clear()
         if (currentInputEditorInfo?.privateImeOptions == "org.lokey.app.speedtest")
             currentInputConnection?.performPrivateCommand("org.lokey.app.VOICE", null)
-        voiceConnection = connection(); voiceSession = session; recording = true; clearPrediction()
+        voiceConnection = connection(); voiceSession = session; recording = true; watchScreen();clearPrediction()
         if(toolMode=="translate") { translation.cancel();translationSource=null;translationBar?.update(Translation.Result("",direction.target,busy=true)) }
         keyboard?.voiceState = "Listening"
         updateFloatingSpeech()
@@ -967,7 +982,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
             keyboard?.audioLevel(level, millis)
             if (millis >= 59000 && recording) voice(false)
         }, { text, error ->
-            recording = false; processing = false; keyboard?.voiceState = ""
+            recording = false; processing = false; keyboard?.voiceState = "";watchScreen()
             updateFloatingSpeech()
             // Never put a finished transcript into an editor opened after recording began.
             if (voiceSession == session && voiceConnection === connection()) {
@@ -987,6 +1002,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val wasBusy=recording || processing
         recording=false;processing=false;voice.cancel();voiceConnection=null;keyboard?.voiceState=""
         updateFloatingSpeech()
+        if(wasBusy) watchScreen()
         if(wasBusy && toolMode=="translate") { translationSource=null;updateTranslation() }
     }
     override fun pauseVoice(paused:Boolean):Boolean {
@@ -1042,10 +1058,11 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         return super.onKeyUp(keyCode,event)
     }
     override fun onWindowHidden() {
-        inputVisible=false
+        inputVisible=false;watchScreen();clearPrediction();clearGlide();correction.reset()
         if(toolMode=="apps" || sourceEditor!=null) endTool(false)
         keyboard?.removeCallbacks(inputRefresh);editorConnection?.invalidate();resetLearning();cancelVoice();floatingSpeech.hide();stats.flush();super.onWindowHidden()
     }
-    override fun onFinishInputView(finishingInput: Boolean) { inputVisible=false;session++; clearGlide(); cancelVoice(); clearPrediction(); correction.reset(); keyboard?.cancelTouches();endTool(false); super.onFinishInputView(finishingInput) }
-    override fun onDestroy() { floatingSpeech.hide();getSharedPreferences("lokey",MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(layoutListener);getSystemService(ClipboardManager::class.java).removePrimaryClipChangedListener(clipboardListener);translation.close();voice.close(); prediction.close(); feedback.close(); super.onDestroy() }
+    override fun onFinishInputView(finishingInput: Boolean) { inputVisible=false;watchScreen();session++; clearGlide(); cancelVoice(); clearPrediction(); correction.reset(); keyboard?.cancelTouches();endTool(false); super.onFinishInputView(finishingInput) }
+    override fun onFinishInput() { inputVisible=false;watchScreen();clearPrediction();clearGlide();correction.reset();super.onFinishInput() }
+    override fun onDestroy() { inputVisible=false;watchScreen();floatingSpeech.hide();getSharedPreferences("lokey",MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(layoutListener);getSystemService(ClipboardManager::class.java).removePrimaryClipChangedListener(clipboardListener);translation.close();voice.close(); prediction.close(); feedback.close(); super.onDestroy() }
 }

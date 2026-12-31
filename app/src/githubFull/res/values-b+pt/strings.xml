@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Lê o texto visível de outros apps para sugerir a próxima palavra no dispositivo"</string>
     <string name="ui_screen_apps">"Apps que podem ser lidos"</string>
     <string name="ui_screen_apps_help">"O Lokey lê apenas os apps que você escolher, incluindo os chats secretos deles. No início, nenhum está selecionado."</string>
+    <string name="screen_agree">"Concordo"</string>
+    <string name="screen_permission">"Abrir configurações de acessibilidade"</string>
+    <string name="screen_disclosure">"Com o teclado aberto, o serviço de acessibilidade do Android permite ao Lokey ler o texto visível nos aplicativos selecionados, inclusive em conversas privadas. As sugestões podem repetir informações confidenciais. O texto fica apenas na memória RAM. O Lokey não o salva, não o compartilha nem aprende com ele. Desative a função aqui para revogar o acesso."</string>
 </resources>

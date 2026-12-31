@@ -7,6 +7,10 @@ These are the answers prepared for the Play Console form. They have not been
 submitted. The form must describe every app version still distributed on Play;
 recheck it when adding an SDK, network destination, upload or account feature.
 
+These answers cover the Play distribution. Only GitHub Full includes the
+optional [Screen context service](SCREEN-CONTEXT.md). Check the packaged
+Play artifact before submission and keep Full builds off all Play tracks.
+
 ## Form answers
 
 The app processes typing and audio locally, but its optional model downloads

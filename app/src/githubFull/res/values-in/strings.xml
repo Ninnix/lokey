@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Membaca teks yang terlihat dari aplikasi lain untuk saran kata berikutnya di perangkat"</string>
     <string name="ui_screen_apps">"Aplikasi yang dibaca"</string>
     <string name="ui_screen_apps_help">"Lokey hanya membaca aplikasi yang Anda pilih, termasuk obrolan rahasianya. Awalnya tidak ada yang dipilih."</string>
+    <string name="screen_agree">"Saya setuju"</string>
+    <string name="screen_permission">"Buka setelan aksesibilitas"</string>
+    <string name="screen_disclosure">"Saat keyboard terbuka, layanan aksesibilitas Android memungkinkan Lokey membaca teks yang terlihat di aplikasi pilihan Anda, termasuk obrolan pribadi. Saran dapat mengulang informasi rahasia. Teks hanya ada di RAM. Lokey tidak menyimpan, membagikan, atau mempelajarinya. Nonaktifkan fitur ini di sini untuk mencabut akses."</string>
 </resources>

@@ -6,10 +6,15 @@ text; keyboard injection tests must not target a private conversation.
 ## Build and device runner
 
 ```sh
-./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 python3 tools/test-device.py --serial SERIAL --label check --install-tests \
   interaction customizationui modelui
 ```
+
+For GitHub Full replace `PlayDebug` with `GithubFullDebug` in both Gradle
+tasks and add `--flavor githubFull` to the runner. Run `screencontext` on
+each flavor. See [Screen context](SCREEN-CONTEXT.md) for model fixtures and
+budget comparisons.
 
 Install the app APK separately before running the tests. The runner installs
 only its instrumentation APK when `--install-tests` is given; it does not

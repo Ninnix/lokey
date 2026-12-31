@@ -8,7 +8,7 @@ fun signingValue(name:String)=signing.getProperty(name)?.takeIf { it.isNotBlank(
 val checkReleaseSigning=tasks.register("checkReleaseSigning") {
     doLast { check(signingFile.isFile) { "Release signing is not configured. Run python3 tools/setup-signing.py or set -PlokeySigningProperties=/path/to/release.properties." } }
 }
-tasks.matching { it.name=="preReleaseBuild" }.configureEach { dependsOn(checkReleaseSigning) }
+tasks.matching { it.name.matches(Regex("package(Play|GithubFull)Release(Bundle)?")) }.configureEach { dependsOn(checkReleaseSigning) }
 val hexagonSdk=providers.gradleProperty("lokeyHexagonSdk").orNull
 val runtimeRoot=rootProject.file(providers.gradleProperty("lokeyRuntimeRoot").getOrElse(".."))
 val tinyTranslate=providers.gradleProperty("lokeyTinyTranslate").orNull ?: runtimeRoot.resolve("tinytranslate").absolutePath
@@ -53,6 +53,11 @@ android {
         layout.buildDirectory.dir("generated/runtimeCredits"),privacyAssets,swipeAssets,contextAssets
     ).map { it.get().asFile.path }
     compileSdk = 37
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play") { dimension="distribution" }
+        create("githubFull") { dimension="distribution" }
+    }
     ndkVersion = "28.2.13676358"
     providers.gradleProperty("lokeyNdkPath").orNull?.let { ndkPath = it }
     defaultConfig {
@@ -100,6 +105,6 @@ android {
         packaging.jniLibs { useLegacyPackaging=true;keepDebugSymbols.add("**/libggml-htp-*.so") }
     }
 }
-if(hexagonSdk!=null) for(variant in listOf("Debug","Release")) {
+if(hexagonSdk!=null) for(variant in listOf("PlayDebug","PlayRelease","GithubFullDebug","GithubFullRelease")) {
     tasks.matching { it.name=="merge${variant}JniLibFolders" }.configureEach { dependsOn("externalNativeBuild$variant") }
 }

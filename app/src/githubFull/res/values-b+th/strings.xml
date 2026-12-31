@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"อ่านข้อความที่มองเห็นจากแอปอื่นเพื่อแนะนำคำถัดไปในอุปกรณ์"</string>
     <string name="ui_screen_apps">"แอปที่อ่านได้"</string>
     <string name="ui_screen_apps_help">"Lokey อ่านเฉพาะแอปที่คุณเลือก รวมถึงแชทลับของแอปเหล่านั้น เริ่มต้นยังไม่มีแอปใดถูกเลือก"</string>
+    <string name="screen_agree">"ฉันยินยอม"</string>
+    <string name="screen_permission">"เปิดการตั้งค่าการช่วยเหลือพิเศษ"</string>
+    <string name="screen_disclosure">"เมื่อแป้นพิมพ์เปิดอยู่ บริการการช่วยเหลือพิเศษของ Android ช่วยให้ Lokey อ่านข้อความที่มองเห็นในแอปที่คุณเลือก รวมถึงแชตส่วนตัวได้ คำแนะนำอาจแสดงข้อมูลลับซ้ำ ข้อความอยู่ใน RAM เท่านั้น Lokey จะไม่บันทึก แชร์ หรือเรียนรู้จากข้อความนี้ ปิดฟีเจอร์นี้ที่นี่เพื่อเพิกถอนสิทธิ์"</string>
 </resources>

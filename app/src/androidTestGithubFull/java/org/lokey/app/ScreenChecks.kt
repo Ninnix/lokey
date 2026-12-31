@@ -1,0 +1,266 @@
+package org.lokey.app
+
+import android.app.Instrumentation
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
+import android.view.View
+import android.view.ViewGroup
+import android.view.inspector.WindowInspector
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.Switch
+import android.widget.TextView
+import android.graphics.Rect
+import android.os.Build
+import android.os.SystemClock
+import android.text.InputType
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityEvent.*
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.inputmethod.EditorInfo
+import org.json.JSONObject
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+object ScreenChecks {
+    private const val APP="test.messaging"
+    @Suppress("DEPRECATION")
+    private fun extraction() {
+        val screen=ScreenText(APP)
+        fun add(top:Int,text:String,change:AccessibilityNodeInfo.()->Unit={}) {
+            val node=AccessibilityNodeInfo.obtain().apply {
+                packageName=APP;className="android.widget.TextView"
+                isEnabled=true;isVisibleToUser=true;this.text=text
+                setBoundsInScreen(Rect(20,top,400,top+24))
+                change()
+            }
+            screen.add(node);node.release()
+        }
+        val a="Are we meeting tonight for pizza?"
+        val b="I was thinking around eight"
+        add(400,b);add(200,"18:32");add(20,"Marco");add(60,"online");add(130,"Today")
+        add(270,a);add(300,"18:33");add(450,"18:34");add(220," $a ");add(500,"Type a message");add(430,"9 PM")
+        add(511,"Other app") { packageName="foreign" }
+        add(512,"Not a message") { className="android.widget.Button" }
+        add(513,"Toolbar") { className="android.widget.Toolbar" }
+        add(514,"Navigation") { isClickable=true }
+        add(515,"Invisible") { isVisibleToUser=false }
+        add(516,"Secret") { isPassword=true }
+        add(517,"Other field") { isEditable=true }
+        add(518,"Secondary pane") { setBoundsInScreen(Rect(700,300,800,400)) }
+        add(519,"Private") { viewIdResourceName="test:id/password_hint" }
+        if(Build.VERSION.SDK_INT>=34) add(520,"Protected") { isAccessibilityDataSensitive=true }
+        add(521,"Call +39 123 4567");add(522,"OTP 321098");add(523,"alice@example.org")
+        add(524,"Password is daisy");add(525,"https://example.org");add(526,"Secure ١٢٣٤٥٦")
+        add(700,"Below the editor")
+        check(screen.result().isEmpty())
+        add(600,"My draft") { isEditable=true;isFocused=true }
+        check(screen.result()=="$a\n$b")
+        for(i in 0..15) add(550+i,"Another message "+('a'+i))
+        val recent=screen.result().lines()
+        check(recent.size==10 && recent.first().endsWith("g") && recent.last().endsWith("p"))
+    }
+
+    @Suppress("DEPRECATION")
+    fun run(test:Instrumentation,context:Context,ui:Boolean):JSONObject {
+        extraction()
+        val sandbox=object:ContextWrapper(context) {
+            override fun getApplicationContext():Context=this
+            override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("screen-check-$name",mode)
+        }
+        val prefs=Prefs(sandbox)
+        val store=sandbox.getSharedPreferences("lokey",0)
+        store.edit().clear().commit()
+        val editor=EditorInfo().apply { packageName=APP;inputType=InputType.TYPE_CLASS_TEXT }
+        val service=ScreenContextService()
+        // Exercise the real event path without registering a system service or reading a device window.
+        ContextWrapper::class.java.getDeclaredMethod("attachBaseContext",Context::class.java).apply {
+            isAccessible=true;invoke(service,context)
+        }
+        fun event(type:Int,cls:String="TextView",pkg:String=APP) {
+            val event=AccessibilityEvent.obtain(type).apply { packageName=pkg;className=cls }
+            service.onAccessibilityEvent(event);event.recycle()
+        }
+        var snapshot:String?=null
+        var updates=0
+        fun watch(info:EditorInfo?)=ScreenContext.watch(prefs,info) { _,text -> updates++;snapshot=text }
+        check(ScreenContext.service==null)
+        val hasModel=Models.ready(context,Models.text.first())
+        try {
+            if(ui) return disclosure(test,context,prefs)
+            test.runOnMainSync {
+                check(!prefs.screenContext && prefs.screenApps.isEmpty())
+                prefs.screenApps=setOf(APP)
+                watch(editor);check(ScreenContext.watching==null)
+                store.edit().putBoolean("screen_consent_v1",true).apply()
+                prefs.screenApps=emptySet()
+                watch(editor);check(ScreenContext.watching==null)
+                prefs.screenApps=setOf(APP)
+                for(type in listOf(InputType.TYPE_NULL,InputType.TYPE_CLASS_NUMBER,InputType.TYPE_CLASS_PHONE,
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD,
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)) {
+                    editor.inputType=type;watch(editor);check(ScreenContext.watching==null)
+                }
+                editor.inputType=InputType.TYPE_CLASS_TEXT;editor.imeOptions=EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                watch(editor);check(ScreenContext.watching==null)
+                editor.imeOptions=0
+                watch(editor)
+                if(!hasModel) return@runOnMainSync
+                check(ScreenContext.watching==APP)
+                val before=updates
+                watch(editor);check(updates>before)
+                ScreenContext.service=service
+                val first=service.generation
+                service.publish(first,APP,"first")
+                check(snapshot=="first")
+                repeat(100) {
+                    event(TYPE_VIEW_TEXT_CHANGED,"EditText")
+                    event(TYPE_VIEW_TEXT_SELECTION_CHANGED,"EditText")
+                    event(TYPE_WINDOW_CONTENT_CHANGED,"EditText")
+                }
+                check(service.generation==first && snapshot=="first")
+                event(TYPE_VIEW_CLICKED)
+                check(snapshot==null)
+                event(TYPE_WINDOW_CONTENT_CHANGED)
+                event(TYPE_VIEW_SCROLLED)
+                val second=service.generation
+                check(second>first)
+                service.publish(second,APP,"second")
+                service.publish(first,APP,"first")
+                check(snapshot=="second")
+                watch(editor)
+                service.publish(second,APP,"second")
+                check(snapshot==null)
+                service.publish(service.generation,APP,"third")
+                check(snapshot=="third")
+                event(TYPE_WINDOW_STATE_CHANGED,pkg="other")
+                check(snapshot==null)
+                val pending=service.generation
+                watch(null)
+                service.publish(pending,APP,"third")
+                check(snapshot==null)
+                service.onInterrupt()
+                service.onDestroy()
+                watch(null);check(ScreenContext.watching==null)
+            }
+            if(hasModel) inference(test,sandbox,prefs)
+            return JSONObject().put("extraction",true).put("consent",true).put("same_app_switch",hasModel).put("inference",hasModel)
+        } finally {
+            test.runOnMainSync { if(ScreenContext.service===service) service.onDestroy();watch(null) }
+            store.edit().clear().commit()
+        }
+    }
+
+    private fun disclosure(test:Instrumentation,context:Context,prefs:Prefs):JSONObject {
+        check(Build.VERSION.SDK_INT>=29 && Prefs(context).setupComplete)
+        val activity=test.startActivitySync(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
+        fun button(id:Int,close:Boolean=false):TextView {
+            val text=activity.getString(id)
+            val description=activity.tr("Close %1\$s",text)
+            fun find(view:View):TextView? {
+                if(view is TextView && (if(close) view.contentDescription==description else view.text.toString()==text)) return view
+                if(view is ViewGroup) for(i in 0 until view.childCount) find(view.getChildAt(i))?.let { return it }
+                return null
+            }
+            return WindowInspector.getGlobalWindowViews().firstNotNullOf { find(it) }
+        }
+        try {
+            val a="Are we meeting tonight for pizza?"
+            val b="I was thinking around eight"
+            lateinit var toggle:Switch
+            test.runOnMainSync {
+                val panel=LinearLayout(activity).apply { orientation=LinearLayout.VERTICAL }
+                activity.setContentView(panel)
+                activity.screenSettings(prefs,panel)
+                toggle=panel.getChildAt(0) as Switch
+                check(!toggle.isChecked)
+                toggle.performClick()
+                check(!toggle.isChecked && !prefs.screenContext)
+                button(R.string.ui_cancel).performClick()
+            }
+            test.waitForIdleSync()
+            test.runOnMainSync {
+                check(!prefs.screenContext)
+                toggle.performClick()
+                button(R.string.screen_agree).performClick()
+                check(toggle.isChecked && prefs.screenContext && prefs.screenApps.isEmpty())
+                check(!button(R.string.screen_permission).isEnabled)
+                button(R.string.ui_screen_apps,true).performClick()
+                prefs.screenApps=setOf(APP)
+                toggle.performClick()
+                check(!prefs.screenContext && prefs.screenApps.isEmpty())
+                val chat=LinearLayout(activity).apply { orientation=LinearLayout.VERTICAL }
+                for(line in listOf("Marco","online","Today","18:32",a,"18:33",b,"18:34"))
+                    chat.addView(TextView(activity).apply { text=line })
+                val edit=EditText(activity).apply {
+                    inputType=InputType.TYPE_CLASS_TEXT;setText("My private draft");showSoftInputOnFocus=false
+                }
+                chat.addView(edit)
+                activity.setContentView(chat)
+                edit.requestFocus()
+            }
+            test.waitForIdleSync()
+            SystemClock.sleep(350)
+            check(activity.hasWindowFocus())
+            val root=checkNotNull(test.uiAutomation.rootInActiveWindow)
+            try {
+                check(root.packageName==context.packageName)
+                check(ScreenText(context.packageName).collect(root) { true }=="$a\n$b")
+            } finally { root.release() }
+            return JSONObject().put("cancel_and_consent",true).put("empty_allowlist",true).put("revocation",true).put("android_nodes",true)
+        } finally { test.runOnMainSync { activity.finish() } }
+    }
+
+    private fun inference(test:Instrumentation,context:Context,prefs:Prefs) {
+        prefs.model="lfm"
+        check(Native.loadText(Models.file(context,Models.text.first()).path,1))
+        val long="🍕明日会いましょう ".repeat(48)
+        val suffix=Native.tokenSuffix(long,32)
+        check(suffix.isNotEmpty() && long.endsWith(suffix) && '\ufffd' !in suffix)
+        check(Native.promptTokens(suffix,"English")<=Native.promptTokens("","English")+33)
+        check(Native.tokenSuffix(long,0).isEmpty())
+        val choices=arrayOf("pizza","guitar")
+        val chat="Can you bring the guitar?"
+        val stem="I will bring the "
+        Native.rank("$chat\nI will","English",choices)
+        val warm=Native.rank("$chat\n$stem","English",choices)
+        Native.resetText()
+        val fresh=Native.rank("$chat\n$stem","English",choices)
+        check(warm.size==2 && fresh.size==2 && warm.indices.all { kotlin.math.abs(warm[it]-fresh[it])<.001 })
+        val engine=Prediction(context,prefs)
+        var stale=false
+        val stats=TypingStats.shared(context)
+        val enabled=stats.enabled
+        stats.enabled=true
+        val old=stats.snapshot()
+        try {
+            fun awaitResult(message:String):Prediction.Result {
+                val done=CountDownLatch(1)
+                test.runOnMainSync {
+                    engine.clear(message)
+                    check(engine.latest==null)
+                    engine.request(stem,stable=true,trackTiming=true) { if(it.neural) done.countDown() }
+                    check(engine.latest==null)
+                }
+                check(done.await(15,TimeUnit.SECONDS))
+                return checkNotNull(engine.latest)
+            }
+            val first=awaitResult(chat)
+            test.runOnMainSync {
+                var cached=false
+                engine.request(stem,stable=true) { if(it.neural) cached=true }
+                check(cached)
+                engine.request("Will you bring ",stable=true) { if(it.neural) stale=true }
+            }
+            SystemClock.sleep(40)
+            val second=awaitResult("Can you bring the pizza?")
+            check(!stale && first.before==second.before && first.words!=second.words)
+            check(stats.snapshot()==old)
+            test.runOnMainSync { engine.clear() }
+            SystemClock.sleep(150)
+            check(engine.latest==null && !stale)
+        } finally { test.runOnMainSync { engine.close() };stats.enabled=enabled }
+    }
+}

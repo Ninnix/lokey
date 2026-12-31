@@ -27,6 +27,9 @@ def strings(path):
     return {row.attrib['name']:decode(''.join(row.itertext())) for row in rows}
 
 base=strings(res/'values/strings.xml')
+full=root/'app/src/githubFull/res'
+screen=strings(full/'values/strings.xml')
+assert not base.keys() & screen.keys()
 summary=[]
 for code in codes:
     folder='values' if code=='en' else 'values-in' if code=='id' else 'values-b+'+code.replace('-','+')
@@ -34,9 +37,12 @@ for code in codes:
     values=strings(path)
     assert values.keys()==base.keys(),f'Missing or extra strings for {code}: {base.keys()^values.keys()}'
     assert values['ui_language_tag']==code
-    for key,value in values.items():
+    extra=strings(full/folder/'strings.xml')
+    assert extra.keys()==screen.keys(),f'Missing or extra screen strings for {code}: {extra.keys()^screen.keys()}'
+    for key,value in (values|extra).items():
         assert value.strip(),f'Empty {code}: {key}'
-        assert collections.Counter(format.findall(value))==collections.Counter(format.findall(base[key])),f'Format mismatch {code}: {key}'
+        expected=base[key] if key in base else screen[key]
+        assert collections.Counter(format.findall(value))==collections.Counter(format.findall(expected)),f'Format mismatch {code}: {key}'
         assert not re.search(r'ZXQ\s*\d+\s*QXZ',value,re.I),f'Translation marker in {code}: {key}'
     summary.append({'locale':code,'strings':len(values)-1,'identical_to_english':sum(value==base[key] for key,value in values.items() if key!='ui_language_tag')})
 passages=json.loads((root/'app/src/main/assets/speed-passages.json').read_text())

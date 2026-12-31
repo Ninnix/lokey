@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Číta viditeľný text z iných aplikácií na návrhy ďalšieho slova priamo v zariadení"</string>
     <string name="ui_screen_apps">"Aplikácie na čítanie"</string>
     <string name="ui_screen_apps_help">"Lokey číta iba aplikácie, ktoré vyberiete, vrátane ich tajných četov. Na začiatku nie je vybraná žiadna."</string>
+    <string name="screen_agree">"Súhlasím"</string>
+    <string name="screen_permission">"Otvoriť nastavenia prístupnosti"</string>
+    <string name="screen_disclosure">"Keď je klávesnica otvorená, služba prístupnosti Androidu umožňuje aplikácii Lokey čítať viditeľný text vo vybraných aplikáciách vrátane súkromných rozhovorov. Návrhy môžu zopakovať dôverné údaje. Text zostáva iba v RAM. Lokey ho neukladá, nezdieľa ani sa z neho neučí. Prístup zrušíte vypnutím tejto funkcie tu."</string>
 </resources>

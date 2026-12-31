@@ -53,7 +53,7 @@ CMake builds its C API offline as a Rust static library for Android ARM64.
 
 ```
 rustup target add aarch64-linux-android
-./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
 For another runtime location, add `-PlokeyRuntimeRoot=/path/to/parent`. For a separately installed NDK, add `-PlokeyNdkPath=/path/to/ndk`.
@@ -72,7 +72,7 @@ git clone --filter=blob:none --sparse https://github.com/dkaraush/tinyasr.git ..
 git -C ../tinyasr sparse-checkout set src include
 git -C ../tinyasr checkout c2e03f26442ab2e4b9e14c3919a85eede2f86d84
 rustup target add aarch64-linux-android
-./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
 CMake builds the release static library offline with `--features c-api`
@@ -93,7 +93,20 @@ For a Hexagon-enabled APK, install Qualcomm Hexagon SDK 6.7.0.0 (tools 21.0.04) 
 
 In Hexagon-enabled builds, LFM2.5 and Qwen3.5 text prediction use Hexagon when available, in balanced power mode. Qwen ASR runs its audio encoder and decoder on Hexagon. Parakeet and Cohere use Hexagon for supported operations and schedule the rest on CPU. Automatic backend selection retries on CPU if initialization fails. Translation runs on CPU. `Native.textBackend()` and `Native.speechBackend()` report the active paths. See `artifacts/oneplus15-npu-support-summary.json` for measured performance and parity limits.
 
-Install `app/build/outputs/apk/debug/app-debug.apk`. Open Lokey, enable it in Android settings, then choose it as your keyboard. Allow microphone access from Models. The Try it tab contains an editor.
+Install `app/build/outputs/apk/play/debug/app-play-debug.apk`. Open Lokey, enable it in Android settings, then choose it as your keyboard. Allow microphone access from Models. The Try it tab contains an editor.
+
+## Distributions
+
+The commands above build Google Play. Use the following for GitHub Full,
+which includes the optional [Screen context](SCREEN-CONTEXT.md) service.
+
+```sh
+./gradlew :app:assembleGithubFullDebug :app:assembleGithubFullDebugAndroidTest
+```
+
+The APK is `app/build/outputs/apk/githubFull/debug/app-githubFull-debug.apk`.
+Both distributions keep the existing application ID for updates. Use a test
+profile or separate application ID for side-by-side testing.
 
 ## Release builds
 

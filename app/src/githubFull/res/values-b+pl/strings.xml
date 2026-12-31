@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Odczytuje widoczny tekst z innych aplikacji, aby podpowiadać następne słowo na urządzeniu"</string>
     <string name="ui_screen_apps">"Aplikacje do odczytu"</string>
     <string name="ui_screen_apps_help">"Lokey odczytuje tylko wybrane przez Ciebie aplikacje, w tym ich tajne czaty. Na początku żadna nie jest wybrana."</string>
+    <string name="screen_agree">"Zgadzam się"</string>
+    <string name="screen_permission">"Otwórz ustawienia ułatwień dostępu"</string>
+    <string name="screen_disclosure">"Gdy klawiatura jest otwarta, usługa ułatwień dostępu Androida pozwala Lokey czytać widoczny tekst w wybranych aplikacjach, także w prywatnych rozmowach. Podpowiedzi mogą powtarzać poufne dane. Tekst pozostaje tylko w pamięci RAM. Lokey go nie zapisuje, nie udostępnia ani nie uczy się z niego. Aby cofnąć dostęp, wyłącz tę funkcję tutaj."</string>
 </resources>

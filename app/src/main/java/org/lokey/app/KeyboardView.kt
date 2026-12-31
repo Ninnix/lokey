@@ -193,6 +193,9 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         }
     private var probabilistic = false
     private var status = ""
+    internal val touching get()=touches.isNotEmpty()
+    internal var contextLabel=""
+        set(value) { if(field!=value) { field=value;invalidate() } }
     private var idleAmount = 0f
     private var idleAnimation: ValueAnimator? = null
     private val idle = Runnable {
@@ -780,10 +783,13 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         imageLabels=false
         val footer = if (recordingPaused) context.tr("RECORDING PAUSED") else if (listening) {
             if (recordingLocked) context.tr("RECORDING LOCKED · TAP STOP TO FINISH") else context.tr("SLIDE UP TO LOCK · RELEASE TO FINISH")
-        } else status
+        } else status.ifEmpty { contextLabel }
+        if(contextLabel.isNotEmpty()) {
+            paint.color=accent;canvas.drawCircle(dp(10f),7*u,dp(3f),paint)
+        }
         if(!toolsOpen && suggestionsVisible && footer.isNotEmpty() && resize?.held!=true) {
             val available=leftPanel-dp(if(splitEdge==0f && speechButton && listening) 104f else 0f)
-            label(canvas,footer,available/2f,45*u,fitSize(footer,8f,available-dp(16f)),muted)
+            label(canvas,footer,available/2f,45*u,fitSize(footer,8f,available-dp(16f)),if(contextLabel.isEmpty()) muted else accent)
         }
         touches.values.firstOrNull { it.glide }?.let { touch ->
             strokes.color = accent; strokes.strokeWidth = dp(2f); strokes.alpha = 180
@@ -1297,6 +1303,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             speechRects()
             if (id == View.NO_ID) return node(id).apply {
                 className = "android.inputmethodservice.KeyboardView"
+                if(contextLabel.isNotEmpty()) contentDescription=contextLabel
                 keys.indices.forEach { addChild(this@KeyboardView, it) }
                 if (!toolsOpen && suggestionsVisible && voiceState.isEmpty() && resize?.held != true) repeat(shownSuggestions) { addChild(this@KeyboardView,1000+it) }
                 if(toolsOpen) tools.indices.forEach { addChild(this@KeyboardView,2000+it) }

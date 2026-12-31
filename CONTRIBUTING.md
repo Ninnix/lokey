@@ -16,7 +16,7 @@ minimum required for the change.
 Start with the debug app and instrumentation runner:
 
 ```sh
-./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
 The [build guide](docs/BUILD.md) covers the SDK, NDK, runtime checkouts and

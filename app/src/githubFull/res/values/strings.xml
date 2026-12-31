@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Reads visible text from other apps for on-device next-word suggestions"</string>
     <string name="ui_screen_apps">"Apps to read"</string>
     <string name="ui_screen_apps_help">"Lokey reads only the apps you select, including their secret chats. None is selected at first."</string>
+    <string name="screen_agree">I agree</string>
+    <string name="screen_permission">Open Accessibility settings</string>
+    <string name="screen_disclosure">Android Accessibility lets Lokey read visible messages and other text in apps you select while the keyboard is open. This may include private chats, names and secrets that filters miss. A downloaded model uses the text only for word suggestions, which can repeat it. Accepted words go to the app you type in.\n\nScreen text stays in memory on this device. Lokey never saves, shares, uploads or learns from it. A Screen context label appears while active. Turn this off here to clear app choices and stop access.</string>
 </resources>

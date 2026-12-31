@@ -1,83 +1,109 @@
 package org.lokey.app
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.content.Intent
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
-import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityEvent.*
 import android.view.accessibility.AccessibilityWindowInfo
 
-// Collects visible text from the app being typed in so prediction can follow the conversation.
-// Only apps chosen by the user are read; the others are rejected before their content is requested.
-// Editable and password fields are skipped: the editor already supplies typed text.
 class ScreenContextService:AccessibilityService() {
     private val main=Handler(Looper.getMainLooper())
-    private val capture=Runnable { captureScreen() }
+    private val thread=HandlerThread("lokey-screen",android.os.Process.THREAD_PRIORITY_BACKGROUND)
+    private val worker by lazy { thread.start();Handler(thread.looper) }
+    @Volatile internal var generation=0L
+        private set
 
-    override fun onServiceConnected() { active=this;schedule() }
-
-    override fun onAccessibilityEvent(event:AccessibilityEvent) {
-        if(event.packageName?.toString()==watching) schedule()
+    override fun onServiceConnected() {
+        if(!Prefs(this).screenContext) { disableSelf();return }
+        ScreenContext.service=this
+        if(Build.VERSION.SDK_INT>=33) setCacheEnabled(false)
+        watch(ScreenContext.watching)
     }
 
-    override fun onInterrupt() {}
+    internal fun watch(app:String?) {
+        invalidate(app)
+        val info=serviceInfo ?: return
+        val types=if(app==null) 0 else TYPE_WINDOW_STATE_CHANGED or TYPE_WINDOWS_CHANGED or
+            TYPE_WINDOW_CONTENT_CHANGED or TYPE_VIEW_SCROLLED or TYPE_VIEW_CLICKED or TYPE_VIEW_FOCUSED
+        if(info.eventTypes!=types) serviceInfo=info.apply { eventTypes=types }
+    }
 
+    override fun onAccessibilityEvent(event:AccessibilityEvent) {
+        val app=ScreenContext.watching ?: return
+        val pkg=event.packageName?.toString()
+        if(pkg==packageName) return
+        if(event.eventType==TYPE_WINDOWS_CHANGED) {
+            if(event.windowChanges and (WINDOWS_CHANGE_ACTIVE or WINDOWS_CHANGE_FOCUSED or WINDOWS_CHANGE_TITLE or
+                WINDOWS_CHANGE_ADDED or WINDOWS_CHANGE_REMOVED)!=0) invalidate(app)
+        } else if(pkg!=app) {
+            if(event.eventType==TYPE_WINDOW_STATE_CHANGED || event.eventType==TYPE_VIEW_FOCUSED || event.eventType==TYPE_VIEW_CLICKED) invalidate(null)
+        } else if(relevant(event)) invalidate(app)
+    }
+
+    // Drop the old session before debouncing. Even the same editor in the same window
+    // can now belong to a different chat. A scan already in Binder cannot publish.
+    private fun invalidate(app:String?) {
+        val ticket=++generation
+        main.removeCallbacksAndMessages(null)
+        if(thread.isAlive) worker.removeCallbacksAndMessages(null)
+        if(ScreenContext.service!==this) return
+        ScreenContext.changed(null)
+        if(app==null) return
+        worker.postDelayed({
+            if(ticket!=generation) return@postDelayed
+            val text=try { capture(app,ticket) } catch(_:RuntimeException) { "" }
+            if(ticket==generation) main.post { publish(ticket,app,text) }
+        },180)
+    }
+
+    internal fun publish(ticket:Long,app:String,text:String) {
+        if(ticket==generation && ScreenContext.service===this && app==ScreenContext.watching)
+            ScreenContext.changed(text)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun capture(app:String,ticket:Long):String {
+        if(getSystemService(KeyguardManager::class.java).isKeyguardLocked) return ""
+        val all=windows
+        try {
+            val window=all.firstOrNull { it.isFocused && it.type==AccessibilityWindowInfo.TYPE_APPLICATION } ?: return ""
+            if(ticket!=generation) return ""
+            val root=(if(Build.VERSION.SDK_INT>=33) window.getRoot(0) else window.root) ?: return ""
+            try {
+                if(root.packageName?.toString()!=app || root.windowId!=window.id || ticket!=generation) return ""
+                return ScreenText(app).collect(root) { ticket==generation }
+            } finally { root.release() }
+        } finally { if(Build.VERSION.SDK_INT<33) all.forEach { it.recycle() } }
+    }
+
+    override fun onInterrupt() { invalidate(null) }
+
+    private fun disconnect() {
+        if(ScreenContext.service!==this) return
+        ScreenContext.service=null
+        invalidate(null)
+        ScreenContext.changed(null)
+    }
+    override fun onUnbind(intent:Intent?):Boolean { disconnect();return super.onUnbind(intent) }
     override fun onDestroy() {
-        main.removeCallbacks(capture)
-        if(active===this) { active=null;update("") }
+        disconnect()
+        if(thread.isAlive) thread.quitSafely()
         super.onDestroy()
     }
 
-    private fun schedule() {
-        main.removeCallbacks(capture)
-        if(watching!=null) main.postDelayed(capture,150)
-    }
-
-    // The focused application window excludes notifications, the lock screen and other apps on screen.
-    private fun captureScreen() {
-        val app=watching ?: return
-        val out=StringBuilder()
-        // Without a prefetch strategy Android returns the root alone, enough to check whose window it is.
-        windows.firstOrNull { it.type==AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused }
-            ?.let { if(Build.VERSION.SDK_INT>=33) it.getRoot(0) else it.root }
-            ?.takeIf { it.packageName?.toString()==app }?.let { collect(it,out) }
-        update(out.toString().trim().takeLast(MAX_CHARS))
-    }
-
-    private fun collect(node:AccessibilityNodeInfo,out:StringBuilder) {
-        if(node.packageName?.toString()==packageName || node.isEditable || node.isPassword) return
-        if(node.isVisibleToUser) node.text?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { out.append(it).append('\n') }
-        for(i in 0 until node.childCount) collect(node.getChild(i) ?: continue,out)
-    }
-
-    companion object {
-        private const val MAX_CHARS=600
-        @Volatile private var active:ScreenContextService?=null
-        // The app being typed in, when it may be read.
-        private var watching:String?=null
-        @Volatile var text=""
-            private set
-        @Volatile var generation=0
-            private set
-        fun enabled()=active!=null
-        private var ready:(()->Unit)?=null
-        // The keyboard allows reading only while it is open in a field that is not private.
-        // It predicts before the first capture, so it is told once when text becomes available.
-        fun watch(value:String?,available:(()->Unit)?=null) {
-            ready=available
-            if(watching==value) return
-            watching=value
-            update("")
-            active?.schedule()
+    private fun relevant(event:AccessibilityEvent)=when(event.eventType) {
+        TYPE_WINDOW_STATE_CHANGED,TYPE_VIEW_CLICKED,TYPE_VIEW_FOCUSED -> true
+        TYPE_VIEW_SCROLLED -> !event.className.toString().endsWith("EditText")
+        TYPE_WINDOW_CONTENT_CHANGED -> {
+            val mask=CONTENT_CHANGE_TYPE_SUBTREE or CONTENT_CHANGE_TYPE_TEXT or CONTENT_CHANGE_TYPE_PANE_TITLE or
+                CONTENT_CHANGE_TYPE_PANE_APPEARED or CONTENT_CHANGE_TYPE_PANE_DISAPPEARED
+            !event.className.toString().endsWith("EditText") && (event.contentChangeTypes==0 || event.contentChangeTypes and mask!=0)
         }
-        // Turning the feature off also gives back the accessibility permission.
-        fun stop() { watch(null);active?.disableSelf() }
-        private fun update(value:String) {
-            if(value==text) return
-            val first=text.isEmpty()
-            text=value;generation++
-            if(first) ready?.invoke()
-        }
+        else -> false
     }
 }

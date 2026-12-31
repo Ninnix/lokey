@@ -2,6 +2,13 @@
 #include <assert.h>
 
 int main(void) {
+    char *empty=prompt_for("","English");
+    char *chat=prompt_for("Pizza?\n","English");
+    char *reply=prompt_for("Pizza?\nI will ","English");
+    assert(!strcmp(empty,"English text:"));
+    assert(!strcmp(chat,"English text:\nPizza?\n"));
+    assert(!strncmp(chat,reply,strlen(chat)) && !strcmp(reply+strlen(chat),"I will"));
+    free(empty);free(chat);free(reply);
     char word[128];bool done;
     assert(word_part(" Привет,",word,&done) && done && !strcmp(word,"Привет"));
     assert(word_part(" مرحبًا.",word,&done) && done && !strcmp(word,"مرحبًا"));

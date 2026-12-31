@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Lit le texte visible des autres applis pour suggérer le mot suivant sur l’appareil"</string>
     <string name="ui_screen_apps">"Applications à lire"</string>
     <string name="ui_screen_apps_help">"Lokey ne lit que les applications que vous choisissez, y compris leurs discussions secrètes. Aucune n’est sélectionnée au départ."</string>
+    <string name="screen_agree">"J’accepte"</string>
+    <string name="screen_permission">"Ouvrir les paramètres d’accessibilité"</string>
+    <string name="screen_disclosure">"Quand le clavier est ouvert, le service d’accessibilité d’Android permet à Lokey de lire le texte visible dans les applications choisies, y compris les conversations privées. Les suggestions peuvent reprendre des informations confidentielles. Le texte reste uniquement en mémoire vive. Lokey ne l’enregistre pas, ne le partage pas et n’en tire aucun apprentissage. Désactivez cette fonction ici pour révoquer l’accès."</string>
 </resources>

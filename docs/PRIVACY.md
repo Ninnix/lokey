@@ -1,6 +1,6 @@
 # Lokey privacy policy
 
-Effective December 23, 2026
+Effective December 31, 2026
 
 Lokey (`org.lokey.app`) is developed by Nicolo' D'Evangelista, also known as
 Ninnix. This policy describes the Android app. Websites and other apps you
@@ -51,6 +51,31 @@ Lokey does not learn from or store touch positions, touch trails, calibration,
 letter counts or typing history for this feature. Letter positions stay fixed
 while likely keys can become wider. No personalization profile is saved unless
 you enable the separate Learn from typing option described below.
+
+## Screen context in GitHub Full
+
+The Google Play build has no screen-reading service. In GitHub Full,
+Screen context starts off with no apps selected. To enable it, read and
+accept the separate disclosure in Feel → Typing features, select individual
+apps under Apps to read and enable Lokey screen context in Android
+Accessibility. Lokey stores your consent and selected package names locally.
+Turn the switch off to clear these choices and stop the service. You can
+also revoke access in Android Settings.
+
+While the keyboard shows the Screen context indicator in a supported field,
+Lokey uses Android accessibility events and visible text nodes in the selected
+app to help a downloaded model suggest words. This may include private messages,
+names or confidential text, even in secret chats. Lokey ignores editable and
+password fields and filters likely secrets. App labels and filters can miss
+sensitive information. Choose only apps whose visible text you are comfortable
+using this way. Lokey takes no screenshots and records no screen images.
+
+Screen text stays in RAM. Lokey does not send it off the device, save it,
+log it or include it in statistics or personal learning. Suggestions may
+repeat visible text. The app receives a word if you insert it. Lokey drops
+the current context and cancels pending suggestions when it detects a change
+of conversation, app or editor, or when the keyboard closes. Detection depends
+on the events supplied by Android and the app.
 
 ## Optional learning
 

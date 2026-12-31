@@ -104,6 +104,11 @@ class KeyboardTest : Instrumentation() {
             if(mode=="battery") report.put("battery",BatteryChecks.run(this,targetContext))
             if(mode=="responsiveness") report.put("responsiveness",ResponsivenessChecks.run(this,targetContext))
             if(mode=="stablesuggestions") report.put("stablesuggestions",ResponsivenessChecks.stable(this,targetContext))
+            if(mode=="screencontext" || mode=="screenui") report.put(mode,ScreenChecks.run(this,targetContext,mode=="screenui"))
+            if(mode=="screenreplay") report.put(mode,ScreenBench.replay(this))
+            if(mode=="screenbudget") report.put(mode,ScreenBench.budgets(targetContext))
+            if(mode.startsWith("screenbench-") || mode.startsWith("screenlong-"))
+                report.put(mode,ScreenBench.run(this,targetContext,mode.substringAfter("-").toInt(),mode.startsWith("screenlong-")))
             if(mode=="fasttyping") report.put("fasttyping",FastTypingChecks.run(this,targetContext))
             if(mode=="fasttypingprofile") {
                 check(targetContext.packageName.startsWith("org.lokey.app.fasttyping"))

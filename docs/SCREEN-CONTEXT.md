@@ -1,0 +1,224 @@
+# Screen context
+
+GitHub Full can use visible messages to suggest the next word. It starts
+off. A downloaded text model is required. Google Play builds omit the
+service, permission declaration, settings and service resources.
+
+In **Feel → Typing features**, turn on **Screen context**. Read the separate
+disclosure, choose **I agree**, choose individual apps under **Apps to read**
+and enable **Lokey screen context** in Android Accessibility settings. No
+app is preselected. Canceling the disclosure leaves access off. Enabling
+the Android service alone cannot grant consent. Turn off Screen context in
+Lokey to stop the service and forget the choices. Turning off access in Android
+also stops capture.
+
+An accent dot and a Screen context label on the keyboard indicate when the
+service watches an eligible editor. The dot remains when another status
+occupies the label. Choose apps carefully. Selection covers every conversation
+in the app, including private chats. Names and secrets may survive filtering.
+A suggestion can repeat visible text and the application receives any word
+you insert. See the [privacy policy](PRIVACY.md#screen-context-in-github-full).
+
+## Scope and lifetime
+
+* The IME requires consent, a selected package, a ready model, a visible
+  keyboard and a normal text editor. It excludes private fields, passwords,
+  numbers, email, names, addresses, URLs, no-suggestions and no-personalized-
+  learning fields. Dictation and keyboard tools suspend capture.
+* The service subscribes to events only while watching. It uses window and
+  focus metadata to invalidate on app changes. It never uses event text.
+  Android can report events from other packages. Only a focused application
+  window with a matching root can supply text. Every node must match the
+  editor package. Capture stops at the lock screen.
+* Each new editor session, including another editor in the same package,
+  invalidates the previous generation. Clicks, focus changes, relevant
+  window and content changes, and scrolling invalidate before the 180 ms
+  debounce. Ordinary text edits, selection changes and EditText content
+  or scroll events do not request traversal. Apps that report every key
+  as a general subtree change can still trigger scans.
+* The IME drops suggestions, queued callbacks, correction and word caches
+  immediately on invalidation, hide, finish, disconnect or revocation.
+  A cancellation flag interrupts native work without blocking the UI.
+  The serialized prediction worker clears model memory, checkpoints and
+  logits before the next request. Late captures and results must still
+  match their generation. There is no package-only reuse across sessions.
+* Android provides no universal chat ID. If an app silently replaces
+  a conversation without an editor or accessibility change, Lokey cannot
+  detect it until the next signal. Delayed events and apps that expose old
+  views during animations also limit isolation. Leave untrusted apps off.
+* Only consent and selected package names are preferences. Context is held
+  in RAM, excluded from logging, statistics and personal learning, and
+  never sent to a server. Android [node caching](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#setCacheEnabled(boolean))
+  is disabled for this service from API 33. Older devices use platform
+  caching and Lokey releases obtained nodes. Dropping references does not
+  guarantee physical zeroization of all runtime allocations.
+
+### Extraction
+
+A background worker visits up to 160 nodes including attempted child lookups,
+to depth 18, with a 120 ms soft deadline. A single Android call can outlast
+the deadline. The worker skips password, sensitive and control subtrees and
+uses only visible text leaves. It ignores editable values, hints, clickable
+controls, headings, common UI labels, timestamps, likely identifiers,
+credential phrases, links and lines with three or more digits. Filters
+are conservative and can discard genuine messages.
+
+A visible focused editor supplies the anchor. Without it the result is
+empty. Among nodes above the editor that overlap it horizontally, prefer
+the nearest copy of each line, keep at most ten lines and 1,024 UTF-16
+code units, then sort by top and left coordinates. This reconstructs visual
+order even for reversed lists. A header such as a contact name followed by
+an online status is discarded. No screenshots, OCR, gestures, accessibility
+actions or extra libraries are used.
+
+### Prediction
+
+Only neural suggestion generation and ranking get the prefix. Language
+selection, spelling, automatic correction and swipe decoding continue to
+use the editor. The model sees its usual language header, the most recent
+32 tokens of screen text, a newline, and the typed stem. The existing
+192-character editor window takes priority. If the combined prompt exceeds
+240 model tokens, the request uses the editor alone.
+
+The worker uses the loaded tokenizer to take the suffix once per context
+and model generation. A fixed prefix lets the existing KV and recurrent
+checkpoints reuse matching token IDs. Keeping the newline when the field
+is empty prevents the first word from changing the last punctuation token.
+Tokenization can still change at word boundaries. There is no separate
+prefill task. The first suggestion request does the prefill. The dictionary
+can publish at the usual 85 ms deadline. A contextual model result can
+replace it once if the user has not started touching the keyboard.
+
+## Measurements
+
+OnePlus 15 (CPH2747), Android API 37, ARM64 debug build, LFM2.5 350M
+Q4_K_M on CPU. [Measurements](benchmarks/screen-context/android.json)
+contain only synthetic results. The baseline uses production code at
+`5775264` with the same test harness and no context. Off uses GitHub Full
+with no prefix. Each row has 20 English replies, including eight pairs
+with identical stems and different targets, and four controls. There was
+one unscored warmup and a cache reset for each reply. Scores count the
+target in the engine's first or first three neural candidates, ignoring
+case. They do not measure user acceptance or guarantee a candidate was
+displayed.
+
+| Budget | Top 1 | Top 3 | First neural p50 / p95 (ms) | Continued p50 (ms) | Request p95 (ms) | PSS (MiB) |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 1 | 3 | 399 / 432 | 318 | 3.07 | 334.5 |
+| Off | 1 | 3 | 411 / 430 | 311 | 3.12 | 335.1 |
+| 8 | 9 | 13 | 505 / 529 | 325 | 3.10 | 334.9 |
+| 16 | 8 | 11 | 589 / 615 | 330 | 3.23 | 335.7 |
+| 32 | 8 | 10 | 681 / 701 | 313 | 3.08 | 337.8 |
+| 64 | 8 | 9 | 1069 / 1092 | 329 | 3.34 | 340.4 |
+| 96 | 9 | 14 | 1365 / 1403 | 331 | 2.98 | 343.7 |
+| 128 | 9 | 13 | 1655 / 1694 | 327 | 3.10 | 347.0 |
+
+Time to first publication including dictionary fallback had a median near
+85 ms in every row. Neural times measure from request to the result, polled
+every millisecond. Continued time follows appending the target and a space.
+Request time measures the synchronous main-thread call for six successive
+letters per case, 24 ms apart. PSS is median process memory sampled after
+the continuation, not a peak. These measurements exclude the debounce and
+tree scan. The fixed-budget cases use nonempty stems, unaffected by the
+empty-field newline change.
+
+With one extra message between the clue and reply, 8, 16 and 32 tokens
+scored 3, 5 and 7 top-three hits respectively. **32 tokens** preserves
+more of that earlier message while keeping the observed initial model
+delay below a second. Eight tokens worked well on immediate clues. The
+sample is too small to establish an optimal budget across apps or languages.
+
+### Cost of changing the prefix
+
+The rank-only test feeds an empty reply then 22 successive words. It
+ranks three choices, excluding completion search. Each cell is the median
+of three timed runs after warmup. The dynamic schedule uses 128 tokens
+when empty, 96 at 1–3 words, 64 at 4–10, 32 at 11–20 and zero thereafter.
+
+| Prefix | Empty | Word 1 | Word 4 | Word 11 | Word 21 |
+|---|---:|---:|---:|---:|---:|
+| Fixed 32, ms | 209 | 13 | 15 | 11 | 12 |
+| Dynamic, ms | 717 | 584 | 416 | 267 | 154 |
+
+Each budget change lost prefix reuse. Summing the 23 step medians gives
+496 ms fixed and 2,400 ms dynamic. With the previous trailing-newline
+trim, word 1 alone took 213 ms at 32 tokens. The dynamic schedule remains
+a benchmark option.
+
+### Typing
+
+The [cross-process replay](TESTING.md#fast-typing-across-keyboards) used
+English QWERTY with the fast typing profile, one warmup, three measured
+rounds and a 24 ms event interval (500 offered WPM). All nine measured
+rounds matched all 52 edits. Per-round delivery p95 values were 8/6/7 ms
+on the baseline, 9/6/7 ms off, and 10/5/6 ms with a synthetic prefix.
+The 1 ms difference in medians is within run-to-run variation. This test
+exercised the IME and prediction work without granting the accessibility
+service access to personal apps. It excludes live service overhead.
+
+## Reproduction and regression checks
+
+Use a dedicated test device with the [matching app and test APKs](BUILD.md#distributions).
+Complete setup, download LFM, leave the accessibility service off and
+unlock the test screen. Run the Play command with the Play app installed
+and the Full command with Full installed.
+
+```sh
+python3 tools/test-device.py --serial SERIAL --label play --install-tests screencontext
+python3 tools/test-device.py --serial SERIAL --label full --flavor githubFull --install-tests \
+  screencontext screenui privacy fasttyping stablesuggestions \
+  screenbench-0 screenbench-8 screenbench-16 screenbench-32 screenbench-64 \
+  screenbench-96 screenbench-128 screenlong-8 screenlong-16 screenlong-32 screenbudget
+```
+
+Full checks the noisy out-of-order chat fixture, sensitive nodes, allowlist
+and editor exclusions, repeated typing events, same-package invalidation,
+late captures and requests, UTF-8 token boundaries, warm/cold score parity
+and statistics. Model-dependent checks report false if LFM is missing.
+On API 29+ `screenui` checks consent, dismissal, revocation and an actual
+Android node tree from a synthetic activity. Play checks installed services
+and class absence.
+
+For the typing comparison, use an isolated test application ID starting
+with `org.lokey.app.fasttyping`, run `fasttypingprofile`, and follow the
+cross-process replay instructions with `--keyboards lokey --ime
+PACKAGE/org.lokey.app.LokeyService --intervals 24 --rounds 3`. For the active
+run start the following instrumentation in another terminal two seconds
+before replay. It injects a fixture only into the benchmark editor for up
+to a minute. Verify that it reports a synthetic session.
+
+```sh
+adb shell am instrument -w -e mode screenreplay PACKAGE.test/org.lokey.app.KeyboardTest
+```
+
+Before release on a dedicated test device, grant Full access only to a
+synthetic messaging app. Switch between two threads with the same empty
+editor during prefill and again after suggestions appear. Check that the
+old suggestions disappear immediately on the transition, including when
+the keyboard stays open. Repeat with scrolling, a new message, a different
+editor, a non-selected app, keyboard dismissal, service revocation and
+screen lock. Check the indicator and verify with unique synthetic words.
+Real third-party chat transitions were not part of the automated run.
+
+## Distribution check
+
+Only upload the Play bundle to Google Play. Full declares a non-accessibility
+tool and requires separate prominent disclosure and affirmative consent
+before opening system settings. It performs no automated actions. Any
+future distribution of the service on Play would require a fresh review
+against [Google Play's AccessibilityService policy](https://support.google.com/googleplay/android-developer/answer/10964491?hl=en),
+including the permission declaration, demonstration and store disclosure.
+
+```sh
+python3 tools/check-distribution.py play app/build/outputs/bundle/playRelease/app-play-release.aab
+python3 tools/check-distribution.py githubFull app/build/outputs/apk/githubFull/release/app-githubFull-release.apk
+```
+
+## Origin
+
+Andrea Baccega's [initial change](https://github.com/vekexasia/lokey/commit/12860b9857694d4ee9a7fc3d00fc2722da3596c5)
+and follow-ups `5bb3028`, `d69d9b0`, `37ed500`, `4a7ea0c`, `c323d62`
+and [`2c698ba`](https://github.com/vekexasia/lokey/commit/2c698ba1a736333841c369a7a3f792334a4f97cb)
+were selectively cherry-picked with attribution. The integration uses
+Lokey's current editor and prediction lifecycle. Multi-word suggestions
+and other fork changes are excluded.

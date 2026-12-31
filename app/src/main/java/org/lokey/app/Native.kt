@@ -16,6 +16,9 @@ object Native {
     external fun loadText(path: String,accelerator:Int=0): Boolean
     external fun textBackend():String
     external fun resetText()
+    external fun cancelText()
+    external fun tokenSuffix(text:String,budget:Int):String
+    external fun promptTokens(context:String,language:String):Int
     external fun predict(text: String): String
     external fun rank(context: String, language: String, words: Array<String>): FloatArray
     external fun complete(context:String,language:String,prefix:String,edits:Int=0):String

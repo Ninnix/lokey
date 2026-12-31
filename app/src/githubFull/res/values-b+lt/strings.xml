@@ -4,4 +4,7 @@
     <string name="ui_screen_context_service">"Skaito matomą kitų programų tekstą, kad įrenginyje pasiūlytų kitą žodį"</string>
     <string name="ui_screen_apps">"Skaitomos programos"</string>
     <string name="ui_screen_apps_help">"„Lokey“ skaito tik jūsų pasirinktas programas, įskaitant jų slaptus pokalbius. Iš pradžių nepasirinkta nė viena."</string>
+    <string name="screen_agree">"Sutinku"</string>
+    <string name="screen_permission">"Atverti pritaikymo neįgaliesiems nustatymus"</string>
+    <string name="screen_disclosure">"Kai klaviatūra atverta, „Android“ pritaikymo neįgaliesiems paslauga leidžia „Lokey“ skaityti pasirinktose programose matomą tekstą, įskaitant privačius pokalbius. Pasiūlymuose gali pasikartoti konfidenciali informacija. Tekstas lieka tik operatyviojoje atmintyje. „Lokey“ jo neišsaugo, juo nesidalija ir iš jo nesimoko. Norėdami atšaukti prieigą, čia išjunkite funkciją."</string>
 </resources>

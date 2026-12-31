@@ -157,7 +157,7 @@ gradle.beforeProject { p ->
     }
 }
 GRADLE
-./gradlew -I /tmp/lokey-translation.init.gradle -PlokeyTinyAsr=../tinyasr -PlokeyTinyTranslate=../tinytranslate :app:assembleDebug :app:assembleDebugAndroidTest
+./gradlew -I /tmp/lokey-translation.init.gradle -PlokeyTinyAsr=../tinyasr -PlokeyTinyTranslate=../tinytranslate :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
 Set `ANDROID_SERIAL` and `ANDROID_HOME`, install the debug and test APKs with ADB and install both curated models in the isolated app. The init script gives the debug app a separate ID. The measured APK also included [Hexagon libraries](BUILD.md#tinyasr) for other tasks. The thermal sensor parser is specific to the attached OnePlus. The runner writes its files under the test app’s private `files/translate-bench` directory. Only use the staged packs from the pinned checkout.

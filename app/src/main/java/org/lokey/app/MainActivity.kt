@@ -112,7 +112,7 @@ class MainActivity : Activity() {
         background = shape(surface); setPadding(dp(20), dp(20), dp(20), dp(20))
         content.addView(this, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
     }
-    private fun button(label:String,primary:Boolean=false,icon:FeelIcon.Kind?=null,action:()->Unit) =
+    internal fun button(label:String,primary:Boolean=false,icon:FeelIcon.Kind?=null,action:()->Unit) =
         TextView(this).apply { styleButton(label,primary,icon); setOnClickListener { action() } }
     private fun TextView.styleButton(label:String,primary:Boolean=false,icon:FeelIcon.Kind?=null) {
         text=label;textSize=14f;setTextColor(if(primary) bg else ink);typeface=Typeface.create("sans-serif",Typeface.BOLD)
@@ -589,6 +589,7 @@ class MainActivity : Activity() {
             addView(text(if(prefs.currentLayout.flow) tr("Slide across letters to write a word.") else tr("Swipe typing is available on Latin layouts without composition."),13f,muted))
             addView(setting(tr("Autocorrect"),prefs.autocorrect,FeelIcon.Kind.Correct) { prefs.autocorrect=it })
             addView(text(tr("Correct words on space or punctuation. Backspace restores the original."),13f,muted))
+            screenSettings(prefs,this)
             addView(text(tr("Spacebar action"),15f,bold=true).apply {
                 setFeelIcon(FeelIcon.Kind.Spacebar,accent);setPadding(0,dp(16),0,dp(8))
             })
@@ -688,7 +689,7 @@ class MainActivity : Activity() {
         options.addView(keys,insetRow())
         showKeys(prefs.appShortcuts)
     }
-    private fun setting(title:CharSequence,checked:Boolean,icon:FeelIcon.Kind?=null,changed:(Boolean)->Unit)=Switch(this).apply {
+    internal fun setting(title:CharSequence,checked:Boolean,icon:FeelIcon.Kind?=null,changed:(Boolean)->Unit)=Switch(this).apply {
         text=title;textSize=15f;isChecked=checked;minHeight=dp(52);switchPadding=dp(10)
         setTextColor(android.content.res.ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled),intArrayOf()),intArrayOf(muted,ink)))
         if(icon!=null) {
