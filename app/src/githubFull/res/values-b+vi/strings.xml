@@ -7,4 +7,15 @@
     <string name="screen_agree">"Tôi đồng ý"</string>
     <string name="screen_permission">"Mở phần cài đặt hỗ trợ tiếp cận"</string>
     <string name="screen_disclosure">"Khi bàn phím đang mở, dịch vụ hỗ trợ tiếp cận của Android cho phép Lokey đọc văn bản hiển thị trong các ứng dụng bạn chọn, kể cả tin nhắn riêng tư. Gợi ý có thể lặp lại thông tin bí mật. Văn bản chỉ nằm trong RAM. Lokey không lưu, chia sẻ hay học từ văn bản này. Tắt tính năng tại đây để thu hồi quyền truy cập."</string>
+    <string name="screen_filters">"Bộ lọc"</string>
+    <string name="screen_top">"Đầu"</string>
+    <string name="screen_show">"Hiện"</string>
+    <string name="screen_hide">"Ẩn"</string>
+    <string name="screen_social">"Mạng xã hội"</string>
+    <string name="screen_work">"Năng suất"</string>
+    <string name="screen_media">"Đa phương tiện và trò chơi"</string>
+    <string name="screen_bank">"Ngân hàng"</string>
+    <string name="screen_other">"Khác"</string>
+    <string name="screen_hide_system">"Ẩn ứng dụng hệ thống"</string>
+    <string name="screen_all">"Hiện tất cả"</string>
 </resources>

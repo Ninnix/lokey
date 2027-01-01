@@ -7,4 +7,15 @@
     <string name="screen_agree">"ฉันยินยอม"</string>
     <string name="screen_permission">"เปิดการตั้งค่าการช่วยเหลือพิเศษ"</string>
     <string name="screen_disclosure">"เมื่อแป้นพิมพ์เปิดอยู่ บริการการช่วยเหลือพิเศษของ Android ช่วยให้ Lokey อ่านข้อความที่มองเห็นในแอปที่คุณเลือก รวมถึงแชตส่วนตัวได้ คำแนะนำอาจแสดงข้อมูลลับซ้ำ ข้อความอยู่ใน RAM เท่านั้น Lokey จะไม่บันทึก แชร์ หรือเรียนรู้จากข้อความนี้ ปิดฟีเจอร์นี้ที่นี่เพื่อเพิกถอนสิทธิ์"</string>
+    <string name="screen_filters">"ตัวกรอง"</string>
+    <string name="screen_top">"บนสุด"</string>
+    <string name="screen_show">"แสดง"</string>
+    <string name="screen_hide">"ซ่อน"</string>
+    <string name="screen_social">"โซเชียล"</string>
+    <string name="screen_work">"ประสิทธิภาพการทำงาน"</string>
+    <string name="screen_media">"สื่อและเกม"</string>
+    <string name="screen_bank">"ธนาคาร"</string>
+    <string name="screen_other">"อื่น ๆ"</string>
+    <string name="screen_hide_system">"ซ่อนแอประบบ"</string>
+    <string name="screen_all">"แสดงทั้งหมด"</string>
 </resources>

@@ -7,4 +7,15 @@
     <string name="screen_agree">"Kabul ediyorum"</string>
     <string name="screen_permission">"Erişilebilirlik ayarlarını aç"</string>
     <string name="screen_disclosure">"Klavye açıkken Android erişilebilirlik hizmeti, Lokey’in seçtiğiniz uygulamalarda özel sohbetler dahil görünür metni okumasına izin verir. Öneriler gizli bilgileri tekrarlayabilir. Metin yalnızca RAM’de kalır. Lokey metni kaydetmez, paylaşmaz ve metinden öğrenmez. Erişimi iptal etmek için bu özelliği buradan kapatın."</string>
+    <string name="screen_filters">"Filtreler"</string>
+    <string name="screen_top">"Üstte"</string>
+    <string name="screen_show">"Göster"</string>
+    <string name="screen_hide">"Gizle"</string>
+    <string name="screen_social">"Sosyal"</string>
+    <string name="screen_work">"Üretkenlik"</string>
+    <string name="screen_media">"Medya ve oyunlar"</string>
+    <string name="screen_bank">"Bankacılık"</string>
+    <string name="screen_other">"Diğer"</string>
+    <string name="screen_hide_system">"Sistem uygulamalarını gizle"</string>
+    <string name="screen_all">"Tümünü göster"</string>
 </resources>

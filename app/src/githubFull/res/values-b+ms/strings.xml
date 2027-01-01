@@ -7,4 +7,15 @@
     <string name="screen_agree">"Saya setuju"</string>
     <string name="screen_permission">"Buka tetapan kebolehaksesan"</string>
     <string name="screen_disclosure">"Semasa papan kekunci dibuka, perkhidmatan kebolehaksesan Android membolehkan Lokey membaca teks yang kelihatan dalam apl pilihan anda, termasuk sembang peribadi. Cadangan mungkin mengulangi maklumat sulit. Teks hanya berada dalam RAM. Lokey tidak menyimpan, berkongsi atau belajar daripada teks ini. Matikan ciri ini di sini untuk menarik balik akses."</string>
+    <string name="screen_filters">"Penapis"</string>
+    <string name="screen_top">"Atas"</string>
+    <string name="screen_show">"Tunjuk"</string>
+    <string name="screen_hide">"Sembunyi"</string>
+    <string name="screen_social">"Sosial"</string>
+    <string name="screen_work">"Produktiviti"</string>
+    <string name="screen_media">"Media dan permainan"</string>
+    <string name="screen_bank">"Perbankan"</string>
+    <string name="screen_other">"Lain-lain"</string>
+    <string name="screen_hide_system">"Sembunyikan apl sistem"</string>
+    <string name="screen_all">"Tunjuk semua"</string>
 </resources>

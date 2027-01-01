@@ -7,4 +7,15 @@
     <string name="screen_agree">"Concordo"</string>
     <string name="screen_permission">"Abrir configurações de acessibilidade"</string>
     <string name="screen_disclosure">"Com o teclado aberto, o serviço de acessibilidade do Android permite ao Lokey ler o texto visível nos aplicativos selecionados, inclusive em conversas privadas. As sugestões podem repetir informações confidenciais. O texto fica apenas na memória RAM. O Lokey não o salva, não o compartilha nem aprende com ele. Desative a função aqui para revogar o acesso."</string>
+    <string name="screen_filters">"Filtros"</string>
+    <string name="screen_top">"Topo"</string>
+    <string name="screen_show">"Mostrar"</string>
+    <string name="screen_hide">"Ocultar"</string>
+    <string name="screen_social">"Redes sociais"</string>
+    <string name="screen_work">"Produtividade"</string>
+    <string name="screen_media">"Mídia e jogos"</string>
+    <string name="screen_bank">"Bancos"</string>
+    <string name="screen_other">"Outros"</string>
+    <string name="screen_hide_system">"Ocultar apps do sistema"</string>
+    <string name="screen_all">"Mostrar tudo"</string>
 </resources>

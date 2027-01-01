@@ -7,4 +7,15 @@
     <string name="screen_agree">"موافقم"</string>
     <string name="screen_permission">"باز کردن تنظیمات دسترس‌پذیری"</string>
     <string name="screen_disclosure">"وقتی صفحه‌کلید باز است، سرویس دسترس‌پذیری Android به Lokey اجازه می‌دهد متن قابل مشاهده در برنامه‌های انتخابی شما، حتی گفتگوهای خصوصی، را بخواند. پیشنهادها ممکن است اطلاعات محرمانه را تکرار کنند. متن فقط در حافظهٔ موقت می‌ماند. Lokey آن را ذخیره یا هم‌رسانی نمی‌کند و از آن یاد نمی‌گیرد. برای لغو دسترسی این قابلیت را همین‌جا خاموش کنید."</string>
+    <string name="screen_filters">"فیلترها"</string>
+    <string name="screen_top">"بالا"</string>
+    <string name="screen_show">"نمایش"</string>
+    <string name="screen_hide">"پنهان"</string>
+    <string name="screen_social">"شبکه‌های اجتماعی"</string>
+    <string name="screen_work">"بهره‌وری"</string>
+    <string name="screen_media">"رسانه و بازی"</string>
+    <string name="screen_bank">"بانکداری"</string>
+    <string name="screen_other">"سایر"</string>
+    <string name="screen_hide_system">"پنهان کردن برنامه‌های سیستم"</string>
+    <string name="screen_all">"نمایش همه"</string>
 </resources>

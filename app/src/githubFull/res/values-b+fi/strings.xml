@@ -7,4 +7,15 @@
     <string name="screen_agree">"Hyväksyn"</string>
     <string name="screen_permission">"Avaa esteettömyysasetukset"</string>
     <string name="screen_disclosure">"Kun näppäimistö on auki, Androidin esteettömyyspalvelu antaa Lokeyn lukea näkyvää tekstiä valitsemissasi sovelluksissa, myös yksityisissä keskusteluissa. Ehdotukset voivat toistaa salaisia tietoja. Teksti pysyy vain keskusmuistissa. Lokey ei tallenna eikä jaa tekstiä eikä opi siitä. Voit perua pääsyn poistamalla toiminnon käytöstä tässä."</string>
+    <string name="screen_filters">"Suodattimet"</string>
+    <string name="screen_top">"Ylös"</string>
+    <string name="screen_show">"Näytä"</string>
+    <string name="screen_hide">"Piilota"</string>
+    <string name="screen_social">"Some"</string>
+    <string name="screen_work">"Tuottavuus"</string>
+    <string name="screen_media">"Media ja pelit"</string>
+    <string name="screen_bank">"Pankki"</string>
+    <string name="screen_other">"Muut"</string>
+    <string name="screen_hide_system">"Piilota järjestelmäsovellukset"</string>
+    <string name="screen_all">"Näytä kaikki"</string>
 </resources>

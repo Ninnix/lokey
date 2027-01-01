@@ -7,4 +7,15 @@
     <string name="screen_agree">"Naqbel"</string>
     <string name="screen_permission">"Iftaħ is-settings tal-aċċessibbiltà"</string>
     <string name="screen_disclosure">"Meta t-tastiera tkun miftuħa, is-servizz tal-aċċessibbiltà ta’ Android iħalli lil Lokey jaqra t-test viżibbli fl-apps li tagħżel, anki f’konverżazzjonijiet privati. Is-suġġerimenti jistgħu jirrepetu tagħrif kunfidenzjali. It-test jibqa’ biss fir-RAM. Lokey ma jsalvahx, ma jaqsmux ma’ ħadd u ma jitgħallimx minnu. Itfi din il-funzjoni hawn biex tneħħi l-aċċess."</string>
+    <string name="screen_filters">"Filtri"</string>
+    <string name="screen_top">"Fuq"</string>
+    <string name="screen_show">"Uri"</string>
+    <string name="screen_hide">"Aħbi"</string>
+    <string name="screen_social">"Soċjali"</string>
+    <string name="screen_work">"Produttività"</string>
+    <string name="screen_media">"Midja u logħob"</string>
+    <string name="screen_bank">"Banek"</string>
+    <string name="screen_other">"Oħrajn"</string>
+    <string name="screen_hide_system">"Aħbi l-apps tas-sistema"</string>
+    <string name="screen_all">"Uri kollox"</string>
 </resources>

@@ -7,4 +7,15 @@
     <string name="screen_agree">"我同意"</string>
     <string name="screen_permission">"開啟無障礙設定"</string>
     <string name="screen_disclosure">"鍵盤開住嗰陣，Lokey 可以透過 Android 無障礙服務讀取你揀嘅應用程式入面睇得到嘅文字，包括私人對話。建議字詞可能會重複機密資料。文字只會留喺記憶體，Lokey 唔會儲存、分享或者用嚟學習。喺呢度關閉呢個功能就可以撤銷權限。"</string>
+    <string name="screen_filters">"篩選"</string>
+    <string name="screen_top">"置頂"</string>
+    <string name="screen_show">"顯示"</string>
+    <string name="screen_hide">"隱藏"</string>
+    <string name="screen_social">"社交"</string>
+    <string name="screen_work">"生產力"</string>
+    <string name="screen_media">"媒體同遊戲"</string>
+    <string name="screen_bank">"銀行"</string>
+    <string name="screen_other">"其他"</string>
+    <string name="screen_hide_system">"隱藏系統應用程式"</string>
+    <string name="screen_all">"顯示全部"</string>
 </resources>

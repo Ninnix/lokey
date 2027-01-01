@@ -1,41 +1,19 @@
 package org.lokey.app
 
 import android.content.Context
-import android.content.Intent
-import android.provider.Settings
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
 
-private val Prefs.screenStore get()=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
+internal val Prefs.screenStore get()=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
 internal val Prefs.screenContext get()=screenStore.getBoolean("screen_consent_v1",false)
 internal var Prefs.screenApps:Set<String>
     get()=screenStore.getStringSet("screen_apps",null).orEmpty().toSet()
     set(value) { screenStore.edit().putStringSet("screen_apps",value).apply() }
 
 internal fun MainActivity.screenSettings(prefs:Prefs,parent:LinearLayout) {
-    fun chooseScreenApps() {
-        val launcher=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        val chosen=prefs.screenApps
-        val apps=packageManager.queryIntentActivities(launcher,0).map { it.activityInfo.packageName to it.loadLabel(packageManager).toString() }
-            .filter { it.first!=packageName }.distinctBy { it.first }.sortedWith(compareBy({ it.first !in chosen },{ Languages.fold(it.second) }))
-        val sheet=EditorSheet(this,prefs,getString(R.string.ui_screen_apps))
-        sheet.body.addView(sheet.text(getString(R.string.ui_screen_apps_help)))
-        val permission=Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-        val open=ScreenContext.service==null && permission.resolveActivity(packageManager)!=null
-        val done=sheet.action(if(open) getString(R.string.screen_permission) else tr("Done"),true) {
-            sheet.dismiss()
-            if(open) startActivity(permission)
-        }
-        done.isEnabled=chosen.isNotEmpty()
-        for((id,name) in apps) sheet.body.addView(setting("$name\n$id",id in chosen) { enabled ->
-            prefs.screenApps=if(enabled) prefs.screenApps+id else prefs.screenApps-id
-            done.isEnabled=prefs.screenApps.isNotEmpty()
-        })
-        sheet.show()
-    }
     val title=getString(R.string.ui_screen_context)
-    val choose=button(getString(R.string.ui_screen_apps)) { chooseScreenApps() }
+    val choose=button(getString(R.string.ui_screen_apps)) { chooseScreenApps(prefs) }
     choose.visibility=if(prefs.screenContext) View.VISIBLE else View.GONE
     val toggle=setting(title,prefs.screenContext,FeelIcon.Kind.Suggestion) {}
     toggle.setOnCheckedChangeListener { _,enabled ->
@@ -53,7 +31,7 @@ internal fun MainActivity.screenSettings(prefs:Prefs,parent:LinearLayout) {
                 prefs.screenStore.edit().remove("screen_apps").putBoolean("screen_consent_v1",true).apply()
                 toggle.isChecked=true
                 choose.visibility=View.VISIBLE
-                chooseScreenApps()
+                chooseScreenApps(prefs)
             }
         }
     }

@@ -7,4 +7,15 @@
     <string name="screen_agree">I agree</string>
     <string name="screen_permission">Open Accessibility settings</string>
     <string name="screen_disclosure">Android Accessibility lets Lokey read visible messages and other text in apps you select while the keyboard is open. This may include private chats, names and secrets that filters miss. A downloaded model uses the text only for word suggestions, which can repeat it. Accepted words go to the app you type in.\n\nScreen text stays in memory on this device. Lokey never saves, shares, uploads or learns from it. A Screen context label appears while active. Turn this off here to clear app choices and stop access.</string>
+    <string name="screen_filters">"Filters"</string>
+    <string name="screen_top">"Top"</string>
+    <string name="screen_show">"Show"</string>
+    <string name="screen_hide">"Hide"</string>
+    <string name="screen_social">"Social"</string>
+    <string name="screen_work">"Productivity"</string>
+    <string name="screen_media">"Media &amp; games"</string>
+    <string name="screen_bank">"Banking"</string>
+    <string name="screen_other">"Other"</string>
+    <string name="screen_hide_system">"Hide system apps"</string>
+    <string name="screen_all">"Show all"</string>
 </resources>

@@ -12,6 +12,22 @@ the Android service alone cannot grant consent. Turn off Screen context in
 Lokey to stop the service and forget the choices. Turning off access in Android
 also stops capture.
 
+**Apps to read** shows the launcher name, icon and estimated category.
+Search narrows the visible list. In **Filters**, choose **Top**, **Show**
+or **Hide** for each category, then **Apply**. **Suggested** prioritizes
+Messages and Email, including WhatsApp, Gmail, Telegram and Messenger.
+It hides Banking, Media & games and Other. The separate system-app filter
+starts off so preinstalled mail and messaging apps can appear. **Show all**
+clears the exclusions. Previously selected apps remain available for
+revocation even in hidden categories. Filters never grant or revoke access.
+
+Lokey checks [Android messaging and email intents](https://developer.android.com/reference/android/content/Intent#CATEGORY_APP_MESSAGING),
+[application categories](https://developer.android.com/reference/android/content/pm/ApplicationInfo#category)
+and local app identifiers and labels. Android groups many messaging and
+email apps under Social. Banking detection relies on local names and
+keywords and can miss apps or incorrectly classify them. Only select
+individual apps you trust. Apps with no match appear under Other.
+
 An accent dot and a Screen context label on the keyboard indicate when the
 service watches an eligible editor. The dot remains when another status
 occupies the label. Choose apps carefully. Selection covers every conversation
@@ -81,7 +97,9 @@ selection, spelling, automatic correction and swipe decoding continue to
 use the editor. The model sees its usual language header, the most recent
 32 tokens of screen text, a newline, and the typed stem. The existing
 192-character editor window takes priority. If the combined prompt exceeds
-240 model tokens, the request uses the editor alone.
+240 model tokens, the request uses the editor alone. Multi-word suggestions
+can start after the first word only when the prompt includes screen text.
+An empty or omitted prefix keeps the usual four-word minimum.
 
 The worker uses the loaded tokenizer to take the suffix once per context
 and model generation. A fixed prefix lets the existing KV and recurrent
@@ -191,9 +209,11 @@ Full checks the noisy out-of-order chat fixture, sensitive nodes, allowlist
 and editor exclusions, repeated typing events, same-package invalidation,
 late captures and requests, UTF-8 token boundaries, warm/cold score parity
 and statistics. Model-dependent checks report false if LFM is missing.
-On API 29+ `screenui` checks consent, dismissal, revocation and an actual
-Android node tree from a synthetic activity. Play checks installed services
-and class absence.
+The app filter tests cover classification, priority, search, hidden
+categories, system apps and access to selected apps. On API 29+
+`screenui` checks consent, labels, icons, filter changes, selection,
+revocation and an actual Android node tree from a synthetic activity.
+Play checks installed services and class absence.
 
 For the typing comparison, use an isolated test application ID starting
 with `org.lokey.app.fasttyping`, run `fasttypingprofile`, and follow the

@@ -7,4 +7,15 @@
     <string name="screen_agree">"Elfogadom"</string>
     <string name="screen_permission">"Kisegítő lehetőségek megnyitása"</string>
     <string name="screen_disclosure">"Amikor a billentyűzet nyitva van, az Android kisegítő szolgáltatásával a Lokey elolvashatja a kiválasztott alkalmazásokban látható szöveget, a privát beszélgetéseket is. A javaslatok bizalmas adatokat ismételhetnek meg. A szöveg csak a RAM-ban marad. A Lokey nem menti, nem osztja meg és nem tanul belőle. A hozzáférés visszavonásához itt kapcsolja ki a funkciót."</string>
+    <string name="screen_filters">"Szűrők"</string>
+    <string name="screen_top">"Elöl"</string>
+    <string name="screen_show">"Mutat"</string>
+    <string name="screen_hide">"Elrejt"</string>
+    <string name="screen_social">"Közösségi"</string>
+    <string name="screen_work">"Hatékonyság"</string>
+    <string name="screen_media">"Média és játékok"</string>
+    <string name="screen_bank">"Bankolás"</string>
+    <string name="screen_other">"Egyéb"</string>
+    <string name="screen_hide_system">"Rendszeralkalmazások elrejtése"</string>
+    <string name="screen_all">"Mindet mutat"</string>
 </resources>

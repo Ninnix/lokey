@@ -7,4 +7,15 @@
     <string name="screen_agree">"Strinjam se"</string>
     <string name="screen_permission">"Odpri nastavitve dostopnosti"</string>
     <string name="screen_disclosure">"Ko je tipkovnica odprta, Androidova storitev dostopnosti omogoča aplikaciji Lokey branje vidnega besedila v izbranih aplikacijah, tudi v zasebnih klepetih. Predlogi lahko ponovijo zaupne podatke. Besedilo ostane samo v delovnem pomnilniku. Lokey ga ne shrani, ne deli in se iz njega ne uči. Za preklic dostopa tukaj izklopite to funkcijo."</string>
+    <string name="screen_filters">"Filtri"</string>
+    <string name="screen_top">"Na vrh"</string>
+    <string name="screen_show">"Prikaži"</string>
+    <string name="screen_hide">"Skrij"</string>
+    <string name="screen_social">"Družabna omrežja"</string>
+    <string name="screen_work">"Produktivnost"</string>
+    <string name="screen_media">"Mediji in igre"</string>
+    <string name="screen_bank">"Bančništvo"</string>
+    <string name="screen_other">"Drugo"</string>
+    <string name="screen_hide_system">"Skrij sistemske aplikacije"</string>
+    <string name="screen_all">"Prikaži vse"</string>
 </resources>

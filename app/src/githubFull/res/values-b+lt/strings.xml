@@ -7,4 +7,15 @@
     <string name="screen_agree">"Sutinku"</string>
     <string name="screen_permission">"Atverti pritaikymo neįgaliesiems nustatymus"</string>
     <string name="screen_disclosure">"Kai klaviatūra atverta, „Android“ pritaikymo neįgaliesiems paslauga leidžia „Lokey“ skaityti pasirinktose programose matomą tekstą, įskaitant privačius pokalbius. Pasiūlymuose gali pasikartoti konfidenciali informacija. Tekstas lieka tik operatyviojoje atmintyje. „Lokey“ jo neišsaugo, juo nesidalija ir iš jo nesimoko. Norėdami atšaukti prieigą, čia išjunkite funkciją."</string>
+    <string name="screen_filters">"Filtrai"</string>
+    <string name="screen_top">"Viršuje"</string>
+    <string name="screen_show">"Rodyti"</string>
+    <string name="screen_hide">"Slėpti"</string>
+    <string name="screen_social">"Socialiniai tinklai"</string>
+    <string name="screen_work">"Našumas"</string>
+    <string name="screen_media">"Medija ir žaidimai"</string>
+    <string name="screen_bank">"Bankininkystė"</string>
+    <string name="screen_other">"Kita"</string>
+    <string name="screen_hide_system">"Slėpti sistemos programas"</string>
+    <string name="screen_all">"Rodyti viską"</string>
 </resources>

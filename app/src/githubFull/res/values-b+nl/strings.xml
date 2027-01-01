@@ -7,4 +7,15 @@
     <string name="screen_agree">"Ik ga akkoord"</string>
     <string name="screen_permission">"Toegankelijkheidsinstellingen openen"</string>
     <string name="screen_disclosure">"Als het toetsenbord open is, kan Lokey via de toegankelijkheidsservice van Android zichtbare tekst in de gekozen apps lezen, ook in privéchats. Suggesties kunnen vertrouwelijke gegevens herhalen. De tekst blijft alleen in het werkgeheugen. Lokey slaat de tekst niet op, deelt deze niet en leert er niet van. Schakel dit hier uit om de toegang in te trekken."</string>
+    <string name="screen_filters">"Filters"</string>
+    <string name="screen_top">"Boven"</string>
+    <string name="screen_show">"Toon"</string>
+    <string name="screen_hide">"Verberg"</string>
+    <string name="screen_social">"Sociaal"</string>
+    <string name="screen_work">"Productiviteit"</string>
+    <string name="screen_media">"Media en games"</string>
+    <string name="screen_bank">"Bankieren"</string>
+    <string name="screen_other">"Overig"</string>
+    <string name="screen_hide_system">"Systeemapps verbergen"</string>
+    <string name="screen_all">"Alles tonen"</string>
 </resources>

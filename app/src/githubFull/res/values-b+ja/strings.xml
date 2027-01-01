@@ -7,4 +7,15 @@
     <string name="screen_agree">"同意する"</string>
     <string name="screen_permission">"ユーザー補助の設定を開く"</string>
     <string name="screen_disclosure">"キーボードが開いている間、Lokey は Android のユーザー補助サービスを使い、選択したアプリに表示されたテキストを個人的なチャットも含めて読み取ります。候補に秘密の情報が含まれることがあります。テキストは RAM にのみ保持され、Lokey は保存、共有、学習に使用しません。アクセスを取り消すにはここでオフにしてください。"</string>
+    <string name="screen_filters">"フィルタ"</string>
+    <string name="screen_top">"先頭"</string>
+    <string name="screen_show">"表示"</string>
+    <string name="screen_hide">"非表示"</string>
+    <string name="screen_social">"ソーシャル"</string>
+    <string name="screen_work">"仕事効率化"</string>
+    <string name="screen_media">"メディアとゲーム"</string>
+    <string name="screen_bank">"銀行"</string>
+    <string name="screen_other">"その他"</string>
+    <string name="screen_hide_system">"システムアプリを隠す"</string>
+    <string name="screen_all">"すべて表示"</string>
 </resources>

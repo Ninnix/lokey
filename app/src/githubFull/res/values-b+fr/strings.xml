@@ -7,4 +7,15 @@
     <string name="screen_agree">"J’accepte"</string>
     <string name="screen_permission">"Ouvrir les paramètres d’accessibilité"</string>
     <string name="screen_disclosure">"Quand le clavier est ouvert, le service d’accessibilité d’Android permet à Lokey de lire le texte visible dans les applications choisies, y compris les conversations privées. Les suggestions peuvent reprendre des informations confidentielles. Le texte reste uniquement en mémoire vive. Lokey ne l’enregistre pas, ne le partage pas et n’en tire aucun apprentissage. Désactivez cette fonction ici pour révoquer l’accès."</string>
+    <string name="screen_filters">"Filtres"</string>
+    <string name="screen_top">"En tête"</string>
+    <string name="screen_show">"Afficher"</string>
+    <string name="screen_hide">"Masquer"</string>
+    <string name="screen_social">"Réseaux sociaux"</string>
+    <string name="screen_work">"Productivité"</string>
+    <string name="screen_media">"Médias et jeux"</string>
+    <string name="screen_bank">"Banque"</string>
+    <string name="screen_other">"Autres"</string>
+    <string name="screen_hide_system">"Masquer les applis système"</string>
+    <string name="screen_all">"Tout voir"</string>
 </resources>

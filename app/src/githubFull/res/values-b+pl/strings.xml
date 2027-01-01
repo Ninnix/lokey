@@ -7,4 +7,15 @@
     <string name="screen_agree">"Zgadzam się"</string>
     <string name="screen_permission">"Otwórz ustawienia ułatwień dostępu"</string>
     <string name="screen_disclosure">"Gdy klawiatura jest otwarta, usługa ułatwień dostępu Androida pozwala Lokey czytać widoczny tekst w wybranych aplikacjach, także w prywatnych rozmowach. Podpowiedzi mogą powtarzać poufne dane. Tekst pozostaje tylko w pamięci RAM. Lokey go nie zapisuje, nie udostępnia ani nie uczy się z niego. Aby cofnąć dostęp, wyłącz tę funkcję tutaj."</string>
+    <string name="screen_filters">"Filtry"</string>
+    <string name="screen_top">"Na górze"</string>
+    <string name="screen_show">"Pokaż"</string>
+    <string name="screen_hide">"Ukryj"</string>
+    <string name="screen_social">"Społecznościowe"</string>
+    <string name="screen_work">"Produktywność"</string>
+    <string name="screen_media">"Media i gry"</string>
+    <string name="screen_bank">"Bankowość"</string>
+    <string name="screen_other">"Inne"</string>
+    <string name="screen_hide_system">"Ukryj aplikacje systemowe"</string>
+    <string name="screen_all">"Pokaż wszystko"</string>
 </resources>

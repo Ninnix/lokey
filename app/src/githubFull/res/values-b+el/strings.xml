@@ -7,4 +7,15 @@
     <string name="screen_agree">"Συμφωνώ"</string>
     <string name="screen_permission">"Άνοιγμα ρυθμίσεων προσβασιμότητας"</string>
     <string name="screen_disclosure">"Όταν το πληκτρολόγιο είναι ανοιχτό, η υπηρεσία προσβασιμότητας του Android επιτρέπει στο Lokey να διαβάζει ορατό κείμενο στις επιλεγμένες εφαρμογές, ακόμη και σε ιδιωτικές συνομιλίες. Οι προτάσεις μπορεί να επαναλάβουν απόρρητα στοιχεία. Το κείμενο μένει μόνο στη RAM. Το Lokey δεν το αποθηκεύει, δεν το κοινοποιεί και δεν μαθαίνει από αυτό. Απενεργοποιήστε τη λειτουργία εδώ για ανάκληση της πρόσβασης."</string>
+    <string name="screen_filters">"Φίλτρα"</string>
+    <string name="screen_top">"Πάνω"</string>
+    <string name="screen_show">"Εμφάνιση"</string>
+    <string name="screen_hide">"Απόκρυψη"</string>
+    <string name="screen_social">"Κοινωνικά δίκτυα"</string>
+    <string name="screen_work">"Παραγωγικότητα"</string>
+    <string name="screen_media">"Μέσα και παιχνίδια"</string>
+    <string name="screen_bank">"Τράπεζες"</string>
+    <string name="screen_other">"Άλλες"</string>
+    <string name="screen_hide_system">"Απόκρυψη εφαρμογών συστήματος"</string>
+    <string name="screen_all">"Όλες"</string>
 </resources>

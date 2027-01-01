@@ -7,4 +7,15 @@
     <string name="screen_agree">"Погоджуюся"</string>
     <string name="screen_permission">"Відкрити налаштування спеціальних можливостей"</string>
     <string name="screen_disclosure">"Поки клавіатуру відкрито, служба спеціальних можливостей Android дозволяє Lokey читати видимий текст у вибраних застосунках, зокрема в приватних чатах. Підказки можуть повторювати конфіденційні дані. Текст залишається лише в оперативній пам’яті. Lokey не зберігає його, не передає й не навчається на ньому. Щоб відкликати доступ, вимкніть цю функцію тут."</string>
+    <string name="screen_filters">"Фільтри"</string>
+    <string name="screen_top">"Угорі"</string>
+    <string name="screen_show">"Показати"</string>
+    <string name="screen_hide">"Сховати"</string>
+    <string name="screen_social">"Соцмережі"</string>
+    <string name="screen_work">"Продуктивність"</string>
+    <string name="screen_media">"Медіа та ігри"</string>
+    <string name="screen_bank">"Банки"</string>
+    <string name="screen_other">"Інші"</string>
+    <string name="screen_hide_system">"Сховати системні програми"</string>
+    <string name="screen_all">"Показати всі"</string>
 </resources>

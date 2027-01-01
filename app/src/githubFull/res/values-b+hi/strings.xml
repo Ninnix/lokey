@@ -7,4 +7,15 @@
     <string name="screen_agree">"मैं सहमत हूँ"</string>
     <string name="screen_permission">"सुलभता सेटिंग खोलें"</string>
     <string name="screen_disclosure">"कीबोर्ड खुला होने पर Android की सुलभता सेवा से Lokey आपके चुने हुए ऐप्लिकेशन में दिखने वाला टेक्स्ट पढ़ सकता है। इसमें निजी चैट भी शामिल हैं। सुझावों में गोपनीय जानकारी दोहराई जा सकती है। टेक्स्ट सिर्फ़ RAM में रहता है। Lokey इसे सहेजता या साझा नहीं करता और इससे सीखता भी नहीं है। अनुमति वापस लेने के लिए इसे यहीं बंद करें।"</string>
+    <string name="screen_filters">"फ़िल्टर"</string>
+    <string name="screen_top">"ऊपर"</string>
+    <string name="screen_show">"दिखाएँ"</string>
+    <string name="screen_hide">"छिपाएँ"</string>
+    <string name="screen_social">"सोशल"</string>
+    <string name="screen_work">"उत्पादकता"</string>
+    <string name="screen_media">"मीडिया और गेम"</string>
+    <string name="screen_bank">"बैंकिंग"</string>
+    <string name="screen_other">"अन्य"</string>
+    <string name="screen_hide_system">"सिस्टम ऐप्लिकेशन छिपाएँ"</string>
+    <string name="screen_all">"सभी दिखाएँ"</string>
 </resources>

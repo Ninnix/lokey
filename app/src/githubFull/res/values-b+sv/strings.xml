@@ -7,4 +7,15 @@
     <string name="screen_agree">"Jag godkänner"</string>
     <string name="screen_permission">"Öppna tillgänglighetsinställningar"</string>
     <string name="screen_disclosure">"När tangentbordet är öppet kan Lokey läsa synlig text i valda appar via Androids tillgänglighetstjänst, även i privata chattar. Förslag kan upprepa känsliga uppgifter. Texten finns bara i arbetsminnet. Lokey sparar eller delar den inte och lär sig inte av den. Stäng av funktionen här för att återkalla åtkomsten."</string>
+    <string name="screen_filters">"Filter"</string>
+    <string name="screen_top">"Överst"</string>
+    <string name="screen_show">"Visa"</string>
+    <string name="screen_hide">"Dölj"</string>
+    <string name="screen_social">"Sociala medier"</string>
+    <string name="screen_work">"Produktivitet"</string>
+    <string name="screen_media">"Medier och spel"</string>
+    <string name="screen_bank">"Bank"</string>
+    <string name="screen_other">"Övriga"</string>
+    <string name="screen_hide_system">"Dölj systemappar"</string>
+    <string name="screen_all">"Visa alla"</string>
 </resources>

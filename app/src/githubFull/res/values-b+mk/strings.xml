@@ -7,4 +7,15 @@
     <string name="screen_agree">"Се согласувам"</string>
     <string name="screen_permission">"Отвори поставки за пристапност"</string>
     <string name="screen_disclosure">"Додека тастатурата е отворена, услугата за пристапност на Android му дозволува на Lokey да го чита видливиот текст во избраните апликации, вклучувајќи ги и приватните разговори. Предлозите може да повторат доверливи податоци. Текстот останува само во RAM. Lokey не го зачувува, не го споделува и не учи од него. За да го отповикате пристапот, исклучете ја функцијата тука."</string>
+    <string name="screen_filters">"Филтри"</string>
+    <string name="screen_top">"Горе"</string>
+    <string name="screen_show">"Прикажи"</string>
+    <string name="screen_hide">"Скриј"</string>
+    <string name="screen_social">"Социјални мрежи"</string>
+    <string name="screen_work">"Продуктивност"</string>
+    <string name="screen_media">"Медиуми и игри"</string>
+    <string name="screen_bank">"Банкарство"</string>
+    <string name="screen_other">"Други"</string>
+    <string name="screen_hide_system">"Скриј системски апликации"</string>
+    <string name="screen_all">"Прикажи ги сите"</string>
 </resources>

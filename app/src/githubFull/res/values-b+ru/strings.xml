@@ -7,4 +7,15 @@
     <string name="screen_agree">"Даю согласие"</string>
     <string name="screen_permission">"Открыть настройки специальных возможностей"</string>
     <string name="screen_disclosure">"Пока клавиатура открыта, служба специальных возможностей Android позволяет Lokey читать видимый текст в выбранных приложениях, в том числе в личных чатах. Подсказки могут повторять конфиденциальные данные. Текст остаётся только в оперативной памяти. Lokey не сохраняет его, не передаёт и не учится на нём. Чтобы отозвать доступ, отключите функцию здесь."</string>
+    <string name="screen_filters">"Фильтры"</string>
+    <string name="screen_top">"Вверх"</string>
+    <string name="screen_show">"Показать"</string>
+    <string name="screen_hide">"Скрыть"</string>
+    <string name="screen_social">"Соцсети"</string>
+    <string name="screen_work">"Продуктивность"</string>
+    <string name="screen_media">"Медиа и игры"</string>
+    <string name="screen_bank">"Банки"</string>
+    <string name="screen_other">"Другие"</string>
+    <string name="screen_hide_system">"Скрыть системные приложения"</string>
+    <string name="screen_all">"Показать все"</string>
 </resources>

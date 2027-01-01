@@ -4,11 +4,13 @@ import android.app.Instrumentation
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.view.View
 import android.view.ViewGroup
 import android.view.inspector.WindowInspector
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ListView
 import android.widget.Switch
 import android.widget.TextView
 import android.graphics.Rect
@@ -26,6 +28,30 @@ import java.util.concurrent.TimeUnit
 object ScreenChecks {
     fun live(test:Instrumentation,context:Context,model:String)=ScreenLive.run(test,context,model)
     private const val APP="test.messaging"
+    private fun appFilters() {
+        fun app(id:String,name:String,system:Boolean=false)=ScreenApp(id,name,screenGroup(id,name,-1,false,false),system)
+        val bank=app("com.example.finance","Banca locale")
+        val gmail=app("com.google.android.gm","Gmail",true)
+        val unknown=app("com.example.timer","Timer")
+        val apps=listOf(bank,unknown,app("com.facebook.orca","Messenger"),gmail,
+            app("org.telegram.messenger","Telegram"),app("com.whatsapp","WhatsApp"))
+        check(bank.group==ScreenGroup.Bank && gmail.group==ScreenGroup.Mail && unknown.group==ScreenGroup.Other)
+        check(screenGroup("x","Chat",-1,true,false)==ScreenGroup.Chat)
+        check(screenGroup("x","Mail",-1,false,true)==ScreenGroup.Mail)
+        check(screenGroup("x","Forum",ApplicationInfo.CATEGORY_SOCIAL,false,false)==ScreenGroup.Social)
+        check(screenGroup("com.revolut.revolut","Revolut",ApplicationInfo.CATEGORY_PRODUCTIVITY,false,false)==ScreenGroup.Bank)
+        val order=ScreenGroup.entries.associateWith { it.initial }.toMutableMap()
+        fun visible(system:Boolean=false,query:String="",chosen:Set<String> = emptySet())=apps.visibleApps(chosen,order,system,query)
+        check(visible().map { it.name }==listOf("WhatsApp","Gmail","Telegram","Messenger"))
+        check(gmail !in visible(system=true))
+        check(visible(query="TELE").single().name=="Telegram")
+        check(visible(chosen=setOf(bank.id)).first()==bank)
+        order[ScreenGroup.Chat]=2
+        order[ScreenGroup.Other]=0
+        order[ScreenGroup.Mail]=1
+        check(visible()==listOf(unknown,gmail))
+    }
+
     @Suppress("DEPRECATION")
     private fun extraction() {
         val screen=ScreenText(APP)
@@ -66,6 +92,7 @@ object ScreenChecks {
     @Suppress("DEPRECATION")
     fun run(test:Instrumentation,context:Context,ui:Boolean):JSONObject {
         extraction()
+        appFilters()
         val sandbox=object:ContextWrapper(context) {
             override fun getApplicationContext():Context=this
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("screen-check-$name",mode)
@@ -147,7 +174,7 @@ object ScreenChecks {
                 watch(null);check(ScreenContext.watching==null)
             }
             if(hasModel) inference(test,sandbox,prefs)
-            return JSONObject().put("extraction",true).put("consent",true).put("same_app_switch",hasModel).put("inference",hasModel)
+            return JSONObject().put("extraction",true).put("app_filters",true).put("consent",true).put("same_app_switch",hasModel).put("inference",hasModel)
         } finally {
             test.runOnMainSync { if(ScreenContext.service===service) service.onDestroy();watch(null) }
             store.edit().clear().commit()
@@ -188,6 +215,38 @@ object ScreenChecks {
                 button(R.string.screen_agree).performClick()
                 check(toggle.isChecked && prefs.screenContext && prefs.screenApps.isEmpty())
                 check(!button(R.string.screen_permission).isEnabled)
+                button(R.string.screen_filters).performClick()
+                button(R.string.screen_all).performClick()
+                check(prefs.screenApps.isEmpty())
+            }
+            fun picker(view:View):ListView? {
+                if(view is ListView) return view
+                if(view is ViewGroup) for(i in 0 until view.childCount) picker(view.getChildAt(i))?.let { return it }
+                return null
+            }
+            var ready=false
+            val deadline=SystemClock.uptimeMillis()+6000
+            while(!ready && SystemClock.uptimeMillis()<deadline) {
+                SystemClock.sleep(50)
+                test.runOnMainSync {
+                    val list=picker(button(R.string.ui_screen_apps,true).rootView) ?: return@runOnMainSync
+                    val row=list.getChildAt(0) as? Switch ?: return@runOnMainSync
+                    val item=row.tag as ScreenApp
+                    val icon=row.compoundDrawablesRelative[0] ?: return@runOnMainSync
+                    if(icon is android.graphics.drawable.ColorDrawable) return@runOnMainSync
+                    check(row.text.toString()==item.name+"\n"+activity.getString(item.group.label))
+                    check(!row.isChecked && icon.bounds.width()>0)
+                    row.performClick()
+                    check(prefs.screenApps==setOf(item.id) && button(R.string.screen_permission).isEnabled)
+                    row.performClick()
+                    check(prefs.screenApps.isEmpty())
+                    ready=true
+                }
+            }
+            check(ready) { "App picker did not display a labeled icon" }
+            test.runOnMainSync {
+                button(R.string.screen_filters).performClick()
+                button(R.string.ui_suggested).performClick()
                 button(R.string.ui_screen_apps,true).performClick()
                 prefs.screenApps=setOf(APP)
                 toggle.performClick()
@@ -210,7 +269,7 @@ object ScreenChecks {
                 check(root.packageName==context.packageName)
                 check(ScreenText(context.packageName).collect(root) { true }=="$a\n$b")
             } finally { root.release() }
-            return JSONObject().put("cancel_and_consent",true).put("empty_allowlist",true).put("revocation",true).put("android_nodes",true)
+            return JSONObject().put("cancel_and_consent",true).put("app_picker",true).put("empty_allowlist",true).put("revocation",true).put("android_nodes",true)
         } finally { test.runOnMainSync { activity.finish() } }
     }
 

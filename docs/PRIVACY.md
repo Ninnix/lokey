@@ -59,8 +59,14 @@ Screen context starts off with no apps selected. To enable it, read and
 accept the separate disclosure in Feel → Typing features, select individual
 apps under Apps to read and enable Lokey screen context in Android
 Accessibility. Lokey stores your consent and selected package names locally.
-Turn the switch off to clear these choices and stop the service. You can
+Turning the switch off clears these choices and stops the service. You can
 also revoke access in Android Settings.
+
+The app picker estimates categories locally from launcher details and the
+types of actions apps handle. Only your filter preferences are saved in
+addition to the choices above. Hiding a category does not revoke access
+to apps you already selected. Banking detection can miss apps. Review
+each selection before allowing access.
 
 While the keyboard shows the Screen context indicator in a supported field,
 Lokey uses Android accessibility events and visible text nodes in the selected

@@ -7,4 +7,15 @@
     <string name="screen_agree">"Piekrītu"</string>
     <string name="screen_permission">"Atvērt pieejamības iestatījumus"</string>
     <string name="screen_disclosure">"Kamēr tastatūra ir atvērta, Android pieejamības pakalpojums ļauj Lokey lasīt atlasītajās lietotnēs redzamo tekstu, arī privātās sarakstes. Ieteikumos var atkārtoties konfidenciāla informācija. Teksts paliek tikai operatīvajā atmiņā. Lokey to nesaglabā, neizplata un no tā nemācās. Lai atsauktu piekļuvi, šeit izslēdziet šo funkciju."</string>
+    <string name="screen_filters">"Filtri"</string>
+    <string name="screen_top">"Augšā"</string>
+    <string name="screen_show">"Rādīt"</string>
+    <string name="screen_hide">"Slēpt"</string>
+    <string name="screen_social">"Sociālie tīkli"</string>
+    <string name="screen_work">"Produktivitāte"</string>
+    <string name="screen_media">"Multivide un spēles"</string>
+    <string name="screen_bank">"Bankas"</string>
+    <string name="screen_other">"Citas"</string>
+    <string name="screen_hide_system">"Slēpt sistēmas lietotnes"</string>
+    <string name="screen_all">"Rādīt visas"</string>
 </resources>

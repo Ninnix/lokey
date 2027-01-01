@@ -7,4 +7,15 @@
     <string name="screen_agree">"أوافق"</string>
     <string name="screen_permission">"فتح إعدادات تسهيل الاستخدام"</string>
     <string name="screen_disclosure">"عند ظهور لوحة المفاتيح تتيح خدمة تسهيل الاستخدام في Android لتطبيق Lokey قراءة النص الظاهر في التطبيقات التي تختارها، بما فيه المحادثات الخاصة. قد تكرر الاقتراحات معلومات سرية. يبقى النص في الذاكرة المؤقتة فقط ولا يحفظه Lokey أو يشاركه أو يتعلم منه. أوقف الميزة هنا لإلغاء الوصول."</string>
+    <string name="screen_filters">"الفلاتر"</string>
+    <string name="screen_top">"أعلى"</string>
+    <string name="screen_show">"إظهار"</string>
+    <string name="screen_hide">"إخفاء"</string>
+    <string name="screen_social">"التواصل الاجتماعي"</string>
+    <string name="screen_work">"الإنتاجية"</string>
+    <string name="screen_media">"الوسائط والألعاب"</string>
+    <string name="screen_bank">"الخدمات المصرفية"</string>
+    <string name="screen_other">"أخرى"</string>
+    <string name="screen_hide_system">"إخفاء تطبيقات النظام"</string>
+    <string name="screen_all">"عرض الكل"</string>
 </resources>

@@ -7,4 +7,15 @@
     <string name="screen_agree">"Ich stimme zu"</string>
     <string name="screen_permission">"Bedienungshilfen öffnen"</string>
     <string name="screen_disclosure">"Bei geöffneter Tastatur kann Lokey über die Android-Bedienungshilfen sichtbaren Text in ausgewählten Apps lesen, auch in privaten Chats. Vorschläge können vertrauliche Angaben wiederholen. Der Text bleibt nur im Arbeitsspeicher. Lokey speichert und teilt ihn nicht und lernt nicht daraus. Schalte die Funktion hier aus, um den Zugriff zu beenden."</string>
+    <string name="screen_filters">"Filter"</string>
+    <string name="screen_top">"Oben"</string>
+    <string name="screen_show">"Zeigen"</string>
+    <string name="screen_hide">"Ausblenden"</string>
+    <string name="screen_social">"Soziale Medien"</string>
+    <string name="screen_work">"Produktivität"</string>
+    <string name="screen_media">"Medien und Spiele"</string>
+    <string name="screen_bank">"Banking"</string>
+    <string name="screen_other">"Andere"</string>
+    <string name="screen_hide_system">"System-Apps ausblenden"</string>
+    <string name="screen_all">"Alle zeigen"</string>
 </resources>

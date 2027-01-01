@@ -55,7 +55,7 @@ internal fun inputValidator(prefs:Prefs,input:EditText,message:String,box:View=i
     }
 }
 
-class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):Dialog(context) {
+class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null,list:ListView?=null):Dialog(context) {
     val ink=if(prefs.appLight) 0xff1c1d1e.toInt() else 0xfff5f0e7.toInt()
     val muted=if(prefs.appLight) 0xff6e6f6c.toInt() else 0xffa0a19e.toInt()
     val accent=if(prefs.appLight) 0xffff5a00.toInt() else 0xfff05c5e.toInt()
@@ -89,7 +89,7 @@ class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):D
         header.addView(button("×") { dismiss() }.apply { contentDescription=context.tr("Close %1\$s",title);background=null;textSize=24f;setTextColor(muted) },LinearLayout.LayoutParams(dp(44),dp(48)))
         panel.addView(header)
         if(preview!=null) panel.addView(preview,LinearLayout.LayoutParams(-1,-2))
-        val scroll=object:ScrollView(context) {
+        val scroll=list ?: object:ScrollView(context) {
             private val frame=Rect()
             override fun onMeasure(widthSpec:Int,heightSpec:Int) {
                 window?.decorView?.getWindowVisibleDisplayFrame(frame)
@@ -98,7 +98,7 @@ class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):D
                 super.onMeasure(widthSpec,MeasureSpec.makeMeasureSpec(minOf(dp(560),limit.coerceAtLeast(dp(100))),MeasureSpec.AT_MOST))
             }
         }.apply { isFillViewport=false;clipToPadding=preview!=null;setPadding(0,dp(8),0,dp(8));addView(body) }
-        panel.addView(scroll,LinearLayout.LayoutParams(-1,-2))
+        panel.addView(scroll,if(list==null) LinearLayout.LayoutParams(-1,-2) else LinearLayout.LayoutParams(-1,dp(360),1f))
         panel.addView(footer,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10) })
         val wrapper=FrameLayout(context).apply { setPadding(dp(12),0,dp(12),dp(12));addView(panel) }
         setContentView(wrapper)

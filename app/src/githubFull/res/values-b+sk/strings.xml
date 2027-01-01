@@ -7,4 +7,15 @@
     <string name="screen_agree">"Súhlasím"</string>
     <string name="screen_permission">"Otvoriť nastavenia prístupnosti"</string>
     <string name="screen_disclosure">"Keď je klávesnica otvorená, služba prístupnosti Androidu umožňuje aplikácii Lokey čítať viditeľný text vo vybraných aplikáciách vrátane súkromných rozhovorov. Návrhy môžu zopakovať dôverné údaje. Text zostáva iba v RAM. Lokey ho neukladá, nezdieľa ani sa z neho neučí. Prístup zrušíte vypnutím tejto funkcie tu."</string>
+    <string name="screen_filters">"Filtre"</string>
+    <string name="screen_top">"Hore"</string>
+    <string name="screen_show">"Zobraziť"</string>
+    <string name="screen_hide">"Skryť"</string>
+    <string name="screen_social">"Sociálne siete"</string>
+    <string name="screen_work">"Produktivita"</string>
+    <string name="screen_media">"Médiá a hry"</string>
+    <string name="screen_bank">"Bankovníctvo"</string>
+    <string name="screen_other">"Ostatné"</string>
+    <string name="screen_hide_system">"Skryť systémové aplikácie"</string>
+    <string name="screen_all">"Zobraziť všetko"</string>
 </resources>
