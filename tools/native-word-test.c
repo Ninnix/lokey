@@ -66,6 +66,11 @@ int main(void) {
     full_word=(struct word_step){.word="Tomorrow",.score=-1};
     keep_word(ranked,&found,&full_word,-1);
     assert(found==2 && !strcmp(ranked[0].word,"Tomorrow") && ranked[0].score==-1);
+    char output[COMPLETION_BYTES];
+    write_words(NULL,ranked,found,output);
+    assert(!strcmp(output,"Tomorrow\ntom\n"));
+    write_words(NULL,ranked,0,output);
+    assert(!*output);
     struct word_path pending[2]={0};
     assert(!words_settled(ranked,found,pending,0));
     struct phrase p={.word="See"};

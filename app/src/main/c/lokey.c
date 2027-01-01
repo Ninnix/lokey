@@ -749,16 +749,17 @@ static bool restore_text(const uint8_t *state,size_t size) {
 struct word_sink { JNIEnv *env;jobject target;jfloatArray scores; };
 static void write_words(const struct word_sink *sink,const struct completed_word *words,int count,char output[COMPLETION_BYTES]) {
     size_t used=0;output[0]=0;
+    bool scored=sink && sink->scores;
     float scores[COMPLETION_WORDS];
     int i=0;
     for(;i<count;i++) {
         if(words[i].score<words[0].score-5) break;
         size_t length=strlen(words[i].word);
         if(used+length+2>COMPLETION_BYTES) break;
-        if(sink->scores) scores[i]=words[i].score;
+        if(scored) scores[i]=words[i].score;
         memcpy(output+used,words[i].word,length);used+=length;output[used++]='\n';output[used]=0;
     }
-    if(sink->scores && i) {
+    if(scored && i) {
         int size=(*sink->env)->GetArrayLength(sink->env,sink->scores);
         (*sink->env)->SetFloatArrayRegion(sink->env,sink->scores,0,i<size?i:size,scores);
     }
@@ -794,7 +795,7 @@ static void complete(const char *context,const char *language,const char *prefix
     for(int i=0;i<count;i++) keep_path(paths,&pending,(struct word_path){.step=roots[i],.tokens={roots[i].token},.count=1},prefix_size);
     llama_token decoded[8];int decoded_count=0;
     double deadline=milliseconds()+240;
-    bool early=sink->target!=NULL;
+    bool early=sink && sink->target;
     for(int expanded=0;pending && expanded<48 && !atomic_load(&cancelled) && milliseconds()<deadline;expanded++) {
         if(early && words_settled(words,found,paths,pending)) {
             write_words(sink,words,FIRST_WORDS,output);send_words(sink,output);
@@ -839,7 +840,7 @@ static void complete(const char *context,const char *language,const char *prefix
         }
     }
     restore_text(state,state_size);free(state);
-    if(!(*sink->env)->ExceptionCheck(sink->env)) write_words(sink,words,found,output);
+    if(!sink || !(*sink->env)->ExceptionCheck(sink->env)) write_words(sink,words,found,output);
 }
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jfloatArray scores,jobject first) {
     (void)self;
@@ -1012,8 +1013,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_predict(JNIEnv *env,jobject 
         char *prefix=strdup(text+start);
         text[start]=0;
         if(prefix) {
-            const struct word_sink sink={.env=env};
-            complete(text,"English",prefix,0,&sink,output);
+            complete(text,"English",prefix,0,NULL,output);
             char *end=output;
             for(int i=0;i<3 && end;i++) { end=strchr(end,'\n');if(end) end++; }
             if(end) *end=0;
