@@ -2,16 +2,95 @@ package org.lokey.app
 
 import android.app.Instrumentation
 import android.content.Context
+import android.content.ContextWrapper
 import android.os.Debug
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.view.inspector.WindowInspector
 import org.json.JSONObject
+import org.json.JSONArray
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 object ScreenBench {
+    // Warm the same draft before each run to measure scheduling separately from prefill.
+    fun rapid(test:Instrumentation,id:String):JSONObject {
+        val context=test.targetContext
+        val sandbox=object:ContextWrapper(context) {
+            override fun getApplicationContext():Context=this
+            override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("rapid-$name",mode)
+        }
+        val store=sandbox.getSharedPreferences("lokey",0)
+        store.edit().clear().commit()
+        val prefs=Prefs(sandbox).apply { model=id;setupLanguage="English";layout="qwerty";autocorrect=false }
+        check(Models.selectedText(sandbox,prefs).id==id)
+        val engine=Prediction(sandbox,prefs)
+        val worker=Prediction::class.java.getDeclaredField("worker").run { isAccessible=true;get(engine) as ModelMemory.Worker }
+        val rows=JSONArray()
+        fun now()=SystemClock.elapsedRealtimeNanos()
+        try {
+            val warm=CountDownLatch(1)
+            test.runOnMainSync { engine.request("Thank you ",stable=true) { if(it.neural) warm.countDown() } }
+            check(warm.await(20,TimeUnit.SECONDS))
+            for((i,scene) in cases.withIndex()) for(k in 0..2) {
+                val (chat,draft,target)=scene
+                val mode=(i+k)%3
+                val next=when(mode) {
+                    0 -> draft+target.take(1).lowercase()
+                    1 -> "I am looking forward t"
+                    else -> draft
+                }
+                prefs.multiWord=mode==2
+                val ready=CountDownLatch(1)
+                test.runOnMainSync {
+                    engine.clear(chat)
+                    worker.execute {
+                        check(Native.prefill(chat+"\n"+draft.trimEnd(),"English"))
+                        ready.countDown()
+                    }
+                }
+                check(ready.await(15,TimeUnit.SECONDS))
+                var changed=false
+                var stale=false
+                if(mode!=2) {
+                    test.runOnMainSync { engine.request(draft,stable=true) { if(changed) stale=true } }
+                    SystemClock.sleep(55)
+                }
+                val done=CountDownLatch(1)
+                var first=0L
+                var phrase=0L
+                var words=emptyList<String>()
+                var offered=""
+                test.runOnMainSync {
+                    changed=true
+                    val start=now()
+                    engine.request(next,stable=true) { result ->
+                        check(result.before==next)
+                        if(result.neural) {
+                            if(first==0L) {
+                                first=now()-start
+                                words=result.words
+                                worker.execute(false) { done.countDown() }
+                            }
+                            if(result.words.lastOrNull()?.contains(' ')==true) {
+                                phrase=now()-start
+                                offered=result.words.last()
+                                check(mode==2 && offered.startsWith(words.first()+" "))
+                            }
+                        }
+                    }
+                }
+                check(done.await(15,TimeUnit.SECONDS)) { "No result at $i / $mode" }
+                test.waitForIdleSync()
+                check(!stale && first>0)
+                val expected=if(mode==1) "to" else target
+                rows.put(JSONArray(listOf(i,mode,first/1000,phrase/1000,words.indexOfFirst { it.equals(expected,true) }+1,JSONArray(words),offered)))
+            }
+            return JSONObject().put("rows",rows).put("device",Native.textBackend()).put("model",id)
+        } finally { test.runOnMainSync { engine.close() };store.edit().clear().commit() }
+    }
+
     // Paired replies deliberately have the same typed stem and different answers.
     private val cases=listOf(
         Triple("Please bring the telescope for tonight.", "I will bring the ", "telescope"),

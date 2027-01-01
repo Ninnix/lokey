@@ -61,12 +61,36 @@ object ResponsivenessChecks {
             check(singles(predict(stem+"t")))
             check(singles(predict(stem,disable=true)) && !prefs.multiWord)
             check(singles(predict(stem)))
+            val prompt="Please bring the telescope for tonight.\nI will bring the"
+            val options=arrayOf("telescope","guitar")
+            val original=Native.rank(prompt,"English",options)
+            val cancelled=Native.Search().apply { stopped=true;superseded=true }
+            check(Native.complete("Other draft","English","",search=cancelled).isEmpty())
+            check(Native.phrase(prompt,"English","telescope",search=cancelled).isEmpty())
+            val search=Native.Search()
+            var next=""
+            val pool=Native.complete(prompt,"English","",search=search) { first ->
+                search.first=first.substringBefore('\n')
+                search.continuation={ next=it }
+            }
+            check(next.startsWith("telescope ") && pool.startsWith("telescope\n"))
+            check(original.isNotEmpty() && Native.rank(prompt,"English",options,cachedOnly=true).contentEquals(original))
+            check(next==Native.phrase(prompt,"English","telescope"))
+            val interrupted=Native.Search()
+            var settled=""
+            val stopped=Native.complete(prompt,"English","",search=interrupted) { first ->
+                settled=first
+                interrupted.stopped=true
+            }
+            check(settled.isNotEmpty() && stopped.startsWith(settled))
+            check(Native.rank(prompt,"English",options,cachedOnly=true).contentEquals(original))
             Native.cancelText()
             check(Native.phrase(stem.trimEnd(),"English","to").isEmpty())
             Native.resetText()
             return JSONObject().put("default_off",true).put("enabled",true).put("disabled",true)
                 .put("four_word_threshold",true).put("contextual_first_word",true).put("sentence_reset",true)
-                .put("cancelled",true).put("first_preserved",true).put("backend",Native.textBackend())
+                .put("cancelled",true).put("first_preserved",true).put("early_phrase",true).put("prompt_restored",true)
+                .put("backend",Native.textBackend())
         } finally { test.runOnMainSync { engine.close() };store.edit().clear().commit() }
     }
 

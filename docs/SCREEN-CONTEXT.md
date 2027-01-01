@@ -93,8 +93,8 @@ actions or extra libraries are used.
 Only neural suggestion generation and ranking get the prefix, including
 short continuations if [Multi-word suggestions](KEYBOARD.md#multi-word-suggestions)
 is also enabled. The two switches are independent. Language
-selection, spelling, automatic correction and swipe decoding continue to
-use the editor. The model sees its usual language header, the most recent
+selection, spelling and automatic correction continue to use the editor.
+The model sees its usual language header, the most recent
 32 tokens of screen text, a newline, and the typed stem. The existing
 192-character editor window takes priority. If the combined prompt exceeds
 240 model tokens, the request uses the editor alone. Multi-word suggestions
@@ -119,6 +119,32 @@ cannot increase a path's log probability. The search continues to fill
 the cache. Corrections, ordinary learned completions and longer lists wait
 for their scores. One model update may replace the dictionary. A held
 touch defers that update until release and new input discards it.
+
+On a new keystroke the previous search can finish its leading words if
+the sentence still matches and the word continues its prefix. The new
+request looks them up by model, generation, boundary and prefix, then
+applies its own casing and ranking. Once those words settle, the worker
+yields to the new request. An incompatible edit stops the old search
+between decoding steps. Neither path resets the prompt. Changing editor
+or conversation still cancels the entire session and clears native state.
+
+With phrases enabled, the worker can extend the visible first word as
+soon as the first three settle. It restores the prompt before and after
+the continuation and resumes the remaining search. A new request stops
+the phrase even if it can reuse the single words. If fewer than three
+words qualify, the usual end-of-search rules apply. Paths below the
+existing five-unit log probability cutoff can be skipped entirely.
+
+### Swipe to type
+
+Swipe still generates up to 16 candidates from the gesture and local
+lexicon. With Screen context active, it can rank those candidates from
+the model's existing scores for the exact combined prompt. A cache miss
+uses the original editor-only scoring. The gesture never triggers a
+screen scan or a conversation prefill. The maximum advantage from the
+model is 2.24 gesture score units. Switching conversations discards the
+pending gesture, alternatives and queued swipes. See the [latency and
+swipe measurements](PREDICTION-RESPONSE.md).
 
 ### Learn from typing
 
@@ -281,5 +307,5 @@ were integrated separately in the common keyboard code.
 
 The early single-word callback and touch deferral come from Andrea Baccega's
 [`5060a6f`](https://github.com/vekexasia/lokey/commit/5060a6ff10045c2c184bf3b972c431bae69d44f0).
-The early callback publishes single words. The optional phrase decoder
-uses the same session checks after the model settles on those words.
+The search cancellation, reuse and early phrase changes also adapt
+`5060a6f`. Swipe ranking adapts the separate hunk in [`12860b9`](https://github.com/vekexasia/lokey/commit/12860b9857694d4ee9a7fc3d00fc2722da3596c5).

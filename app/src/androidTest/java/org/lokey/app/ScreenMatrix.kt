@@ -310,6 +310,103 @@ Tengo un poco de tiempo antes de salir."""
         }
     }
 
+    private fun keyboard():Map<Char,Glide.Point> {
+        val centers=mutableMapOf<Char,Glide.Point>()
+        for((row,keys) in listOf("qwertyuiop","asdfghjkl","zxcvbnm").withIndex())
+            keys.forEachIndexed { x,c -> centers[c]=Glide.Point(x+when(row) { 0 -> 0f;1 -> .5f;else -> 1.5f },row*1.35f) }
+        return centers
+    }
+
+    private fun trace(target:String,centers:Map<Char,Glide.Point>,seed:Int,noise:Float):List<Glide.Point> {
+        val random=kotlin.random.Random(seed)
+        fun offset()=(random.nextFloat()*2-1)*noise
+        val path=ArrayList<Glide.Point>()
+        for(c in Glide.fold(target)) {
+            val point=centers.getValue(c)
+            if(path.lastOrNull()!=point) path.add(point)
+        }
+        return path.map { Glide.Point(it.x+offset(),it.y+offset()) }
+    }
+
+    fun checkSwipe(test:Instrumentation,engine:Prediction) {
+        val centers=keyboard()
+        val path=trace("pizza",centers,703,.9f)
+        val before="Can I have some "
+        val screen=history(0,7,0)
+        var stale=false
+        fun swipe(chat:String,warm:Boolean):List<String> {
+            val ready=CountDownLatch(1)
+            test.runOnMainSync {
+                engine.clear(chat)
+                if(warm) engine.request(before,stable=true) { if(it.neural) ready.countDown() }
+            }
+            if(warm) check(ready.await(15,TimeUnit.SECONDS))
+            val done=CountDownLatch(1)
+            var choices=emptyList<String>()
+            test.runOnMainSync { engine.glide(before,path,centers) { choices=it;done.countDown() } }
+            check(done.await(15,TimeUnit.SECONDS))
+            return choices
+        }
+        val typed=swipe("",false)
+        check(typed.first()!="pizza" && swipe(screen,false)==typed)
+        check(swipe(screen,true).first()=="pizza")
+        test.runOnMainSync {
+            engine.glide(before,path,centers) { stale=true }
+            engine.clear("How about the guitar?")
+        }
+        check(swipe("",false)==typed && !stale)
+    }
+
+    // Keep the path and candidate set identical across histories, including deliberately bad advice.
+    fun swipes(context:Context,mode:String):JSONObject {
+        val (_,id,part)=mode.split('-')
+        val model=Models.text.first { it.id==id }
+        check(Native.loadText(Models.file(context,model).path,1))
+        val languages=Languages.shared(context)
+        val centers=keyboard()
+        val rows=JSONArray()
+        val group=part.toInt()
+        for(topic in 0..9) {
+            val (_,_,initial,answer)=scenes[group][topic].split('|')
+            val targets=answer.split(' ')
+            val language=replyLanguage(group,topic)
+            for(index in targets.indices.filter { targets[it].length>=3 }.take(2)) {
+                val target=targets[index]
+                val stem=(listOf(initial)+targets.take(index)).joinToString(" ")
+                val detected=languages.detect(stem,ModelLanguages.code(language))
+                val candidates=if(Languages.tokens(stem).size<2) languages.all.filter { it.code in listOf(detected.code,"en","it","es","fr") } else listOf(detected)
+                val traces=listOf(0f,.3f,.6f,.9f).mapIndexed { variant,noise ->
+                    val points=trace(target,centers,10000*group+100*topic+index*4+variant,noise)
+                    candidates.flatMap { Glide.decode(points,centers,languages.swipe(it)) }
+                        .sortedByDescending { it.score }.distinctBy { it.word }.take(16)
+                }
+                val pool=traces.flatten().map { it.word }.distinct()
+                check(pool.isNotEmpty())
+                fun rank(prompt:String):Map<String,Float> {
+                    val scores=Native.rank(prompt,detected.name,pool.toTypedArray())
+                    check(scores.size==pool.size && scores.all(Float::isFinite))
+                    return pool.zip(scores.toList()).toMap()
+                }
+                Native.resetText()
+                val baseline=rank(stem)
+                for(noise in 0..2) {
+                    Native.resetText()
+                    val prompt=Native.tokenSuffix(history(group,topic,noise),32).trim()+"\n"+stem
+                    check(Native.prefill(prompt,detected.name))
+                    val start=SystemClock.elapsedRealtimeNanos()
+                    val screen=rank(prompt)
+                    val us=(SystemClock.elapsedRealtimeNanos()-start)/1000
+                    for((variant,matches) in traces.withIndex()) {
+                        val scores=JSONArray()
+                        for(m in matches) scores.put(JSONArray(listOf(m.score,baseline.getValue(m.word),screen.getValue(m.word)).map { (it.toDouble()*10000).toInt() }))
+                        rows.put(JSONArray(listOf(topic,index,noise,variant,matches.indexOfFirst { it.word.equals(target,true) },us,scores)))
+                    }
+                }
+            }
+        }
+        return JSONObject().put("rows",rows).put("device",Native.textBackend()).put("model",id)
+    }
+
     fun run(context:Context,mode:String):JSONObject {
         val (_,id,backend,size,part)=mode.split('-')
         val model=Models.text.first { it.id==id }

@@ -6,13 +6,13 @@ import json
 import math
 import os
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 import subprocess
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('action',choices=['live','matrix','summary','personal','order'])
+parser.add_argument('action',choices=['live','matrix','summary','personal','order','rapid','swipes','replay'])
 parser.add_argument('--backend',choices=['cpu','htp'],default='cpu')
-parser.add_argument('--serial',help='Android device for live or matrix')
+parser.add_argument('--serial',help='Android device for instrumentation')
 parser.add_argument('--output',type=Path,default=Path('artifacts/screen-context'))
 args=parser.parse_args()
 out=args.output
@@ -116,8 +116,75 @@ def personal():
     data=json.dumps(raw,separators=(',',':'),ensure_ascii=False).encode()
     (out/f'personal-{args.backend}.json.gz').write_bytes(gzip.compress(data,mtime=0))
 
-if args.action=='live': live()
+def replay():
+    # All three scores are recorded in ten-thousandths. No model or phone is needed here.
+    def hit(row,column,cap):
+        target,_,pool=row[-3:]
+        if not pool: return 0
+        top=max(p[column] for p in pool)
+        def score(i):
+            delta=pool[i][column]-top
+            return pool[i][0]+(.28*max(-80000,delta) if cap else .16*delta)
+        order=sorted(range(len(pool)),key=score,reverse=True)
+        if cap: assert pool[0][0]-pool[order[0]][0]<=22400
+        return order.index(target)+1 if target in order else 0
+
+    def hits(ranks):
+        return str(ranks.count(1))+'/'+str(sum(0<r<=3 for r in ranks))
+
+    for model in ['lfm','qwen']:
+        for build in ['before','after']:
+            data=json.loads((out/build/f'rapid-{model}.json').read_text())
+            print(model,build,data['device'],'median and p95 ms, top1/top3, phrase count and median ms')
+            for mode,name in enumerate(['continue','replace','phrase']):
+                rows=[r for r in data['rows'] if r[1]==mode]
+                times=sorted(r[2]/1000 for r in rows)
+                phrases=[r[3]/1000 for r in rows if r[3]]
+                assert sorted(r[0] for r in rows)==list(range(20))
+                print(name,round(median(times),1),round(times[18],1),hits([r[4] for r in rows]),
+                      len(phrases),round(median(phrases),1) if phrases else '-')
+        data=json.loads(gzip.decompress((out/f'swipes-{model}.json.gz').read_bytes()))
+        assert len(data)==960 and len({tuple(r[:5]) for r in data})==960
+        print(model,'warm rank us',median(r[6] for r in data if r[4]==0))
+        print('swipes, n, top1/top3 for typed, fork, capped typed, capped screen, wins and losses vs typed')
+        for split in ['all','held-out']:
+            for noise in range(3):
+                rows=[r for r in data if r[3]==noise and (split=='all' or r[1]%2)]
+                ranks=[[hit(r,column,cap) for r in rows] for cap in [False,True] for column in [1,2]]
+                pairs=list(zip(ranks[0],ranks[-1]))
+                print(split,noise,len(rows),*map(hits,ranks),sum(a!=1 and b==1 for a,b in pairs),
+                      sum(a==1 and b!=1 for a,b in pairs))
+    archive=out/'native.json.gz'
+    if not archive.exists(): return
+    print('standalone, identical top1 / top3 / full lists, warm English median and mean ms before and after')
+    for pair,runs in json.loads(gzip.decompress(archive.read_bytes())).items():
+        old,new=[runs[tag]['trials']+runs[tag+'2']['trials'] for tag in ['fix','speed']]
+        assert len(old)==len(new)==54
+        assert all((a['pass'],a['prompt'])==(b['pass'],b['prompt']) for a,b in zip(old,new))
+        def same(n):
+            return sum(a['suggestions'].split()[:n]==b['suggestions'].split()[:n] for a,b in zip(old,new))
+        def times(trials):
+            warm=[r['ms'] for r in trials if r['pass'] and not r['prompt'].startswith(('Ciao',"C'é"))]
+            return round(median(warm),1),round(mean(warm),1)
+        print(pair,same(1),same(3),same(24),*times(old),*times(new))
+
+if args.action=='replay': replay()
+elif args.action=='live': live()
 elif args.action=='personal': personal()
+elif args.action in ('rapid','swipes'):
+    if args.backend!='cpu': parser.error('rapid and swipes use the CPU build')
+    for model in ['lfm','qwen']:
+        if args.action=='rapid':
+            cell=instrument('rapid-'+model)
+            assert cell['device']=='CPU' and len(cell['rows'])==60
+            (out/f'rapid-{model}.json').write_text(json.dumps(cell,separators=(',',':'))+'\n')
+        else:
+            data=[]
+            for group in range(4):
+                cell=instrument(f'swiperank-{model}-{group}')
+                assert cell['device']=='CPU'
+                data.extend([[group]+row for row in cell['rows']])
+            (out/f'swipes-{model}.json.gz').write_bytes(gzip.compress(json.dumps(data,separators=(',',':')).encode(),mtime=0))
 elif args.action=='order':
     for model in ['lfm','qwen']:
         cell=instrument('screenorder-'+model)

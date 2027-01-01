@@ -20,8 +20,8 @@ after just one word and a space. Single-word suggestions work throughout.
 
 Tap the last suggestion to insert the whole phrase when available. The first
 slot keeps the best single word, including for the Prediction spacebar
-action. The phrase can arrive after the single words. Holding a key
-defers the update, and typing new text discards it.
+action. The phrase can arrive as soon as the first three choices settle.
+Holding a key defers the update, and typing new text discards it.
 
 ## Enter and Done
 
@@ -66,7 +66,7 @@ Enable **Feel → Keyboard size → Neovim** for an extra row above the text key
 - Quick emojis show your six most used with **Learn from typing** on, or your six most recent with it off. Starter emojis fill any empty slots.
 - Hold the thin handle above predictions for 400 ms, then drag up/down to change keyboard height live between 85% and 120%. Release to save; a cancelled drag restores the prior height.
 - After three seconds without input, Enter becomes slightly wider over 180 ms. Letter rows stay fixed. Touching a key restores its standard size after release; no target moves beneath a held finger. Recording/resize gestures suspend idle expansion.
-- Feel → Swipe to type enables optional glide input (off by default). Slide across letters and lift for a word. Shape matching combines the detected language’s vocabulary with local model scores. Alternate words stay in predictions until typing continues. Short upward accent flicks, held accents, space-cursor movement, and voice gestures remain available. Swipe input respects one-letter Shift and Caps Lock. Stale editor results are rejected and consecutive swipes are queued.
+- Feel → Swipe to type enables optional glide input (off by default). Slide across letters and lift for a word. Shape matching combines the detected language’s vocabulary with local model scores. In GitHub Full, an active [Screen context](SCREEN-CONTEXT.md#swipe-to-type) can help resolve similar gestures when the model has already processed the conversation and draft. Alternate words stay in predictions until typing continues. Short upward accent flicks, held accents, space-cursor movement, and voice gestures remain available. Swipe input respects one-letter Shift and Caps Lock. Stale editor results are rejected and consecutive swipes are queued.
 
 Choose a mode under **Feel → Typing features → Spacebar action**.
 

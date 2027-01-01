@@ -310,12 +310,16 @@ object ScreenChecks {
         Native.cancelText()
         // Even an exact cached prompt must be inaccessible until the session resets.
         check(!Native.prefill("$chat\n","English"))
+        check(Native.rank("$chat\n","English",choices,cachedOnly=true).isEmpty())
         check(Native.complete("$chat\n","English","").isEmpty())
         Native.resetText()
         check(Native.prefill("$chat\n","English"))
         Native.rank("$chat\nI will","English",choices)
         val warm=Native.rank("$chat\n$stem","English",choices)
+        check(Native.rank("$chat\n$stem","English",choices,cachedOnly=true).contentEquals(warm))
+        check(Native.rank("Other conversation\n$stem","English",choices,cachedOnly=true).isEmpty())
         Native.resetText()
+        check(Native.rank("$chat\n$stem","English",choices,cachedOnly=true).isEmpty())
         val fresh=Native.rank("$chat\n$stem","English",choices)
         check(warm.size==2 && fresh.size==2 && warm.indices.all { kotlin.math.abs(warm[it]-fresh[it])<.001 })
         val engine=Prediction(context,prefs)
@@ -354,6 +358,7 @@ object ScreenChecks {
             }
             awaitResult(chat)
             check(!stale)
+            ScreenMatrix.checkSwipe(test,engine)
             check(stats.snapshot()==old)
             test.runOnMainSync { engine.clear() }
             SystemClock.sleep(150)
