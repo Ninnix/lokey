@@ -8,8 +8,17 @@ In **Feel → Typing features**, switch **Multi-word suggestions** on or
 off. It starts off in both builds and requires a downloaded text model.
 It works independently of Screen context and needs no additional permissions.
 
-After you type a space, Lokey may offer a two- or three-word continuation
-in the last suggestion slot. Tap it to insert the whole phrase. The first
+With typed text alone, Lokey waits for four words in the current sentence
+and a space. It may offer two words when the first scores highly and the
+model has fewer than three single words to offer. A new sentence or line
+starts the count over. [Tests on the OnePlus](PHRASES.md) found a small
+benefit for predictable expressions and little benefit for ordinary chat.
+
+In GitHub Full, when the model receives messages from
+[Screen context](SCREEN-CONTEXT.md), it can offer two or three words
+after just one word and a space. Single-word suggestions work throughout.
+
+Tap the last suggestion to insert the whole phrase when available. The first
 slot keeps the best single word, including for the Prediction spacebar
 action. The phrase can arrive after the single words. Holding a key
 defers the update, and typing new text discards it.

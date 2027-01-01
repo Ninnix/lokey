@@ -14,6 +14,50 @@ import kotlin.math.exp
 object PredictionChecks {
     private fun accelerators()=if(Native.npuAvailable()) listOf(1,2) else listOf(1)
 
+    // Collect each word boundary once. Replay the same candidates under every policy.
+    fun phraseBench(test:Instrumentation,mode:String):JSONObject {
+        val (_,id,part)=mode.split('-')
+        val model=Models.text.first { it.id==id }
+        val file=Models.file(test.targetContext,model)
+        check(Native.loadText(file.path,1) && Native.textBackend()=="CPU")
+        val replies=test.context.assets.open("phrase-replies.txt").bufferedReader().use { it.readLines() }
+        Native.complete("Hello","English","")
+        val rows=JSONArray()
+        fun now()=SystemClock.elapsedRealtimeNanos()
+        for((index,line) in replies.withIndex()) {
+            if(index/3%4!=part.toInt()) continue
+            val (language,_,reply)=line.split('|')
+            val tokens=reply.split(' ')
+            Native.resetText()
+            for(n in 1 until tokens.size) {
+                val stem=tokens.take(n).joinToString(" ")
+                val start=now()
+                var early=0L
+                val words=Native.complete(stem,language,"") { early=now() }.lines().filter { word ->
+                    Languages.valid(word) && (language!="English" || word.length>1 || Languages.lower(word) in listOf("a","i")) ||
+                        word in listOf("?",".","!")
+                }.distinctBy { Languages.lower(it) }.take(3)
+                val scores=Native.rank(stem,language,words.toTypedArray())
+                check(scores.size==words.size && scores.all(Float::isFinite))
+                val first=words.firstOrNull().orEmpty()
+                val ready=now()
+                val eligible=Languages.valid(first) && !first.equals(tokens[n-1],true)
+                val text=if(eligible) Native.phrase(stem,language,first) else ""
+                val end=now()
+                val phrase=if(text.length>24) text.substringBeforeLast(' ') else text
+                val parts=phrase.split(' ')
+                val valid=phrase.length<=24 && parts.size in 2..3 && parts.first()==first &&
+                    parts.all { Languages.valid(it) } && parts.distinctBy { Languages.lower(it) }.size==parts.size
+                fun ms(t:Long)=t/1000/1000.0
+                rows.put(JSONArray(listOf(index,n,JSONArray(words),if(valid) phrase else "",
+                    JSONArray(scores.toList()),ms((if(early!=0L) early else ready)-start),ms(ready-start),
+                    if(eligible) ms(end-ready) else null)))
+            }
+        }
+        check(rows.length()>0)
+        return JSONObject().put("model",model.filename).put("dotprod",Native.dotprod()).put("rows",rows)
+    }
+
     fun phraseCpu(context:Context):JSONObject {
         val report=JSONObject().put("dotprod",Native.dotprod())
         val prompts=listOf("I am looking forward","Thank you very","I will see you","Have a nice",

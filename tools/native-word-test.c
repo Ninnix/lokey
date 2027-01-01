@@ -73,6 +73,9 @@ int main(void) {
     assert(p.words==2 && !strcmp(p.text,"See you")); // No boundary yet for "tom".
     assert(phrase_piece(&p,"orrow") && !phrase_piece(&p,"."));
     assert(p.words==3 && !strcmp(p.text,"See you tomorrow"));
+    p=(struct phrase){.word="See",.two_words=true};
+    assert(phrase_word(&p) && phrase_piece(&p," you") && !phrase_piece(&p," tom"));
+    assert(p.words==2 && !strcmp(p.text,"See you"));
     p=(struct phrase){.word="suo"};
     assert(phrase_word(&p) && phrase_piece(&p," SUO") && !phrase_piece(&p," suo") && p.words==1);
     p=(struct phrase){.word="nice"};

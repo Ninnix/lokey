@@ -85,6 +85,7 @@ class KeyboardTest : Instrumentation() {
             }
             if(mode=="phrases") report.put(mode,ResponsivenessChecks.phrases(this,targetContext))
             if(mode=="phrasecpu") report.put(mode,PredictionChecks.phraseCpu(targetContext))
+            if(mode.startsWith("phrasebench-")) report.put(mode,PredictionChecks.phraseBench(this,mode))
             if(mode=="recordings") report.put("recordings",recordingsTest())
             if (mode == "all" || mode == "feedback") report.put("feedback", feedbackTest())
             if(mode=="feedbackready") report.put("feedbackready",feedbackTest())

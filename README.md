@@ -25,8 +25,9 @@ and a few small models chosen for work that belongs on a phone.
 ## What you can do
 
 * Get up to three complete-word suggestions, ranked from model probabilities.
-* Turn on [Multi-word suggestions](docs/KEYBOARD.md#multi-word-suggestions)
-  to offer a short phrase after a space. This starts off in both builds.
+* [Multi-word suggestions](docs/KEYBOARD.md#multi-word-suggestions) can
+  offer a phrase after four words, or after one word when the model has
+  screen context. This starts off in both builds.
 * In GitHub Full, optionally use visible messages in selected apps to guide
   suggestions. [Screen context](docs/SCREEN-CONTEXT.md) is off by default.
 * Hold Enter to dictate; slide up to keep recording or left to cancel.

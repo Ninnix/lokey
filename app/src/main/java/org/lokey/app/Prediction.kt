@@ -374,11 +374,17 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                             val prompt=modelContext(sentence,detected.name,epoch) ?: return@inference
                             if(ticket!=version.get()) return@inference
                             // Never put a phrase into the word cache, correction pool or key probabilities.
-                            fun extend(value:Result) {
+                            fun extend(value:Result,candidates:Int) {
                                 if(!phrases || ticket!=version.get() || !prefs.multiWord) return
                                 val first=value.words.firstOrNull() ?: return
                                 if(!Languages.valid(first) || ' ' in first || first.equals(sentence.substringAfterLast(' '),true)) return
-                                val text=Native.phrase(prompt,detected.name,first)
+                                // With only typed text, keep the neural choices and extend a strong first word.
+                                val typedOnly=prompt==sentence
+                                if(typedOnly && (candidates>=minOf(limit,3) ||
+                                        (value.wordScores[Languages.lower(first)] ?: return)<-.5)) return
+                                val clause=before.takeLastWhile { it !in ".!?;:\n\r…。！？؟" }
+                                if(Languages.tokens(clause).size<(if(typedOnly) 4 else 1)) return
+                                val text=Native.phrase(prompt,detected.name,first,twoWords=typedOnly)
                                 val phrase=if(text.length>24) text.substringBeforeLast(' ') else text
                                 val words=phrase.split(' ')
                                 if(phrase.length>24 || words.size !in 2..3 || words.first()!=first || !words.all { Languages.valid(it) } ||
@@ -388,7 +394,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                         callback(value.copy(words=value.words.take(limit-1)+phrase),true)
                                 }
                             }
-                            if(hit!=null && cached.size>=3) { extend(hit);return@inference }
+                            if(hit!=null && cached.size>=3) { extend(hit,cached.size);return@inference }
                             fun usable(text:String)=text.lines().filter { word ->
                                     (Languages.valid(word) && (detected.code!="en" || word.length>1 || Languages.lower(word) in listOf("a","i"))) ||
                                         (prefix.isEmpty() || complete) && word in listOf("?",".","!")
@@ -420,7 +426,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                 if(ticket!=version.get()) return@inference
                                 val value=render(scores,true,generated)
                                 deliver(value)
-                                if(generated.isNotEmpty()) extend(value)
+                                if(generated.isNotEmpty()) extend(value,generated.size)
                                 if(prefs.autocorrect && fixes.isNotEmpty() && ticket==version.get()) {
                                     val checked=evaluateCorrection(before,detected,if(prompt==sentence) generated else emptyList())
                                     if(checked?.correction!=value.correction) deliver(value.copy(correction=checked?.correction))

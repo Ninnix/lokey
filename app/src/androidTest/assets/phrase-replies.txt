@@ -1,0 +1,72 @@
+English|routine|Thank you so much for your help with this
+Italian|routine|Grazie mille per il tuo aiuto di questi giorni
+Spanish|routine|Muchas gracias por tu ayuda con todo esto
+English|routine|I hope you have a great day at work
+Italian|routine|Ti auguro una buona giornata e un buon lavoro
+Spanish|routine|Espero que tengas un buen día en el trabajo
+English|routine|Let me know if you need anything else
+Italian|routine|Fammi sapere se hai bisogno di una mano
+Spanish|routine|Avísame si necesitas algo más de la tienda
+English|routine|I am looking forward to seeing you again soon
+Italian|routine|Non vedo l'ora di tornare a casa stasera
+Spanish|routine|Tengo muchas ganas de volver a verte pronto
+English|routine|I will call you as soon as I get home
+Italian|routine|Ti chiamo appena arrivo a casa dopo il lavoro
+Spanish|routine|Te llamo en cuanto llegue a casa esta noche
+English|routine|I am on my way to the office now
+Italian|routine|Sto per uscire di casa e arrivo subito
+Spanish|routine|Ya estoy de camino a casa de mis padres
+English|routine|Could you please send me a copy of the receipt
+Italian|routine|Mi puoi mandare una copia della ricevuta per favore
+Spanish|routine|Me puedes enviar una copia de la factura por favor
+English|routine|Sorry for the late reply I was out all day
+Italian|routine|Scusa per il ritardo ma ero fuori tutto il giorno
+Spanish|routine|Perdona por el retraso estaba fuera todo el día
+English|chat|Do you want to go for a walk after dinner
+Italian|chat|Ti va di fare una passeggiata dopo cena
+Spanish|chat|Te apetece salir a dar un paseo después de cenar
+English|chat|I think we should wait until tomorrow morning to decide
+Italian|chat|Secondo me è meglio aspettare domani mattina per decidere
+Spanish|chat|Creo que deberíamos esperar hasta mañana para decidir
+English|chat|We could meet at the station in half an hour
+Italian|chat|Ci possiamo vedere alla stazione fra mezz'ora se vuoi
+Spanish|chat|Podemos quedar en la estación dentro de media hora
+English|chat|Did you get a chance to look at my message
+Italian|chat|Hai avuto modo di leggere il mio messaggio di ieri
+Spanish|chat|Has tenido tiempo de leer mi mensaje de ayer
+English|chat|I don't know if I can make it tonight
+Italian|chat|Non so se riesco a venire alla festa stasera
+Spanish|chat|No sé si voy a poder ir esta noche
+English|chat|We have a couple of things to do before leaving
+Italian|chat|Abbiamo ancora un paio di cose da fare prima di partire
+Spanish|chat|Nos quedan un par de cosas por hacer antes de salir
+English|chat|Is there anything I can do to help you today
+Italian|chat|C'è qualcosa che posso fare per aiutarti con la spesa
+Spanish|chat|Hay algo que pueda hacer para ayudarte con la compra
+English|chat|I'm going to be a little late for lunch
+Italian|chat|Mi sa che arrivo un po' in ritardo per pranzo
+Spanish|chat|Voy a llegar un poco tarde a la comida
+English|specific|I left your jacket on the chair behind the piano
+Italian|specific|Ho lasciato la tua giacca sulla sedia dietro il pianoforte
+Spanish|specific|Dejé tu chaqueta en la silla detrás del piano
+English|specific|The last train to Brighton leaves at seven tomorrow
+Italian|specific|L'ultimo treno per Firenze parte alle sette di domani
+Spanish|specific|El último tren a Sevilla sale mañana a las siete
+English|specific|Bring the green bag with the towels for swimming
+Italian|specific|Porta la borsa verde con gli asciugamani per la piscina
+Spanish|specific|Trae la bolsa verde con las toallas para la piscina
+English|specific|My sister wants to try the new pizza place nearby
+Italian|specific|Mia sorella vuole provare la nuova pizzeria qui vicino
+Spanish|specific|Mi hermana quiere probar la nueva pizzería del barrio
+English|specific|I moved the appointment with the dentist to next Tuesday
+Italian|specific|Ho spostato la visita dal dentista a martedì prossimo
+Spanish|specific|He cambiado la cita con el dentista al próximo martes
+English|specific|Can you pick up some fresh bread and two lemons
+Italian|specific|Puoi prendere del pane fresco e due limoni al mercato
+Spanish|specific|Puedes comprar un poco de pan y dos limones
+English|specific|Our flight got cancelled so we're taking the bus instead
+Italian|specific|Hanno cancellato il volo quindi prendiamo il pullman delle sei
+Spanish|specific|Han cancelado el vuelo así que vamos en autobús
+English|specific|The dog is asleep under the table in the garden
+Italian|specific|Il cane si è addormentato sotto il tavolo in giardino
+Spanish|specific|El perro se ha dormido bajo la mesa del jardín

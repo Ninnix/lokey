@@ -849,6 +849,7 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject
 struct phrase {
     char text[384],word[128];
     int words,pieces;
+    bool two_words;
 };
 static bool phrase_word(struct phrase *p) {
     char word[128];bool done;
@@ -866,7 +867,7 @@ static bool phrase_word(struct phrase *p) {
     if(end) p->text[end++]=' ';
     memcpy(p->text+end,word,size+1);
     p->word[0]=0;p->pieces=0;
-    return ++p->words<3;
+    return ++p->words<(p->two_words?2:3);
 }
 static bool phrase_piece(struct phrase *p,const char *part) {
     if(*part==' ') {
@@ -882,8 +883,8 @@ static bool phrase_piece(struct phrase *p,const char *part) {
     return false;
 }
 // Start with the settled single word. The continuation must not alter its cached state.
-static void phrase(const char *context,const char *language,const char *first,char output[COMPLETION_BYTES]) {
-    struct phrase p={0};
+static void phrase(const char *context,const char *language,const char *first,bool two_words,char output[COMPLETION_BYTES]) {
+    struct phrase p={.two_words=two_words};
     if(strlen(first)>=sizeof(p.word)) return;
     strcpy(p.word,first);
     if(!phrase_word(&p)) return;
@@ -916,11 +917,11 @@ static void phrase(const char *context,const char *language,const char *first,ch
     if(restore_text(state,state_size) && !atomic_load(&cancelled) && p.words>=2) strcpy(output,p.text);
     free(state);
 }
-JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_phrase(JNIEnv *env,jobject self,jstring context,jstring language,jstring word) {
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_phrase(JNIEnv *env,jobject self,jstring context,jstring language,jstring word,jboolean two_words) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
     char *text=utf(env,context),*lang=utf(env,language),*first=utf(env,word),output[COMPLETION_BYTES]="";
-    if(text_ctx && text && lang && first) phrase(text,lang,first,output);
+    if(text_ctx && text && lang && first) phrase(text,lang,first,two_words,output);
     jstring result=java_string(env,output);
     free(text);free(lang);free(first);
     model_touch(MODEL_TEXT);

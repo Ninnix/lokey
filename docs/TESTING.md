@@ -403,16 +403,20 @@ that Download is visible and no transfer starts.
 
 ## Model correctness
 
-`nativelibrary` verifies the loaded ARM64 runtime. `phrases` checks the
-default-off preference, enabling, disabling during a request, prefix
-filtering and cancellation with Qwen installed. `feel` exercises the
-translated switch. `fasttyping` covers deferred updates across release,
+`nativelibrary` verifies the loaded ARM64 runtime. With Qwen installed,
+`phrases` checks the default-off preference, the four-word threshold,
+sentence and line breaks, short replies with a synthetic conversation
+prefix, empty captures, the two-word limit, disabling during a request
+and cancellation. [Phrase replay](PHRASES.md) compares alternatives
+on 602 word boundaries per model with screen context absent.
+`feel` exercises the translated switch. `fasttyping` covers deferred updates across release,
 cancellation and a newer prediction. `fasttouch` runs the same touch and
 local prediction checks headlessly, omitting the live terminal editor.
 
 With both LFM2.5 350M and Qwen3.5 0.8B installed, `phrasecpu` runs the
-same twelve English prompts on each model. It compares the KV state
-after a continuation against the same incremental input without one.
+same twelve English prompts on each model. It calls the native decoder
+directly so even short prompts measure the cost of a phrase. It compares
+the KV state after a continuation against the same incremental input without one.
 Each row reports prefill, first result, full search and extra phrase
 time in milliseconds, the first word, the continuation and the maximum
 absolute log probability difference from a cold prompt. Build with

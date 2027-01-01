@@ -24,11 +24,11 @@ object ResponsivenessChecks {
         val engine=Prediction(sandbox,prefs)
         val worker=Prediction::class.java.getDeclaredField("worker").run { isAccessible=true;get(engine) as ModelMemory.Worker }
         val stem="I am looking forward "
-        fun predict(before:String,disable:Boolean=false):List<Prediction.Result> {
+        fun predict(before:String,disable:Boolean=false,screen:String=""):List<Prediction.Result> {
             val done=CountDownLatch(1)
             val seen=ArrayList<Prediction.Result>()
             test.runOnMainSync {
-                engine.clear()
+                engine.clear(screen)
                 engine.request(before,stable=true) { value ->
                     if(value.neural) {
                         if(disable) prefs.multiWord=false
@@ -46,10 +46,18 @@ object ResponsivenessChecks {
             check(singles(predict(stem)))
             prefs.multiWord=true
             check(Prefs(sandbox).multiWord)
+            val short="Thank you very "
+            check(singles(predict(short)))
+            check(singles(predict(stem.trimEnd()+". "+short)))
+            check(singles(predict(stem+"\n")))
+            check(singles(predict(short,screen="   ")))
+            check(!singles(predict("Thank ",screen="Happy birthday!"))) { "Missing short contextual phrase" }
+            check(singles(predict("Thank ")))
             val shown=predict(stem)
             val words=shown.last().words
-            check(words.last().startsWith(words.first()+" ") && words.last().split(' ').size in 2..3)
+            check(words.last().startsWith(words.first()+" ") && words.last().split(' ').size==2)
             check(shown.size<=2 && shown.first().words.take(2)==words.take(2))
+            check(singles(predict("Let me know if ")))
             check(singles(predict(stem+"t")))
             check(singles(predict(stem,disable=true)) && !prefs.multiWord)
             check(singles(predict(stem)))
@@ -57,6 +65,7 @@ object ResponsivenessChecks {
             check(Native.phrase(stem.trimEnd(),"English","to").isEmpty())
             Native.resetText()
             return JSONObject().put("default_off",true).put("enabled",true).put("disabled",true)
+                .put("four_word_threshold",true).put("contextual_first_word",true).put("sentence_reset",true)
                 .put("cancelled",true).put("first_preserved",true).put("backend",Native.textBackend())
         } finally { test.runOnMainSync { engine.close() };store.edit().clear().commit() }
     }
