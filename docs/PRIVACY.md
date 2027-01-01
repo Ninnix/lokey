@@ -83,6 +83,12 @@ the current context and cancels pending suggestions when it detects a change
 of conversation, app or editor, or when the keyboard closes. Detection depends
 on the events supplied by Android and the app.
 
+If you also enable Learn from typing, Lokey can use existing word counts
+to choose between closely scored suggestions. It checks only words the
+model already offered for the current language and layout. While Screen
+context is active, typing and accepting suggestions do not update your
+word or correction history. You can use either option on its own.
+
 ## Optional learning
 
 Learn from typing is disabled by default. When enabled in Feel, Lokey learns

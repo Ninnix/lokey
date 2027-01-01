@@ -1,10 +1,15 @@
 package org.lokey.app
 
+import android.app.Instrumentation
 import android.content.Context
+import android.content.ContextWrapper
 import android.os.Debug
 import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 // Clue, competing clue, initial reply, then six successive next-word targets.
 // The same reply follows all three histories, including deliberately bad advice.
@@ -143,6 +148,166 @@ Tengo un poco de tiempo antes de salir."""
         group==3 -> "Spanish"
         group==0 || group==2 && topic%2==0 -> "English"
         else -> "Italian"
+    }
+
+    // Record synthetic candidates once so every profile sees the same model search.
+    fun personal(context:Context,mode:String):JSONObject {
+        val (_,id,backend,part)=mode.split('-')
+        val model=Models.text.first { it.id==id }
+        check(Native.loadText(Models.file(context,model).path,if(backend=="cpu") 1 else 2))
+        check(Native.textBackend()==if(backend=="cpu") "CPU" else "HTP0")
+        Native.complete("See you","English","tom")
+        val rows=JSONArray()
+        fun now()=SystemClock.elapsedRealtimeNanos()
+        for(topic in 0..9) for(group in scenes.indices) {
+            if((topic/2+group)%4!=part.toInt()) continue
+            val language=replyLanguage(group,topic)
+            val (_,_,initial,answer)=scenes[group][topic].split('|')
+            val targets=answer.split(' ')
+            val later=(1..5).first { targets[it].length>=2 }
+            for(noise in -1..2) {
+                Native.resetText()
+                val chat=if(noise<0) "" else Native.tokenSuffix(history(group,topic,noise),32).trim()+"\n"
+                if(noise>=0) check(chat.length>1 && Native.prefill(chat,language))
+                for(step in 0..3) {
+                    val at=if(step<3) 0 else later
+                    val prompt=chat+(listOf(initial)+targets.take(at)).joinToString(" ")
+                    val target=Languages.lower(targets[at])
+                    val typed=target.take(if(step<3) minOf(step,target.length-1) else 1)
+                    if(step==2 && typed.length<2) continue
+                    val scores=FloatArray(24) { Float.NaN }
+                    var early=0L
+                    var settled:List<String>?=null
+                    var first:FloatArray?=null
+                    val start=now()
+                    val all=Native.complete(prompt,language,typed,scores=scores) {
+                        early=now()
+                        settled=it.trimEnd().lines()
+                        first=scores.copyOf(3)
+                    }.lines().filter { it.isNotBlank() }
+                    val end=now()
+                    if(settled!=null) {
+                        check(settled==all.take(3))
+                        check(first!!.contentEquals(scores.copyOf(3)))
+                    }
+                    val valid=all.indices.filter {
+                        val word=all[it]
+                        Languages.valid(word) && (language!="English" || word.length>1 || Languages.lower(word) in listOf("a","i")) ||
+                            typed.isEmpty() && word in listOf("?",".","!")
+                    }.distinctBy { Languages.lower(all[it]) }.take(3)
+                    val words=valid.map { all[it] }
+                    check(valid.all { scores[it].isFinite() })
+                    val ready=if(settled==words) early else end
+                    rows.put(JSONArray(listOf(topic,group,noise,step,language,target,typed,JSONArray(words),
+                        JSONArray(valid.map { scores[it] }), (ready-start)/1000,(end-start)/1000)))
+                }
+            }
+        }
+        return JSONObject().put("rows",rows).put("model",model.filename).put("device",Native.textBackend())
+    }
+
+    // Exercise the real prediction pipeline separately from the fixed-candidate replay.
+    fun order(test:Instrumentation,id:String):JSONObject {
+        val context=test.targetContext
+        check(context.packageName=="org.lokey.app.fasttyping.screencheck")
+        val dir=File(context.cacheDir,"screen-order").apply { mkdirs() }
+        val sandbox=object:ContextWrapper(context) {
+            override fun getApplicationContext():Context=this
+            override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("screen-order-$name",mode)
+            override fun getNoBackupFilesDir()=dir
+        }
+        val store=sandbox.getSharedPreferences("lokey",0)
+        store.edit().clear().putBoolean("learning",true).commit()
+        val prefs=Prefs(sandbox).apply { model=id;layout="qwerty";setupLanguage="English";autocorrect=false }
+        check(Models.selectedText(sandbox,prefs).id==id)
+        val learning=UsageLearning(sandbox,"lokey-test-screen-order") { true }
+        learning.awaitIdle();learning.erase()
+        val engine=Prediction(sandbox,prefs,learning)
+        val worker=Prediction::class.java.getDeclaredField("worker").run { isAccessible=true;get(engine) as ModelMemory.Worker }
+        val profile=UsageLearning::class.java.getDeclaredField("model").run { isAccessible=true;get(learning) as UsageModel }
+        val rows=JSONArray()
+        fun predict(chat:String,draft:String,personal:Boolean,target:String):JSONArray {
+            val done=CountDownLatch(1)
+            var result:Prediction.Result?=null
+            var at=0L
+            var ready=0L
+            test.runOnMainSync {
+                engine.clear(chat)
+                at=SystemClock.elapsedRealtimeNanos()
+                engine.request(draft,learningAllowed=personal,stable=true) { value ->
+                    if(value.neural && result==null) {
+                        ready=SystemClock.elapsedRealtimeNanos()
+                        result=value
+                        worker.execute(false) { done.countDown() }
+                    }
+                }
+            }
+            check(done.await(20,TimeUnit.SECONDS))
+            test.waitForIdleSync()
+            val words=checkNotNull(result).words
+            var cached:List<String>?=null
+            var elapsed=0L
+            test.runOnMainSync {
+                val start=SystemClock.elapsedRealtimeNanos()
+                engine.request(draft,learningAllowed=personal,stable=true) { if(it.neural) cached=it.words }
+                elapsed=SystemClock.elapsedRealtimeNanos()-start
+                engine.clear()
+                check(engine.latest==null && !engine.hasConversation)
+            }
+            return JSONArray(listOf(words.indexOfFirst { it.equals(target,true) }+1,(ready-at)/1000,
+                if(cached==null) -1 else elapsed/1000,cached?.firstOrNull()==words.firstOrNull()))
+        }
+        try {
+            fun train(file:String,add:(String,String,String)->Unit) {
+                test.context.assets.open(file).bufferedReader().useLines { lines ->
+                    for(line in lines) {
+                        val (language,count,text)=line.split('|')
+                        for(word in text.split(' ')) add("qwerty:"+ModelLanguages.code(language),count,word)
+                    }
+                }
+            }
+            train("phrase-replies.txt") { scope,_,word -> learning.learn(scope,word) }
+            train("personal-words.txt") { scope,count,word -> repeat(count.toInt()) { learning.learn(scope,word) } }
+            learning.flush()
+            val file=File(dir,"usage-learning.bin")
+            val saved=if(file.exists()) file.readBytes() else null
+            val old=profile.snapshot()
+            check(old.isNotEmpty())
+            val sample=listOf("time","train","test")
+            val scores=mapOf("time" to -2f,"train" to -2.6f,"test" to -2.8f)
+            val timing=LongArray(1100) {
+                val start=SystemClock.elapsedRealtimeNanos()
+                val ordered=learning.reorder("qwerty:en",sample,scores,3,1)
+                val elapsed=SystemClock.elapsedRealtimeNanos()-start
+                check(ordered.first()=="train" && ordered.toSet()==sample.toSet())
+                elapsed
+            }.drop(100).sorted()
+            predict("Are we meeting tonight?","See you t",true,"tomorrow")
+            for(topic in 0..9) for(group in scenes.indices) {
+                prefs.setupLanguage=replyLanguage(group,topic)
+                val (_,_,initial,answer)=scenes[group][topic].split('|')
+                val target=answer.substringBefore(' ')
+                val draft=initial+" "+Languages.lower(target).take(1)
+                val noise=(group+topic)%3
+                val results=Array(4) { JSONArray() }
+                for(i in results.indices) {
+                    val mode=(i+topic+group)%4
+                    results[mode]=predict(if(mode<2) "" else history(group,topic,noise),draft,mode%2==1,target)
+                }
+                rows.put(JSONArray(listOf(topic,group,noise,JSONArray(results.toList()))))
+            }
+            learning.flush()
+            check(profile.snapshot()==old)
+            check(if(saved==null) !file.exists() else saved.contentEquals(file.readBytes()))
+            learning.erase()
+            check(learning.reorder("qwerty:en",sample,scores,3,1)==sample)
+            return JSONObject().put("rows",rows).put("model",id).put("device",Native.textBackend())
+                .put("profile_unchanged",true).put("encrypted_file_checked",saved!=null)
+                .put("reorder_ns",JSONArray(listOf(timing[499],timing[949])))
+        } finally {
+            test.runOnMainSync { engine.close() }
+            learning.erase();learning.close();store.edit().clear().commit();dir.deleteRecursively()
+        }
     }
 
     fun run(context:Context,mode:String):JSONObject {

@@ -746,14 +746,21 @@ static bool restore_text(const uint8_t *state,size_t size) {
     return false;
 }
 #define FIRST_WORDS 3
-struct word_sink { JNIEnv *env;jobject target; };
-static void write_words(const struct completed_word *words,int count,char output[COMPLETION_BYTES]) {
+struct word_sink { JNIEnv *env;jobject target;jfloatArray scores; };
+static void write_words(const struct word_sink *sink,const struct completed_word *words,int count,char output[COMPLETION_BYTES]) {
     size_t used=0;output[0]=0;
-    for(int i=0;i<count;i++) {
+    float scores[COMPLETION_WORDS];
+    int i=0;
+    for(;i<count;i++) {
         if(words[i].score<words[0].score-5) break;
         size_t length=strlen(words[i].word);
         if(used+length+2>COMPLETION_BYTES) break;
+        if(sink->scores) scores[i]=words[i].score;
         memcpy(output+used,words[i].word,length);used+=length;output[used++]='\n';output[used]=0;
+    }
+    if(sink->scores && i) {
+        int size=(*sink->env)->GetArrayLength(sink->env,sink->scores);
+        (*sink->env)->SetFloatArrayRegion(sink->env,sink->scores,0,i<size?i:size,scores);
     }
 }
 // Extending a path only lowers its score: words above every pending path keep their place.
@@ -787,11 +794,12 @@ static void complete(const char *context,const char *language,const char *prefix
     for(int i=0;i<count;i++) keep_path(paths,&pending,(struct word_path){.step=roots[i],.tokens={roots[i].token},.count=1},prefix_size);
     llama_token decoded[8];int decoded_count=0;
     double deadline=milliseconds()+240;
+    bool early=sink->target!=NULL;
     for(int expanded=0;pending && expanded<48 && !atomic_load(&cancelled) && milliseconds()<deadline;expanded++) {
-        if(sink && words_settled(words,found,paths,pending)) {
-            write_words(words,FIRST_WORDS,output);send_words(sink,output);
+        if(early && words_settled(words,found,paths,pending)) {
+            write_words(sink,words,FIRST_WORDS,output);send_words(sink,output);
             if((*sink->env)->ExceptionCheck(sink->env)) break;
-            sink=NULL;
+            early=false;
         }
         struct word_path path=paths[0];
         memmove(paths,paths+1,(size_t)--pending*sizeof(*paths));
@@ -831,14 +839,14 @@ static void complete(const char *context,const char *language,const char *prefix
         }
     }
     restore_text(state,state_size);free(state);
-    write_words(words,found,output);
+    if(!(*sink->env)->ExceptionCheck(sink->env)) write_words(sink,words,found,output);
 }
-JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jobject first) {
+JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jfloatArray scores,jobject first) {
     (void)self;
     pthread_mutex_lock(&text_mutex);
     char *text=utf(env,context),*lang=utf(env,language),*start=utf(env,prefix),output[COMPLETION_BYTES]="";
-    struct word_sink sink={env,first};
-    if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,first?&sink:NULL,output);
+    struct word_sink sink={env,first,scores};
+    if(text_ctx && text && lang && start) complete(text,lang,start,edits?1:0,&sink,output);
     jstring result=(*env)->ExceptionCheck(env)?NULL:java_string(env,output);
     free(text);free(lang);free(start);
     model_touch(MODEL_TEXT);
@@ -1004,7 +1012,8 @@ JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_predict(JNIEnv *env,jobject 
         char *prefix=strdup(text+start);
         text[start]=0;
         if(prefix) {
-            complete(text,"English",prefix,0,NULL,output);
+            const struct word_sink sink={.env=env};
+            complete(text,"English",prefix,0,&sink,output);
             char *end=output;
             for(int i=0;i<3 && end;i++) { end=strchr(end,'\n');if(end) end++; }
             if(end) *end=0;

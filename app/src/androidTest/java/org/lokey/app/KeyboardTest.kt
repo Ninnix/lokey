@@ -119,6 +119,8 @@ class KeyboardTest : Instrumentation() {
             if(mode=="screenbudget") report.put(mode,ScreenBench.budgets(targetContext))
             if(mode=="screenletter") report.put(mode,ScreenMatrix.firstLetter(targetContext))
             if(mode.startsWith("screenmatrix-")) report.put(mode,ScreenMatrix.run(targetContext,mode))
+            if(mode.startsWith("screenpersonal-")) report.put(mode,ScreenMatrix.personal(targetContext,mode))
+            if(mode.startsWith("screenorder-")) report.put(mode,ScreenMatrix.order(this,mode.substringAfter('-')))
             if(mode.startsWith("screenbench-") || mode.startsWith("screenlong-"))
                 report.put(mode,ScreenBench.run(this,targetContext,mode.substringAfter("-").toInt(),mode.startsWith("screenlong-")))
             if(mode=="fasttyping" || mode=="fasttouch") report.put(mode,FastTypingChecks.run(this,targetContext,mode=="fasttyping"))

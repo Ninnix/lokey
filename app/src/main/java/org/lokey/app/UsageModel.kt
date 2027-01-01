@@ -30,6 +30,23 @@ class UsageModel(private val day:()->Int={ (System.currentTimeMillis()/86400000)
         val value=Languages.lower(typed)
         entries.values.removeAll { it.scope==scope && it.typed==value }
     }
+    // Look up only words the model already offered. Never prune or touch the profile here.
+    internal fun preferred(scope:String,words:List<String>,scores:Map<String,Float>,limit:Int,typed:Int):Int {
+        if(words.size<2 || limit<2 || words.first().firstOrNull()?.isLetter()!=true) return 0
+        val cap=if(typed==1) 1.0 else .25
+        var best=0
+        var high=Double.NEGATIVE_INFINITY
+        for(i in 0 until minOf(limit,3,words.size)) {
+            val word=words[i]
+            val score=scores[word] ?: break
+            if(!score.isFinite()) return 0
+            val entry=entries[key(scope,"",Languages.lower(word))]
+            val count=if(entry!=null && day()-entry.seen<=90) weight(entry) else 0.0
+            val adjusted=score+if(count>=3) cap*minOf(1.0,ln(count)/ln(8.0)) else 0.0
+            if(adjusted>high) { high=adjusted;best=i }
+        }
+        return best
+    }
     fun candidates(scope:String,prefix:String):List<Pair<String,Double>> {
         prune()
         val typed=Languages.lower(prefix)

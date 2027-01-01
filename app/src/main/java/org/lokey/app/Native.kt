@@ -24,7 +24,7 @@ object Native {
     external fun predict(text: String): String
     external fun rank(context: String, language: String, words: Array<String>): FloatArray
     fun interface Words { fun words(value:String) }
-    external fun complete(context:String,language:String,prefix:String,edits:Int=0,first:Words?=null):String
+    external fun complete(context:String,language:String,prefix:String,edits:Int=0,scores:FloatArray?=null,first:Words?=null):String
     external fun phrase(context:String,language:String,first:String,twoWords:Boolean=false):String
     external fun score(context:String,language:String,words:Array<String>):FloatArray
     external fun letters(): FloatArray

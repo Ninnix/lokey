@@ -1,0 +1,9 @@
+English|16|train office coffee pizza hotel work dinner music city park station morning school home
+English|8|passport tickets garden library keys report table team room meeting shop trip book car
+English|4|flight beach theater pass concert tea email bread parkway sandwich kitchen football movie
+Italian|16|treno ufficio caffè pizza albergo lavoro cena musica città parco stazione mattina scuola casa
+Italian|8|passaporto biglietti giardino biblioteca chiavi documento tavolo squadra stanza riunione negozio viaggio libro macchina
+Italian|4|volo spiaggia teatro concerto tè posta pane panino cucina calcio film pasta patate
+Spanish|16|tren oficina café pizza hotel trabajo cena música ciudad parque estación mañana escuela casa
+Spanish|8|pasaporte entradas jardín biblioteca llaves informe mesa equipo habitación reunión tienda viaje libro coche
+Spanish|4|vuelo playa teatro concierto té correo pan bocadillo cocina fútbol película pasta patatas

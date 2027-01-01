@@ -47,7 +47,8 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     private val stats by lazy { TypingStats.shared(context) }
     private var checkedBefore:String?=null
     private var checkedCorrection:Result?=null
-    private data class WordCache(val boundary:String,val language:String,val prefix:String,val words:Map<String,List<String>>,val model:String,val session:Int,val scores:Map<String,Double>,val letters:Map<String,FloatArray>)
+    private data class WordCache(val boundary:String,val language:String,val prefix:String,val words:Map<String,List<String>>,val model:String,val session:Int,
+        val scores:Map<String,Double>,val letters:Map<String,FloatArray>,val completed:Map<String,Float>)
     @Volatile private var wordCaches=emptyList<WordCache>()
     private fun wordContext(text:String)=text.trimEnd().takeLast(192)
     // Only the worker touches the tokenized prefix. It belongs to one editor generation.
@@ -57,6 +58,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         var model=-1L
     }
     @Volatile private var conversation:Conversation?=null
+    internal val hasConversation get()=conversation!=null
     // Prefill survives a keystroke, never a change of editor or conversation.
     private fun prefill(chat:Conversation,script:String?) {
         if(chat.started) return
@@ -91,7 +93,8 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         return wordCaches.filter { it.session==session.get() && it.boundary==wordContext(boundary) && (language==null || it.language==language) && it.model==identity && typed.startsWith(it.prefix) }
             .map { cache -> cache to cache.words[typed].orEmpty() }.maxByOrNull { it.second.size }
     }
-    private fun remember(boundary:String,prefix:String,language:String,words:List<String>,epoch:Int,scores:Map<String,Double> = emptyMap()) {
+    private fun remember(boundary:String,prefix:String,language:String,words:List<String>,epoch:Int,scores:Map<String,Double> = emptyMap(),
+                         completed:Map<String,Float> = emptyMap()) {
         // Build all prefix states on the worker so a tap never scans or scores words.
         val index=HashMap<String,MutableList<String>>()
         for(word in words) {
@@ -99,7 +102,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             for(end in 0..folded.length) index.getOrPut(folded.take(end)) { ArrayList() }.add(word)
         }
         val letters=index.mapValues { (prefix,matches) -> AdaptiveKeys.probabilities(prefix,matches.mapNotNull { word -> scores[word]?.let { word to it } }) }
-        val cache=WordCache(wordContext(boundary),language,key(prefix),index,loaded,epoch,scores,letters)
+        val cache=WordCache(wordContext(boundary),language,key(prefix),index,loaded,epoch,scores,letters,completed)
         synchronized(this) {
             if(epoch==session.get()) wordCaches=(listOf(cache)+wordCaches.filter { it.boundary!=cache.boundary || it.language!=language || it.prefix!=cache.prefix }).take(4)
         }
@@ -202,9 +205,9 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         checkedBefore=before;checkedCorrection=answer
         return answer
     }
-    private fun complete(model:Models.Model,stem:String,language:String,prefix:String,edits:Int,track:Boolean,first:Native.Words?=null):String {
+    private fun complete(model:Models.Model,stem:String,language:String,prefix:String,edits:Int,track:Boolean,scores:FloatArray?=null,first:Native.Words?=null):String {
         val start=if(track) SystemClock.elapsedRealtimeNanos() else 0L
-        val result=Native.complete(stem,language,prefix,edits,first)
+        val result=Native.complete(stem,language,prefix,edits,scores,first)
         if(track) {
             val elapsed=SystemClock.elapsedRealtimeNanos()-start
             if(result.isNotBlank()) stats.sample(model.id,elapsed)
@@ -248,7 +251,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     fun request(before:String,neuralAllowed:Boolean=true,script:String?=null,learningAllowed:Boolean=false,stable:Boolean=false,limit:Int=3,trackTiming:Boolean=false,callback:(Result)->Unit) {
         val ticket=version.incrementAndGet()
         pending?.let { main.removeCallbacks(it) }
-        val contextual=conversation!=null && neuralAllowed
+        val contextual=hasConversation
         val deadline=SystemClock.uptimeMillis()+85
         var fallback:Result?=null
         var shown:Result?=null
@@ -268,7 +271,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         // Give warm inference a short window. A late result can still seed the next prefix.
         val timeout=Runnable { if(ticket==version.get()) fallback?.let(::publish) }
         if(stable) main.postAtTime(timeout,deadline)
-        requestBase(before,neuralAllowed,script,learningAllowed && !contextual,ticket,stable,limit,trackTiming && !contextual) { result,finished ->
+        requestBase(before,neuralAllowed,script,learningAllowed && !contextual,learningAllowed && contextual,ticket,stable,limit,trackTiming && !contextual) { result,finished ->
             val personal=if(learningAllowed && !contextual) learning.personalize(result,scope(result.language),limit) else result
             val value=if(languageData.isInitialized()) languages.spelling(personal,prefs.autocorrect,limit) else personal
             latest=value
@@ -281,7 +284,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             }
         }
     }
-    private fun requestBase(before:String,neuralAllowed:Boolean,script:String?,learningAllowed:Boolean,ticket:Int,stable:Boolean,limit:Int,trackTiming:Boolean,callback:(Result,Boolean)->Unit) {
+    private fun requestBase(before:String,neuralAllowed:Boolean,script:String?,learningAllowed:Boolean,readOnly:Boolean,ticket:Int,stable:Boolean,limit:Int,trackTiming:Boolean,callback:(Result,Boolean)->Unit) {
         cleared.set(false)
         if(neuralAllowed) Native.touchModel(ModelMemory.TEXT)
         if(neuralAllowed && before.isEmpty()) conversation?.let { prefill(it,script) }
@@ -290,9 +293,12 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         val localOnly=neuralAllowed && Models.text.none { Models.ready(context,it) }
         val epoch=session.get()
         val typed=Languages.prefix(before)
+        // Keep the original ranking in the cache. A new prefix or an erased profile can change the winner.
+        fun ordered(words:List<String>,code:String,completed:Map<String,Float>)=
+            if(readOnly && completed.isNotEmpty()) learning.reorder(scope(code),words,completed,limit,typed.length) else words
         val instant=if(neuralAllowed) cached(before.dropLast(typed.length).trimEnd(),typed) else null
         if(instant!=null && instant.second.isNotEmpty()) {
-            val words=instant.second.take(limit).map { Languages.casing(it,typed,instant.first.language) }
+            val words=ordered(instant.second,instant.first.language,instant.first.completed).take(limit).map { Languages.casing(it,typed,instant.first.language) }
             val letters=instant.first.letters[key(typed)]?.copyOf() ?: FloatArray(26)
             val result=Result(before,words,letters,instant.first.language,true,wordScores=instant.first.scores.mapKeys { Languages.lower(it.key) })
             callback(result,true)
@@ -332,14 +338,16 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                 if ((complete || prefix.isEmpty()) && Languages.tokens(sentence).isNotEmpty() && sentence.lastOrNull() !in listOf('.', '?', '!'))
                     for(mark in listOf("?",".","!")) if(pool.none { it.word==mark }) pool.add(Languages.Choice(mark,3.4))
                 val fixes = if(prefs.autocorrect) contraction?.let { listOf(it) } ?: if(pool.isEmpty()) languages.corrections(detected,prefix) else emptyList() else emptyList()
-                fun render(scores: FloatArray?, neural: Boolean, generated:List<String> = emptyList(),cachedScores:Map<String,Double> = emptyMap()): Result {
+                fun render(scores: FloatArray?, neural: Boolean, generated:List<String> = emptyList(),cachedScores:Map<String,Double> = emptyMap(),
+                           completed:Map<String,Float> = emptyMap()): Result {
                     fun score(choice: Languages.Choice, index: Int) = choice.prior + (scores?.getOrNull(index)?.toDouble() ?: 0.0)
                     val ranked=(if(neural) pool else pool.subList(0,localCount)).mapIndexed { index,choice -> choice to score(choice,index) }
                         .sortedByDescending { it.second }
                     val corrections = fixes.mapIndexed { index, choice -> choice to score(choice, pool.size + index) }.sortedByDescending { it.second }
                     val correction=if(prefs.autocorrect) contraction?.word else null
                     fun casing(word:String)=Languages.casing(word,prefix,detected.code,complete)
-                    val suggested=(corrections.take(if(ranked.isEmpty()) limit else 1).map { it.first.word } + generated + ranked.map { it.first.word })
+                    val choices=if(complete || corrections.isNotEmpty()) generated else ordered(generated,detected.code,completed)
+                    val suggested=(corrections.take(if(ranked.isEmpty()) limit else 1).map { it.first.word } + choices + ranked.map { it.first.word })
                     val words=suggested.map { casing(it) }.distinctBy { Languages.lower(it) }.take(limit).toMutableList()
                     if(words.isEmpty() && prefix.isNotEmpty()) words.add(prefix)
                     val append = if (complete) words.toMutableSet() else mutableSetOf<String>()
@@ -368,7 +376,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                             val cache=cached(sentence,start,detected.code)
                             val cached=cache?.second.orEmpty()
                             val phrases=limit>=2 && before.lastOrNull()?.isWhitespace()==true && sentence.isNotEmpty() && prefs.multiWord
-                            val hit=if(cached.isEmpty()) null else render(null,true,cached,cache?.first?.scores.orEmpty())
+                            val hit=if(cached.isEmpty()) null else render(null,true,cached,cache?.first?.scores.orEmpty(),cache?.first?.completed.orEmpty())
                             if(hit!=null) deliver(hit)
                             if(cached.size>=3 && !phrases) return@inference
                             val prompt=modelContext(sentence,detected.name,epoch) ?: return@inference
@@ -399,17 +407,25 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                     (Languages.valid(word) && (detected.code!="en" || word.length>1 || Languages.lower(word) in listOf("a","i"))) ||
                                         (prefix.isEmpty() || complete) && word in listOf("?",".","!")
                                 }.distinctBy { Languages.lower(it) }.take(24)
-                            // Corrections and personal ranking need the scores from the full search.
+                            // Native.rank estimates first-token scores. Use actual word probabilities for close calls.
+                            val probabilities=if(readOnly && prompt!=sentence && fixes.isEmpty()) FloatArray(24) else null
+                            fun completed(text:String):Map<String,Float> {
+                                if(probabilities==null || text.isEmpty()) return emptyMap()
+                                return text.trimEnd().lines().mapIndexed { i,word -> word to probabilities[i] }.toMap()
+                            }
                             val first=if(!stable || fixes.isNotEmpty() || learningAllowed && prefix.isNotEmpty() || limit>3) null else Native.Words { text ->
                                 val words=usable(text)
                                 if(words.size==3 && ticket==version.get() && epoch==session.get()) {
-                                    remember(sentence,start,detected.code,words,epoch)
-                                    deliver(render(null,true,words))
+                                    val confidence=completed(text)
+                                    remember(sentence,start,detected.code,words,epoch,completed=confidence)
+                                    deliver(render(null,true,words,completed=confidence))
                                 }
                             }
-                            val generated=usable(complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming,first)).ifEmpty { cached }
+                            val text=complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming,probabilities,first)
+                            val generated=usable(text).ifEmpty { cached }
+                            val confidence=completed(text)
                             if(ticket!=version.get()) {
-                                if(epoch==session.get() && generated.isNotEmpty()) remember(sentence,start,detected.code,generated,epoch)
+                                if(epoch==session.get() && generated.isNotEmpty()) remember(sentence,start,detected.code,generated,epoch,completed=confidence)
                                 return@inference
                             }
                             val choices=(pool+fixes).map { Languages.casing(it.word,"",detected.code) }+generated.map { Languages.casing(it,"",detected.code) }
@@ -422,9 +438,9 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                 val retainedScores=pool.mapIndexed { i,choice -> choice.word to scores[i].toDouble() }.toMap()+
                                     generated.mapIndexed { i,word -> word to scores[pool.size+fixes.size+i].toDouble() }.toMap()
                                 if(epoch!=session.get()) return@inference
-                                remember(sentence,start,detected.code,retained,epoch,retainedScores)
+                                remember(sentence,start,detected.code,retained,epoch,retainedScores,confidence)
                                 if(ticket!=version.get()) return@inference
-                                val value=render(scores,true,generated)
+                                val value=render(scores,true,generated,completed=confidence)
                                 deliver(value)
                                 if(generated.isNotEmpty()) extend(value,generated.size)
                                 if(prefs.autocorrect && fixes.isNotEmpty() && ticket==version.get()) {

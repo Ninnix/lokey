@@ -28,6 +28,26 @@ import java.util.concurrent.TimeUnit
 object ScreenChecks {
     fun live(test:Instrumentation,context:Context,model:String)=ScreenLive.run(test,context,model)
     private const val APP="test.messaging"
+    private fun personalRanking() {
+        var day=100
+        val model=UsageModel { day }
+        val scope="qwerty:it"
+        val words=listOf("bar","banco","biblioteca")
+        fun pick(gap:Float,typed:Int=1,layout:String=scope,limit:Int=3)=model.preferred(layout,words,
+            mapOf("bar" to -2f,"banco" to -2.05f,"biblioteca" to -2f-gap),limit,typed)
+        repeat(2) { model.learn(scope,"biblioteca") }
+        check(pick(.01f)==0)
+        repeat(8) { model.learn(scope,"biblioteca") }
+        val before=model.snapshot()
+        check(pick(.6f)==2 && pick(.6f,0)==0 && pick(.6f,2)==0 && pick(.1f,0)==2)
+        check(pick(1.1f)==0 && pick(.1f,limit=2)==0 && pick(.1f,layout="qwerty:en")==0)
+        check(model.preferred(scope,words,mapOf("bar" to -2f),3,1)==0)
+        check(model.preferred(scope,listOf("?","biblioteca"),mapOf("?" to -2f,"biblioteca" to -2.1f),3,1)==0)
+        check(model.snapshot()==before)
+        day+=91
+        check(pick(.05f)==0)
+    }
+
     private fun appFilters() {
         fun app(id:String,name:String,system:Boolean=false)=ScreenApp(id,name,screenGroup(id,name,-1,false,false),system)
         val bank=app("com.example.finance","Banca locale")
@@ -93,6 +113,7 @@ object ScreenChecks {
     fun run(test:Instrumentation,context:Context,ui:Boolean):JSONObject {
         extraction()
         appFilters()
+        personalRanking()
         val sandbox=object:ContextWrapper(context) {
             override fun getApplicationContext():Context=this
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("screen-check-$name",mode)
@@ -174,7 +195,8 @@ object ScreenChecks {
                 watch(null);check(ScreenContext.watching==null)
             }
             if(hasModel) inference(test,sandbox,prefs)
-            return JSONObject().put("extraction",true).put("app_filters",true).put("consent",true).put("same_app_switch",hasModel).put("inference",hasModel)
+            return JSONObject().put("extraction",true).put("app_filters",true).put("consent",true).put("personal_ranking",true)
+                .put("same_app_switch",hasModel).put("inference",hasModel)
         } finally {
             test.runOnMainSync { if(ScreenContext.service===service) service.onDestroy();watch(null) }
             store.edit().clear().commit()

@@ -10,7 +10,8 @@ from statistics import median
 import subprocess
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('action',choices=['live','matrix','summary'])
+parser.add_argument('action',choices=['live','matrix','summary','personal','order'])
+parser.add_argument('--backend',choices=['cpu','htp'],default='cpu')
 parser.add_argument('--serial',help='Android device for live or matrix')
 parser.add_argument('--output',type=Path,default=Path('artifacts/screen-context'))
 args=parser.parse_args()
@@ -102,7 +103,26 @@ def summary():
                 full_ms=round(median(s[2] for s in steps),2),pss_mib=median(r[4] for r in rows)))
     (out/'matrix.json').write_text(json.dumps(result,indent=2)+'\n')
 
+def personal():
+    raw={}
+    for i in range(4):
+        for model in (['lfm','qwen'] if i%2==0 else ['qwen','lfm']):
+            mode=f'screenpersonal-{model}-{args.backend}-{i}'
+            path=out/(mode+'.json')
+            if not path.exists(): path.write_text(json.dumps(instrument(mode))+'\n')
+            cell=json.loads(path.read_text())
+            assert cell['device']==('CPU' if args.backend=='cpu' else 'HTP0')
+            raw.setdefault(model,[]).extend(cell['rows'])
+    data=json.dumps(raw,separators=(',',':'),ensure_ascii=False).encode()
+    (out/f'personal-{args.backend}.json.gz').write_bytes(gzip.compress(data,mtime=0))
+
 if args.action=='live': live()
+elif args.action=='personal': personal()
+elif args.action=='order':
+    for model in ['lfm','qwen']:
+        cell=instrument('screenorder-'+model)
+        assert cell['model']==model and cell['profile_unchanged'] and len(cell['rows'])==40
+        (out/f'order-{model}-{cell["device"]}.json').write_text(json.dumps(cell,separators=(',',':'))+'\n')
 else:
     if args.action=='matrix': matrix()
     summary()

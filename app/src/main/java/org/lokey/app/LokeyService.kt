@@ -36,9 +36,10 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private val learningDraft=UsageDraft()
     private var learningCaret=-1
     private fun resetLearning() { learningDraft.clear();learningCaret=-1 }
-    private fun learningField():Boolean {
+    private fun learningField(readOnly:Boolean=false):Boolean {
         val info=currentInputEditorInfo ?: return false
-        return prefs.learning && !screenActive && !privateField && toolMode.isEmpty() && !speedTestEditor() && inputLayout().wordSpaces &&
+        if(screenActive && !(readOnly && prediction.hasConversation)) return false
+        return prefs.learning && !privateField && toolMode.isEmpty() && !speedTestEditor() && inputLayout().wordSpaces &&
             inputLayout().composer in listOf("","dead") && UsageLearning.allowed(info.inputType,info.imeOptions)
     }
     private fun learningScope()=UsageLearning.scope(prefs.layout,displayedPrediction?.language ?: ModelLanguages.code(inputHint() ?: "English"))
@@ -121,7 +122,9 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if(key=="keyboard_theme") { keyboardBackground();keyboard?.invalidate() }
         if(key=="multi_word") { requestedPrediction=null;refresh() }
         if(key in listOf("learning","learning_revision","one_tap_speech","adaptive","autocorrect","model")) {
-            resetLearning();clearPrediction();refresh();keyboard?.invalidate()
+            resetLearning();clearPrediction()
+            if(screenActive && key!="model") watchScreen()
+            refresh();keyboard?.invalidate()
         }
         if(key==null || key.startsWith("screen_") || key=="model") { watchScreen();refresh() }
         if(key=="layout" && keyboard!=null) {
@@ -936,7 +939,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         val limit=keyboard?.suggestionCount ?: 3
         if(requestedPrediction==before && requestedNeural==neural && requestedSuggestions==limit) { keyboard?.status("");return }
         requestedPrediction=before;requestedNeural=neural;requestedSuggestions=limit;displayedPrediction=null
-        prediction.request(before,neural,inputHint(),learningField(),stable=true,limit=limit,trackTiming=statsAllowed()) { result ->
+        prediction.request(before,neural,inputHint(),learningField(readOnly=true),stable=true,limit=limit,trackTiming=statsAllowed()) { result ->
             fun show() { displayedPrediction=result;keyboard?.prediction(result.words,result.letters,result.letters.any { it>0f },result.language) }
             if(displayedPrediction==null) show() else keyboard?.whenReleased(::show)
         }

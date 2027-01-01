@@ -14,7 +14,9 @@ python3 tools/test-device.py --serial SERIAL --label check --install-tests \
 For GitHub Full replace `PlayDebug` with `GithubFullDebug` in both Gradle
 tasks and add `--flavor githubFull` to the runner. Run `screencontext` on
 each flavor. See [Screen context](SCREEN-CONTEXT.md) for model fixtures and
-budget comparisons.
+budget comparisons. The [personalization checks](SCREEN-PERSONALIZATION.md)
+compare all four combinations of Screen context and Learn from typing
+in an isolated app with synthetic profiles.
 
 Install the app APK separately before running the tests. The runner installs
 only its instrumentation APK when `--install-tests` is given; it does not

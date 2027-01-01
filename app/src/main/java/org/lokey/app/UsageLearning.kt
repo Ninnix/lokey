@@ -128,6 +128,15 @@ class UsageLearning internal constructor(context:Context,private val alias:Strin
         if(prefs.learning && !ready) prepare()
         if(prefs.learning && ready) model.candidates(scope,prefix).ifEmpty { model.nearby(scope,prefix) } else emptyList()
     }
+    internal fun reorder(scope:String,words:List<String>,scores:Map<String,Float>,limit:Int,typed:Int):List<String> {
+        val best=synchronized(lock) {
+            if(!prefs.learning) return words
+            if(!ready) { prepare();return words }
+            model.preferred(scope,words,scores,limit,typed)
+        }
+        if(best==0) return words
+        return words.toMutableList().apply { add(0,removeAt(best)) }
+    }
     private fun promote(result:Prediction.Result,word:String,weight:Double):Boolean {
         if(!result.neural || result.appendWords.isNotEmpty() || result.correction!=null) return false
         val score=result.wordScores[Languages.lower(word)] ?: return false

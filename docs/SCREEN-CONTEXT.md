@@ -63,7 +63,7 @@ you insert. See the [privacy policy](PRIVACY.md#screen-context-in-github-full).
   a conversation without an editor or accessibility change, Lokey cannot
   detect it until the next signal. Delayed events and apps that expose old
   views during animations also limit isolation. Leave untrusted apps off.
-* Only consent and selected package names are preferences. Context is held
+* Lokey saves consent, selected package names and app filters. Context is held
   in RAM, excluded from logging, statistics and personal learning, and
   never sent to a server. Android [node caching](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#setCacheEnabled(boolean))
   is disabled for this service from API 33. Older devices use platform
@@ -116,9 +116,27 @@ The dictionary can publish at the usual 85 ms deadline. The completion
 search publishes up to three words early when all three pass the score
 cutoff and every pending path scores below the third word. Extensions
 cannot increase a path's log probability. The search continues to fill
-the cache. Corrections, personalized prefix ranking and longer lists wait
+the cache. Corrections, ordinary learned completions and longer lists wait
 for their scores. One model update may replace the dictionary. A held
 touch defers that update until release and new input discards it.
+
+### Learn from typing
+
+When both options are on, Lokey can promote a familiar word among the
+first three visible model candidates. It reads existing word counts in
+the current layout and language. This never introduces a word from
+another conversation or a learned correction into the candidate list.
+While the indicator is active, the keyboard suspends word and correction
+learning even when capture is pending or empty.
+
+The model returns whole-word log probabilities with the early and final
+results. The original order and scores stay in the current session's
+cache. A lookup needs at most three counts and no additional model call.
+An effective count of three after age decay qualifies, and eight reaches
+the maximum boost. For a count of `n`, the boost is
+`cap × min(1, ln(n) / ln(8))`. The cap is 1.0 after a single typed letter
+and 0.25 elsewhere. Strong model leads survive even large counts.
+The [OnePlus comparison](SCREEN-PERSONALIZATION.md) covers both models.
 
 The [multilingual measurements and live switch tests](SCREEN-BENCHMARK.md)
 cover the new behavior on both LFM and Qwen.
