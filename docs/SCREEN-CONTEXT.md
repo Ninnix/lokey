@@ -13,6 +13,13 @@ Lokey to stop the service and forget the choices. Turning off access in Android
 also stops capture.
 
 **Apps to read** shows the launcher name, icon and estimated category.
+Selected apps, common messaging apps and email handlers load first.
+The rest of the list and the icons load in the background. Reopening
+the picker during the same visit to Typing features can show the last
+list immediately. Cached rows allow revocation. A new grant requires a
+fresh launcher result. The preview stays in RAM and is discarded when
+you leave the page or turn off Screen context.
+
 Search narrows the visible list. In **Filters**, choose **Top**, **Show**
 or **Hide** for each category, then **Apply**. **Suggested** prioritizes
 Messages and Email, including WhatsApp, Gmail, Telegram and Messenger.
@@ -256,7 +263,10 @@ and statistics. Model-dependent checks report false if LFM is missing.
 The app filter tests cover classification, priority, search, hidden
 categories, system apps and access to selected apps. On API 29+
 `screenui` checks consent, labels, icons, filter changes, selection,
-revocation and an actual Android node tree from a synthetic activity.
+revocation, stale preview rows and an Android node tree from a synthetic
+activity. It reports the first label, first icon, first enabled row and
+full list timings on the initial open and on reopening. Only timings
+and check outcomes are recorded.
 Play checks installed services and class absence.
 
 For the typing comparison, use an isolated test application ID starting

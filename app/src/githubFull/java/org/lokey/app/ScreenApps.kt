@@ -49,12 +49,12 @@ internal fun screenGroup(id:String,label:String,category:Int,messaging:Boolean,m
     }
 }
 
-internal class ScreenApp(val id:String,val name:String,val group:ScreenGroup,val system:Boolean) {
+internal data class ScreenApp(val id:String,val name:String,val group:ScreenGroup,val system:Boolean) {
     val priority=favorites.indexOf(id).let { if(it<0) favorites.size else it }
     val folded=Languages.fold(name)
 }
 
-private fun PackageManager.screenApps(self:String):List<ScreenApp> {
+private fun PackageManager.screenApps(self:String,chosen:Set<String>,publish:(List<ScreenApp>,Boolean)->Unit) {
     fun handlers(category:String,scheme:String):Set<String> {
         val main=Intent(Intent.ACTION_MAIN).addCategory(category)
         val send=Intent(Intent.ACTION_SENDTO,Uri.parse("$scheme:"))
@@ -63,15 +63,24 @@ private fun PackageManager.screenApps(self:String):List<ScreenApp> {
     val messaging=handlers(Intent.CATEGORY_APP_MESSAGING,"smsto")
     val mail=handlers(Intent.CATEGORY_APP_EMAIL,"mailto")
     val launcher=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-    return queryIntentActivities(launcher,0).filter { it.activityInfo.exported && it.activityInfo.packageName!=self }
-        .distinctBy { it.activityInfo.packageName }.map { item ->
-            val info=item.activityInfo.applicationInfo
-            val id=info.packageName
-            val name=sequenceOf(item.loadLabel(this),info.loadLabel(this)).map { it.toString().substringBefore('\n').trim() }
-                .firstOrNull { it.isNotBlank() && it!=id } ?: id.substringAfterLast('.')
-            val group=screenGroup(id,name,info.category,id in messaging,id in mail)
-            ScreenApp(id,name,group,info.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)!=0)
+    // Load the likely first rows before opening resources from every APK on the device.
+    val (first,rest)=queryIntentActivities(launcher,0).filter { it.activityInfo.exported && it.activityInfo.packageName!=self }
+        .distinctBy { it.activityInfo.packageName }.partition {
+            val id=it.activityInfo.packageName
+            id in chosen || id in favorites || id in messaging || id in mail
         }
+    val apps=ArrayList<ScreenApp>(first.size+rest.size)
+    for(item in first+rest) {
+        if(Thread.currentThread().isInterrupted) return
+        val info=item.activityInfo.applicationInfo
+        val id=info.packageName
+        fun label(text:CharSequence?)=text?.toString()?.substringBefore('\n')?.trim()?.takeIf { it.isNotEmpty() && it!=id }
+        val name=label(item.loadLabel(this)) ?: label(info.loadLabel(this)) ?: id.substringAfterLast('.')
+        val group=screenGroup(id,name,info.category,id in messaging,id in mail)
+        apps.add(ScreenApp(id,name,group,info.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)!=0))
+        if(apps.size==first.size && rest.isNotEmpty()) publish(apps.toList(),false)
+    }
+    publish(apps,true)
 }
 
 internal fun List<ScreenApp>.visibleApps(chosen:Set<String>,order:Map<ScreenGroup,Int>,hideSystem:Boolean,query:String):List<ScreenApp> {
@@ -83,15 +92,16 @@ internal fun List<ScreenApp>.visibleApps(chosen:Set<String>,order:Map<ScreenGrou
     }.sortedWith(compareBy({ it.id !in chosen },{ order[it.group] },{ it.priority },{ it.folded },{ it.id }))
 }
 
-internal fun MainActivity.chooseScreenApps(prefs:Prefs) {
+internal fun MainActivity.chooseScreenApps(prefs:Prefs,previous:List<ScreenApp>,remember:(List<ScreenApp>)->Unit) {
+    val header=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+    // A visible icon must never queue behind the remaining labels.
+    val worker=Executors.newFixedThreadPool(2)
     val store=prefs.screenStore
     val groups=ScreenGroup.entries
     val order=groups.associateWith { store.getInt("screen_group_${it.name}",it.initial) }.toMutableMap()
     var hideSystem=store.getBoolean("screen_hide_system",false)
-    val header=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
     val list=ListView(this).apply { divider=null }
     val sheet=EditorSheet(this,prefs,getString(R.string.ui_screen_apps),header,list)
-    val worker=Executors.newSingleThreadExecutor()
     sheet.setOnDismissListener { worker.shutdownNow() }
     val permission=Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
     val open=ScreenContext.service==null && permission.resolveActivity(packageManager)!=null
@@ -107,7 +117,8 @@ internal fun MainActivity.chooseScreenApps(prefs:Prefs) {
         isSingleLine=true;setPadding(sheet.dp(10),0,sheet.dp(10),0);background=sheet.shape()
         setFeelIcon(FeelIcon.Kind.Search,sheet.muted)
     }
-    var apps=emptyList<ScreenApp>()
+    var apps=previous
+    val pending=previous.associateByTo(HashMap()) { it.id }
     var rows=emptyList<ScreenApp>()
     val empty=sheet.text("…",14f,sheet.muted).apply { gravity=Gravity.CENTER;minHeight=sheet.dp(60) }
     val adapter=object:BaseAdapter() {
@@ -121,7 +132,14 @@ internal fun MainActivity.chooseScreenApps(prefs:Prefs) {
             }
             row.setOnCheckedChangeListener(null)
             row.isChecked=app.id in prefs.screenApps
+            // A cached row can revoke access, but granting it requires a fresh launcher result.
+            val verified=app.id !in pending
+            row.isEnabled=verified || row.isChecked
             row.setOnCheckedChangeListener { _,enabled ->
+                if(!verified) {
+                    row.isEnabled=false
+                    if(enabled) { row.isChecked=false;return@setOnCheckedChangeListener }
+                }
                 prefs.screenApps=if(enabled) prefs.screenApps+app.id else prefs.screenApps-app.id
                 done.isEnabled=!open || prefs.screenApps.isNotEmpty()
             }
@@ -146,10 +164,14 @@ internal fun MainActivity.chooseScreenApps(prefs:Prefs) {
             return row
         }
     }
-    fun update() {
-        rows=apps.visibleApps(prefs.screenApps,order,hideSystem,search.text.toString())
+    fun update(keepPosition:Boolean=false) {
+        val next=apps.visibleApps(prefs.screenApps,order,hideSystem,search.text.toString())
+        val top=list.getChildAt(0)?.top ?: 0
+        val anchor=if(keepPosition && (list.firstVisiblePosition>0 || top<0)) rows.getOrNull(list.firstVisiblePosition) else null
+        rows=next
         adapter.notifyDataSetChanged()
-        list.setSelection(0)
+        if(anchor==null) list.setSelection(0)
+        else list.setSelectionFromTop(rows.indexOf(anchor).coerceAtLeast(0),top)
     }
     fun filters() {
         val panel=EditorSheet(this,prefs,getString(R.string.screen_filters))
@@ -194,11 +216,21 @@ internal fun MainActivity.chooseScreenApps(prefs:Prefs) {
         override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { update() }
         override fun afterTextChanged(s:Editable?) {}
     })
-    sheet.show()
+    if(previous.isNotEmpty()) update()
+    val chosen=prefs.screenApps
     worker.execute {
-        val available=packageManager.screenApps(packageName)
-        if(!worker.isShutdown) header.post {
-            apps=available;empty.text=tr("No matches");update()
+        packageManager.screenApps(packageName,chosen) { available,complete ->
+            runOnUiThread {
+                if(!sheet.isShowing) return@runOnUiThread
+                if(complete) {
+                    pending.clear()
+                    remember(available)
+                    empty.text=tr("No matches")
+                } else for(app in available) pending.remove(app.id)
+                apps=if(pending.isEmpty()) available else available+pending.values
+                update(keepPosition=true)
+            }
         }
     }
+    sheet.show()
 }

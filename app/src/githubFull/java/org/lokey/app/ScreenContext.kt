@@ -13,12 +13,16 @@ internal var Prefs.screenApps:Set<String>
 
 internal fun MainActivity.screenSettings(prefs:Prefs,parent:LinearLayout) {
     val title=getString(R.string.ui_screen_context)
-    val choose=button(getString(R.string.ui_screen_apps)) { chooseScreenApps(prefs) }
+    // Keep the last list only for this visit to Typing features.
+    var recent=emptyList<ScreenApp>()
+    fun pick()=chooseScreenApps(prefs,recent) { recent=it }
+    val choose=button(getString(R.string.ui_screen_apps)) { pick() }
     choose.visibility=if(prefs.screenContext) View.VISIBLE else View.GONE
     val toggle=setting(title,prefs.screenContext,FeelIcon.Kind.Suggestion) {}
     toggle.setOnCheckedChangeListener { _,enabled ->
         if(enabled==prefs.screenContext) return@setOnCheckedChangeListener
         if(!enabled) {
+            recent=emptyList()
             prefs.screenStore.edit().remove("screen_consent_v1").remove("screen_apps").apply()
             ScreenContext.service?.disableSelf()
             choose.visibility=View.GONE
@@ -31,7 +35,7 @@ internal fun MainActivity.screenSettings(prefs:Prefs,parent:LinearLayout) {
                 prefs.screenStore.edit().remove("screen_apps").putBoolean("screen_consent_v1",true).apply()
                 toggle.isChecked=true
                 choose.visibility=View.VISIBLE
-                chooseScreenApps(prefs)
+                pick()
             }
         }
     }

@@ -231,44 +231,87 @@ object ScreenChecks {
                 button(R.string.ui_cancel).performClick()
             }
             test.waitForIdleSync()
+            var start=0L
             test.runOnMainSync {
                 check(!prefs.screenContext)
                 toggle.performClick()
+                start=SystemClock.uptimeMillis()
                 button(R.string.screen_agree).performClick()
                 check(toggle.isChecked && prefs.screenContext && prefs.screenApps.isEmpty())
                 check(!button(R.string.screen_permission).isEnabled)
-                button(R.string.screen_filters).performClick()
-                button(R.string.screen_all).performClick()
-                check(prefs.screenApps.isEmpty())
             }
             fun picker(view:View):ListView? {
                 if(view is ListView) return view
                 if(view is ViewGroup) for(i in 0 until view.childCount) picker(view.getChildAt(i))?.let { return it }
                 return null
             }
-            var ready=false
-            val deadline=SystemClock.uptimeMillis()+6000
-            while(!ready && SystemClock.uptimeMillis()<deadline) {
-                SystemClock.sleep(50)
-                test.runOnMainSync {
-                    val list=picker(button(R.string.ui_screen_apps,true).rootView) ?: return@runOnMainSync
-                    val row=list.getChildAt(0) as? Switch ?: return@runOnMainSync
-                    val item=row.tag as ScreenApp
-                    val icon=row.compoundDrawablesRelative[0] ?: return@runOnMainSync
-                    if(icon is android.graphics.drawable.ColorDrawable) return@runOnMainSync
-                    check(row.text.toString()==item.name+"\n"+activity.getString(item.group.label))
-                    check(!row.isChecked && icon.bounds.width()>0)
-                    row.performClick()
-                    check(prefs.screenApps==setOf(item.id) && button(R.string.screen_permission).isEnabled)
-                    row.performClick()
-                    check(prefs.screenApps.isEmpty())
-                    ready=true
+            fun measure():JSONObject {
+                var first=-1L
+                var icon=-1L
+                var usable=-1L
+                var complete=-1L
+                val deadline=start+10000
+                while((usable<0 || icon<0 || complete<0) && SystemClock.uptimeMillis()<deadline) {
+                    SystemClock.sleep(8)
+                    test.runOnMainSync {
+                        val list=picker(button(R.string.ui_screen_apps,true).rootView) ?: return@runOnMainSync
+                        val elapsed=SystemClock.uptimeMillis()-start
+                        if(complete<0 && (list.emptyView as TextView).text==activity.tr("No matches")) {
+                            complete=elapsed
+                            if(list.count==0) {
+                                button(R.string.screen_filters).performClick()
+                                button(R.string.screen_all).performClick()
+                            }
+                        }
+                        val row=list.getChildAt(0) as? Switch ?: return@runOnMainSync
+                        val item=row.tag as ScreenApp
+                        check(row.text.toString()==item.name+"\n"+activity.getString(item.group.label))
+                        if(first<0) first=elapsed
+                        val drawable=row.compoundDrawablesRelative[0] ?: return@runOnMainSync
+                        if(drawable !is android.graphics.drawable.ColorDrawable && icon<0) icon=elapsed
+                        if(!row.isEnabled || usable>=0) return@runOnMainSync
+                        usable=elapsed
+                        check(!row.isChecked && drawable.bounds.width()>0)
+                        row.performClick()
+                        check(prefs.screenApps==setOf(item.id) && button(R.string.screen_permission).isEnabled)
+                        row.performClick()
+                        check(prefs.screenApps.isEmpty())
+                    }
                 }
+                check(usable>=0 && icon>=0 && complete>=0) { "App picker did not finish loading a labeled icon and list" }
+                return JSONObject().put("first_ms",first).put("icon_ms",icon).put("usable_ms",usable).put("complete_ms",complete)
             }
-            check(ready) { "App picker did not display a labeled icon" }
+            val cold=measure()
+            test.runOnMainSync { button(R.string.ui_screen_apps,true).performClick() }
+            test.waitForIdleSync()
+            test.runOnMainSync {
+                start=SystemClock.uptimeMillis()
+                (toggle.parent as LinearLayout).getChildAt(1).performClick()
+            }
+            val warm=measure()
             test.runOnMainSync {
                 button(R.string.screen_filters).performClick()
+                button(R.string.screen_all).performClick()
+                check(prefs.screenApps.isEmpty())
+                button(R.string.screen_filters).performClick()
                 button(R.string.ui_suggested).performClick()
+                button(R.string.ui_screen_apps,true).performClick()
+            }
+            test.waitForIdleSync()
+            test.runOnMainSync {
+                // Inspect a cached app before the launcher can publish a fresh result.
+                val old=ScreenApp(APP,"Previous chat",ScreenGroup.Chat,false)
+                activity.chooseScreenApps(prefs,listOf(old)) { error("Dismissed picker published a result") }
+                val list=checkNotNull(picker(button(R.string.ui_screen_apps,true).rootView))
+                val row=list.adapter.getView(0,null,list) as Switch
+                check(!row.isEnabled && !row.isChecked)
+                row.isChecked=true
+                check(!row.isChecked && prefs.screenApps.isEmpty())
+                prefs.screenApps=setOf(APP)
+                val granted=list.adapter.getView(0,row,list) as Switch
+                check(granted.isEnabled && granted.isChecked)
+                granted.performClick()
+                check(!granted.isEnabled && prefs.screenApps.isEmpty())
                 button(R.string.ui_screen_apps,true).performClick()
                 prefs.screenApps=setOf(APP)
                 toggle.performClick()
@@ -292,6 +335,7 @@ object ScreenChecks {
                 check(ScreenText(context.packageName).collect(root) { true }=="$a\n$b")
             } finally { root.release() }
             return JSONObject().put("cancel_and_consent",true).put("app_picker",true).put("empty_allowlist",true).put("revocation",true).put("android_nodes",true)
+                .put("first_open",cold).put("reopen",warm)
         } finally { test.runOnMainSync { activity.finish() } }
     }
 
