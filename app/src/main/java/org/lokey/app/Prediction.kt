@@ -109,7 +109,10 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
     }
     private var pending: Runnable? = null
     // The inference in progress. It stays useful while the text still continues from its sentence.
-    private class Run(val sentence:String,val prefix:String) { val search=Native.Search() }
+    private class Run(val sentence:String,val prefix:String) {
+        val search=Native.Search()
+        @Volatile var settled=false
+    }
     @Volatile private var running:Run?=null
     // Shows words found by a run that started before the current request.
     private var fromCache:(()->Unit)?=null
@@ -117,7 +120,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         fromCache=null
         val run=running ?: return
         run.search.superseded=true
-        if(before!=null) {
+        if(before!=null && !run.settled) {
             val typed=Languages.prefix(before)
             if(run.sentence==wordContext(before) && run.prefix.isEmpty() ||
                 run.sentence==wordContext(before.dropLast(typed.length)) && typed.startsWith(run.prefix)) return
@@ -464,6 +467,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                 if(words.size==3 && !current.search.stopped && epoch==session.get()) {
                                     val confidence=completed(text)
                                     remember(sentence,start,detected.code,words,epoch,completed=confidence)
+                                    current.settled=true
                                     if(ticket==version.get()) {
                                         val value=render(null,true,words,completed=confidence)
                                         deliver(value)
@@ -472,7 +476,11 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                             current.search.first=it
                                             current.search.continuation={ text -> offer(value,text) }
                                         }
-                                    } else main.post { if(epoch==session.get()) fromCache?.invoke() }
+                                    } else {
+                                        // The new prefix deserves its own search before the tail of this one.
+                                        current.search.stopped=true
+                                        main.post { if(epoch==session.get()) fromCache?.invoke() }
+                                    }
                                 }
                             }
                             val text=complete(model,prompt,detected.name,start,if(fixes.isNotEmpty() && contraction==null) 1 else 0,trackTiming,probabilities,current.search,first)

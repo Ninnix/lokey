@@ -696,6 +696,7 @@ static double milliseconds(void) {
     return now.tv_sec*1000.0+now.tv_nsec/1000000.0;
 }
 #define COMPLETION_WORDS 24
+#define WORD_CUTOFF 5
 #define COMPLETION_BYTES 4096
 #define WORD_PATHS 32
 struct word_path { struct word_step step;llama_token tokens[8];int count; };
@@ -761,7 +762,7 @@ static void write_words(const struct word_sink *sink,const struct completed_word
     float scores[COMPLETION_WORDS];
     int i=0;
     for(;i<count;i++) {
-        if(words[i].score<words[0].score-5) break;
+        if(words[i].score<words[0].score-WORD_CUTOFF) break;
         size_t length=strlen(words[i].word);
         if(used+length+2>COMPLETION_BYTES) break;
         if(scored) scores[i]=words[i].score;
@@ -774,7 +775,7 @@ static void write_words(const struct word_sink *sink,const struct completed_word
 }
 // Extending a path only lowers its score: words above every pending path keep their place.
 static bool words_settled(const struct completed_word *words,int found,const struct word_path *paths,int pending) {
-    if(found<FIRST_WORDS || words[FIRST_WORDS-1].score<words[0].score-5) return false;
+    if(found<FIRST_WORDS || words[FIRST_WORDS-1].score<words[0].score-WORD_CUTOFF) return false;
     for(int i=0;i<pending;i++) if(paths[i].step.score>=words[FIRST_WORDS-1].score) return false;
     return true;
 }
@@ -800,6 +801,8 @@ static char *phrase_start(JNIEnv *env,jobject search) {
 }
 static void complete(const char *context,const char *language,const char *prefix,int edits,const struct word_sink *sink,char output[COMPLETION_BYTES]) {
     output[0]=0;
+    jfieldID stop=sink?stop_field(sink->env,sink->search,"stopped"):NULL;
+    if(stop && (*sink->env)->GetBooleanField(sink->env,sink->search,stop)) return;
     char *prompt=prompt_for(context,language);
     if(!prompt || !rank_context(prompt)) { free(prompt);return; }
     free(prompt);
@@ -816,7 +819,6 @@ static void complete(const char *context,const char *language,const char *prefix
     llama_token decoded[8];int decoded_count=0;
     double deadline=milliseconds()+240;
     bool early=sink && sink->target;
-    jfieldID stop=sink?stop_field(sink->env,sink->search,"stopped"):NULL;
     for(int expanded=0;pending && expanded<48 && !atomic_load(&cancelled) && milliseconds()<deadline;expanded++) {
         if(stop && (*sink->env)->GetBooleanField(sink->env,sink->search,stop)) break;
         if(early && words_settled(words,found,paths,pending)) {
@@ -839,9 +841,12 @@ static void complete(const char *context,const char *language,const char *prefix
             }
             if((*sink->env)->ExceptionCheck(sink->env)) break;
             early=false;
+            if(stop && (*sink->env)->GetBooleanField(sink->env,sink->search,stop)) break;
         }
         struct word_path path=paths[0];
         memmove(paths,paths+1,(size_t)--pending*sizeof(*paths));
+        // Even a certain continuation cannot bring this path back into write_words.
+        if(found && path.step.score<words[0].score-WORD_CUTOFF) continue;
         if(path.step.done) {
             uint32_t wordkey[128];int length=word_key(path.step.word,wordkey);
             int distance=edits?prefix_distance(wordkey,length,key,prefix_size,true):0;
