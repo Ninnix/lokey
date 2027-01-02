@@ -66,7 +66,8 @@ keeps GGML's baseline weight layout for both prefill and incremental
 decoding. Enabling dot product across the entire backend also changed
 weight repacking and caused different scores on the same prompt.
 
-Hexagon builds retain their original CPU fallback. Set
+Hexagon builds use the same dispatch for work assigned to the CPU,
+including CPU fallback. Set
 `-PlokeyDotprod=false` for a portable CPU comparison. Run the
 `nativelibrary` instrumentation mode to verify dispatch and
 `phrasecpu` to [compare predictions and timing](TESTING.md#model-correctness).

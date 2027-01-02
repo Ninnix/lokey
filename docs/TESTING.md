@@ -467,8 +467,11 @@ separate fresh packaging from the native code in the timed builds.
 
 `probability` checks token-matched RAM checkpoints against fresh prompt
 execution, speculative-state isolation, immediate prefix filtering, bounded
-editor windows and stale-result rejection. Both probability checks
-exercise CPU and also Hexagon when available. `probabilitylanguages` uses 20
+editor windows and stale-result rejection. `probabilitystate` checks exact
+score and state restoration after word, spelling and phrase searches,
+independently of the number of paths reached by the deadline. See the
+[paired measurements](PREDICTION-RUNTIME.md). These checks exercise CPU
+and also Hexagon when available. `probabilitylanguages` uses 20
 hand-picked fixtures across nine languages. Those reference hits are fixture
 results, not a language-quality benchmark.
 

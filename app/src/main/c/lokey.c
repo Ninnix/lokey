@@ -53,7 +53,7 @@ static char *rank_prompt;
 static float *rank_logits;
 static char **token_pieces;
 static int vocab_size;
-static bool *token_ends;
+static int *token_ends,ending_count;
 #define TEXT_CHECKPOINTS 3
 struct text_checkpoint { uint8_t *state;float *logits;size_t size;llama_token tokens[240];int count; };
 static struct text_checkpoint checkpoints[TEXT_CHECKPOINTS];
@@ -288,7 +288,7 @@ static void reset_text(void) {
 }
 static void clear_text_cache(void) {
     reset_text();
-    free(token_ends);token_ends=NULL;
+    free(token_ends);token_ends=NULL;ending_count=0;
     if(token_pieces) for(int i=0;i<vocab_size;i++) free(token_pieces[i]);
     free(token_pieces);token_pieces=NULL;vocab_size=0;
     clear_word_cache();
@@ -308,14 +308,19 @@ static struct word_token *cached_token(const struct llama_vocab *vocab,const cha
     while(word_cache[at].word && strcmp(word_cache[at].word,word)) at=(at+1)&(WORD_CACHE-1);
     struct word_token *entry=&word_cache[at];
     if(entry->word) return entry;
-    int n=-llama_tokenize(vocab,word,(int)strlen(word),NULL,0,false,false);
-    if(n<=0) return NULL;
-    llama_token *tokens=malloc((size_t)n*sizeof(*tokens));
-    if(!tokens) return NULL;
-    int count=llama_tokenize(vocab,word,(int)strlen(word),tokens,n,false,false);
+    llama_token tokens[32];
+    int count=llama_tokenize(vocab,word,(int)strlen(word),tokens,32,false,false);
+    if(count==INT32_MIN) return NULL;
+    llama_token first=count>0?tokens[0]:0;
+    if(count<0) {
+        llama_token *long_word=malloc((size_t)-count*sizeof(*long_word));
+        if(!long_word) return NULL;
+        count=llama_tokenize(vocab,word,(int)strlen(word),long_word,-count,false,false);
+        if(count>0) first=long_word[0];
+        free(long_word);
+    }
     char *copy=count>0?strdup(word):NULL;
-    if(copy) { *entry=(struct word_token){copy,tokens[0],count};cached_words++; }
-    free(tokens);
+    if(copy) { *entry=(struct word_token){copy,first,count};cached_words++; }
     return copy?entry:NULL;
 }
 static char *prompt_for(const char *context,const char *language) {
@@ -337,10 +342,9 @@ static bool rank_context(const char *prompt) {
     if(!text_ctx || atomic_load(&cancelled)) return false;
     if(cached_rank(prompt)) return true;
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
-    int n=-llama_tokenize(vocab,prompt,(int)strlen(prompt),NULL,0,true,false);
-    if(n<=0 || n>240) return false;
     llama_token tokens[240];
-    if(llama_tokenize(vocab,prompt,(int)strlen(prompt),tokens,n,true,false)!=n) return false;
+    int n=llama_tokenize(vocab,prompt,(int)strlen(prompt),tokens,240,true,false);
+    if(n<=0) return false;
     free(rank_prompt);rank_prompt=NULL;
     int reused=0;
     if(rank_count>0 && rank_count<=n && !memcmp(rank_tokens,tokens,(size_t)rank_count*sizeof(*tokens))) reused=rank_count;
@@ -486,14 +490,14 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadText(JNIEnv *env,jobjec
     if(!token_pieces || !token_ends) { close_text();goto done; }
     for(int i=0;i<vocab_size;i++) if(!llama_vocab_is_control(vocab,i) && !llama_vocab_is_eog(vocab,i)) token_pieces[i]=piece(vocab,i);
     for(int i=0;i<vocab_size;i++) {
-        token_ends[i]=llama_vocab_is_eog(vocab,i);
+        if(llama_vocab_is_eog(vocab,i)) { token_ends[ending_count++]=i;continue; }
         const char *part=token_pieces[i];
         if(!part || !*part) continue;
         size_t at=0;unsigned c=codepoint(part,strlen(part),&at);
         if(!c || at>4) continue;
         char probe[8]="a",word[128];bool done=false;
         memcpy(probe+1,part,at);probe[at+1]=0;
-        token_ends[i]=word_part(probe,word,&done) && done && !strcmp(word,"a");
+        if(word_part(probe,word,&done) && done && !strcmp(word,"a")) token_ends[ending_count++]=i;
     }
 done:
     loaded=text_ctx!=NULL;
@@ -666,10 +670,21 @@ static int word_steps(const char *raw,const uint32_t *prefix,int prefix_size,con
     size_t size=strlen(raw);
     char previous[128];bool finished;
     bool has_word=size && word_part(raw,previous,&finished);
+    uint32_t previous_key[128];
+    int matched=has_word?word_key(previous,previous_key):0;
     for(int i=0;i<vocab_size;i++) {
+        // The score bound usually rejects most tokens. Test it before dereferencing pieces.
+        if(count==limit && logits[i]<=best[count-1].score) continue;
         const char *part=token_pieces[i];
-        if(!part || !*part || (count==limit && logits[i]<=best[count-1].score)) continue;
+        if(!part || !*part) continue;
         if(!size && boundary && *part!=' ' && !strchr("?.!",*part)) continue;
+        // Avoid decoding the entire vocabulary for each piece of a typed prefix.
+        if(!edits && matched<prefix_size) {
+            unsigned c=(unsigned char)*part;
+            if(c==' ' && !size) c=(unsigned char)part[1];
+            if(c>='A' && c<='Z') c+=32;
+            if(c>='a' && c<='z' && c!=prefix[matched]) continue;
+        }
         size_t length=strlen(part);
         if(size+length>=sizeof(best->raw)) continue;
         struct word_step step={.token=i,.score=logits[i]};
@@ -684,7 +699,6 @@ static int word_steps(const char *raw,const uint32_t *prefix,int prefix_size,con
         if((!n && !pending) || n>32) continue;
         int distance=edits?prefix_distance(key,n,prefix,prefix_size,step.done):memcmp(key,prefix,(size_t)common*sizeof(*key))?1:0;
         if(distance>edits || (step.done && n<prefix_size-edits)) continue;
-        if(count==limit && step.score<=best[count-1].score) continue;
         int at=count<limit?count++:limit-1;
         while(at>0 && best[at-1].score<step.score) { best[at]=best[at-1];at--; }
         best[at]=step;
@@ -742,7 +756,20 @@ static void keep_path(struct word_path paths[WORD_PATHS],int *count,struct word_
     while(at>0 && path_priority(&paths[at-1],prefix_size)<priority) { paths[at]=paths[at-1];at--; }
     paths[at]=path;
 }
-static bool restore_text(const uint8_t *state,size_t size) {
+// Speculative searches hold text_mutex and never change the checkpoint ring.
+static const struct text_checkpoint *current_checkpoint(void) {
+    for(int i=0;i<TEXT_CHECKPOINTS;i++) {
+        const struct text_checkpoint *saved=&checkpoints[i];
+        if(saved->state && saved->count==rank_count &&
+            !memcmp(saved->tokens,rank_tokens,(size_t)rank_count*sizeof(*rank_tokens))) return saved;
+    }
+    return NULL;
+}
+static bool restore_text(const struct text_checkpoint *saved) {
+    // Gemma only appends KV rows. Hybrid and recurrent models need the full snapshot.
+    if(!llama_model_is_recurrent(model) && !llama_model_is_hybrid(model) &&
+        llama_memory_seq_rm(llama_get_memory(text_ctx),0,saved->count,-1)) return true;
+    const uint8_t *state=saved->state;size_t size=saved->size;
     if(llama_state_set_data(text_ctx,state,size)==size) return true;
     free(rank_prompt);rank_prompt=NULL;rank_count=0;
     return false;
@@ -811,9 +838,8 @@ static void complete(const char *context,const char *language,const char *prefix
     struct word_step roots[COMPLETION_WORDS];
     bool boundary=*context && context[strlen(context)-1]!='\n' && strcmp(language,"Chinese") && strcmp(language,"Cantonese") && strcmp(language,"Japanese") && strcmp(language,"Thai");
     int count=word_steps("",key,prefix_size,rank_logits,roots,COMPLETION_WORDS,edits,boundary);
-    size_t state_size=llama_state_get_size(text_ctx);
-    uint8_t *state=malloc(state_size);
-    if(!state || llama_state_get_data(text_ctx,state,state_size)!=state_size) { free(state);return; }
+    const struct text_checkpoint *saved=current_checkpoint();
+    if(!saved) return;
     struct word_path paths[WORD_PATHS];int pending=0;
     struct completed_word words[COMPLETION_WORDS];int found=0;
     for(int i=0;i<count;i++) keep_path(paths,&pending,(struct word_path){.step=roots[i],.tokens={roots[i].token},.count=1},prefix_size);
@@ -829,11 +855,11 @@ static void complete(const char *context,const char *language,const char *prefix
             char *first=phrase_start(sink->env,sink->search);
             if(first) {
                 double start=milliseconds();
-                bool ready=restore_text(state,state_size);
+                bool ready=restore_text(saved);
                 if(ready) {
                     char next[COMPLETION_BYTES]="";
                     continue_phrase(sink->env,sink->search,first,false,next);
-                    decoded_count=0;ready=restore_text(state,state_size);
+                    decoded_count=0;ready=restore_text(saved);
                     if(ready && *next) send_words(sink->env,sink->search,"phrase",next);
                 }
                 free(first);
@@ -854,7 +880,7 @@ static void complete(const char *context,const char *language,const char *prefix
             keep_word(words,&found,&path.step,path.step.score-6*distance);continue;
         }
         int reused=decoded_count<=path.count && !memcmp(decoded,path.tokens,(size_t)decoded_count*sizeof(*decoded))?decoded_count:0;
-        if(!reused && !restore_text(state,state_size)) break;
+        if(!reused && !restore_text(saved)) break;
         if(reused<path.count && llama_decode(text_ctx,llama_batch_get_one(path.tokens+reused,path.count-reused))) break;
         memcpy(decoded,path.tokens,(size_t)path.count*sizeof(*decoded));decoded_count=path.count;
         const float *logits=llama_get_logits_ith(text_ctx,-1);
@@ -866,7 +892,7 @@ static void complete(const char *context,const char *language,const char *prefix
             uint32_t wordkey[128];int length=word_key(word,wordkey);
             if(length>=prefix_size-edits) {
                 double end=0;
-                for(int i=0;i<vocab_size;i++) if(token_ends[i]) end+=exp(logits[i]-normalizer);
+                for(int i=0;i<ending_count;i++) end+=exp(logits[token_ends[i]]-normalizer);
                 int distance=edits?prefix_distance(wordkey,length,key,prefix_size,true):0;
                 if(distance<=edits && end>=.1) keep_word(words,&found,&path.step,path.step.score+(float)log(end)-6*distance);
             }
@@ -883,7 +909,7 @@ static void complete(const char *context,const char *language,const char *prefix
             keep_path(paths,&pending,child,prefix_size);
         }
     }
-    restore_text(state,state_size);free(state);
+    restore_text(saved);
     if(!sink || !(*sink->env)->ExceptionCheck(sink->env)) write_words(sink,words,found,output);
 }
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_complete(JNIEnv *env,jobject self,jstring context,jstring language,jstring prefix,jint edits,jfloatArray scores,jobject search,jobject first) {
@@ -969,12 +995,10 @@ static void phrase(JNIEnv *env,jobject search,const char *context,const char *la
     char *prompt=prompt_for(context,language);
     if(!prompt || !rank_context(prompt)) { free(prompt);return; }
     free(prompt);
-    size_t state_size=llama_state_get_size(text_ctx);
-    uint8_t *state=malloc(state_size);
-    if(!state || llama_state_get_data(text_ctx,state,state_size)!=state_size) { free(state);return; }
+    const struct text_checkpoint *saved=current_checkpoint();
+    if(!saved) return;
     continue_phrase(env,search,first,two_words,output);
-    if(!restore_text(state,state_size)) output[0]=0;
-    free(state);
+    if(!restore_text(saved)) output[0]=0;
 }
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_phrase(JNIEnv *env,jobject self,jstring context,jstring language,jstring word,jboolean two_words,jobject search) {
     (void)self;
@@ -991,14 +1015,13 @@ JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_score(JNIEnv *env,jobjec
     (void)self;
     pthread_mutex_lock(&text_mutex);
     int count=(*env)->GetArrayLength(env,words);
-    float scores[8];uint8_t *state=NULL;size_t state_size=0;bool saved=false;
+    float scores[8];const struct text_checkpoint *saved=NULL;
     char *text=utf(env,context),*lang=utf(env,language);
     char *prompt=text && lang?prompt_for(text,lang):NULL;
     jfloatArray result=(*env)->NewFloatArray(env,0);
     if(count<1 || count>8 || !prompt || !rank_context(prompt)) goto done;
-    state_size=llama_state_get_size(text_ctx);state=malloc(state_size);
-    if(!state || llama_state_get_data(text_ctx,state,state_size)!=state_size) goto done;
-    saved=true;
+    saved=current_checkpoint();
+    if(!saved) goto done;
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     for(int i=0;i<count;i++) {
         scores[i]=-INFINITY;
@@ -1010,10 +1033,9 @@ JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_score(JNIEnv *env,jobjec
         char *input=malloc(size+2);
         if(!input) { free(word);continue; }
         input[0]=' ';memcpy(input+1,word,size+1);free(word);
-        int n=-llama_tokenize(vocab,input,(int)size+1,NULL,0,false,false);
         llama_token tokens[12];
-        if(n>0 && n<=12 && llama_tokenize(vocab,input,(int)size+1,tokens,n,false,false)==n &&
-            llama_state_set_data(text_ctx,state,state_size)==state_size) {
+        int n=llama_tokenize(vocab,input,(int)size+1,tokens,12,false,false);
+        if(n>0 && (i==0 || restore_text(saved))) {
             float total=rank_logits[tokens[0]];
             for(int j=1;j<n;j++) {
                 if(llama_decode(text_ctx,llama_batch_get_one(tokens+j-1,1))) { total=-INFINITY;break; }
@@ -1046,8 +1068,8 @@ JNIEXPORT jfloatArray JNICALL Java_org_lokey_app_Native_score(JNIEnv *env,jobjec
     result=(*env)->NewFloatArray(env,count);
     if(result) (*env)->SetFloatArrayRegion(env,result,0,count,scores);
 done:
-    if(saved) restore_text(state,state_size);
-    free(state);free(prompt);free(text);free(lang);
+    if(saved) restore_text(saved);
+    free(prompt);free(text);free(lang);
     model_touch(MODEL_TEXT);
     pthread_mutex_unlock(&text_mutex);
     return result;

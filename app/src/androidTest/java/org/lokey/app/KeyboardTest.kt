@@ -158,6 +158,7 @@ class KeyboardTest : Instrumentation() {
             if (mode == "sentence") report.put("sentence", sentenceTest())
             if(mode=="completion") report.put("completion",completionTest())
             if(mode=="probability") report.put("probability",PredictionChecks.run(this,targetContext))
+            if(mode=="probabilitystate") report.put(mode,PredictionChecks.state(targetContext))
             if(mode=="probabilitylanguages") report.put("probabilitylanguages",PredictionChecks.languages(targetContext))
             if(mode=="translation") report.put("translation",translationTest())
             if(mode=="translatebench") report.put(mode,TranslationBench.run(targetContext))

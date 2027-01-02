@@ -150,6 +150,38 @@ object PredictionChecks {
         }
         return JSONObject().put("cases",rows).put("fixture_count",cases.size).put("models",profiles)
     }
+    // Test rollback independently of how many paths fit inside the search window.
+    fun state(context:Context):JSONArray {
+        val rows=JSONArray()
+        val stem="See you"
+        val choices=arrayOf("tomorrow","today","later")
+        for(model in Models.text) for(accelerator in accelerators()) {
+            check(Native.loadText(Models.file(context,model).path,accelerator))
+            fun rank(text:String)=Native.rank(text,"English",choices).also {
+                check(it.size==choices.size && it.all(Float::isFinite))
+            }
+            val initial=rank(stem)
+            val expected=rank("$stem tomorrow")
+            // Return to a saved prefix before branching into each speculative path.
+            check(initial.contentEquals(rank(stem)))
+            Native.complete(stem,"English","to")
+            val scores=Native.score(stem,"English",choices)
+            check(scores.size==choices.size && scores.all(Float::isFinite))
+            Native.phrase(stem,"English","tomorrow")
+            check(scores.contentEquals(Native.score(stem,"English",choices)))
+            check(initial.contentEquals(rank(stem)))
+            // A cached result for the extension would hide a damaged KV or recurrent state.
+            Native.resetText()
+            check(initial.contentEquals(rank(stem)))
+            Native.complete(stem,"English","")
+            Native.phrase(stem,"English","tomorrow")
+            check(scores.contentEquals(Native.score(stem,"English",choices)))
+            check(expected.contentEquals(rank("$stem tomorrow"))) { "Speculation changed ${model.id} on ${Native.textBackend()}" }
+            rows.put(JSONObject().put("model",model.id).put("backend",Native.textBackend()).put("exact",true))
+        }
+        return rows
+    }
+
     fun run(test:Instrumentation,context:Context):JSONObject {
         val report=JSONObject();val native=JSONArray()
         for(model in Models.text) {

@@ -49,6 +49,16 @@ int main(void) {
     size=word_key("azzu",prefix);
     n=word_steps("",prefix,size,logits,steps,6,0,false);
     assert(n==2 && !strcmp(steps[0].word,"azzurra") && !strcmp(steps[1].word,"azzurro"));
+    size=word_key("Café",prefix);
+    n=word_steps("",prefix,size,logits,steps,6,0,true);
+    assert(n==1 && !strcmp(steps[0].word,"café"));
+    size=word_key("zappy",prefix);
+    n=word_steps("",prefix,size,logits,steps,6,1,true);
+    assert(n==1 && !strcmp(steps[0].word,"happy"));
+    pieces[0]="zzo";pieces[1]="ZZURRA";pieces[2]="zzurro";
+    size=word_key("Azzu",prefix);
+    n=word_steps(" A",prefix,size,logits,steps,6,0,true);
+    assert(n==2 && !strcmp(steps[0].word,"AZZURRA") && !strcmp(steps[1].word,"Azzurro"));
     size=word_key("domnai",prefix);int length=word_key("domani",capital);
     assert(prefix_distance(capital,length,prefix,size,true)==1);
     size=word_key("triphosphatr",prefix);length=word_key("triphosphat",capital);

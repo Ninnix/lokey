@@ -23,10 +23,16 @@ subprocess.run(compile,cwd=build,check=True)
 link=subprocess.check_output(['ninja','-C',str(build),'-t','commands','lokey']).decode().splitlines()[-1]
 parts=shlex.split(link)
 libraries=[str(build/p) for p in parts if p.endswith('.a') and not p.startswith('-')]
+# Match the app's runtime dispatch even when the probe runs the CPU fallback.
+dispatch=[p for p in parts if p.startswith('-Wl,--wrap=ggml_vec_dot_')]
+if dispatch:
+    dispatch.append(str(build/'dotprod.o'))
+    if args.source.name!='native-dotprod-test.c':
+        dispatch.append(str(build/'CMakeFiles/lokey.dir/cpu.c.o'))
 compiler=compile[0]+'++'
 target=[p for p in compile if p.startswith(('--target=','--sysroot='))]
 subprocess.run([compiler,*target,'-static-libstdc++','-Wl,--gc-sections','-Wl,-z,max-page-size=16384',
-                '-o',str(out),str(out)+'.o','-Wl,--start-group',*libraries,'-Wl,--end-group',
+                '-o',str(out),str(out)+'.o',*dispatch,'-Wl,--start-group',*libraries,'-Wl,--end-group',
                 '-llog','-ldl','-lm','-latomic','-pthread'],check=True)
 subprocess.run([str(Path(compiler).with_name('llvm-strip')),'--strip-debug',str(out)],check=True)
 print(out)

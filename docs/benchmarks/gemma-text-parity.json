@@ -1,0 +1,267 @@
+{
+  "op_filter": "",
+  "mm_select": "default",
+  "dma64": "default",
+  "cpu_weights": "",
+  "backends": {
+    "htp": {
+      "backend": "HTP0",
+      "model": "model.gguf",
+      "cpu_weights": "",
+      "cases": [
+        {
+          "prompt": "I am on my way ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Can you send me the ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Thank you for your ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "See you ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Good mor",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "I would like to ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Let me know when you ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Ciao come stai ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Bonjour comment allez vous ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Hola como estas ",
+          "restore_max_error": 0
+        }
+      ]
+    },
+    "cpu": {
+      "backend": "CPU",
+      "model": "model.gguf",
+      "cpu_weights": "",
+      "cases": [
+        {
+          "prompt": "I am on my way ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Can you send me the ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Thank you for your ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "See you ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Good mor",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "I would like to ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Let me know when you ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Ciao come stai ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Bonjour comment allez vous ",
+          "restore_max_error": 0
+        },
+        {
+          "prompt": "Hola como estas ",
+          "restore_max_error": 0
+        }
+      ]
+    }
+  },
+  "logits": [
+    {
+      "prompt": "I am on my way ",
+      "stage": "prefill",
+      "cosine": 0.99999262168044,
+      "rmse": 0.14798703548391623,
+      "max_error": 0.5624942779541016,
+      "top1_same": true
+    },
+    {
+      "prompt": "I am on my way ",
+      "stage": "restored_decode",
+      "cosine": 0.9998166597389676,
+      "rmse": 0.09455042825160583,
+      "max_error": 0.5072894096374512,
+      "top1_same": true
+    },
+    {
+      "prompt": "Can you send me the ",
+      "stage": "prefill",
+      "cosine": 0.9999918692150663,
+      "rmse": 0.10655804634374316,
+      "max_error": 0.494415283203125,
+      "top1_same": true
+    },
+    {
+      "prompt": "Can you send me the ",
+      "stage": "restored_decode",
+      "cosine": 0.9996575702274003,
+      "rmse": 0.11995927954679346,
+      "max_error": 0.5401792526245117,
+      "top1_same": true
+    },
+    {
+      "prompt": "Thank you for your ",
+      "stage": "prefill",
+      "cosine": 0.9999909087931799,
+      "rmse": 0.11391288850424583,
+      "max_error": 0.5494880676269531,
+      "top1_same": true
+    },
+    {
+      "prompt": "Thank you for your ",
+      "stage": "restored_decode",
+      "cosine": 0.9996650006275234,
+      "rmse": 0.10251816597950628,
+      "max_error": 0.5062287151813507,
+      "top1_same": true
+    },
+    {
+      "prompt": "See you ",
+      "stage": "prefill",
+      "cosine": 0.9999890688298496,
+      "rmse": 0.12159414078946491,
+      "max_error": 0.5464534759521484,
+      "top1_same": true
+    },
+    {
+      "prompt": "See you ",
+      "stage": "restored_decode",
+      "cosine": 0.9996796936562614,
+      "rmse": 0.0956391573638945,
+      "max_error": 0.47038543224334717,
+      "top1_same": true
+    },
+    {
+      "prompt": "Good mor",
+      "stage": "prefill",
+      "cosine": 0.9999725929415897,
+      "rmse": 0.2316827447226201,
+      "max_error": 0.9782276153564453,
+      "top1_same": true
+    },
+    {
+      "prompt": "Good mor",
+      "stage": "restored_decode",
+      "cosine": 0.9995567712736835,
+      "rmse": 0.11064801411268851,
+      "max_error": 0.4547372907400131,
+      "top1_same": true
+    },
+    {
+      "prompt": "I would like to ",
+      "stage": "prefill",
+      "cosine": 0.9999919365986824,
+      "rmse": 0.11158177372274732,
+      "max_error": 0.5714569091796875,
+      "top1_same": true
+    },
+    {
+      "prompt": "I would like to ",
+      "stage": "restored_decode",
+      "cosine": 0.9996407994148475,
+      "rmse": 0.12280943034182354,
+      "max_error": 0.5230751037597656,
+      "top1_same": true
+    },
+    {
+      "prompt": "Let me know when you ",
+      "stage": "prefill",
+      "cosine": 0.9999886733545864,
+      "rmse": 0.1314939753926988,
+      "max_error": 0.5763645172119141,
+      "top1_same": true
+    },
+    {
+      "prompt": "Let me know when you ",
+      "stage": "restored_decode",
+      "cosine": 0.9993759547804069,
+      "rmse": 0.1544143422052378,
+      "max_error": 0.5859388113021851,
+      "top1_same": true
+    },
+    {
+      "prompt": "Ciao come stai ",
+      "stage": "prefill",
+      "cosine": 0.9999894326273271,
+      "rmse": 0.186062153806713,
+      "max_error": 0.6563892364501953,
+      "top1_same": true
+    },
+    {
+      "prompt": "Ciao come stai ",
+      "stage": "restored_decode",
+      "cosine": 0.999750415052343,
+      "rmse": 0.1288466839372891,
+      "max_error": 0.5318326950073242,
+      "top1_same": true
+    },
+    {
+      "prompt": "Bonjour comment allez vous ",
+      "stage": "prefill",
+      "cosine": 0.9999925239536881,
+      "rmse": 0.14065814072109553,
+      "max_error": 0.5575599670410156,
+      "top1_same": true
+    },
+    {
+      "prompt": "Bonjour comment allez vous ",
+      "stage": "restored_decode",
+      "cosine": 0.9993000351244528,
+      "rmse": 0.19250130041508765,
+      "max_error": 0.5959314703941345,
+      "top1_same": true
+    },
+    {
+      "prompt": "Hola como estas ",
+      "stage": "prefill",
+      "cosine": 0.9999895805093777,
+      "rmse": 0.10812983774299086,
+      "max_error": 0.5325355529785156,
+      "top1_same": true
+    },
+    {
+      "prompt": "Hola como estas ",
+      "stage": "restored_decode",
+      "cosine": 0.9996372190302466,
+      "rmse": 0.10279778648338381,
+      "max_error": 0.5253039598464966,
+      "top1_same": true
+    }
+  ],
+  "minimum_cosine": 0.9993000351244528,
+  "top1_agreement": 20,
+  "cases": 20
+}

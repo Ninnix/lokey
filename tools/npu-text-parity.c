@@ -54,18 +54,19 @@ int main(int argc,char **argv) {
         char *prompt=prompt_for(prompts[i],i==7?"Italian":i==8?"French":i==9?"Spanish":"English");
         if(!rank_context(prompt)) return 1;free(prompt);
         fwrite(rank_logits,sizeof(float),(size_t)vocab_size,file);
-        size_t size=llama_state_get_size(text_ctx);uint8_t *state=malloc(size);
-        if(llama_state_get_data(text_ctx,state,size)!=size) return 1;
+        const struct text_checkpoint *saved=current_checkpoint();
+        if(!saved) return 1;
         trace.phase=1;
         if(llama_decode(text_ctx,llama_batch_get_one(next,1))) return 1;
         float *expected=malloc((size_t)vocab_size*sizeof(float));memcpy(expected,llama_get_logits_ith(text_ctx,-1),(size_t)vocab_size*sizeof(float));
         trace.phase=2;
-        if(llama_state_set_data(text_ctx,state,size)!=size || llama_decode(text_ctx,llama_batch_get_one(next,1))) return 1;
+        if(!restore_text(saved) || llama_decode(text_ctx,llama_batch_get_one(next,1))) return 1;
         float error=0;const float *actual=llama_get_logits_ith(text_ctx,-1);
         for(int j=0;j<vocab_size;j++) { float delta=fabsf(actual[j]-expected[j]);if(delta>error) error=delta; }
         fwrite(actual,sizeof(float),(size_t)vocab_size,file);
         if(i) putchar(',');printf("{\"prompt\":");json_string(prompts[i]);printf(",\"restore_max_error\":%.9g}",error);
-        free(expected);free(state);
+        free(expected);
+        if(!restore_text(saved)) return 1;
     }
     puts("]}");fclose(file);if(trace.file) fclose(trace.file);return 0;
 }

@@ -10,7 +10,7 @@ val checkReleaseSigning=tasks.register("checkReleaseSigning") {
 }
 tasks.matching { it.name.matches(Regex("package(Play|GithubFull)Release(Bundle)?")) }.configureEach { dependsOn(checkReleaseSigning) }
 val hexagonSdk=providers.gradleProperty("lokeyHexagonSdk").orNull
-val dotprod=hexagonSdk==null && providers.gradleProperty("lokeyDotprod").getOrElse("true").toBoolean()
+val dotprod=providers.gradleProperty("lokeyDotprod").getOrElse("true").toBoolean()
 val runtimeRoot=rootProject.file(providers.gradleProperty("lokeyRuntimeRoot").getOrElse(".."))
 val tinyTranslate=providers.gradleProperty("lokeyTinyTranslate").orNull ?: runtimeRoot.resolve("tinytranslate").absolutePath
 val tinyAsr=providers.gradleProperty("lokeyTinyAsr").orNull

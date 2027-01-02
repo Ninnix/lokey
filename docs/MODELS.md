@@ -4,6 +4,8 @@ Commands and repository paths below are relative to the repository root.
 
 ## Local models
 
+See [prediction speed and parity](PREDICTION-RUNTIME.md) for CPU and Hexagon measurements and the 240 ms search window.
+
 Choose either predictor under **Models → Prediction**. Word completion, next-word suggestions, phrase prediction and autocorrection share the selected model.
 
 | Prediction model | Download | SHA-256 |
