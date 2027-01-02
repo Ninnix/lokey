@@ -38,8 +38,12 @@ A download arrow marks a missing pack. The header shows the selected count
 and combined download size. Tap **Save** if all the files are local. Current languages stay active until
 the transfer succeeds. English and Italian share a single pack.
 Adding Spanish or Portuguese to that pair needs no extra download. English can
-also reuse the Russian and Ukrainian pack. Disabled packs remain available for
-reuse until you delete TinyASR, which removes all its packs, TinyLID and Silero VAD.
+also reuse the Russian and Ukrainian pack.
+
+Unchecking a language disables it and leaves its files on the device.
+To remove languages, tap **Delete** in the grid, select the languages and
+tap **Delete** again. TinyASR keeps a shared pack while another enabled
+language needs it. Removing the last pack also removes TinyLID and Silero VAD.
 
 TinyLID chooses one enabled language for each recording. You can change languages
 between messages. Words from a second language within the same recording can be
@@ -149,8 +153,10 @@ TinyTranslate uses the source and target from the [translation bar](KEYBOARD.md#
 
 When the opening direction needs files, **Tools → Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate before reading any editor text. Tap **Download** to open the language picker. Select at least two languages and confirm the download. The picker shows the combined size of missing files. Each selected language works as both source and target. Tap **Languages** to add more later.
 
-The picker downloads a shared core plus a vocabulary, encoder and decoder for each language. English and Italian together need 61.18 MB. The translation bar can also download one direction at a time. English → Italian needs 46.68 MB and the reverse direction adds 14.50 MB. Other directions reuse installed files. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 39 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
+The picker downloads a shared core plus a vocabulary, encoder and decoder for each language. English and Italian together need 61.18 MB. Additional languages reuse the core. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 39 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
+
+To remove individual languages, tap **Delete** in the language grid, select the languages and tap **Delete** again. This removes their files and keeps the core while other languages remain. If you remove a language from your starting pair, Lokey uses another installed language when possible. Translation needs at least two languages.
 
 Downloads from the [pinned TinyTranslate revision](https://github.com/dkaraush/tinytranslate/tree/7a5531ca12c0712394664dd7dc9f94d888c9a6c5) use the existing resumable queue. Lokey checks compressed size and SHA-256 before unpacking each file, then verifies installed size before renaming it. In Models, tap the **TinyTranslate** name to expand its details. Choose **Delete** and confirm to remove all TinyTranslate files, including partial downloads. The runtime and model packs are covered by the bundled Apache 2.0 notice. See the [OnePlus comparison](TINYTRANSLATE-BENCHMARK.md) for measurements and limitations.
 
-Only TinyTranslate can translate. Changing languages in an open draft keeps the editor open. Tap **Download** in the bar for any missing packs. Translation waits for all five files, including on a cache hit. Deleting the packs disables the corresponding directions. Dictation in the source editor uses the active speech model. Review important output before sending.
+Only TinyTranslate can translate. Changing either language during a draft starts any needed downloads automatically and keeps the editor open. A second choice joins the same queue. Translation waits for all five files for the active direction, including on a cache hit. Dictation in the source editor uses the active speech model. Review important output before sending.

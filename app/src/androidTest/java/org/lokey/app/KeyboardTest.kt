@@ -1374,6 +1374,29 @@ class KeyboardTest : Instrumentation() {
             set("Translation source", "Buonasera.")
             waitFor { value().contains("evening",true) && translated() }
             check(value().startsWith("Before ") && value().endsWith(" after"))
+            val german=TinyTranslate.required(targetContext,listOf("Italian","German")).filterNot { it.installed(targetContext) }
+            if(german.isNotEmpty() && german.all { File(it.file(targetContext).path+".part").length()==it.bytes }) {
+                val before=value()
+                // Hold the worker so the source edit always happens during the download.
+                val resume=java.util.concurrent.CountDownLatch(1)
+                Downloads.worker.execute { resume.await(20,java.util.concurrent.TimeUnit.SECONDS) }
+                try {
+                    action("Choose translation language");set("Search languages","German");action("Search")
+                    waitFor { node("Cancel · TinyTranslate")!=null }
+                    check(node("Translation source")?.text?.toString()=="Buonasera.")
+                    set("Translation source","Ciao")
+                    action("o")
+                    waitFor { node("Translation source")?.text?.toString()?.equals("Ciaoo",true)==true }
+                    set("Translation source","Ciao!")
+                    check(value()==before && Downloads.state(targetContext,TinyTranslate.key)?.active==true)
+                } finally { resume.countDown() }
+                waitFor { translated() && value()!=before && value().contains("Hallo",true) }
+                check(node("Translation source")?.text?.toString()=="Ciao!")
+                result.put("typing_while_downloading",true)
+                action("Choose translation language");set("Search languages","English");action("Search")
+                set("Translation source","Buonasera.")
+                waitFor { value().contains("evening",true) && translated() }
+            }
             action("Choose translation language")
             capturePicker("to")
             action("j");action("a");action("p")

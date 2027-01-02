@@ -88,30 +88,36 @@ object Models {
         TinyAsr.ready(context)
     else (listOf(model)+model.parts).all { installed(file(context,it),it.bytes) }
     fun installed(file:File,bytes:Long)=if(bytes>0) file.length()==bytes else file.length()>1024
-    private fun downloadFiles(context:Context,model:Model):List<File> {
-        val names=if(model==tiny) TinyAsr.files.map { it.name }
-            else (listOf(model)+model.parts).map { it.filename } + if(model==qwenAsr) oldQwenFiles else emptyList()
+    internal fun deleteFiles(context:Context,names:List<String>):Boolean {
         val dir=directory(context)
-        return names.flatMap { name -> listOf("",".part",".part.validator",".repack",".unpack").map { File(dir,name+it) } }
+        var removed=true
+        for(name in names) for(suffix in listOf("",".part",".part.validator",".repack",".unpack")) {
+            val entry=File(dir,name+suffix)
+            if(entry.exists() && !entry.delete() && entry.exists()) removed=false
+        }
+        return removed
     }
     fun delete(context:Context,model:Model,complete:(Boolean)->Unit) {
+        val names=if(model==tiny) TinyAsr.files.map { it.name }
+            else (listOf(model)+model.parts).map { it.filename } + if(model==qwenAsr) oldQwenFiles else emptyList()
+        delete(context,model,names,emptyList(),complete)
+    }
+    internal fun delete(context:Context,model:Model,names:List<String>,remaining:List<String>,complete:(Boolean)->Unit) {
         val key="model:${model.id}"
         val keys=if(model==qwenAsr) listOf(key,"model:${qwenEncoder.id}") else listOf(key)
         if(!Downloads.beginDelete(context,keys)) { complete(false);return }
         io.execute {
             val success=runCatching {
-                var removed=true
                 try {
-                    for(entry in downloadFiles(context,model)) if(entry.exists() && !entry.delete() && entry.exists()) removed=false
+                    deleteFiles(context,names)
                 } finally {
                     // Unlink first so a queued load cannot reopen the model after it is released.
                     Native.unloadModel(file(context,model).path,model in voices)
                 }
-                removed
             }.getOrDefault(false)
             Handler(Looper.getMainLooper()).post {
                 Downloads.finishDelete(keys)
-                if(success && model==tiny) Prefs(context).tinyLanguages=emptyList()
+                if(success && model==tiny) Prefs(context).tinyLanguages=remaining
                 if(!ready(context,model)) {
                     val prefs=Prefs(context)
                     if(prefs.model==model.id) text.firstOrNull { ready(context,it) }?.let { prefs.model=it.id }

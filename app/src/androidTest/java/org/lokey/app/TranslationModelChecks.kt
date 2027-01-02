@@ -42,10 +42,17 @@ object TranslationModelChecks {
                     val action=footer.getChildAt(1) as android.widget.TextView
                     check(action.text.contains(TinyTranslate.size(context,direction)))
                     check(action.performClick() && Downloads.state(context,TinyTranslate.key)?.active==true)
-                    check(TinyTranslate.request(context)==direction)
+                    check(TinyTranslate.tools(context)==listOf(direction.from,direction.target))
                     check(action.performClick() && Downloads.state(context,TinyTranslate.key)?.active==false)
+                    // Resume an older, one-direction job before adding the reverse files in the grid.
+                    context.getSharedPreferences("downloads",Context.MODE_PRIVATE).edit()
+                        .remove("model:tinytranslate.tools").putString(TinyTranslate.key,direction.from+"|"+direction.target).apply()
+                    Downloads.start(context,TinyTranslate.key) { error=it;done.countDown() }
+                } else {
+                    TinyTranslate.download(context,direction)
+                    check(Downloads.state(context,TinyTranslate.key)?.active!=true)
+                    done.countDown()
                 }
-                TinyTranslate.download(context,direction) { error=it;done.countDown() }
             }
             check(done.await(60,TimeUnit.SECONDS) && error==null) { error ?: "Pack installation timed out" }
             check(TinyTranslate.files(context,direction)?.size==5)
@@ -83,6 +90,22 @@ object TranslationModelChecks {
             store.edit().apply { original.forEach { (key,value) -> putString(key,value) } }.apply()
         }
         check(install(pair)==0 && before.all { (file,stamp) -> file.lastModified()==stamp })
+        val additional=listOf("French","Spanish")
+        val newPacks=TinyTranslate.required(context,additional).filterNot { it.installed(context) }
+        val staged=newPacks.isNotEmpty() && newPacks.all { File(it.file(context).path+".part").length()==it.bytes }
+        if(staged) {
+            val initial=Translation.initial(context,prefs)
+            test.runOnMainSync {
+                TinyTranslate.download(context,pair.choose(true,"French","English"))
+                check(Downloads.state(context,TinyTranslate.key)?.active==true)
+                TinyTranslate.download(context,pair.choose(false,"Spanish","English"))
+                check(TinyTranslate.queued(context).toSet()==newPacks.toSet())
+            }
+            val end=SystemClock.uptimeMillis()+60000
+            while(Downloads.state(context,TinyTranslate.key)?.active==true && SystemClock.uptimeMillis()<end) SystemClock.sleep(50)
+            check(TinyTranslate.size(context,additional).isEmpty() && Translation.initial(context,prefs)==initial)
+            check(before.all { (file,stamp) -> file.lastModified()==stamp })
+        }
         test.runOnMainSync {
             val editor=LocalEditor(context).apply { setText("Can you send me the address?");setSelection(length()) }
             val bar=TranslationBar(context,Prefs(context),editor,pair,{},{},{},{},{})
@@ -96,6 +119,7 @@ object TranslationModelChecks {
         }
         return JSONObject().put("languages",names.size).put("packs",catalog.size).put("initial",first)
             .put("reverse",second.size).put("shared_files_unchanged",true).put("bidirectional_selection",true)
+            .put("queued_tool_choices",staged)
     }
 
     fun run(test:Instrumentation,context:Context):JSONObject {
@@ -216,18 +240,32 @@ object TranslationModelChecks {
                 translate(technical,"English","GitHub.*tiny-asr")
                 translate("Can you send me the address?","Italian","indirizzo")
                 translate("Ti va un caffè?","English","coffee")
+                val three=listOf("Italian","English","French")
+                for(pack in TinyTranslate.required(sandbox,three)) {
+                    if(!pack.installed(sandbox)) java.io.RandomAccessFile(pack.file(sandbox),"rw").use { it.setLength(pack.installedBytes) }
+                }
+                val partial=File(dir,"it_out.ttpack.part").apply { writeText("partial") }
+                prefs.setupLanguage="Italian";prefs.translationTarget="English"
+                val one=CountDownLatch(1)
+                test.runOnMainSync { TinyTranslate.delete(sandbox,setOf("Italian")) { if(it) one.countDown() } }
+                check(one.await(10,TimeUnit.SECONDS) && !partial.exists())
+                check(TinyTranslate.removable(sandbox)==setOf("French","English") && TinyTranslate.local(sandbox)==setOf("French","English"))
+                check(Translation.initial(sandbox,prefs)==Translation.Direction("French","English",false))
+                check(TinyTranslate.files(sandbox,english)==null && Native.residentModels() and 4==0)
+                missing()
                 val removed=CountDownLatch(1)
                 test.runOnMainSync { TinyTranslate.delete(sandbox) { if(it) removed.countDown() } }
                 check(removed.await(10,TimeUnit.SECONDS))
                 check(Native.residentModels() and 4==0 && TinyTranslate.files(sandbox,english)==null)
                 missing()
             }
-            return JSONObject().put("selected_source",true).put("tiny_directions",staged)
+            return JSONObject().put("selected_source",true).put("tiny_directions",staged).put("language_removal",staged)
                 .put("flagged_languages_per_picker",39).put("swap_control",true)
                 .put("no_text_fallback",true).put("cache_requires_packs",staged).put("cases",rows)
         } finally {
             test.runOnMainSync { engine.close() }
             context.deleteSharedPreferences("translation-model-check.lokey")
+            context.deleteSharedPreferences("translation-model-check.downloads")
             directory.deleteRecursively()
         }
     }

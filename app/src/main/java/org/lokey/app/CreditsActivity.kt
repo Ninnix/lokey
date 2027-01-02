@@ -72,6 +72,7 @@ class CreditsActivity:AppScreen() {
         person("Developer","Ninnix")
         person("Contributors","Federico (@federicoguastella0)","federicoguastella0")
         person(null,"MXC48")
+        person(null,"Andrea Baccega (@vekexasia)","vekexasia")
         heading(tr("Models"))
         body.addView(text(tr("Model weights and inference code have separate licenses. Their notices are available here offline."),12f,muted).apply { setPadding(0,0,0,dp(10)) })
         val models=body.group()

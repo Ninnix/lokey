@@ -85,9 +85,9 @@ the older Instruct models requires a new download.
 
 Translation requires TinyTranslate. Choose at least two languages on the first
 download. You can translate both ways between the languages you choose.
-If you switch languages during a draft, the translation bar offers to
-download the missing files for that direction.
-Translation resumes when the files are ready.
+Choosing a new language during a draft automatically downloads any missing
+files and resumes translation. To remove languages from TinyTranslate or
+TinyASR, open the model's language grid and tap **Delete**.
 
 [MODELS.md](docs/MODELS.md) explains selection, formats, memory reuse and limits.
 
@@ -135,6 +135,11 @@ Thanks to [Federico](https://github.com/federicoguastella0) for improving the
 Italian UI translations and autocorrect.
 
 Thanks to [MXC48](https://github.com/MXC48) for improving the French AZERTY layout.
+
+Thanks to [Andrea Baccega (@vekexasia)](https://github.com/vekexasia) for
+proposing and implementing [Screen context](docs/SCREEN-CONTEXT.md#origin),
+introducing Gemma 3 270M for prediction in his fork, and improving prediction
+latency and swipe ranking.
 
 Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
 [llama.cpp](https://github.com/Loina-AI/llama.cpp),

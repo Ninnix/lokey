@@ -401,6 +401,8 @@ packaged contact and content, and verifies that setup links to it as well.
 
 `modelui` checks that TinyASR is present, Gemma's terms follow the card's
 expanded state, and TinyTranslate shows the language count and Telegram logo.
+With packs installed, it also checks both language deletion grids and cancels
+before removing anything. The contributor link check intercepts the GitHub intent.
 With the Translate tool enabled and a missing language pair, it opens the
 tool from the keyboard preview, checks the card highlight and verifies
 that Download is visible and no transfer starts.
@@ -480,14 +482,17 @@ results, not a language-quality benchmark.
 
 `translationmodels` checks the language picker and missing-pack routing with neither, one and both predictors available. With both English and Italian directions installed, it tests a partial pack set, translation, cache reuse, swapping direction, deletion and rejection of cached output after deletion. All file changes are confined to the test directory.
 
-`translationpacks` checks the 39-language manifest, download queue, cancellation and pack reuse. In a disposable debug install, copy the seven pinned compressed files (`core`, `en`, `it`, `en_in`, `it_in`, `en_out`, `it_out`) from `models/NAME.ttpack.gz` into `files/models/tinytranslate/NAME.ttpack.part` before the first run. The job resumes these complete downloads without an HTTP transfer. Existing complete packs are reused. The test leaves both directions installed.
+`translationpacks` checks the 39-language manifest, download queue, cancellation and pack reuse. In a disposable debug install, copy the seven pinned compressed files (`core`, `en`, `it`, `en_in`, `it_in`, `en_out`, `it_out`) from `models/NAME.ttpack.gz` into `files/models/tinytranslate/NAME.ttpack.part` before the first run. Stage `fr`, `fr_in`, `fr_out`, `es`, `es_in` and `es_out` the same way to test two successive language choices in the translation tool. The job resumes these complete downloads without an HTTP transfer. Existing complete packs are reused. The test leaves both directions installed.
 
 `translatebench` runs one TinyTranslate batch from a [host-generated plan](TINYTRANSLATE-BENCHMARK.md#reproduction).
 
 `correction` checks real replacements and undo as well as words that should
 remain unchanged. `translation` and `translationui` cover generated output,
 cancellation and selection/cursor guards. For `translationui`, select the
-test keyboard and install both English and Italian directions. It checks swapping
+test keyboard and install both directions for English, Italian and French.
+Stage the three German packs as complete `.part` files to check that
+selecting German keeps the editor open while typing and translates the latest
+draft after the transfer. The test also checks swapping
 languages during a draft, Back in the language
 picker and source editor, typing after exit, and regular keyboard dismissal.
 On phones using gesture navigation it also tests an edge swipe.

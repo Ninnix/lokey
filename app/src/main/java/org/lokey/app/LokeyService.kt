@@ -323,6 +323,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun changeDirection(pair:Translation.Direction) {
         translation.cancel();translationSource=null;translationResult=null
         direction=pair
+        TinyTranslate.download(applicationContext,pair)
         toolMode="translate";clearGlide();correction.reset();renderTool();refresh()
     }
     private fun renderTool() {

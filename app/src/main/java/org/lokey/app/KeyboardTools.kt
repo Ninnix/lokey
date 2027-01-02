@@ -95,6 +95,7 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val 
     private val style=ToolStyle(context,prefs)
     private var result=Translation.Result("",pair.target)
     private var size=TinyTranslate.size(context,pair)
+    private var available=TinyTranslate.files(context,pair)!=null
     private val poll=Runnable { refreshPacks() }
     private val download=style.action("") {
         if(Downloads.state(context,TinyTranslate.key)?.active==true) Downloads.cancel(context,TinyTranslate.key)
@@ -137,19 +138,19 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val 
     override fun onDetachedFromWindow() { removeCallbacks(poll);super.onDetachedFromWindow() }
     private fun refreshPacks() {
         removeCallbacks(poll)
-        val missing=size.isNotEmpty()
+        val missing=!available
         size=TinyTranslate.size(context,pair)
+        available=TinyTranslate.files(context,pair)!=null
         update(result)
         if(Downloads.state(context,TinyTranslate.key)?.active==true && isAttachedToWindow) postDelayed(poll,350)
-        if(missing && size.isEmpty() && isAttachedToWindow) ready()
+        if(missing && available && isAttachedToWindow) ready()
     }
     fun update(result:Translation.Result) {
         this.result=result
         val state=if(size.isEmpty()) null else Downloads.state(context,TinyTranslate.key)
         val active=state?.active==true
-        val selection=if(active) TinyTranslate.selection(context) else null
-        val other=if(active && selection==null) TinyTranslate.request(context).takeIf { it.from!=pair.from || it.target!=pair.target } else null
-        val waiting=other!=null || selection!=null && (pair.from !in selection || pair.target !in selection)
+        val selection=if(active) TinyTranslate.selection(context).orEmpty()+TinyTranslate.tools(context) else emptyList()
+        val waiting=active && (pair.from !in selection || pair.target !in selection)
         download.isEnabled=!waiting && !Downloads.deleting(TinyTranslate.key)
         download.visibility=if(size.isEmpty()) GONE else VISIBLE
         download.text=when {
@@ -160,7 +161,6 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val 
         download.contentDescription=if(active) download.text.toString()+" · TinyTranslate" else context.tr("Download")+" TinyTranslate · "+size
         status.text=when {
             result.error!=null -> context.tr(result.error)
-            other!=null -> context.tr(other.from)+" → "+context.tr(other.target)
             active -> "TinyTranslate · "+context.tr(state.message)
             state?.message?.startsWith("Download failed")==true -> context.tr("Download failed")
             result.busy -> context.tr("Translating…")
@@ -212,6 +212,7 @@ class TranslationLanguages(context:Context,prefs:Prefs,pair:Translation.Directio
     private val style=ToolStyle(context,prefs)
     private val common=listOf("English","Italian","Spanish","French","German","Portuguese","Japanese","Korean","Chinese","Arabic")
     private val flags=ModelLanguages.all(context).associate { it.name to it.flag() }
+    private val local=TinyTranslate.local(context)
     private val languages=common.filter { it in flags }+flags.keys.filter { it !in common }.sorted()
     private var filtered=languages
     private val adapter=object:ArrayAdapter<String>(context,android.R.layout.simple_list_item_1,ArrayList(languages)) {
@@ -221,6 +222,8 @@ class TranslationLanguages(context:Context,prefs:Prefs,pair:Translation.Directio
             contentDescription=context.tr(name)
             isSelected=name==(if(source) pair.from else pair.target)
             text=if(isSelected) context.getString(R.string.selected_language,label) else label
+            val icon=if(name in local) null else FeelIcon(FeelIcon.Kind.Download,style.dp(17),style.colors.muted)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(null,null,icon,null)
             textSize=15f;setTextColor(style.colors.ink);setBackgroundColor(style.colors.background)
         }
     }

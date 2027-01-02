@@ -38,6 +38,24 @@ internal object TinyAsr {
     fun supports(code:String)=packs.any { code in it.languages }
     fun installed(context:Context)=shared.all { it.installed(context) } && packs.any { it.installed(context) }
 
+    fun removable(context:Context):Set<String> {
+        val enabled=Prefs(context).tinyLanguages
+        val used=mapping(context,enabled).values
+        val cached=packs.filter { it !in used && it.installed(context) }
+        return enabled.toSet()+cached.flatMap { it.languages }
+    }
+
+    fun remove(context:Context,codes:Set<String>,complete:(Boolean)->Unit) {
+        if(codes.isEmpty()) { complete(false);return }
+        val remaining=Prefs(context).tinyLanguages.filterNot { it in codes }
+        val keep=mapping(context,remaining).values
+        // A shared pack stays until its last enabled language is removed.
+        val remove=packs.filter { it !in keep && it.languages.any(codes::contains) }
+        if(remaining.isEmpty() && packs.none { it !in remove && it.installed(context) })
+            Models.delete(context,Models.tiny,complete)
+        else Models.delete(context,Models.tiny,remove.map { it.name },remaining,complete)
+    }
+
     fun initial(context:Context,prefs:Prefs):List<String> {
         val primary=ModelLanguages.selected(context,prefs)
         val choices=prefs.layoutChoices()

@@ -278,6 +278,28 @@ object CustomizationUiChecks {
         File(view.context.filesDir,name+".png").outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
         image.recycle()
     }
+    private fun cancelRemoval(test:Instrumentation,button:TextView,model:String,language:String) {
+        fun grid()=android.view.inspector.WindowInspector.getGlobalWindowViews().single { root ->
+            views(root).any { it is android.widget.ToggleButton }
+        }
+        test.runOnMainSync { check(button.performClick()) }
+        test.waitForIdleSync()
+        test.runOnMainSync { check(views(grid()).filterIsInstance<TextView>().single { it.text=="Delete" }.performClick()) }
+        test.waitForIdleSync()
+        test.runOnMainSync {
+            val root=grid()
+            val labels=views(root).filterIsInstance<TextView>()
+            check(labels.any { it.text=="$model · Delete" })
+            val remove=labels.single { it.text=="Delete" }
+            check(!remove.isEnabled)
+            labels.filterIsInstance<android.widget.ToggleButton>().single { it.contentDescription==language }.performClick()
+            check(remove.isEnabled)
+            capture(root,"$model-remove")
+            labels.single { it.text=="Cancel" }.performClick()
+        }
+        test.waitForIdleSync()
+    }
+
     private fun tinyGrid(test:Instrumentation,context:Context,button:TextView) {
         test.runOnMainSync {
             capture(button.parent as View,"tiny-card")
@@ -366,7 +388,13 @@ object CustomizationUiChecks {
                         val items=views(root)
                         val toggles=items.filterIsInstance<android.widget.ToggleButton>()
                         check(toggles.size==ModelLanguages.all(context).size)
-                        check(toggles.filter { it.isChecked }.map { it.contentDescription }.toSet()==setOf(activity.tr(from),activity.tr(missing)))
+                        val local=TinyTranslate.local(context)
+                        val selection=if(local.size==1) local else local+from+missing
+                        check(toggles.filter { it.isChecked }.map { it.contentDescription }.toSet()==selection.map { activity.tr(it) }.toSet())
+                        for(toggle in toggles) {
+                            val chosen=toggle.contentDescription in setOf(activity.tr(from),activity.tr(missing))
+                            if(chosen!=toggle.isChecked) toggle.performClick()
+                        }
                         val buttons=items.filterIsInstance<TextView>()
                         val download=buttons.single { it.text==activity.tr("Download") }
                         check(download.isEnabled && Downloads.state(context,TinyTranslate.key)?.active!=true)
@@ -445,6 +473,13 @@ object CustomizationUiChecks {
             }
             test.waitForIdleSync()
             check(!remove.isShown)
+            if(android.os.Build.VERSION.SDK_INT>=29 && TinyTranslate.local(context).contains("English") &&
+                Downloads.state(context,TinyTranslate.key)?.active!=true) {
+                val action=CustomizationUiChecks.views(translate.parent as View).filterIsInstance<TextView>()
+                    .single { it.text=="Languages" || it.text=="Download" }
+                cancelRemoval(test,action,"TinyTranslate","English")
+                check("English" in TinyTranslate.local(context))
+            }
             check(views.any { it.contentDescription=="Cohere Labs logo" })
             val models=Models.text+Models.voices
             for(model in models) {
@@ -454,6 +489,7 @@ object CustomizationUiChecks {
                     if(grid) {
                         check("CPU · IT, EN" in labels && manage.isShown)
                         tinyGrid(test,context,manage)
+                        cancelRemoval(test,manage,"TinyASR","Spanish")
                         check(manage.isShown && page().filterIsInstance<TextView>().any { it.text=="CPU · ES" })
                         val use=buttons.single { it.contentDescription=="Model action: tinyasr" }
                         test.runOnMainSync {
@@ -537,8 +573,20 @@ object CustomizationUiChecks {
                 if(view is ViewGroup) for(i in 0 until view.childCount) collect(view.getChildAt(i),labels)
             }
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
-            val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)","MXC48")
+            val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)","MXC48","Andrea Baccega (@vekexasia)")
             check(providerLabels.windowed(people.size).contains(people))
+            val profile=android.content.IntentFilter(Intent.ACTION_VIEW).apply {
+                addDataScheme("https");addDataAuthority("github.com",null)
+                addDataPath("/vekexasia",android.os.PatternMatcher.PATTERN_LITERAL)
+            }
+            val monitor=test.addMonitor(profile,null,true)
+            try {
+                test.runOnMainSync {
+                    val name=CustomizationUiChecks.views(creditsActivity.window.decorView).filterIsInstance<TextView>().single { it.text==people.last() }
+                    check((name.parent.parent as View).performClick())
+                }
+                check(monitor.hits==1)
+            } finally { test.removeMonitor(monitor) }
             check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp","TinyASR","TinyTranslate")))
             check("Mechanical switch recordings" !in providerLabels)
             check("Model license" !in providerLabels)

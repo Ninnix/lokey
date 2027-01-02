@@ -1034,16 +1034,20 @@ class MainActivity : Activity() {
         }
         modelPulse=pulse;pulse.start()
     }
-    private fun tinyLanguages(languages:List<ModelLanguages.Language>,translate:Boolean=false) {
+    private fun tinyLanguages(languages:List<ModelLanguages.Language>,translate:Boolean=false,deleting:Boolean=false) {
         fun id(language:ModelLanguages.Language)=if(translate) language.name else language.base
+        val removable=if(translate) TinyTranslate.removable(this) else TinyAsr.removable(this)
         val enabled:MutableSet<String>
         val local:Set<String>
-        if(translate) {
+        if(deleting) {
+            enabled=mutableSetOf()
+            local=removable
+        } else if(translate) {
             val pair=Translation.initial(this,prefs)
-            enabled=TinyTranslate.choices(this,pair).toMutableSet()
-            local=languages.map { it.name }.filter { name ->
-                TinyTranslate.required(this,listOf(name)).all { it.installed(this) }
-            }.toSet()
+            local=TinyTranslate.local(this)
+            enabled=local.toMutableSet()
+            // After deleting half of the only pair, let the user pick its replacement.
+            if(local.size!=1) enabled.addAll(listOf(pair.from,pair.target))
         } else {
             enabled=prefs.tinyLanguages.ifEmpty { TinyAsr.initial(this,prefs) }.toMutableSet()
             local=TinyAsr.files.filter { it.installed(this) }.flatMap { it.languages }.toSet()
@@ -1057,18 +1061,43 @@ class MainActivity : Activity() {
             setPadding(0,0,0,dp(6))
         }
         val title=if(translate) "TinyTranslate" else "TinyASR"
-        val sheet=EditorSheet(this,prefs,title+" · "+tr("Languages"),status)
+        val sheet=EditorSheet(this,prefs,title+" · "+tr(if(deleting) "Delete" else "Languages"),status)
+        val red=if(prefs.appLight) 0xffb3261e.toInt() else 0xfff05c5e.toInt()
+        if(!deleting && removable.isNotEmpty()) status.addView(text(tr("Delete"),14f,red,true).apply {
+            gravity=Gravity.CENTER;minHeight=dp(48);isFocusable=true
+            setFeelIcon(FeelIcon.Kind.Trash,red);compoundDrawablePadding=dp(6)
+            setPaddingRelative(dp(12),0,dp(4),0)
+            setOnClickListener {
+                sheet.dismiss()
+                tinyLanguages(languages.filter { id(it) in removable },translate,deleting=true)
+            }
+        })
         sheet.action(tr("Cancel")) { sheet.dismiss() }
         val apply=sheet.action("",true) {
             sheet.dismiss()
-            if(translate) TinyTranslate.download(applicationContext,enabled.toList())
+            if(deleting) {
+                fun done(success:Boolean) {
+                    if(isFinishing || isDestroyed) return
+                    if(!success) Toast.makeText(this,tr("Please retry"),Toast.LENGTH_SHORT).show()
+                    refresh()
+                }
+                if(translate) TinyTranslate.delete(applicationContext,enabled,::done)
+                else TinyAsr.remove(applicationContext,enabled,::done)
+            } else if(translate) TinyTranslate.download(applicationContext,enabled.toList())
             else TinyAsr.enable(applicationContext,enabled.toList())
             refresh()
         }
+        val color=if(deleting) red else sheet.accent
+        if(deleting) {
+            apply.text=tr("Delete")
+            apply.background=sheet.shape(red)
+            apply.setTextColor(KeyboardTheme.ink(red))
+        }
         fun update() {
             count.text=tr("Selected")+"  "+enabled.size+" / "+languages.size
-            apply.isEnabled=enabled.size >= (if(translate) 2 else 1)
+            apply.isEnabled=enabled.size >= (if(translate && !deleting) 2 else 1)
             apply.alpha=if(apply.isEnabled) 1f else .45f
+            if(deleting) return
             val size=when {
                 !apply.isEnabled -> ""
                 translate -> TinyTranslate.size(this,enabled.toList())
@@ -1108,11 +1137,11 @@ class MainActivity : Activity() {
                         topMargin=dp(6);marginEnd=dp(6)
                     })
                     fun paintSelection(checked:Boolean) {
-                        val color=if(checked) KeyboardTheme.blend(sheet.surface,sheet.accent,.12f) else sheet.surface
-                        toggle.background=shape(color,14,if(checked) sheet.accent else 0)
-                        marker.background=if(checked) shape(sheet.accent,8) else null
+                        val fill=if(checked) KeyboardTheme.blend(sheet.surface,color,.12f) else sheet.surface
+                        toggle.background=shape(fill,14,if(checked) color else 0)
+                        marker.background=if(checked) shape(color,8) else null
                         marker.setImageDrawable(when {
-                            checked -> FeelIcon(FeelIcon.Kind.Check,dp(14),KeyboardTheme.ink(sheet.accent),2.5f)
+                            checked -> FeelIcon(FeelIcon.Kind.Check,dp(14),KeyboardTheme.ink(color),2.5f)
                             code !in local -> FeelIcon(FeelIcon.Kind.Download,dp(14),sheet.muted)
                             else -> null
                         })
@@ -1220,7 +1249,7 @@ class MainActivity : Activity() {
             if(progress.visibility==View.VISIBLE) {
                 val idle=!active && state?.message?.startsWith("Download failed")!=true
                 progress.setPaddingRelative(if(idle) dp(41) else 0,0,0,0)
-                val size=if(idle) TinyTranslate.size(this,TinyTranslate.choices(this,pair)) else ""
+                val size=if(idle) TinyTranslate.size(this,pair) else ""
                 progress.update(if(idle) null else state,"$size · GitHub")
             }
             remove.visibility=if(!active && TinyTranslate.directory(this).isDirectory) View.VISIBLE else View.GONE

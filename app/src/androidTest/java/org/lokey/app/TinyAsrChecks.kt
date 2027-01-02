@@ -2,6 +2,7 @@ package org.lokey.app
 
 import android.app.Instrumentation
 import android.content.Context
+import android.content.ContextWrapper
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.json.JSONArray
@@ -10,6 +11,35 @@ import java.io.File
 import kotlin.concurrent.thread
 
 internal object TinyAsrChecks {
+    private fun removal(test:Instrumentation,context:Context) {
+        val dir=java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(),"tiny-remove").toFile()
+        val sandbox=object:ContextWrapper(context) {
+            override fun getFilesDir()=dir
+            override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("tiny-remove.$name",mode)
+        }
+        val prefs=Prefs(sandbox)
+        fun remove(vararg codes:String) {
+            val done=CountDownLatch(1)
+            test.runOnMainSync { TinyAsr.remove(sandbox,codes.toSet()) { if(it) done.countDown() } }
+            check(done.await(10,TimeUnit.SECONDS))
+        }
+        try {
+            prefs.tinyLanguages=listOf("en","it","de")
+            for(pack in TinyAsr.required(sandbox))
+                java.io.RandomAccessFile(pack.file(sandbox),"rw").use { it.setLength(pack.installedBytes) }
+            remove("it")
+            check(prefs.tinyLanguages==listOf("en","de") && TinyAsr.ready(sandbox))
+            check("it" !in TinyAsr.removable(sandbox) && TinyAsr.missing(sandbox,listOf("it")).isEmpty())
+            remove("en")
+            check(TinyAsr.ready(sandbox) && TinyAsr.missing(sandbox,listOf("it")).single().name=="en-es-it-pt.tzf")
+            remove("de")
+            check(prefs.tinyLanguages.isEmpty() && Models.directory(sandbox).list()!!.isEmpty())
+        } finally {
+            dir.deleteRecursively()
+            context.deleteSharedPreferences("tiny-remove.lokey")
+        }
+    }
+
     fun run(test:Instrumentation,context:Context):JSONObject {
         val prefs=Prefs(context)
         val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
@@ -116,6 +146,8 @@ internal object TinyAsrChecks {
             }
             Native.unloadModel(path,true)
             check(Native.residentModels() and 2==0)
+            removal(test,context)
+            result.put("shared_pack_removal",true)
             result.put("switching",words).put("crossPack",german).put("cancellation",true).put("reuse",true).put("unload",true)
         } finally {
             Native.release()

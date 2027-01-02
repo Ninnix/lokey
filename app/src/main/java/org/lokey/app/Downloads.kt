@@ -97,6 +97,11 @@ class DownloadService:JobService() {
     override fun onStartJob(params:JobParameters):Boolean {
         val key=params.extras.getString("key") ?: return false
         if(key !in Downloads.pending(this)) return false
+        startTransfer(params,key)
+        return true
+    }
+    private fun startTransfer(params:JobParameters,key:String) {
+        val languages=if(key==TinyTranslate.key) TinyTranslate.tools(this) else null
         val transfer=Transfer(applicationContext,params.network)
         val stop={ transfer.stop() }
         Downloads.stops[key]=stop
@@ -114,13 +119,17 @@ class DownloadService:JobService() {
                 if(transfers[params.jobId]!==transfer) return@post
                 transfers.remove(params.jobId)
                 if(key in Downloads.pending(this)) {
+                    // A second picker choice can arrive after this worker read the pack list.
+                    if(error==null && languages!=null && languages!=TinyTranslate.tools(this)) {
+                        startTransfer(params,key)
+                        return@post
+                    }
                     Downloads.remove(this,key,success=error==null)
                     Downloads.finish(key,error)
                 }
                 jobFinished(params,false)
             }
         }
-        return true
     }
     override fun onStopJob(params:JobParameters):Boolean {
         transfers.remove(params.jobId)?.stop()
@@ -142,9 +151,7 @@ class DownloadService:JobService() {
         private fun parts(key:String):List<Part> {
             val id=key.substringAfter(':')
             if(key==TinyTranslate.key) {
-                val packs=TinyTranslate.selection(context)?.let { TinyTranslate.required(context,it) }
-                    ?: TinyTranslate.required(context,TinyTranslate.request(context))
-                return packs.filterNot { it.installed(context) }.map { Part(it.url,it.file(context),pack=it) }
+                return TinyTranslate.queued(context).map { Part(it.url,it.file(context),pack=it) }
             }
             if(key.startsWith("model:")) {
                 if(id==Models.tiny.id) {
