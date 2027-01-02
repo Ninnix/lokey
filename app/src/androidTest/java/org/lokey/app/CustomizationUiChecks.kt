@@ -390,6 +390,9 @@ object CustomizationUiChecks {
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
             check(labels.containsAll(listOf("Prediction","Speak","Translate","TinyTranslate","Models & inference credits")))
+            check("Gemma Terms of Use" in labels)
+            check(context.tr("Prediction · 0.8B · Base · Q4_K_M") in labels)
+            check(ModelCredits.all.single { it.id=="qwen" }.format=="Q4_K_M")
             check(views.count { it.contentDescription?.toString()?.endsWith(" logo")==true }==actions.size+1)
             val translate=views.single { it.contentDescription?.startsWith("TinyTranslate · ")==true }
             check(CustomizationUiChecks.views(translate).any { it.contentDescription=="Telegram logo" })

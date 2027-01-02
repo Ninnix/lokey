@@ -79,7 +79,10 @@ class CreditsActivity:AppScreen() {
             val model=(Models.text+Models.voices).first { it.id==credit.id }
             models.disclosure(model.title,credit.provider+" · "+credit.license,ModelCredits.logo(this,credit.id)) {
                 if(model==Models.tiny) note(credit.format)
-                else note(tr("%1\$s\nGGUF conversion: %2\$s\n%3\$s",credit.format,credit.conversion,model.filename)+(if(model.parts.isNotEmpty()) "\n${model.parts.joinToString("\n") { it.filename }}" else ""))
+                else {
+                    val files=if(model.id=="qwen") "" else (listOf(model)+model.parts).joinToString("\n") { it.filename }
+                    note(tr("%1\$s\nGGUF conversion: %2\$s\n%3\$s",credit.format,credit.conversion,files).trimEnd())
+                }
                 link(tr("Original model & provider"),credit.source)
                 if(model!=Models.tiny) link(tr("GGUF source"),model.url.substringBefore("/resolve/"))
                 notice(tr("Model license"),"licenses/${credit.file}")

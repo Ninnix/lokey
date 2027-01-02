@@ -13,7 +13,7 @@ object Models {
         Model("gemma","Gemma 3","Prediction · 270M · Base · Q8_0","gemma-3-270m-Q8_0.gguf",
             "https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF/resolve/be2462e73272e8454505e48acf4ac60af69fac21/gemma-3-270m-Q8_0.gguf",
             bytes=291548576,sha256="2141681f22a959040183796c534242c76b76f46c967493471549fbfa4eea863d"),
-        Model("qwen","Qwen 3.5","Prediction · 0.8B · Base · GSQ-RCO Q4_K_M","Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf",
+        Model("qwen","Qwen 3.5","Prediction · 0.8B · Base · Q4_K_M","Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf",
             "https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF/resolve/95647b7592aaaed60486d0f8f48341fb86f34c6e/Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf",
             bytes=534707488,sha256="61892558c3e28ba8e4abe85e36b0bb1caf194ec9d060009d0d7bb83eb0c694c4")
     )
