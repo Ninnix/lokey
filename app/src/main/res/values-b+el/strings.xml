@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Ενεργοποίηση Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Αγγλική μετάφραση · Υποβοήθηση πρόβλεψης"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"Το %1$s ξεκινά νέα γραμμή ή εκτελεί εντολή στο τερματικό. Το %2$s ολοκληρώνει την επεξεργασία. Όταν βλέπετε το μικρόφωνο, κρατήστε πατημένο το πλήκτρο για υπαγόρευση."</string>
     <string name="ui_enter_microphone">"Enter / μικρόφωνο"</string>
     <string name="ui_enter_a_name">"Εισαγάγετε ένα όνομα"</string>
     <string name="ui_enter_text_or_choose_an_action">"Εισαγάγετε κείμενο ή επιλέξτε μια ενέργεια"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Πληκτρολογήστε κάτι. Ή πες το."</string>
     <string name="ui_type_text">"Πληκτρολογήστε κείμενο"</string>
     <string name="ui_type_speak_one_flow">"Γράψτε. Μιλήστε.\nΧωρίς διακοπή."</string>
+    <string name="ui_keyboard_voice">"Πληκτρολόγιο και φωνή"</string>
+    <string name="ui_privacy">"Απόρρητο"</string>
     <string name="ui_typing_features">"Χαρακτηριστικά πληκτρολόγησης"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Τουρκ"</string>
     <string name="ui_unavailable_in_private_fields">"Μη διαθέσιμο σε ιδιωτικά πεδία κειμένου"</string>

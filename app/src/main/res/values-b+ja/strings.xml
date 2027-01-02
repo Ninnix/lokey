@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lokeyを有効にする"</string>
     <string name="ui_english_translation_prediction_assisted">"英語翻訳・予測支援"</string>
     <string name="ui_enter">"改行"</string>
-    <string name="ui_enter_help">"%1$s で改行または端末のコマンドを実行し、%2$s で編集を終了します。マイクが表示されているときは、キーを長押しして音声入力できます。"</string>
     <string name="ui_enter_microphone">"改行 / マイク"</string>
     <string name="ui_enter_a_name">"名前を入力してください"</string>
     <string name="ui_enter_text_or_choose_an_action">"テキストを入力するか、アクションを選択します"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"何かを入力する。あるいはそれを言ってください。"</string>
     <string name="ui_type_text">"テキストを入力する"</string>
     <string name="ui_type_speak_one_flow">"入力も、音声も。\nひとつの流れに。"</string>
+    <string name="ui_keyboard_voice">"キーボードと音声"</string>
+    <string name="ui_privacy">"プライバシー"</string>
     <string name="ui_typing_features">"タイピング機能"</string>
     <string name="ui_t_rk_e_turkish">"テュルクチェ · トルコ語"</string>
     <string name="ui_unavailable_in_private_fields">"プライベートテキストフィールドでは利用できません"</string>

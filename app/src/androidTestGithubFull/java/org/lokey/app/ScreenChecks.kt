@@ -225,6 +225,7 @@ object ScreenChecks {
                 activity.setContentView(panel)
                 activity.screenSettings(prefs,panel)
                 toggle=panel.getChildAt(0) as Switch
+                check((toggle.compoundDrawablesRelative[0] as FeelIcon).kind==FeelIcon.Kind.Screen)
                 check(!toggle.isChecked)
                 toggle.performClick()
                 check(!toggle.isChecked && !prefs.screenContext)
@@ -286,7 +287,7 @@ object ScreenChecks {
             test.waitForIdleSync()
             test.runOnMainSync {
                 start=SystemClock.uptimeMillis()
-                (toggle.parent as LinearLayout).getChildAt(1).performClick()
+                check(button(R.string.ui_screen_apps).performClick())
             }
             val warm=measure()
             test.runOnMainSync {

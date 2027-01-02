@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Kích hoạt Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Dịch thuật tiếng Anh · Hỗ trợ dự đoán"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s xuống dòng hoặc chạy lệnh trong terminal. %2$s kết thúc chỉnh sửa. Khi thấy micrô, hãy nhấn giữ phím để nhập bằng giọng nói."</string>
     <string name="ui_enter_microphone">"Enter / micrô"</string>
     <string name="ui_enter_a_name">"Nhập tên"</string>
     <string name="ui_enter_text_or_choose_an_action">"Nhập văn bản hoặc chọn hành động"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Nhập nội dung nào đó. Hoặc nói nó."</string>
     <string name="ui_type_text">"Nhập văn bản"</string>
     <string name="ui_type_speak_one_flow">"Gõ. Nói.\nLiền mạch."</string>
+    <string name="ui_keyboard_voice">"Bàn phím và giọng nói"</string>
+    <string name="ui_privacy">"Quyền riêng tư"</string>
     <string name="ui_typing_features">"Tính năng đánh máy"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Thổ Nhĩ Kỳ"</string>
     <string name="ui_unavailable_in_private_fields">"Không có sẵn trong các trường văn bản riêng tư"</string>

@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Schakel Lokey in"</string>
     <string name="ui_english_translation_prediction_assisted">"Engelse vertaling · Voorspelling ondersteund"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s begint een nieuwe regel of voert een terminalopdracht uit. %2$s beëindigt het bewerken. Houd de toets ingedrukt om te dicteren als je de microfoon ziet."</string>
     <string name="ui_enter_microphone">"Enter / microfoon"</string>
     <string name="ui_enter_a_name">"Voer een naam in"</string>
     <string name="ui_enter_text_or_choose_an_action">"Voer tekst in of kies een actie"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Typ iets. Of zeg het."</string>
     <string name="ui_type_text">"Typ tekst"</string>
     <string name="ui_type_speak_one_flow">"Typ. Spreek.\nEén vloeiende ervaring."</string>
+    <string name="ui_keyboard_voice">"Toetsenbord en spraak"</string>
+    <string name="ui_privacy">"Privacy"</string>
     <string name="ui_typing_features">"Typefuncties"</string>
     <string name="ui_t_rk_e_turkish">"Turkçe · Turks"</string>
     <string name="ui_unavailable_in_private_fields">"Niet beschikbaar in privétekstvelden"</string>

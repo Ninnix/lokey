@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Ippermetti Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Traduzzjoni bl-Ingliż · Tbassir assistit"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s jibda linja ġdida jew iħaddem kmand fit-terminal. %2$s itemm l-editjar. Meta tara l-mikrofonu, żomm it-tast magħfus biex tiddetta."</string>
     <string name="ui_enter_microphone">"Enter / mikrofonu"</string>
     <string name="ui_enter_a_name">"Daħħal isem"</string>
     <string name="ui_enter_text_or_choose_an_action">"Daħħal it-test jew agħżel azzjoni"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Ittajpja xi ħaġa. Jew għidha."</string>
     <string name="ui_type_text">"Ittajpja test"</string>
     <string name="ui_type_speak_one_flow">"Ittajpja. Tkellem.\nBla waqfien."</string>
+    <string name="ui_keyboard_voice">"Tastiera u leħen"</string>
+    <string name="ui_privacy">"Privatezza"</string>
     <string name="ui_typing_features">"Karatteristiċi tat-tajpjar"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Tork"</string>
     <string name="ui_unavailable_in_private_fields">"Mhux disponibbli fl-oqsma tat-test privati"</string>

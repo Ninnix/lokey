@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lokey\'yi etkinleştir"</string>
     <string name="ui_english_translation_prediction_assisted">"İngilizce çeviri · Tahmin destekli"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s yeni satır başlatır veya terminalde bir komut çalıştırır. %2$s düzenlemeyi bitirir. Mikrofon göründüğünde sesle yazmak için tuşu basılı tutun."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Bir ad girin"</string>
     <string name="ui_enter_text_or_choose_an_action">"Metni girin veya bir eylem seçin"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Bir şeyler yazın. Ya da söyle."</string>
     <string name="ui_type_text">"Metni yazın"</string>
     <string name="ui_type_speak_one_flow">"Yazın. Konuşun.\nKesintisiz."</string>
+    <string name="ui_keyboard_voice">"Klavye ve ses"</string>
+    <string name="ui_privacy">"Gizlilik"</string>
     <string name="ui_typing_features">"Yazma özellikleri"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Türkçe"</string>
     <string name="ui_unavailable_in_private_fields">"Özel metin alanlarında mevcut değildir"</string>

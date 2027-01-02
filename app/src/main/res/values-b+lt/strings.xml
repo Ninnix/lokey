@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Įjungti Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Vertimas į anglų kalbą · Pagalba numatymui"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s pradeda naują eilutę arba vykdo komandą terminale. %2$s baigia redagavimą. Kai matote mikrofoną, palaikykite klavišą, kad galėtumėte diktuoti."</string>
     <string name="ui_enter_microphone">"Enter / mikrofonas"</string>
     <string name="ui_enter_a_name">"Įveskite pavadinimą"</string>
     <string name="ui_enter_text_or_choose_an_action">"Įveskite tekstą arba pasirinkite veiksmą"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Įveskite ką nors. Arba pasakyk."</string>
     <string name="ui_type_text">"Įveskite tekstą"</string>
     <string name="ui_type_speak_one_flow">"Rašykite. Kalbėkite.\nBe pertraukų."</string>
+    <string name="ui_keyboard_voice">"Klaviatūra ir balsas"</string>
+    <string name="ui_privacy">"Privatumas"</string>
     <string name="ui_typing_features">"Rašymo ypatybės"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turkų"</string>
     <string name="ui_unavailable_in_private_fields">"Privačiuose teksto laukuose negalima"</string>

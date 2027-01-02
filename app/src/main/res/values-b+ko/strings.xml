@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lokey 활성화"</string>
     <string name="ui_english_translation_prediction_assisted">"영어 번역 · 예측 지원"</string>
     <string name="ui_enter">"엔터"</string>
-    <string name="ui_enter_help">"%1$s 키는 줄을 바꾸거나 터미널 명령을 실행합니다. %2$s 키는 편집을 마칩니다. 마이크가 보이면 키를 길게 눌러 받아쓰세요."</string>
     <string name="ui_enter_microphone">"엔터 / 마이크"</string>
     <string name="ui_enter_a_name">"이름을 입력하세요"</string>
     <string name="ui_enter_text_or_choose_an_action">"텍스트를 입력하거나 작업을 선택하세요."</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"무언가를 입력하세요. 아니면 말해보세요."</string>
     <string name="ui_type_text">"텍스트 입력"</string>
     <string name="ui_type_speak_one_flow">"타이핑도 음성도.\n하나의 흐름으로."</string>
+    <string name="ui_keyboard_voice">"키보드 및 음성"</string>
+    <string name="ui_privacy">"개인정보 보호"</string>
     <string name="ui_typing_features">"타이핑 기능"</string>
     <string name="ui_t_rk_e_turkish">"터키어 · 터키어"</string>
     <string name="ui_unavailable_in_private_fields">"비공개 텍스트 필드에서는 사용할 수 없습니다."</string>

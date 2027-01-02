@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Увімкнути Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Англійський переклад · Підтримка прогнозування"</string>
     <string name="ui_enter">"Ввід"</string>
-    <string name="ui_enter_help">"%1$s починає новий рядок або виконує команду в терміналі. %2$s завершує редагування. Коли видно мікрофон, утримуйте клавішу для диктування."</string>
     <string name="ui_enter_microphone">"Ввід / мікрофон"</string>
     <string name="ui_enter_a_name">"Введіть назву"</string>
     <string name="ui_enter_text_or_choose_an_action">"Введіть текст або виберіть дію"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Введіть щось. Або скажіть це."</string>
     <string name="ui_type_text">"Введіть текст"</string>
     <string name="ui_type_speak_one_flow">"Друкуйте. Говоріть.\nБез перерв."</string>
+    <string name="ui_keyboard_voice">"Клавіатура й голос"</string>
+    <string name="ui_privacy">"Конфіденційність"</string>
     <string name="ui_typing_features">"Особливості друку"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Турецька"</string>
     <string name="ui_unavailable_in_private_fields">"Недоступно в приватних текстових полях"</string>

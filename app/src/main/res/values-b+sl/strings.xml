@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Omogoči Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Angleški prevod · Pomoč pri napovedovanju"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s začne novo vrstico ali izvede ukaz v terminalu. %2$s konča urejanje. Ko vidite mikrofon, pridržite tipko za narekovanje."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Vnesite ime"</string>
     <string name="ui_enter_text_or_choose_an_action">"Vnesite besedilo ali izberite dejanje"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Vtipkajte nekaj. Ali pa reci."</string>
     <string name="ui_type_text">"Vnesite besedilo"</string>
     <string name="ui_type_speak_one_flow">"Pišite. Govorite.\nBrez prekinitev."</string>
+    <string name="ui_keyboard_voice">"Tipkovnica in glas"</string>
+    <string name="ui_privacy">"Zasebnost"</string>
     <string name="ui_typing_features">"Funkcije tipkanja"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turščina"</string>
     <string name="ui_unavailable_in_private_fields">"Ni na voljo v zasebnih besedilnih poljih"</string>

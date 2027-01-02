@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lubage Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Ingliskeelne tõlge · Ennustamine abistatud"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s alustab uut rida või käivitab terminalis käsu. %2$s lõpetab muutmise. Kui näed mikrofoni, hoia dikteerimiseks klahvi all."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Sisestage nimi"</string>
     <string name="ui_enter_text_or_choose_an_action">"Sisestage tekst või valige toiming"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Sisestage midagi. Või ütle seda."</string>
     <string name="ui_type_text">"Tippige tekst"</string>
     <string name="ui_type_speak_one_flow">"Kirjuta. Räägi.\nÜhes sujuvas voos."</string>
+    <string name="ui_keyboard_voice">"Klaviatuur ja hääl"</string>
+    <string name="ui_privacy">"Privaatsus"</string>
     <string name="ui_typing_features">"Tippimisfunktsioonid"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Türgi"</string>
     <string name="ui_unavailable_in_private_fields">"Pole saadaval privaatsetel tekstiväljadel"</string>

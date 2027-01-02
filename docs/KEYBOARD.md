@@ -2,9 +2,15 @@
 
 Commands and repository paths below are relative to the repository root.
 
+Open **Feel → Typing features** to change how the keyboard works.
+
+- **Keyboard & voice** groups swipe typing, adaptive letter sizes, the spacebar action and one-tap speech.
+- **Prediction & correction** lets you toggle autocorrect and multi-word suggestions independently.
+- **Privacy** lets you control learning, erase learned data and manage Screen context in GitHub Full.
+
 ## Multi-word suggestions
 
-In **Feel → Typing features**, switch **Multi-word suggestions** on or
+Under **Prediction & correction**, switch **Multi-word suggestions** on or
 off. It starts off in both builds and requires a downloaded text model.
 It works independently of Screen context and needs no additional permissions.
 
@@ -68,7 +74,7 @@ Enable **Feel → Keyboard size → Neovim** for an extra row above the text key
 - After three seconds without input, Enter becomes slightly wider over 180 ms. Letter rows stay fixed. Touching a key restores its standard size after release; no target moves beneath a held finger. Recording/resize gestures suspend idle expansion.
 - Feel → Swipe to type enables optional glide input (off by default). Slide across letters and lift for a word. Shape matching combines the detected language’s vocabulary with local model scores. In GitHub Full, an active [Screen context](SCREEN-CONTEXT.md#swipe-to-type) can help resolve similar gestures when the model has already processed the conversation and draft. Alternate words stay in predictions until typing continues. Short upward accent flicks, held accents, space-cursor movement, and voice gestures remain available. Swipe input respects one-letter Shift and Caps Lock. Stale editor results are rejected and consecutive swipes are queued.
 
-Choose a mode under **Feel → Typing features → Spacebar action**.
+Under **Keyboard & voice**, choose a mode for **Spacebar action**.
 
 - **Cursor** is the default. Tap for a space. Hold or slide to move the cursor.
 - **Prediction** accepts the first current suggestion on tap. Hold for an ordinary space. If a suggestion is unavailable or stale, tapping inserts a space as usual.

@@ -4,7 +4,7 @@ GitHub Full can use visible messages to suggest the next word. It starts
 off. A downloaded text model is required. Google Play builds omit the
 service, permission declaration, settings and service resources.
 
-In **Feel → Typing features**, turn on **Screen context**. Read the separate
+In **Feel → Typing features**, find **Privacy** and turn on **Screen context**. Read the separate
 disclosure, choose **I agree**, choose individual apps under **Apps to read**
 and enable **Lokey screen context** in Android Accessibility settings. No
 app is preselected. Canceling the disclosure leaves access off. Enabling

@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Activer Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Traduction anglaise · Prédiction assistée"</string>
     <string name="ui_enter">"Entrée"</string>
-    <string name="ui_enter_help">"%1$s passe à la ligne ou exécute une commande dans le terminal. %2$s termine la saisie. Quand le micro apparaît, maintenez la touche enfoncée pour dicter."</string>
     <string name="ui_enter_microphone">"Entrée / microphone"</string>
     <string name="ui_enter_a_name">"Saisir un nom"</string>
     <string name="ui_enter_text_or_choose_an_action">"Saisir du texte ou choisir une action"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Tapez quelque chose. Ou dites-le."</string>
     <string name="ui_type_text">"Saisir du texte"</string>
     <string name="ui_type_speak_one_flow">"Écrivez. Parlez.\nEn toute fluidité."</string>
+    <string name="ui_keyboard_voice">"Clavier et voix"</string>
+    <string name="ui_privacy">"Confidentialité"</string>
     <string name="ui_typing_features">"Fonctionnalités de frappe"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turc"</string>
     <string name="ui_unavailable_in_private_fields">"Non disponible dans les champs de texte privés"</string>

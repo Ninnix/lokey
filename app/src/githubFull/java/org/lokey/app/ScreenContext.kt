@@ -18,7 +18,8 @@ internal fun MainActivity.screenSettings(prefs:Prefs,parent:LinearLayout) {
     fun pick()=chooseScreenApps(prefs,recent) { recent=it }
     val choose=button(getString(R.string.ui_screen_apps)) { pick() }
     choose.visibility=if(prefs.screenContext) View.VISIBLE else View.GONE
-    val toggle=setting(title,prefs.screenContext,FeelIcon.Kind.Suggestion) {}
+    val toggle=typingFeature(parent,title,prefs.screenContext,FeelIcon.Kind.Screen,
+        getString(R.string.ui_screen_context_description),choose) {}
     toggle.setOnCheckedChangeListener { _,enabled ->
         if(enabled==prefs.screenContext) return@setOnCheckedChangeListener
         if(!enabled) {
@@ -39,8 +40,6 @@ internal fun MainActivity.screenSettings(prefs:Prefs,parent:LinearLayout) {
             }
         }
     }
-    parent.addView(toggle)
-    parent.addView(choose)
 }
 
 internal object ScreenContext {

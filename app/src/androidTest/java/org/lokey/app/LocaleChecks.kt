@@ -27,7 +27,6 @@ object LocaleChecks {
         val prefs=Prefs(context);val setup=prefs.setupComplete
         val strength=prefs.vibration;val weight=prefs.hapticWeight;val release=prefs.returnHaptics
         val soundEnabled=prefs.soundEnabled;val volume=prefs.volume;val releaseVolume=prefs.returnVolume
-        val labels=listOf("Swipe to type","Autocorrect","Multi-word suggestions","Adaptive letter sizes","One-tap speech","Learn from typing")
         val rows=JSONArray()
         prefs.setupComplete=true
         prefs.vibration=45;prefs.returnHaptics=true
@@ -77,7 +76,6 @@ object LocaleChecks {
                         check(prefs.vibration==45)
                     }
                     check(views(root).single { it.contentDescription==activity.tr("Typing features") }.performClick())
-                    val features=labels.map(::control)
                     val multi=control("Multi-word suggestions")
                     val enabled=prefs.multiWord
                     check(multi.isChecked==enabled)
@@ -87,7 +85,32 @@ object LocaleChecks {
                         multi.performClick()
                         check(prefs.multiWord==enabled)
                     } finally { prefs.multiWord=enabled }
-                    val card=features.first().parent as View
+                    val keyboard=control("Swipe to type").parent
+                    val typing=keyboard.parent as ViewGroup
+                    typing.layoutDirection=activity.resources.configuration.layoutDirection
+                    measure(typing,320)
+                    val titles=listOf(R.string.ui_keyboard_voice,R.string.ui_prediction_correction,R.string.ui_privacy)
+                    val headings=views(typing).filterIsInstance<TextView>().filter { it.isAccessibilityHeading }
+                    check(headings.map { it.text.toString() }.toList()==titles.map { activity.getString(it) })
+                    val prediction=multi.parent
+                    val privacy=control("Learn from typing").parent
+                    check(setOf(keyboard,prediction,privacy).size==3)
+                    check(control("Adaptive letter sizes").parent===keyboard && control("One-tap speech").parent===keyboard)
+                    check(label(typing,"Spacebar action").parent===keyboard && control("Autocorrect").parent===prediction)
+                    check(label(typing,"Erase learned data").parent===privacy)
+                    val switches=views(typing).filterIsInstance<Switch>().toList()
+                    val start=if(typing.layoutDirection==View.LAYOUT_DIRECTION_RTL) 2 else 0
+                    check(switches.map { (it.compoundDrawables[start] as FeelIcon).kind }.distinct().size==switches.size)
+                    for(item in views(typing).filterIsInstance<TextView>()) {
+                        check(item.text.toString()!=activity.tr("Enter / microphone"))
+                        if(item.visibility==View.VISIBLE) checkLabel(item)
+                    }
+                    if(code in listOf("en","ar")) {
+                        val bitmap=Bitmap.createBitmap(typing.width,typing.height,Bitmap.Config.ARGB_8888)
+                        typing.draw(Canvas(bitmap))
+                        File(context.filesDir,"feel-$code.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) }
+                        bitmap.recycle()
+                    }
                     check(views(root).filterIsInstance<BackButton>().single().performClick())
                     check(label(root,activity.getString(R.string.ui_adjust)).performClick())
                     val sound=control("Recorded switch sounds")
@@ -95,8 +118,8 @@ object LocaleChecks {
                     val master=control("Haptics")
                     val soundCard=sound.parent as View
                     val hapticsCard=returned.parent as View
-                    val iconLabels=features+listOf(sound,returned,label(soundCard,"Sound volume"),label(soundCard,"Release sound volume"),master)
-                    for(group in listOf(card,soundCard,hapticsCard)) measure(group,272)
+                    val iconLabels=listOf(sound,returned,label(soundCard,"Sound volume"),label(soundCard,"Release sound volume"),master)
+                    for(group in listOf(soundCard,hapticsCard)) measure(group,272)
                     for(control in iconLabels) {
                         check(control.compoundDrawablesRelative[0]!=null)
                         checkLabel(control)
@@ -117,8 +140,6 @@ object LocaleChecks {
                             strip.scrollTo(if(rtl) 0 else row.width,0)
                             check(visible(row.childCount-1)==cardWidth)
                         }
-                        val bitmap=Bitmap.createBitmap(card.width,card.height,Bitmap.Config.ARGB_8888);card.draw(Canvas(bitmap))
-                        File(context.filesDir,"feel-$code.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
                     }
                     if(code=="en") {
                         fun setProgress(bar:SeekBar,value:Int)=bar.performAccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id,

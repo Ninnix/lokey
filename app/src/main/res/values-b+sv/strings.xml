@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Aktivera Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Engelsk översättning · Förutsägelse assisterad"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s börjar en ny rad eller kör ett terminalkommando. %2$s avslutar redigeringen. Håll ned tangenten för att diktera när mikrofonen visas."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Ange ett namn"</string>
     <string name="ui_enter_text_or_choose_an_action">"Skriv in text eller välj en åtgärd"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Skriv något. Eller säg det."</string>
     <string name="ui_type_text">"Skriv text"</string>
     <string name="ui_type_speak_one_flow">"Skriv. Tala.\nEtt enda flöde."</string>
+    <string name="ui_keyboard_voice">"Tangentbord och röst"</string>
+    <string name="ui_privacy">"Integritet"</string>
     <string name="ui_typing_features">"Skrivegenskaper"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turkiska"</string>
     <string name="ui_unavailable_in_private_fields">"Ej tillgänglig i privata textfält"</string>

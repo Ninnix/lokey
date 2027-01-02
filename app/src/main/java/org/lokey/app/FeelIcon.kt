@@ -14,8 +14,8 @@ internal fun TextView.setFeelIcon(kind:FeelIcon.Kind,color:Int) {
     setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(kind,(21*density).toInt(),color),null,null,null)
 }
 
-internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int,stroke:Float=1.5f):Drawable() {
-    enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Characters, Trash, Globe, Statistics, Shield,
+internal class FeelIcon(val kind:Kind,private val size:Int,color:Int,stroke:Float=1.5f):Drawable() {
+    enum class Kind { Swipe, Correct, Adapt, Speech, Learn, Sound, Volume, Haptics, Return, Speed, Trophy, NumberRow, SplitKeyboard, Suggestion, Screen, Characters, Trash, Globe, Statistics, Shield,
         Keyboard, Palette, Height, Tools, Adjust, Sliders, Layers, Next, Check, Edit, Add, Spacebar, Command, Search, Shortcut, Reset, Download, Down, Star, EarnedStar }
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color=color
@@ -124,6 +124,11 @@ internal class FeelIcon(private val kind:Kind,private val size:Int,color:Int,str
             Kind.Suggestion -> {
                 line(5f,4f,19f,4f,21f,6f,21f,15f,19f,17f,10f,17f,5f,21f,5f,17f,3f,15f,3f,6f,5f,4f)
                 line(8f,10f,11f,13f,16f,8f)
+            }
+            Kind.Screen -> {
+                canvas.drawRoundRect(5f,2f,19f,22f,2.5f,2.5f,paint)
+                line(8.5f,8f,15.5f,8f);line(8.5f,12f,13f,12f)
+                line(10.5f,18.5f,13.5f,18.5f)
             }
             Kind.Characters -> {
                 line(3f,17f,8.5f,5f,14f,17f);line(5.5f,12f,11.5f,12f)

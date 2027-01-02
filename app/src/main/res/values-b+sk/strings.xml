@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Povoliť Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Anglický preklad · Predikcia asistovaná"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s začne nový riadok alebo spustí príkaz v termináli. %2$s ukončí úpravy. Keď vidíte mikrofón, podržaním klávesu môžete diktovať."</string>
     <string name="ui_enter_microphone">"Enter / mikrofón"</string>
     <string name="ui_enter_a_name">"Zadajte názov"</string>
     <string name="ui_enter_text_or_choose_an_action">"Zadajte text alebo vyberte akciu"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Napíšte niečo. Alebo to povedz."</string>
     <string name="ui_type_text">"Zadajte text"</string>
     <string name="ui_type_speak_one_flow">"Píšte. Hovorte.\nBez prerušenia."</string>
+    <string name="ui_keyboard_voice">"Klávesnica a hlas"</string>
+    <string name="ui_privacy">"Súkromie"</string>
     <string name="ui_typing_features">"Vlastnosti písania"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turečtina"</string>
     <string name="ui_unavailable_in_private_fields">"Nedostupné v súkromných textových poliach"</string>

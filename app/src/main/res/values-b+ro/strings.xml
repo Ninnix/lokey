@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Activați Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Traducere în engleză · Predicţie asistată"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s începe un rând nou sau execută o comandă în terminal. %2$s încheie editarea. Când vezi microfonul, ține apăsată tasta pentru a dicta."</string>
     <string name="ui_enter_microphone">"Enter / microfon"</string>
     <string name="ui_enter_a_name">"Introduceţi un nume"</string>
     <string name="ui_enter_text_or_choose_an_action">"Introduceți text sau alegeți o acțiune"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Introduceți ceva. Sau spune-o."</string>
     <string name="ui_type_text">"Tastaţi text"</string>
     <string name="ui_type_speak_one_flow">"Scrie. Vorbește.\nFără întreruperi."</string>
+    <string name="ui_keyboard_voice">"Tastatură și voce"</string>
+    <string name="ui_privacy">"Confidențialitate"</string>
     <string name="ui_typing_features">"Caracteristici de tastare"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turcă"</string>
     <string name="ui_unavailable_in_private_fields">"Indisponibil în câmpurile de text private"</string>

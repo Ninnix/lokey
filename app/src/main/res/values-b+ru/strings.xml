@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Включить Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Английский перевод · Помощь в прогнозировании"</string>
     <string name="ui_enter">"Ввод"</string>
-    <string name="ui_enter_help">"%1$s начинает новую строку или выполняет команду в терминале. %2$s завершает редактирование. Когда виден микрофон, удерживайте клавишу для диктовки."</string>
     <string name="ui_enter_microphone">"Ввод / микрофон"</string>
     <string name="ui_enter_a_name">"Введите имя"</string>
     <string name="ui_enter_text_or_choose_an_action">"Введите текст или выберите действие"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Напечатайте что-нибудь. Или скажи это."</string>
     <string name="ui_type_text">"Введите текст"</string>
     <string name="ui_type_speak_one_flow">"Печатайте. Говорите.\nБез пауз."</string>
+    <string name="ui_keyboard_voice">"Клавиатура и голос"</string>
+    <string name="ui_privacy">"Конфиденциальность"</string>
     <string name="ui_typing_features">"Функции набора текста"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Турецкий"</string>
     <string name="ui_unavailable_in_private_fields">"Недоступно в частных текстовых полях."</string>

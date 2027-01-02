@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Ota Lokey käyttöön"</string>
     <string name="ui_english_translation_prediction_assisted">"Englanninkielinen käännös · Ennustusavustettu"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s aloittaa uuden rivin tai suorittaa päätteen komennon. %2$s lopettaa muokkauksen. Kun mikrofoni näkyy, voit sanella pitämällä näppäintä painettuna."</string>
     <string name="ui_enter_microphone">"Enter / mikrofoni"</string>
     <string name="ui_enter_a_name">"Syötä nimi"</string>
     <string name="ui_enter_text_or_choose_an_action">"Syötä tekstiä tai valitse toiminto"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Kirjoita jotain. Tai sano se."</string>
     <string name="ui_type_text">"Kirjoita tekstiä"</string>
     <string name="ui_type_speak_one_flow">"Kirjoita. Puhu.\nYhtä sujuvasti."</string>
+    <string name="ui_keyboard_voice">"Näppäimistö ja puhe"</string>
+    <string name="ui_privacy">"Tietosuoja"</string>
     <string name="ui_typing_features">"Kirjoitusominaisuudet"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · turkki"</string>
     <string name="ui_unavailable_in_private_fields">"Ei käytettävissä yksityisissä tekstikentissä"</string>

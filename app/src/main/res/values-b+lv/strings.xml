@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Iespējot Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Tulkojums angļu valodā · Paredzēšana"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s sāk jaunu rindu vai izpilda komandu terminālī. %2$s pabeidz rediģēšanu. Kad redzams mikrofons, turiet taustiņu nospiestu, lai diktētu."</string>
     <string name="ui_enter_microphone">"Enter / mikrofons"</string>
     <string name="ui_enter_a_name">"Ievadiet nosaukumu"</string>
     <string name="ui_enter_text_or_choose_an_action">"Ievadiet tekstu vai izvēlieties darbību"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Ierakstiet kaut ko. Vai arī saki."</string>
     <string name="ui_type_text">"Ierakstiet tekstu"</string>
     <string name="ui_type_speak_one_flow">"Rakstiet. Runājiet.\nBez pārtraukuma."</string>
+    <string name="ui_keyboard_voice">"Tastatūra un balss"</string>
+    <string name="ui_privacy">"Privātums"</string>
     <string name="ui_typing_features">"Rakstīšanas pazīmes"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · turku"</string>
     <string name="ui_unavailable_in_private_fields">"Nav pieejams privātajos teksta laukos"</string>

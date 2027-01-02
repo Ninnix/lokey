@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Dayakan Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Terjemahan bahasa Inggeris · Ramalan dibantu"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s memulakan baris baharu atau menjalankan perintah terminal. %2$s menamatkan penyuntingan. Apabila mikrofon kelihatan, tekan lama kekunci untuk mengimlak."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Masukkan nama"</string>
     <string name="ui_enter_text_or_choose_an_action">"Masukkan teks atau pilih tindakan"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Taip sesuatu. Atau katakan."</string>
     <string name="ui_type_text">"Taip teks"</string>
     <string name="ui_type_speak_one_flow">"Taip. Bercakap.\nTanpa gangguan."</string>
+    <string name="ui_keyboard_voice">"Papan kekunci dan suara"</string>
+    <string name="ui_privacy">"Privasi"</string>
     <string name="ui_typing_features">"Ciri menaip"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turki"</string>
     <string name="ui_unavailable_in_private_fields">"Tidak tersedia dalam medan teks peribadi"</string>

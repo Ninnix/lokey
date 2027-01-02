@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Овозможи Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"превод на англиски · Помогнато предвидување"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s започнува нов ред или извршува команда во терминалот. %2$s го завршува уредувањето. Кога го гледате микрофонот, држете го копчето за диктирање."</string>
     <string name="ui_enter_microphone">"Enter / микрофон"</string>
     <string name="ui_enter_a_name">"Внесете име"</string>
     <string name="ui_enter_text_or_choose_an_action">"Внесете текст или изберете дејство"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Напишете нешто. Или кажете го."</string>
     <string name="ui_type_text">"Напишете текст"</string>
     <string name="ui_type_speak_one_flow">"Пишувајте. Зборувајте.\nБез прекин."</string>
+    <string name="ui_keyboard_voice">"Тастатура и глас"</string>
+    <string name="ui_privacy">"Приватност"</string>
     <string name="ui_typing_features">"Карактеристики за пишување"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · турски"</string>
     <string name="ui_unavailable_in_private_fields">"Недостапно во приватни полиња за текст"</string>

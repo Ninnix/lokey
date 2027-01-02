@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Paganahin ang Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"Pagsasalin sa Ingles · Tinulungan ng hula"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"Nagsisimula ng bagong linya o nagpapatakbo ng utos sa terminal ang %1$s. Tinatapos ng %2$s ang pag-edit. Kapag nakikita ang mikropono, pindutin nang matagal ang key para magdikta."</string>
     <string name="ui_enter_microphone">"Enter / mikropono"</string>
     <string name="ui_enter_a_name">"Maglagay ng pangalan"</string>
     <string name="ui_enter_text_or_choose_an_action">"Maglagay ng text o pumili ng aksyon"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Mag-type ng isang bagay. O sabihin mo."</string>
     <string name="ui_type_text">"Mag-type ng text"</string>
     <string name="ui_type_speak_one_flow">"Mag-type. Magsalita.\nTuloy-tuloy."</string>
+    <string name="ui_keyboard_voice">"Keyboard at boses"</string>
+    <string name="ui_privacy">"Privacy"</string>
     <string name="ui_typing_features">"Mga tampok sa pag-type"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Turkish"</string>
     <string name="ui_unavailable_in_private_fields">"Hindi available sa mga pribadong field ng text"</string>

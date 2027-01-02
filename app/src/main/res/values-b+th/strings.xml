@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"เปิดใช้งาน Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"การแปลภาษาอังกฤษ · ช่วยทำนาย"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"%1$s ขึ้นบรรทัดใหม่หรือเรียกใช้คำสั่งในเทอร์มินัล %2$s จบการแก้ไข เมื่อเห็นไมโครโฟน ให้กดปุ่มค้างไว้เพื่อพิมพ์ด้วยเสียง"</string>
     <string name="ui_enter_microphone">"Enter / ไมโครโฟน"</string>
     <string name="ui_enter_a_name">"ป้อนชื่อ"</string>
     <string name="ui_enter_text_or_choose_an_action">"ป้อนข้อความหรือเลือกการดำเนินการ"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"พิมพ์อะไรบางอย่าง หรือพูดมัน."</string>
     <string name="ui_type_text">"พิมพ์ข้อความ"</string>
     <string name="ui_type_speak_one_flow">"พิมพ์ พูด\nลื่นไหลต่อเนื่อง"</string>
+    <string name="ui_keyboard_voice">"แป้นพิมพ์และเสียง"</string>
+    <string name="ui_privacy">"ความเป็นส่วนตัว"</string>
     <string name="ui_typing_features">"คุณสมบัติการพิมพ์"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · ตุรกี"</string>
     <string name="ui_unavailable_in_private_fields">"ไม่พร้อมใช้งานในช่องข้อความส่วนตัว"</string>

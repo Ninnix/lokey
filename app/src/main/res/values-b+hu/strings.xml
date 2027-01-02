@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lokey engedélyezése"</string>
     <string name="ui_english_translation_prediction_assisted">"Angol fordítás · Előrejelzés segített"</string>
     <string name="ui_enter">"Enter"</string>
-    <string name="ui_enter_help">"Az %1$s új sort kezd vagy terminálparancsot futtat. A %2$s befejezi a szerkesztést. Ha látható a mikrofon, diktáláshoz tartsa nyomva a billentyűt."</string>
     <string name="ui_enter_microphone">"Enter / mikrofon"</string>
     <string name="ui_enter_a_name">"Adjon meg egy nevet"</string>
     <string name="ui_enter_text_or_choose_an_action">"Írjon be szöveget vagy válasszon egy műveletet"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"Írjon be valamit. Vagy mondd."</string>
     <string name="ui_type_text">"Írjon be szöveget"</string>
     <string name="ui_type_speak_one_flow">"Gépeljen. Beszéljen.\nMegszakítás nélkül."</string>
+    <string name="ui_keyboard_voice">"Billentyűzet és hang"</string>
+    <string name="ui_privacy">"Adatvédelem"</string>
     <string name="ui_typing_features">"Gépelési funkciók"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · Török"</string>
     <string name="ui_unavailable_in_private_fields">"Nem érhető el a privát szövegmezőkben"</string>

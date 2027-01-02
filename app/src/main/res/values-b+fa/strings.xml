@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lokey را فعال کنید"</string>
     <string name="ui_english_translation_prediction_assisted">"ترجمه انگلیسی · کمک به پیش بینی"</string>
     <string name="ui_enter">"اینتر"</string>
-    <string name="ui_enter_help">"%1$s سطر جدیدی ایجاد می‌کند یا فرمانی را در ترمینال اجرا می‌کند. %2$s به ویرایش پایان می‌دهد. وقتی میکروفون را می‌بینید، برای گفتارنویسی کلید را نگه دارید."</string>
     <string name="ui_enter_microphone">"اینتر / میکروفون"</string>
     <string name="ui_enter_a_name">"یک نام وارد کنید"</string>
     <string name="ui_enter_text_or_choose_an_action">"متن را وارد کنید یا اقدامی را انتخاب کنید"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"چیزی تایپ کنید. یا بگو"</string>
     <string name="ui_type_text">"متن را تایپ کنید"</string>
     <string name="ui_type_speak_one_flow">"تایپ کنید. صحبت کنید.\nروان و پیوسته."</string>
+    <string name="ui_keyboard_voice">"صفحه‌کلید و صدا"</string>
+    <string name="ui_privacy">"حریم خصوصی"</string>
     <string name="ui_typing_features">"ویژگی های تایپ"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · ترکی"</string>
     <string name="ui_unavailable_in_private_fields">"در فیلدهای متن خصوصی در دسترس نیست"</string>

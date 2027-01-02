@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"تمكين Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"الترجمة الإنجليزية · المساعدة في التنبؤ"</string>
     <string name="ui_enter">"إدخال"</string>
-    <string name="ui_enter_help">"يبدأ %1$s سطرًا جديدًا أو ينفّذ أمرًا في الطرفية. ينهي %2$s التحرير. عند ظهور الميكروفون، اضغط مطوّلًا على المفتاح للإملاء."</string>
     <string name="ui_enter_microphone">"إدخال / ميكروفون"</string>
     <string name="ui_enter_a_name">"أدخل اسمًا"</string>
     <string name="ui_enter_text_or_choose_an_action">"أدخل نصًا أو اختر إجراءً"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"اكتب شيئا. أو قل ذلك."</string>
     <string name="ui_type_text">"اكتب النص"</string>
     <string name="ui_type_speak_one_flow">"اكتب. تحدّث.\nبسلاسة تامة."</string>
+    <string name="ui_keyboard_voice">"لوحة المفاتيح والصوت"</string>
+    <string name="ui_privacy">"الخصوصية"</string>
     <string name="ui_typing_features">"ميزات الكتابة"</string>
     <string name="ui_t_rk_e_turkish">"التركية · التركية"</string>
     <string name="ui_unavailable_in_private_fields">"غير متوفر في حقول النص الخاصة"</string>

@@ -585,44 +585,72 @@ class MainActivity : Activity() {
 
     private fun insetRow()=LinearLayout.LayoutParams(-1,-2).apply { marginStart=dp(14);marginEnd=dp(14) }
 
-    private fun typingSettings() {
-        card().apply {
-            addView(setting(tr("Swipe to type"),prefs.flow && prefs.currentLayout.flow,FeelIcon.Kind.Swipe) { prefs.flow=it }.apply { isEnabled=prefs.currentLayout.flow })
-            addView(text(if(prefs.currentLayout.flow) tr("Slide across letters to write a word.") else tr("Swipe typing is available on Latin layouts without composition."),13f,muted))
-            addView(setting(tr("Autocorrect"),prefs.autocorrect,FeelIcon.Kind.Correct) { prefs.autocorrect=it })
-            addView(text(tr("Correct words on space or punctuation. Backspace restores the original."),13f,muted))
-            addView(setting(tr("Multi-word suggestions"),prefs.multiWord,FeelIcon.Kind.Suggestion) { prefs.multiWord=it })
-            addView(text(tr("Offer a short phrase that continues the text. Requires a downloaded text model."),13f,muted))
-            screenSettings(prefs,this)
-            addView(text(tr("Spacebar action"),15f,bold=true).apply {
-                setFeelIcon(FeelIcon.Kind.Spacebar,accent);setPadding(0,dp(16),0,dp(8))
-            })
-            val actions=SpacebarAction.entries
-            val spacebarHelp=text(tr(prefs.spacebarAction.help),13f,muted).apply { setPadding(0,dp(8),0,dp(8)) }
-            addView(segments(actions.map { tr(it.title) },prefs.spacebarAction.ordinal) { index ->
-                prefs.spacebarAction=actions[index];spacebarHelp.text=tr(actions[index].help)
-            })
-            addView(spacebarHelp)
-            addView(setting(tr("Adaptive letter sizes"),prefs.adaptive,FeelIcon.Kind.Adapt) { prefs.adaptive=it })
-            addView(text(tr("Likely keys grow; letter positions stay fixed."),13f,muted))
-            addView(text(tr("Enter / microphone"),15f,bold=true).apply { setPadding(0,dp(16),0,dp(8)) })
-            addView(text(getString(R.string.ui_enter_help,tr("Enter"),tr("Done")),13f,muted))
-            addView(setting(tr("One-tap speech"),prefs.oneTapSpeech,FeelIcon.Kind.Speech) {
-                prefs.oneTapSpeech=it
-                if(it && !Settings.canDrawOverlays(this@MainActivity)) {
-                    val permission=Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:$packageName"))
-                    if(permission.resolveActivity(packageManager)!=null) startActivityForResult(permission,13)
-                }
-            })
-            addView(text(tr("Tap the floating microphone to record hands-free. Pause, resume or stop when ready."),13f,muted))
-            addView(setting(tr("Learn from typing"),prefs.learning,FeelIcon.Kind.Learn) { prefs.learning=it })
-            addView(text(tr("Learn frequent words and corrections on this device. Encrypted, never uploaded. Private fields are excluded. Turning this off erases learning."),13f,muted))
-            addView(button(tr("Erase learned data"),icon=FeelIcon.Kind.Trash) {
-                UsageLearning.shared(this@MainActivity).erase()
-                prefs.emojis.clear()
-                Toast.makeText(this@MainActivity,tr("Learned data erased"),Toast.LENGTH_SHORT).show()
-            },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(16) })
+    internal fun typingFeature(group:LinearLayout,title:String,checked:Boolean,icon:FeelIcon.Kind,
+                               help:String,action:View?=null,changed:(Boolean)->Unit):Switch {
+        if(group.childCount>0) settingsDivider(group)
+        val toggle=setting(title,checked,icon,changed).apply {
+            minHeight=dp(48)
+            setPaddingRelative(0,dp(12),0,dp(4))
         }
+        group.addView(toggle,insetRow())
+        group.addView(text(help,13f,muted).apply { setPaddingRelative(dp(45),0,dp(14),dp(13)) })
+        if(action!=null) group.addView(action,insetRow().apply { bottomMargin=dp(14) })
+        return toggle
+    }
+
+    private fun typingSettings() {
+        content.setPadding(dp(20),dp(6),dp(20),dp(16))
+        fun section(title:String):LinearLayout {
+            content.addView(text(title,17f,bold=true).apply {
+                isAccessibilityHeading=true
+                setPaddingRelative(dp(3),dp(if(content.childCount==0) 4 else 18),dp(3),dp(10))
+            })
+            return settingsGroup()
+        }
+
+        val keyboard=section(getString(R.string.ui_keyboard_voice))
+        val swipe=prefs.currentLayout.flow
+        typingFeature(keyboard,tr("Swipe to type"),swipe && prefs.flow,FeelIcon.Kind.Swipe,
+            if(swipe) tr("Slide across letters to write a word.") else tr("Swipe typing is available on Latin layouts without composition.")
+        ) { prefs.flow=it }.isEnabled=swipe
+        typingFeature(keyboard,tr("Adaptive letter sizes"),prefs.adaptive,FeelIcon.Kind.Adapt,
+            tr("Likely keys grow; letter positions stay fixed.")) { prefs.adaptive=it }
+
+        settingsDivider(keyboard)
+        keyboard.addView(text(tr("Spacebar action"),15f).apply {
+            setFeelIcon(FeelIcon.Kind.Spacebar,accent);setPadding(0,dp(14),0,dp(10))
+        },insetRow())
+        val actions=SpacebarAction.entries
+        val spacebarHelp=text(tr(prefs.spacebarAction.help),13f,muted).apply { setPadding(0,dp(8),0,dp(13)) }
+        keyboard.addView(segments(actions.map { tr(it.title) },prefs.spacebarAction.ordinal) { index ->
+            prefs.spacebarAction=actions[index];spacebarHelp.text=tr(actions[index].help)
+        },insetRow())
+        keyboard.addView(spacebarHelp,insetRow())
+        typingFeature(keyboard,tr("One-tap speech"),prefs.oneTapSpeech,FeelIcon.Kind.Speech,
+            tr("Tap the floating microphone to record hands-free. Pause, resume or stop when ready.")) {
+            prefs.oneTapSpeech=it
+            if(it && !Settings.canDrawOverlays(this)) {
+                val permission=Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:$packageName"))
+                if(permission.resolveActivity(packageManager)!=null) startActivityForResult(permission,13)
+            }
+        }
+
+        val prediction=section(tr("Prediction & correction"))
+        typingFeature(prediction,tr("Autocorrect"),prefs.autocorrect,FeelIcon.Kind.Correct,
+            tr("Correct words on space or punctuation. Backspace restores the original.")) { prefs.autocorrect=it }
+        typingFeature(prediction,tr("Multi-word suggestions"),prefs.multiWord,FeelIcon.Kind.Suggestion,
+            tr("Offer a short phrase that continues the text. Requires a downloaded text model.")) { prefs.multiWord=it }
+
+        val privacy=section(getString(R.string.ui_privacy))
+        screenSettings(prefs,privacy)
+        val erase=button(tr("Erase learned data"),icon=FeelIcon.Kind.Trash) {
+            UsageLearning.shared(this).erase()
+            prefs.emojis.clear()
+            Toast.makeText(this,tr("Learned data erased"),Toast.LENGTH_SHORT).show()
+        }
+        typingFeature(privacy,tr("Learn from typing"),prefs.learning,FeelIcon.Kind.Learn,
+            tr("Learn frequent words and corrections on this device. Encrypted, never uploaded. Private fields are excluded. Turning this off erases learning."),
+            erase) { prefs.learning=it }
     }
     private fun toolSettings() {
         content.setPadding(dp(20),dp(6),dp(20),dp(16))

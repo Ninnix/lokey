@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"Lokey सक्षम करें"</string>
     <string name="ui_english_translation_prediction_assisted">"अंग्रेजी अनुवाद · भविष्यवाणी में सहायता"</string>
     <string name="ui_enter">"एंटर"</string>
-    <string name="ui_enter_help">"%1$s से नई पंक्ति शुरू होती है या टर्मिनल में कमांड चलती है। %2$s से संपादन पूरा होता है। माइक्रोफ़ोन दिखने पर बोलकर लिखने के लिए कुंजी दबाए रखें।"</string>
     <string name="ui_enter_microphone">"एंटर / माइक्रोफ़ोन"</string>
     <string name="ui_enter_a_name">"एक नाम दर्ज करें"</string>
     <string name="ui_enter_text_or_choose_an_action">"टेक्स्ट दर्ज करें या कोई क्रिया चुनें"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"कुछ टाइप करें। या ये कहो."</string>
     <string name="ui_type_text">"टेक्स्ट टाइप करें"</string>
     <string name="ui_type_speak_one_flow">"लिखें। बोलें।\nबिना रुकावट।"</string>
+    <string name="ui_keyboard_voice">"कीबोर्ड और आवाज़"</string>
+    <string name="ui_privacy">"गोपनीयता"</string>
     <string name="ui_typing_features">"टाइपिंग सुविधाएँ"</string>
     <string name="ui_t_rk_e_turkish">"तुर्कसे · तुर्की"</string>
     <string name="ui_unavailable_in_private_fields">"निजी पाठ फ़ील्ड में अनुपलब्ध"</string>

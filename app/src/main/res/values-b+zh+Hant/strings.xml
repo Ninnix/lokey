@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"啟用Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"英文翻譯·預測輔助"</string>
     <string name="ui_enter">"換行"</string>
-    <string name="ui_enter_help">"點按「%1$s」可換行或執行終端機指令，點按「%2$s」可結束編輯。顯示麥克風時，長按此鍵即可聽寫。"</string>
     <string name="ui_enter_microphone">"換行 / 麥克風"</string>
     <string name="ui_enter_a_name">"輸入名稱"</string>
     <string name="ui_enter_text_or_choose_an_action">"輸入文字或選擇動作"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"輸入一些內容。或者說吧。"</string>
     <string name="ui_type_text">"輸入文本"</string>
     <string name="ui_type_speak_one_flow">"打字。說話。\n一氣呵成。"</string>
+    <string name="ui_keyboard_voice">"鍵盤與語音"</string>
+    <string name="ui_privacy">"隱私權"</string>
     <string name="ui_typing_features">"打字特徵"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · 土耳其語"</string>
     <string name="ui_unavailable_in_private_fields">"在私人文字欄位中不可用"</string>

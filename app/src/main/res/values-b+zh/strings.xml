@@ -158,7 +158,6 @@
     <string name="ui_enable_lokey">"启用Lokey"</string>
     <string name="ui_english_translation_prediction_assisted">"英文翻译·预测辅助"</string>
     <string name="ui_enter">"回车"</string>
-    <string name="ui_enter_help">"点按“%1$s”可换行或执行终端命令，点按“%2$s”可结束编辑。显示麦克风时，长按此键可语音输入。"</string>
     <string name="ui_enter_microphone">"回车 / 麦克风"</string>
     <string name="ui_enter_a_name">"输入名称"</string>
     <string name="ui_enter_text_or_choose_an_action">"输入文本或选择动作"</string>
@@ -442,6 +441,8 @@
     <string name="ui_type_something_or_say_it">"键入一些内容。或者说吧。"</string>
     <string name="ui_type_text">"输入文本"</string>
     <string name="ui_type_speak_one_flow">"打字。说话。\n一气呵成。"</string>
+    <string name="ui_keyboard_voice">"键盘与语音"</string>
+    <string name="ui_privacy">"隐私"</string>
     <string name="ui_typing_features">"打字特征"</string>
     <string name="ui_t_rk_e_turkish">"Türkçe · 土耳其语"</string>
     <string name="ui_unavailable_in_private_fields">"在私人文本字段中不可用"</string>
