@@ -7,6 +7,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.SystemClock
+import android.text.InputType
+import android.view.inputmethod.EditorInfo
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ScrollView
@@ -18,9 +20,11 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 object DownloadChecks {
-    fun modelDeletion(context:Context):JSONObject {
+    fun modelDeletion(test:Instrumentation,context:Context):JSONObject {
+        var opened:Intent?=null
         val storage=Files.createTempDirectory(context.cacheDir.toPath(),"model-delete").toFile()
         val sandbox=object:ContextWrapper(context) {
+            override fun startActivity(intent:Intent) { opened=intent }
             override fun getApplicationContext():Context=this
             override fun getFilesDir()=storage
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("${storage.name}-$name",mode)
@@ -59,8 +63,62 @@ object DownloadChecks {
             check(Models.selectedVoice(sandbox,prefs)==Models.cohere && prefs.model=="gemma" && other.exists() && text.exists())
             prefs.speechModel=Models.qwenAsr.id
             check(Models.selectedVoice(sandbox,prefs)==Models.cohere)
+            prefs.setupComplete=true
+            check(Models.upgrade(sandbox,prefs)==null)
+            legacy.writeBytes(ByteArray(1025))
+            check(Models.upgrade(sandbox,prefs)==null)
+            val oldEncoder=File(model.parentFile,"mmproj-Qwen3-ASR-0.6B-Q8_0.gguf").apply { writeBytes(ByteArray(1025)) }
+            check(Models.upgrade(sandbox,prefs)?.first==Models.qwenAsr)
+            prefs.model="auto"
+            check(Models.upgrade(sandbox,prefs)==null) // Cohere is installed.
+            model.writeBytes(ByteArray(1025))
+            Models.retirePrevious(sandbox,Models.qwenAsr)
+            check(legacy.exists() && oldEncoder.exists())
+            encoder.writeBytes(ByteArray(1025))
+            Models.retirePrevious(sandbox,Models.qwenAsr)
+            check(!legacy.exists() && !oldEncoder.exists())
             for((predictor,oldName) in Models.text.zip(listOf("LFM2.5-350M-Q4_K_M.gguf","Qwen3.5-0.8B-Q4_K_M.gguf"))) {
-                val old=File(text.parentFile,oldName).apply { writeBytes(ByteArray(1025)) }
+                prefs.model=predictor.id
+                val old=File(text.parentFile,oldName)
+                File(old.path+".part").writeBytes(ByteArray(1025))
+                check(Models.upgrade(sandbox,prefs)==null)
+                old.writeBytes(ByteArray(1025))
+                check(Models.upgrade(sandbox,prefs)?.first==predictor)
+                prefs.model="auto"
+                check(Models.upgrade(sandbox,prefs)?.first==predictor)
+                queue.edit().putString("queue","model:${predictor.id}").putString("revision.model:${predictor.id}",predictor.url).apply()
+                check(Models.upgrade(sandbox,prefs)==null)
+                queue.edit().clear().apply()
+                test.runOnMainSync {
+                    val root=ImeLayout(sandbox).apply { layoutDirection=resources.configuration.layoutDirection }
+                    val info=EditorInfo().apply { inputType=InputType.TYPE_CLASS_TEXT }
+                    ModelNotice.show(root,prefs,info)
+                    info.inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    ModelNotice.show(root,prefs,info)
+                    check(root.childCount==0)
+                    info.inputType=InputType.TYPE_CLASS_TEXT
+                    ModelNotice.show(root,prefs,info)
+                    ModelNotice.show(root,prefs,info)
+                    check(root.childCount==1)
+                    val notice=root.getChildAt(0) as ModelNotice
+                    val keys=KeyboardView(sandbox,prefs,LokeyService())
+                    root.background(KeyboardTheme.colors(prefs).background,false)
+                    root.addView(keys,android.widget.LinearLayout.LayoutParams(-1,-2))
+                    val width=context.resources.displayMetrics.run { minOf(widthPixels,heightPixels) }
+                    root.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),0)
+                    root.layout(0,0,width,root.measuredHeight)
+                    check(notice.height>0 && keys.top==notice.bottom && keys.height>0)
+                    val image=Bitmap.createBitmap(width,root.height,Bitmap.Config.ARGB_8888)
+                    root.draw(Canvas(image))
+                    File(context.filesDir,"notice-${predictor.id}.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG,100,it) }
+                    image.recycle()
+                    check(notice.getChildAt(0).performClick())
+                    val intent=checkNotNull(opened)
+                    check(intent.getStringExtra("page")=="models" && intent.getStringExtra("suggestModel")==predictor.id)
+                    check(find(notice,sandbox.tr("Close"))!!.performClick() && root.getChildAt(0)==keys)
+                    ModelNotice.show(root,Prefs(sandbox),info)
+                    check(root.childCount==1 && old.exists())
+                }
                 val file=Models.file(sandbox,predictor).apply { writeText("GGUFfixture") }
                 check(!Models.ready(sandbox,predictor) && predictor.sha256.length==64)
                 val fixture=predictor.copy(bytes=file.length(),sha256=sha256(file))
@@ -75,15 +133,9 @@ object DownloadChecks {
                 Models.recoverUpgrades(sandbox,listOf(fixture))
                 check(Models.previous(sandbox,fixture)==null && !File(old.path+".part.validator").exists())
                 check(!old.exists() && Models.ready(sandbox,fixture))
-                old.writeText("retired")
-                val pending=File(file.path+".part").apply { writeText("resume") }
-                val done=CountDownLatch(1)
-                Models.discardPrevious(sandbox,fixture) { if(it) done.countDown() }
-                check(done.await(10,TimeUnit.SECONDS) && !old.exists() && pending.readText()=="resume")
-                Models.validate(file,fixture)
             }
             return JSONObject().put("multipart_removed",true).put("partial_removed",true).put("alias_guard",true)
-                .put("installed_fallback",true).put("predictor_checksums",true)
+                .put("installed_fallback",true).put("predictor_checksums",true).put("upgrade_notice",true)
         } finally {
             storage.deleteRecursively()
             for(name in listOf("lokey","downloads")) context.deleteSharedPreferences("${storage.name}-$name")

@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID เลือกภาษาที่เปิดใช้หนึ่งภาษาต่อการบันทึกแต่ละครั้ง ดาวน์โหลดแพ็กที่ใช้ร่วมกันเพียงครั้งเดียว"</string>
     <string name="ui_multi_word">"คำแนะนำหลายคำ"</string>
     <string name="ui_multi_word_description">"เสนอวลีสั้น ๆ ที่ต่อจากข้อความ ต้องมีโมเดลข้อความที่ดาวน์โหลดแล้ว"</string>
+    <string name="ui_upgrade_title">"มีโมเดลที่ดีกว่าให้ใช้งาน"</string>
+    <string name="ui_upgrade_message">"เลิกรองรับ %1$s แล้ว Lokey แนะนำให้ใช้ %2$s"</string>
 </resources>

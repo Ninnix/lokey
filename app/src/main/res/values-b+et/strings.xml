@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID valib iga salvestise jaoks ühe lubatud keele. Ühised paketid laaditakse alla ainult üks kord."</string>
     <string name="ui_multi_word">"Mitmesõnalised soovitused"</string>
     <string name="ui_multi_word_description">"Pakub lühikest fraasi, mis jätkab teksti. Vajab allalaaditud tekstimudelit."</string>
+    <string name="ui_upgrade_title">"Saadaval on parem mudel"</string>
+    <string name="ui_upgrade_message">"Mudelit %1$s enam ei toetata. Lokey soovitab mudelit %2$s."</string>
 </resources>

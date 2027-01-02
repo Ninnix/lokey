@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"Katram ierakstam TinyLID izvēlas vienu no iespējotajām valodām. Kopīgās pakotnes tiek lejupielādētas tikai vienreiz."</string>
     <string name="ui_multi_word">"Vairāku vārdu ieteikumi"</string>
     <string name="ui_multi_word_description">"Piedāvā īsu frāzi, kas turpina tekstu. Nepieciešams lejupielādēts teksta modelis."</string>
+    <string name="ui_upgrade_title">"Pieejams labāks modelis"</string>
+    <string name="ui_upgrade_message">"%1$s vairs netiek atbalstīts. Lokey iesaka %2$s."</string>
 </resources>

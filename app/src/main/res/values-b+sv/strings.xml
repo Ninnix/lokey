@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID väljer ett av de aktiverade språken per inspelning. Delade paket hämtas bara en gång."</string>
     <string name="ui_multi_word">"Förslag med flera ord"</string>
     <string name="ui_multi_word_description">"Erbjuder en kort fras som fortsätter texten. Kräver en nedladdad textmodell."</string>
+    <string name="ui_upgrade_title">"En bättre modell finns tillgänglig"</string>
+    <string name="ui_upgrade_message">"%1$s stöds inte längre. Lokey rekommenderar %2$s."</string>
 </resources>

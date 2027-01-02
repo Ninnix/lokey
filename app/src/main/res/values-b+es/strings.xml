@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID elige un idioma activo por grabación. Los paquetes compartidos se descargan una sola vez."</string>
     <string name="ui_multi_word">"Sugerencias de varias palabras"</string>
     <string name="ui_multi_word_description">"Ofrece una frase corta que continúa el texto. Requiere un modelo de texto descargado."</string>
+    <string name="ui_upgrade_title">"Hay un modelo mejor disponible"</string>
+    <string name="ui_upgrade_message">"%1$s ya no es compatible. Lokey recomienda %2$s."</string>
 </resources>

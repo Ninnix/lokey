@@ -21,11 +21,11 @@ object Models {
     val qwenEncoder=Model("qwen_asr_encoder","Qwen audio encoder","required for Qwen ASR","mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf","")
     val qwenAsr=Model("qwen_asr","Qwen3 ASR","0.6B · 30 languages, including Chinese and Arabic","Qwen3-ASR-0.6B-Q4_K.gguf","https://huggingface.co/cstr/qwen3-asr-0.6b-GGUF/resolve/58bd3202f835f46b24b17142cb503b0860c737a5/qwen3-asr-0.6b-q4_k.gguf",listOf(qwenEncoder))
     val cohere=Model("cohere","Cohere Transcribe 2 Nano","456M · on-device dictation in 14 languages","cohere-transcribe-2.0-nano-Q4_K_M.gguf","https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf")
-    data class Replacement(val previous:String,val files:List<String>)
+    data class Replacement(val previous:String,val title:String,val files:List<String>)
     private val replacements=mapOf(
-        "gemma" to Replacement("LFM 2.5 Instruct",listOf("LFM2.5-350M-Q4_K_M.gguf")),
-        "qwen" to Replacement("Qwen 3.5 Instruct",listOf("Qwen3.5-0.8B-Q4_K_M.gguf")),
-        "qwen_asr" to Replacement("Qwen3 ASR Q8",listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"))
+        "gemma" to Replacement("LFM 2.5 Instruct","Gemma 3 Base",listOf("LFM2.5-350M-Q4_K_M.gguf")),
+        "qwen" to Replacement("Qwen 3.5 Instruct","Qwen 3.5 Base",listOf("Qwen3.5-0.8B-Q4_K_M.gguf")),
+        "qwen_asr" to Replacement("Qwen3 ASR Q8","Qwen3 ASR Q4",listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"))
     )
     val tiny=Model("tinyasr","TinyASR","TinyLID chooses one enabled language per recording. Shared packs download once.","tinylid.bin",TinyAsr.source)
     val standardVoices=listOf(speech,qwenAsr,cohere)
@@ -171,14 +171,35 @@ object Models {
         val dir=directory(context)
         return old.takeIf { it.files.any { name -> File(dir,name).exists() || File(dir,"$name.part").exists() } }
     }
-    // Explicit removal can free space before a replacement download. Retired
-    // filenames never overlap an active model or its resumable transfer.
-    fun discardPrevious(context:Context,model:Model,complete:(Boolean)->Unit) {
-        val old=replacements[model.id] ?: return complete(false)
-        io.execute {
-            val removed=runCatching { deleteFiles(context,old.files) }.getOrDefault(false)
-            Handler(Looper.getMainLooper()).post { complete(removed) }
+    internal fun upgrade(context:Context,prefs:Prefs):Pair<Model,Replacement>? {
+        val dir=File(context.filesDir,"models")
+        val automatic=prefs.model=="auto"
+        fun pending(model:Model):Replacement? {
+            val old=replacements[model.id] ?: return null
+            // Partial downloads need cleanup too, but never prompt their owners.
+            if(prefs.dismissed(model) || !old.files.all { installed(File(dir,it),0) }) return null
+            return old.takeUnless { deleting(model) || ready(context,model) || downloading(context,model) }
         }
+        var fallback:Pair<Model,Replacement>?=null
+        for(model in text) {
+            if(!automatic && prefs.model!=model.id) continue
+            val old=pending(model) ?: continue
+            if(!automatic) return model to old
+            val preferred=selectedText(context,prefs)
+            if(ready(context,preferred) || downloading(context,preferred)) break
+            if(preferred==model) return model to old
+            fallback=model to old
+        }
+        if(fallback!=null) return fallback
+        for(model in standardVoices) {
+            if(!automatic && prefs.speechModel!=model.id) continue
+            val old=pending(model) ?: continue
+            val language=ModelLanguages.dictationLanguage(context,prefs)
+            if(!language.supportsVoice(model.id)) continue
+            if(automatic && usable(context,selectedVoice(context,prefs,language),language)) continue
+            return model to old
+        }
+        return null
     }
     // A crash between rename and cleanup can leave both generations installed.
     internal fun recoverUpgrades(context:Context,models:List<Model> = text+standardVoices) {

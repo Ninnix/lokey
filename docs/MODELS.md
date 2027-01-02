@@ -20,17 +20,16 @@ Andrea Baccega ([@vekexasia](https://github.com/vekexasia)) first added [Gemma 3
 ### Replacing a model on update
 
 An explicit LFM 2.5 Instruct selection moves to Gemma 3 Base. Qwen 3.5
-Instruct moves to Qwen 3.5 Base. Automatic stays automatic. Home links
-to the replacement card and shows the download size. The user starts
-the transfer in Models. Until it succeeds, Lokey uses another installed
-predictor if available, then falls back to local suggestions where available.
-Retired weights cannot run in the current predictor.
+Instruct moves to Qwen 3.5 Base. Automatic stays automatic. When a retired
+model needs replacing, the keyboard shows a notice above the keys in ordinary
+text fields. Tap the notice to review the suggested model and download size
+in Models. Close it to dismiss that recommendation for this version.
+The user starts the transfer in Models. Until it succeeds, Lokey uses another
+installed predictor if available, then falls back to local suggestions.
 
-Replacement files need additional space during the download. To reclaim
-space first, use the trash icon on the replacement card. The confirmation
-identifies the retired model. Removing it leaves any new partial download
-intact. A canceled or failed transfer keeps the old files by default. After verifying the new size
-and SHA-256 and renaming the download into place, Lokey deletes the retired
+Allow space for both versions during the download. A canceled or failed
+transfer keeps the old files. After verifying the new size and SHA-256
+and renaming the download into place, Lokey deletes the retired
 weights, partial downloads and validators. Startup rechecks the pinned hashes
 before retrying interrupted cleanup. A queued download for a retired revision
 does not authorize a new revision.
@@ -49,7 +48,7 @@ a crash after install, stale jobs and missing languages.
 
 Automatic chooses dictation models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. It suggests the highest-ranked voice model for each language and backend and uses the highest-ranked installed model for dictation. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Suggestions by language](LANGUAGES.md) · [Dictation rankings](AUTOMATIC-DICTATION.md)
 
-Use the red trash icon on an installed model’s card to remove its download. Deleting Qwen ASR removes both the decoder and audio encoder. If the selected model is deleted, Lokey uses an available replacement.
+Expand an installed model’s card to find the red trash icon and remove its download. Deleting Qwen ASR removes both the decoder and audio encoder. If the selected model is deleted, Lokey uses an available replacement.
 
 Qwen ASR uses the recording language for Hindi and Spanish, and for Arabic and Mandarin when the Hexagon backend is active. Cohere uses the recording language as a hint when it supports that language and detects the language otherwise.
 

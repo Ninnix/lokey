@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID pro každou nahrávku vybere jeden z povolených jazyků. Sdílené balíčky se stáhnou jen jednou."</string>
     <string name="ui_multi_word">"Víceslovné návrhy"</string>
     <string name="ui_multi_word_description">"Nabídne krátkou frázi, která pokračuje v textu. Vyžaduje stažený textový model."</string>
+    <string name="ui_upgrade_title">"Je k dispozici lepší model"</string>
+    <string name="ui_upgrade_message">"Podpora modelu %1$s skončila. Lokey doporučuje %2$s."</string>
 </resources>

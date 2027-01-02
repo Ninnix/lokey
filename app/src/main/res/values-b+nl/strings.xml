@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID kiest per opname één van de ingeschakelde talen. Gedeelde pakketten worden maar één keer gedownload."</string>
     <string name="ui_multi_word">"Suggesties van meerdere woorden"</string>
     <string name="ui_multi_word_description">"Biedt een korte zin die de tekst voortzet. Vereist een gedownload tekstmodel."</string>
+    <string name="ui_upgrade_title">"Er is een beter model beschikbaar"</string>
+    <string name="ui_upgrade_message">"%1$s wordt niet meer ondersteund. Lokey raadt %2$s aan."</string>
 </resources>

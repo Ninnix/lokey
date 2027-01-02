@@ -447,9 +447,11 @@ object CustomizationUiChecks {
             val gemma=views.single { it.contentDescription?.startsWith("Gemma 3 · ")==true }
             val terms=views.filterIsInstance<TextView>().single { it.text=="Gemma Terms of Use" }
             test.runOnMainSync {
-                check(!terms.isShown)
+                val trash=views.single { it.contentDescription=="Delete Gemma 3?" }
+                check(!terms.isShown && !trash.isShown)
                 check(gemma.performClick() && terms.isShown && terms.isClickable)
-                check(gemma.performClick() && !terms.isShown)
+                check(trash.isShown==Models.ready(context,Models.text.first()))
+                check(gemma.performClick() && !terms.isShown && !trash.isShown)
             }
             check(context.tr("Prediction · 0.8B · Base · Q4_K_M") in labels)
             check(ModelCredits.all.single { it.id=="qwen" }.format=="Q4_K_M")

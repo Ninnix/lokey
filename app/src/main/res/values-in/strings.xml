@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID memilih satu bahasa yang aktif untuk tiap rekaman. Paket bersama hanya diunduh sekali."</string>
     <string name="ui_multi_word">"Saran beberapa kata"</string>
     <string name="ui_multi_word_description">"Menawarkan frasa pendek yang melanjutkan teks. Memerlukan model teks yang sudah diunduh."</string>
+    <string name="ui_upgrade_title">"Tersedia model yang lebih baik"</string>
+    <string name="ui_upgrade_message">"%1$s tidak lagi didukung. Lokey menyarankan %2$s."</string>
 </resources>

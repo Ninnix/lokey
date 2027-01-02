@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID her kayıt için etkin dillerden birini seçer. Ortak paketler yalnızca bir kez indirilir."</string>
     <string name="ui_multi_word">"Çok kelimeli öneriler"</string>
     <string name="ui_multi_word_description">"Metni sürdüren kısa bir ifade önerir. İndirilmiş bir metin modeli gerekir."</string>
+    <string name="ui_upgrade_title">"Daha iyi bir model mevcut"</string>
+    <string name="ui_upgrade_message">"%1$s artık desteklenmiyor. Lokey, %2$s modelini öneriyor."</string>
 </resources>

@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID chọn một trong các ngôn ngữ đã bật cho mỗi bản ghi. Các gói dùng chung chỉ tải xuống một lần."</string>
     <string name="ui_multi_word">"Gợi ý nhiều từ"</string>
     <string name="ui_multi_word_description">"Đề xuất một cụm từ ngắn tiếp nối văn bản. Cần có mô hình văn bản đã tải xuống."</string>
+    <string name="ui_upgrade_title">"Đã có mô hình tốt hơn"</string>
+    <string name="ui_upgrade_message">"%1$s không còn được hỗ trợ. Lokey đề xuất %2$s."</string>
 </resources>

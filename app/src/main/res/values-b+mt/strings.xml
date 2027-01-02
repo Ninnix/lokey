@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID jagħżel waħda mil-lingwi attivati għal kull reġistrazzjoni. Il-pakketti kondiviżi jitniżżlu darba biss."</string>
     <string name="ui_multi_word">"Suġġerimenti b’diversi kliem"</string>
     <string name="ui_multi_word_description">"Joffri frażi qasira li tkompli t-test. Jeħtieġ mudell tat-test imniżżel."</string>
+    <string name="ui_upgrade_title">"Hemm mudell aħjar disponibbli"</string>
+    <string name="ui_upgrade_message">"%1$s m’għadux appoġġjat. Lokey jirrakkomanda %2$s."</string>
 </resources>

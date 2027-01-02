@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID chooses one enabled language per recording. Shared packs download once."</string>
     <string name="ui_multi_word">"Multi-word suggestions"</string>
     <string name="ui_multi_word_description">"Offer a short phrase that continues the text. Requires a downloaded text model."</string>
+    <string name="ui_upgrade_title">"A better model is available"</string>
+    <string name="ui_upgrade_message">"%1$s is no longer supported. Lokey recommends %2$s."</string>
 </resources>

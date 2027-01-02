@@ -237,6 +237,10 @@ class Prefs(context: Context) {
             return SpacebarAction.entries.firstOrNull { it.id==id } ?: SpacebarAction.Cursor
         }
         set(value) { store.edit().putString("spacebar_action",value.id).apply() }
+    internal fun dismissed(model:Models.Model)=store.getString("dismissed_upgrade.${model.id}",null)==model.filename
+    internal fun dismissUpgrade(model:Models.Model) {
+        store.edit().putString("dismissed_upgrade.${model.id}",model.filename).apply()
+    }
     var model: String
         get() = store.getString("model", "auto")!!
         set(value) { store.edit().putString("model", value).apply() }

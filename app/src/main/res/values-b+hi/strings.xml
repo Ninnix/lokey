@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID हर रिकॉर्डिंग के लिए चालू भाषाओं में से एक चुनता है। साझा पैक सिर्फ़ एक बार डाउनलोड होते हैं।"</string>
     <string name="ui_multi_word">"कई शब्दों के सुझाव"</string>
     <string name="ui_multi_word_description">"टेक्स्ट को आगे बढ़ाने वाला छोटा वाक्यांश सुझाता है। डाउनलोड किया हुआ टेक्स्ट मॉडल ज़रूरी है।"</string>
+    <string name="ui_upgrade_title">"बेहतर मॉडल उपलब्ध है"</string>
+    <string name="ui_upgrade_message">"अब %1$s के लिए सहायता उपलब्ध नहीं है। Lokey का सुझाव है कि आप %2$s इस्तेमाल करें।"</string>
 </resources>

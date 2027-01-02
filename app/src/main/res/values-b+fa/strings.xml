@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"‏TinyLID برای هر ضبط یکی از زبان‌های فعال را انتخاب می‌کند. بسته‌های مشترک فقط یک بار دانلود می‌شوند."</string>
     <string name="ui_multi_word">"پیشنهادهای چندواژه‌ای"</string>
     <string name="ui_multi_word_description">"عبارتی کوتاه برای ادامهٔ متن پیشنهاد می‌کند. به مدل متنی دانلودشده نیاز دارد."</string>
+    <string name="ui_upgrade_title">"مدل بهتری در دسترس است"</string>
+    <string name="ui_upgrade_message">"دیگر از %1$s پشتیبانی نمی‌شود. پیشنهاد Lokey استفاده از %2$s است."</string>
 </resources>

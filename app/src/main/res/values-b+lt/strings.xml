@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID kiekvienam įrašui parenka vieną iš įjungtų kalbų. Bendri paketai atsisiunčiami tik kartą."</string>
     <string name="ui_multi_word">"Kelių žodžių pasiūlymai"</string>
     <string name="ui_multi_word_description">"Siūlo trumpą frazę, pratęsiančią tekstą. Reikia atsisiųsto teksto modelio."</string>
+    <string name="ui_upgrade_title">"Yra geresnis modelis"</string>
+    <string name="ui_upgrade_message">"%1$s nebepalaikomas. „Lokey“ rekomenduoja %2$s."</string>
 </resources>

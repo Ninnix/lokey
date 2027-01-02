@@ -166,6 +166,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         keyboard?.contextLabel=label
         if(screenActive && prefs.screenTranslation && ::root.isInitialized) {
             val strip=screenTranslation ?: ScreenTranslation(this,prefs,translation).also {
+                ModelNotice.hide(root)
                 screenTranslation=it
                 root.addView(it,0,LinearLayout.LayoutParams(-1,dp(60)))
             }
@@ -566,6 +567,8 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         inputVisible=true;clearPrediction();watchScreen()
+        if(::root.isInitialized && toolMode.isEmpty() && screenTranslation==null && !speedTestEditor())
+            ModelNotice.show(root,prefs,info)
         keyboard?.spacePredictionsAllowed=AdaptiveKeys.allowed(info.inputType,info.imeOptions)
         val action = when (enterAction(info)) {
             EditorInfo.IME_ACTION_SEARCH -> "⌕"

@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID za vsak posnetek izbere enega od omogočenih jezikov. Skupni paketi se prenesejo samo enkrat."</string>
     <string name="ui_multi_word">"Predlogi več besed"</string>
     <string name="ui_multi_word_description">"Ponudi kratko frazo, ki nadaljuje besedilo. Potreben je prenesen besedilni model."</string>
+    <string name="ui_upgrade_title">"Na voljo je boljši model"</string>
+    <string name="ui_upgrade_message">"%1$s ni več podprt. Lokey priporoča %2$s."</string>
 </resources>

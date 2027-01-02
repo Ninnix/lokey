@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"A TinyLID felvételenként egy engedélyezett nyelvet választ. A közös csomagokat csak egyszer tölti le."</string>
     <string name="ui_multi_word">"Többszavas javaslatok"</string>
     <string name="ui_multi_word_description">"Rövid kifejezést kínál a szöveg folytatásához. Letöltött szövegmodell szükséges."</string>
+    <string name="ui_upgrade_title">"Jobb modell érhető el"</string>
+    <string name="ui_upgrade_message">"A(z) %1$s támogatása megszűnt. A Lokey a(z) %2$s modellt ajánlja."</string>
 </resources>

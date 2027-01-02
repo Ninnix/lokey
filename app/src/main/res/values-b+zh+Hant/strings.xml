@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID 會為每段錄音選擇一種已啟用的語言。共用語言包只需下載一次。"</string>
     <string name="ui_multi_word">"多詞建議"</string>
     <string name="ui_multi_word_description">"提供延續文字的短語。需要已下載的文字模型。"</string>
+    <string name="ui_upgrade_title">"有更好的模型可用"</string>
+    <string name="ui_upgrade_message">"已停止支援 %1$s。Lokey 建議使用 %2$s。"</string>
 </resources>

@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID は録音ごとに有効な言語を 1 つ選びます。共通パックのダウンロードは 1 回だけです。"</string>
     <string name="ui_multi_word">"複数語の候補"</string>
     <string name="ui_multi_word_description">"文章の続きとなる短いフレーズを提案します。ダウンロード済みのテキストモデルが必要です。"</string>
+    <string name="ui_upgrade_title">"より優れたモデルが利用できます"</string>
+    <string name="ui_upgrade_message">"%1$s のサポートは終了しました。Lokey は %2$s をおすすめします。"</string>
 </resources>

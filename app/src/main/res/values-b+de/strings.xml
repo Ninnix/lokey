@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID wählt pro Aufnahme eine der aktivierten Sprachen aus. Gemeinsame Pakete werden nur einmal heruntergeladen."</string>
     <string name="ui_multi_word">"Vorschläge mit mehreren Wörtern"</string>
     <string name="ui_multi_word_description">"Schlägt eine kurze Wortfolge vor, die den Text fortsetzt. Erfordert ein heruntergeladenes Textmodell."</string>
+    <string name="ui_upgrade_title">"Ein besseres Modell ist verfügbar"</string>
+    <string name="ui_upgrade_message">"%1$s wird nicht mehr unterstützt. Lokey empfiehlt %2$s."</string>
 </resources>

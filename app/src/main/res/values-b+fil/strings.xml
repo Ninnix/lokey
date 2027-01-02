@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"Pumipili ang TinyLID ng isang pinaganang wika sa bawat recording. Isang beses lang dina-download ang mga nakabahaging pakete."</string>
     <string name="ui_multi_word">"Mga mungkahing maraming salita"</string>
     <string name="ui_multi_word_description">"Nag-aalok ng maikling parirala na nagtutuloy sa teksto. Kailangan ng na-download na text model."</string>
+    <string name="ui_upgrade_title">"May mas magandang modelo"</string>
+    <string name="ui_upgrade_message">"Hindi na sinusuportahan ang %1$s. Inirerekomenda ng Lokey ang %2$s."</string>
 </resources>

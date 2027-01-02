@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID alege una dintre limbile activate pentru fiecare înregistrare. Pachetele comune se descarcă o singură dată."</string>
     <string name="ui_multi_word">"Sugestii din mai multe cuvinte"</string>
     <string name="ui_multi_word_description">"Oferă o expresie scurtă care continuă textul. Necesită un model de text descărcat."</string>
+    <string name="ui_upgrade_title">"Este disponibil un model mai bun"</string>
+    <string name="ui_upgrade_message">"%1$s nu mai este acceptat. Lokey recomandă %2$s."</string>
 </resources>

@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID valitsee kullekin tallenteelle yhden käytössä olevista kielistä. Jaetut paketit ladataan vain kerran."</string>
     <string name="ui_multi_word">"Usean sanan ehdotukset"</string>
     <string name="ui_multi_word_description">"Ehdottaa lyhyttä ilmausta, joka jatkaa tekstiä. Vaatii ladatun tekstimallin."</string>
+    <string name="ui_upgrade_title">"Saatavilla on parempi malli"</string>
+    <string name="ui_upgrade_message">"Mallin %1$s tuki on päättynyt. Lokey suosittelee mallia %2$s."</string>
 </resources>

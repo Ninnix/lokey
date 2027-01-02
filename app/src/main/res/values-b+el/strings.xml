@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"Το TinyLID επιλέγει μία από τις ενεργές γλώσσες ανά ηχογράφηση. Τα κοινά πακέτα λαμβάνονται μόνο μία φορά."</string>
     <string name="ui_multi_word">"Προτάσεις πολλών λέξεων"</string>
     <string name="ui_multi_word_description">"Προτείνει μια σύντομη φράση που συνεχίζει το κείμενο. Απαιτεί ληφθέν μοντέλο κειμένου."</string>
+    <string name="ui_upgrade_title">"Διατίθεται καλύτερο μοντέλο"</string>
+    <string name="ui_upgrade_message">"Το %1$s δεν υποστηρίζεται πλέον. Το Lokey προτείνει το %2$s."</string>
 </resources>

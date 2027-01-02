@@ -243,15 +243,6 @@ class MainActivity : Activity() {
         gap(4)
         content.addView(text(tr("Intelligent typing. Private by design."),14f,muted))
         gap(18)
-        for(model in Models.text+Models.standardVoices) {
-            val old=Models.previous(this,model) ?: continue
-            if(Models.ready(this,model)) continue
-            val review=button(old.previous+" → "+model.title+" · "+Models.downloadSize(this,model),icon=FeelIcon.Kind.Download) {
-                show("models",model.id)
-            }
-            content.addView(review,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(10) })
-            updates.add { review.visibility=if(Models.ready(this,model)) View.GONE else View.VISIBLE }
-        }
         val preview=settingsGroup()
         val keyboard = KeyboardView(this, prefs, object : KeyboardView.Listener {
             override fun text(text: String) { feedback?.tap() }
@@ -813,8 +804,6 @@ class MainActivity : Activity() {
             addView(language)
         })
         automatic.addView(text(tr("Chooses text and speech models for your language."),13f,muted).apply { setPadding(0,dp(4),0,dp(4)) })
-        val recommendation=text("",13f,ink)
-        automatic.addView(recommendation)
         val progress=DownloadProgress(this,accent,ink,13f,compact=true)
         automatic.addView(progress)
         var suggested:Models.Model?=null
@@ -830,12 +819,12 @@ class MainActivity : Activity() {
         automatic.addView(autoButton,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(8) })
         updates.add {
             val current=ModelLanguages.selected(this,prefs)
-            val pair=Models.recommended(current)
-            val predictor=Models.text.first { it.id==pair.first }
-            recommendation.text=tr("Suggested")+" · "+predictor.title+" + "+pair.second?.let { Models.voice(it).title }.orEmpty()
             val installed=Models.text.any { Models.ready(this,it) } ||
                 Models.voices.any { current.supportsVoice(it.id) && Models.usable(this,it,current) }
-            val model=if(installed) null else predictor
+            val model=if(installed) null else {
+                val id=Models.recommended(current).first
+                Models.text.first { it.id==id }
+            }
             suggested=model
             val download=model?.let { Models.downloadState(this,it) }?.takeIf { it.active }
             progress.visibility=if(model==null) View.GONE else View.VISIBLE
@@ -1306,7 +1295,6 @@ class MainActivity : Activity() {
         gap(8)
         val languages=ModelLanguages.forModel(this,model.id)
         val tiny=model==Models.tiny
-        var previous=Models.previous(this,model)
         fun language()=if(target!=null) ModelLanguages.dictationLanguage(this,prefs) else ModelLanguages.selected(this,prefs)
         fun available()=Models.usable(this,model,language())
         var initial=emptyList<String>()
@@ -1337,10 +1325,6 @@ class MainActivity : Activity() {
             visibility=View.GONE
             addView(text(tr(model.detail),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             addView(modelLanguageFlags(languages))
-            addView(text(languages.joinToString(", ") { tr(it.name) },12f,muted).apply {
-                setPadding(0,dp(6),0,dp(6))
-                importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            })
             if(model.id=="gemma") addView(ModelCredits.gemmaTerms(this@MainActivity,prefs,if(prefs.appLight) Color.rgb(193,67,0) else accent))
         }
         val summary=modelHeader(box,model.id,model.title,subtitle,action,details)
@@ -1352,20 +1336,16 @@ class MainActivity : Activity() {
             isSoundEffectsEnabled=false
             visibility=View.GONE
             setOnClickListener {
-                val retired=tag is Models.Replacement
                 val sheet=EditorSheet(this@MainActivity,prefs,contentDescription.toString())
                 sheet.action(tr("Cancel")) { sheet.dismiss() }
                 sheet.action(tr("Delete"),true) {
                     sheet.dismiss()
-                    fun completed(success:Boolean) {
-                        if(success) previous=null
+                    Models.delete(applicationContext,model) { success ->
                         if(!isFinishing && !isDestroyed) {
                             if(!success) Toast.makeText(this@MainActivity,tr("Please retry"),Toast.LENGTH_SHORT).show()
                             refresh()
                         }
                     }
-                    if(retired) Models.discardPrevious(applicationContext,model,::completed)
-                    else Models.delete(applicationContext,model,::completed)
                     refresh()
                 }.apply { background=sheet.shape(red);setTextColor(KeyboardTheme.ink(red)) }
                 sheet.show()
@@ -1421,10 +1401,7 @@ class MainActivity : Activity() {
                 divider?.visibility=manage.visibility
                 manage.isEnabled=!active && !Models.deleting(model)
             }
-            val old=previous?.takeUnless { ready || Models.deleting(model) }
-            delete.tag=old
-            delete.contentDescription=tr("Delete %1\$s?",old?.previous ?: model.title)
-            delete.visibility=if((installed || old!=null) && !active) View.VISIBLE else View.GONE
+            delete.visibility=if(installed && !active && details.visibility==View.VISIBLE) View.VISIBLE else View.GONE
             val language=if(voice) language() else null
             val supported=language==null || language.supportsVoice(model.id)
             action.isEnabled=!Models.deleting(model) && (active || tiny || !ready || supported)
@@ -1441,11 +1418,10 @@ class MainActivity : Activity() {
             modelAction(action,label,selected && !active,primary=false)
             val pair=Models.recommended(language ?: ModelLanguages.selected(this,prefs))
             val suggested=model.id==if(voice) pair.second else pair.first
-            val show=details.visibility==View.VISIBLE || state!=null || suggested && !selected || old!=null
+            val show=details.visibility==View.VISIBLE || state!=null || suggested && !ready
             status.visibility=if(show) View.VISIBLE else View.GONE
             if(show) progress.update(state,when {
                 selected && prefs.model=="auto" -> tr("Selected automatically")
-                old!=null -> old.previous+" → "+model.title+" · "+tr("Download")
                 suggested -> tr("Suggested")+" · "+if(ready || cached) tr("Ready on this device") else tr("Not downloaded")
                 ready || cached -> tr("Ready on this device")
                 else -> tr("Not downloaded")

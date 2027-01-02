@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID는 녹음마다 활성화된 언어 중 하나를 선택합니다. 공용 팩은 한 번만 다운로드합니다."</string>
     <string name="ui_multi_word">"여러 단어 추천"</string>
     <string name="ui_multi_word_description">"글을 이어 가는 짧은 구절을 제안합니다. 다운로드한 텍스트 모델이 필요합니다."</string>
+    <string name="ui_upgrade_title">"더 나은 모델을 사용할 수 있습니다"</string>
+    <string name="ui_upgrade_message">"%1$s 지원이 종료되었습니다. Lokey는 %2$s 사용을 권장합니다."</string>
 </resources>

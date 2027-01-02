@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"يختار TinyLID لغة واحدة من اللغات المفعّلة لكل تسجيل. تُنزّل الحزم المشتركة مرة واحدة."</string>
     <string name="ui_multi_word">"اقتراحات متعددة الكلمات"</string>
     <string name="ui_multi_word_description">"يقترح عبارة قصيرة تكمل النص. يتطلب نموذج نص تم تنزيله."</string>
+    <string name="ui_upgrade_title">"يتوفر نموذج أفضل"</string>
+    <string name="ui_upgrade_message">"لم يعد %1$s مدعومًا. يوصي Lokey باستخدام %2$s."</string>
 </resources>

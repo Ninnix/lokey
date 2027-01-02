@@ -578,4 +578,6 @@
     <string name="ui_tinyasr">"TinyLID выбирает один из включённых языков для каждой записи. Общие пакеты скачиваются только один раз."</string>
     <string name="ui_multi_word">"Подсказки из нескольких слов"</string>
     <string name="ui_multi_word_description">"Предлагает короткую фразу, продолжающую текст. Нужна загруженная текстовая модель."</string>
+    <string name="ui_upgrade_title">"Доступна более совершенная модель"</string>
+    <string name="ui_upgrade_message">"%1$s больше не поддерживается. Lokey рекомендует %2$s."</string>
 </resources>
