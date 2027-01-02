@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Binabasa lang ng Lokey ang mga app na pipiliin mo, kasama ang mga lihim na chat ng mga ito. Walang napili sa simula."</string>
     <string name="screen_agree">"Sumasang-ayon ako"</string>
     <string name="screen_permission">"Buksan ang mga setting ng accessibility"</string>
-    <string name="screen_disclosure">"Habang bukas ang keyboard, magagamit ng Lokey ang serbisyo ng accessibility ng Android para basahin ang nakikitang teksto sa mga pinili mong app, pati sa mga pribadong chat. Maaaring ulitin ng mga mungkahi ang mga lihim. Sa RAM lang ang teksto. Hindi ito sine-save, ibinabahagi o pinag-aaralan ng Lokey. I-off ito rito para bawiin ang pahintulot."</string>
+    <string name="screen_disclosure">"Habang bukas ang keyboard, magagamit ng Lokey ang serbisyo ng accessibility ng Android para basahin ang nakikitang teksto sa mga pinili mong app, pati sa mga pribadong chat. Maaaring ulitin ng mga mungkahi ang mga lihim. Sa RAM lang ang teksto. Hindi ito sine-save, ibinabahagi o pinag-aaralan ng Lokey. I-off ito rito para bawiin ang pahintulot. Maaaring makaapekto ang nakikitang teksto sa lapad ng mga key at awtomatikong pagwawasto. Puwede mong ipakita ang salin ng huling linya sa itaas ng keyboard."</string>
     <string name="screen_filters">"Mga filter"</string>
     <string name="screen_top">"Itaas"</string>
     <string name="screen_show">"Ipakita"</string>

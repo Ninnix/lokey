@@ -1,14 +1,54 @@
 # Automatic dictation selection
 
-Automatic ranks speech models by language and backend. Setup suggests the highest-ranked model for the selected language. The Models screen marks that suggestion when it still needs a download. Dictation uses the highest-ranked installed model for the recording language. The 18 languages with a single supported model use that model.
+Setup and Models show the suggested download for the chosen language.
+Dictation uses the highest-ranked compatible installed model for the
+recording language. An unsupported manual choice falls back temporarily.
+A TinyASR pack must be present and the language enabled, even if another
+language shares the same file. See [all 75 recommendations](LANGUAGES.md).
 
-The other 21 languages were compared on the OnePlus 15 using 204 FLEURS test recordings, with 8 to 12 matched clips per language. The same recordings were used for each model that supports a language. The comparison combines new CPU and Hexagon runs with earlier matched OnePlus baselines for Parakeet and Qwen. It uses Lokey’s language hints, four CPU inference threads and the same model quantizations as the [initial Cohere benchmark](COHERE-ASR-BENCHMARK.md). [FLEURS test split](https://huggingface.co/datasets/google/fleurs)
+## Choosing a backend
+
+The Hexagon probe takes precedence. Without Hexagon, Android low-RAM
+devices, devices with at most 4 GiB total RAM or at most four available
+CPU cores use the limited CPU profile. These are engineering thresholds.
+The OnePlus 15 tests exercise all three policies, with simulated inputs
+for limited hardware.
+
+For 36 languages TinyASR is the only recognizer. Maltese and Filipino
+each require one of the larger models. For the other 37, compare the
+[matched TinyASR trials](benchmarks/tinyasr/languages.csv) with the best
+larger model on that backend. Use full-context TinyASR with three correct
+language identifications out of three, subject to these error margins.
+
+| Profile | When to suggest TinyASR first | Languages in the overlap |
+| --- | --- | --- |
+| Hexagon | At least 4 percentage points lower WER or CER | et, hi, lv, lt, mk, fa, ro, th, tr |
+| CPU | Lower or equal WER or CER | All of the above plus el, fi, hu, id, ko, pl, ru, sk, uk, vi |
+| Limited CPU | Within 3 percentage points of the best CPU alternative or better | All of the above plus ar, hr, en, fr, de, pt, es |
+
+TinyASR runs on the CPU in all three cases. On the [English and Italian
+panel](TINYASR-BENCHMARK.md), it took 113 ms median after warm-up and
+retained 66 MiB host PSS. Cohere took 512 ms and 416 MiB on CPU or
+131 ms and 21 MiB on Hexagon. Cohere had 4.17% WER against TinyASR's
+8.89% on that panel. TinyASR particularly struggled with switching
+languages within a sentence. Prefer Cohere or Parakeet for that workload.
+
+Three recordings per language give a rough indication. They cannot
+establish a universal winner. The conservative Hexagon margin keeps the
+larger-sample ranking when accelerators make latency competitive. The
+limited CPU margin accepts a small accuracy cost for lower CPU time,
+memory and download size. No matched quality data is available here for
+the 36 additions.
+
+## Larger-model comparison
+
+The original 21 overlapping languages were compared on the OnePlus 15 using 204 FLEURS test recordings, with 8 to 12 matched clips per language. The same recordings were used for each model that supports a language. The comparison combines new CPU and Hexagon runs with earlier matched OnePlus baselines for Parakeet and Qwen. It uses Lokey’s language hints, four CPU inference threads and the same model quantizations as the [initial Cohere benchmark](COHERE-ASR-BENCHMARK.md). [FLEURS test split](https://huggingface.co/datasets/google/fleurs)
 
 Ranking uses the total number of word edits, or character edits for Mandarin and Japanese. Scoring folds case and ignores punctuation, Arabic diacritics and whitespace in character-based comparisons. Number formatting differences can still count as errors. Exact CPU ties prefer the smaller weights. Exact Hexagon ties prefer the lower median latency. This comparison measures a sample of read speech in each language.
 
-## Measured rankings
+### Measured rankings
 
-The models appear in selection order for each backend. Quality percentages are lower when the model makes fewer errors on the sample. [Suggestions for all 39 languages](LANGUAGES.md)
+The table ranks the three larger models before applying the TinyASR policy. Quality percentages are lower when the model makes fewer errors on the sample. [Suggestions for all 75 languages](LANGUAGES.md)
 
 | Language | Clips | Metric | CPU | Hexagon |
 | --- | ---: | --- | --- | --- |

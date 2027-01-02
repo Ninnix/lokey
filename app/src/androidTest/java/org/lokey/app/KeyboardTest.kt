@@ -84,6 +84,7 @@ class KeyboardTest : Instrumentation() {
                 report.put("nativelibrary",JSONObject().put("dotprod",Native.dotprod()))
             }
             if(mode=="phrases") report.put(mode,ResponsivenessChecks.phrases(this,targetContext))
+            if(mode=="catalogprediction") report.put(mode,PredictionChecks.catalog(targetContext))
             if(mode=="phrasecpu") report.put(mode,PredictionChecks.phraseCpu(targetContext))
             if(mode.startsWith("phrasebench-")) report.put(mode,PredictionChecks.phraseBench(this,mode))
             if(mode=="recordings") report.put("recordings",recordingsTest())
@@ -144,6 +145,7 @@ class KeyboardTest : Instrumentation() {
             if(mode=="insets") report.put("insets",InsetsChecks.run(this,targetContext))
             if(mode=="activityinsets") report.put("activityinsets",InsetsChecks.activities(this,targetContext))
             if(mode=="layoutpicker") report.put("layoutpicker",LayoutChecks.picker(this,targetContext))
+            if(mode=="tinypacks") report.put(mode,TinyAsrChecks.packs(targetContext))
             if(mode=="tinyasr") report.put("tinyasr",TinyAsrChecks.run(this,targetContext))
             if(mode=="speech") report.put("speech",SpeechChecks.run(this,targetContext,speechModel,speechAccelerator))
             if(mode=="speechcorpus") report.put("speechcorpus",SpeechChecks.corpus(targetContext,speechAccelerator))
@@ -1494,16 +1496,20 @@ class KeyboardTest : Instrumentation() {
         return result
     }
     private fun translationTest():JSONObject {
-        check(Translation.languages(targetContext).size==39)
+        check(Translation.languages(targetContext).size==75)
         lateinit var engine:Translation
         runOnMainSync { engine=Translation(targetContext) }
-        val cases=listOf(
+        val cases=mutableListOf(
             Triple("Ciao, come stai?","English","how"),
             Triple("Hello, how are you?","Italian","come"),
             Triple("Good morning, my friend.","Spanish","buen"),
             Triple("Thank you very much.","French","merci"),
             Triple("Hello, how are you?","Japanese","")
         )
+        for((language,word) in listOf("Afrikaans" to "dank", "Bengali" to "ধন্যবাদ", "Hebrew" to "תודה")) {
+            if(TinyTranslate.files(targetContext,Translation.Direction("English",language))!=null)
+                cases.add(Triple("Thank you very much.",language,word))
+        }
         val report=JSONArray()
         try {
             for((source,target,expected) in cases) {
@@ -1531,7 +1537,7 @@ class KeyboardTest : Instrumentation() {
             check(done.await(60,java.util.concurrent.TimeUnit.SECONDS))
             check(completed==listOf("Bonjour")) { "Stale translations were delivered: $completed" }
         } finally { runOnMainSync { engine.close() } }
-        return JSONObject().put("languages",39).put("cases",report).put("stale_requests_cancelled",true)
+        return JSONObject().put("languages",75).put("cases",report).put("stale_requests_cancelled",true)
     }
     private fun toolsTest():JSONObject {
         val activity=startActivitySync(android.content.Intent().setClass(targetContext,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -2273,7 +2279,7 @@ class KeyboardTest : Instrumentation() {
                 check(run.finished && run.accuracy==100.0)
                 check(run.snapshot(2000).getString("language")==passage.code)
             }
-            check(texts.size==39)
+            check(texts.size==75)
         } finally { prefs.setupLanguage=originalLanguage }
         val game=SpeedRun("a ".repeat(15))
         check(game.started==0L)

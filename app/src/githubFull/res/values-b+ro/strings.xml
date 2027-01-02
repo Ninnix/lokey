@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey citește doar aplicațiile pe care le alegi, inclusiv conversațiile lor secrete. La început nu este selectată niciuna."</string>
     <string name="screen_agree">"Sunt de acord"</string>
     <string name="screen_permission">"Deschide setările de accesibilitate"</string>
-    <string name="screen_disclosure">"Cât timp tastatura este deschisă, serviciul de accesibilitate Android permite aplicației Lokey să citească textul vizibil din aplicațiile alese, inclusiv din conversațiile private. Sugestiile pot repeta date confidențiale. Textul rămâne doar în RAM. Lokey nu îl salvează, nu îl distribuie și nu învață din el. Dezactivați funcția aici pentru a revoca accesul."</string>
+    <string name="screen_disclosure">"Cât timp tastatura este deschisă, serviciul de accesibilitate Android permite aplicației Lokey să citească textul vizibil din aplicațiile alese, inclusiv din conversațiile private. Sugestiile pot repeta date confidențiale. Textul rămâne doar în RAM. Lokey nu îl salvează, nu îl distribuie și nu învață din el. Dezactivați funcția aici pentru a revoca accesul. Textul vizibil poate influența lățimea tastelor și corectarea automată. Poți afișa traducerea ultimei linii deasupra tastaturii."</string>
     <string name="screen_filters">"Filtre"</string>
     <string name="screen_top">"Sus"</string>
     <string name="screen_show">"Arată"</string>

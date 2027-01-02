@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey lasa tikai jūsu izvēlētās lietotnes, arī to slepenās sarunas. Sākumā neviena nav izvēlēta."</string>
     <string name="screen_agree">"Piekrītu"</string>
     <string name="screen_permission">"Atvērt pieejamības iestatījumus"</string>
-    <string name="screen_disclosure">"Kamēr tastatūra ir atvērta, Android pieejamības pakalpojums ļauj Lokey lasīt atlasītajās lietotnēs redzamo tekstu, arī privātās sarakstes. Ieteikumos var atkārtoties konfidenciāla informācija. Teksts paliek tikai operatīvajā atmiņā. Lokey to nesaglabā, neizplata un no tā nemācās. Lai atsauktu piekļuvi, šeit izslēdziet šo funkciju."</string>
+    <string name="screen_disclosure">"Kamēr tastatūra ir atvērta, Android pieejamības pakalpojums ļauj Lokey lasīt atlasītajās lietotnēs redzamo tekstu, arī privātās sarakstes. Ieteikumos var atkārtoties konfidenciāla informācija. Teksts paliek tikai operatīvajā atmiņā. Lokey to nesaglabā, neizplata un no tā nemācās. Lai atsauktu piekļuvi, šeit izslēdziet šo funkciju. Redzamais teksts var ietekmēt taustiņu platumu un automātisko labošanu. Virs tastatūras varat parādīt pēdējās rindas tulkojumu."</string>
     <string name="screen_filters">"Filtri"</string>
     <string name="screen_top">"Augšā"</string>
     <string name="screen_show">"Rādīt"</string>

@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey yalnızca seçtiğiniz uygulamaları okur; gizli sohbetleri de buna dahildir. Başlangıçta hiçbiri seçili değildir."</string>
     <string name="screen_agree">"Kabul ediyorum"</string>
     <string name="screen_permission">"Erişilebilirlik ayarlarını aç"</string>
-    <string name="screen_disclosure">"Klavye açıkken Android erişilebilirlik hizmeti, Lokey’in seçtiğiniz uygulamalarda özel sohbetler dahil görünür metni okumasına izin verir. Öneriler gizli bilgileri tekrarlayabilir. Metin yalnızca RAM’de kalır. Lokey metni kaydetmez, paylaşmaz ve metinden öğrenmez. Erişimi iptal etmek için bu özelliği buradan kapatın."</string>
+    <string name="screen_disclosure">"Klavye açıkken Android erişilebilirlik hizmeti, Lokey’in seçtiğiniz uygulamalarda özel sohbetler dahil görünür metni okumasına izin verir. Öneriler gizli bilgileri tekrarlayabilir. Metin yalnızca RAM’de kalır. Lokey metni kaydetmez, paylaşmaz ve metinden öğrenmez. Erişimi iptal etmek için bu özelliği buradan kapatın. Görünen metin tuş genişliğini ve otomatik düzeltmeyi etkileyebilir. İsterseniz son satırın çevirisini klavyenin üzerinde görebilirsiniz."</string>
     <string name="screen_filters">"Filtreler"</string>
     <string name="screen_top">"Üstte"</string>
     <string name="screen_show">"Göster"</string>

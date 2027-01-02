@@ -34,6 +34,14 @@ object DownloadChecks {
             return success
         }
         try {
+            val queue=sandbox.getSharedPreferences("downloads",Context.MODE_PRIVATE)
+            queue.edit().putString("queue","model:lfm\nmodel:qwen\nmodel:cohere\n${TinyTranslate.key}").apply()
+            check(Downloads.pending(sandbox)==listOf("model:cohere",TinyTranslate.key))
+            queue.edit().putString("revision.model:qwen",Models.text.last().url).apply()
+            check("model:qwen" in Downloads.pending(sandbox))
+            queue.edit().putString("revision.model:qwen","old-revision").apply()
+            check("model:qwen" !in Downloads.pending(sandbox))
+            queue.edit().clear().apply()
             val model=Models.file(sandbox,Models.qwenAsr)
             val encoder=Models.file(sandbox,Models.qwenEncoder)
             val partial=File(model.path+".part")
@@ -57,11 +65,22 @@ object DownloadChecks {
                 check(!Models.ready(sandbox,predictor) && predictor.sha256.length==64)
                 val fixture=predictor.copy(bytes=file.length(),sha256=sha256(file))
                 file.writeText("GGUFfixturE")
+                Models.recoverUpgrades(sandbox,listOf(fixture))
                 check(runCatching { Models.validate(file,fixture) }.isFailure && old.exists())
                 file.writeText("GGUFfixture")
                 Models.validate(file,fixture)
-                Models.retirePrevious(sandbox,fixture)
+                check(Models.previous(sandbox,fixture)!=null)
+                File(old.path+".part").writeText("partial")
+                File(old.path+".part.validator").writeText("validator")
+                Models.recoverUpgrades(sandbox,listOf(fixture))
+                check(Models.previous(sandbox,fixture)==null && !File(old.path+".part.validator").exists())
                 check(!old.exists() && Models.ready(sandbox,fixture))
+                old.writeText("retired")
+                val pending=File(file.path+".part").apply { writeText("resume") }
+                val done=CountDownLatch(1)
+                Models.discardPrevious(sandbox,fixture) { if(it) done.countDown() }
+                check(done.await(10,TimeUnit.SECONDS) && !old.exists() && pending.readText()=="resume")
+                Models.validate(file,fixture)
             }
             return JSONObject().put("multipart_removed",true).put("partial_removed",true).put("alias_guard",true)
                 .put("installed_fallback",true).put("predictor_checksums",true)

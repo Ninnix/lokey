@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey hanya membaca apl yang anda pilih, termasuk sembang rahsianya. Tiada apl dipilih pada mulanya."</string>
     <string name="screen_agree">"Saya setuju"</string>
     <string name="screen_permission">"Buka tetapan kebolehaksesan"</string>
-    <string name="screen_disclosure">"Semasa papan kekunci dibuka, perkhidmatan kebolehaksesan Android membolehkan Lokey membaca teks yang kelihatan dalam apl pilihan anda, termasuk sembang peribadi. Cadangan mungkin mengulangi maklumat sulit. Teks hanya berada dalam RAM. Lokey tidak menyimpan, berkongsi atau belajar daripada teks ini. Matikan ciri ini di sini untuk menarik balik akses."</string>
+    <string name="screen_disclosure">"Semasa papan kekunci dibuka, perkhidmatan kebolehaksesan Android membolehkan Lokey membaca teks yang kelihatan dalam apl pilihan anda, termasuk sembang peribadi. Cadangan mungkin mengulangi maklumat sulit. Teks hanya berada dalam RAM. Lokey tidak menyimpan, berkongsi atau belajar daripada teks ini. Matikan ciri ini di sini untuk menarik balik akses. Teks yang kelihatan boleh mempengaruhi lebar kekunci dan pembetulan automatik. Anda boleh memaparkan terjemahan baris terakhir di atas papan kekunci."</string>
     <string name="screen_filters">"Penapis"</string>
     <string name="screen_top">"Atas"</string>
     <string name="screen_show">"Tunjuk"</string>

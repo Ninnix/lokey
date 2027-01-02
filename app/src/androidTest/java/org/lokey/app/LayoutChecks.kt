@@ -270,9 +270,9 @@ object LayoutChecks {
         }
         check(Japanese.kana(Japanese.delete("kya"))=="き")
         check(Hangul.render(Composers.delete("korean","ㅎㅏㄴ"))=="하")
-        val locales=mapOf("en" to "intl","it" to "qwerty","fr" to "azerty","de" to "qwertz","es" to "spanish","pt" to "portuguese","tr" to "turkish","uk" to "ukrainian","ru" to "cyrillic","ar" to "arabic","fa" to "persian","el" to "greek","hi" to "hindi","ko" to "korean","ja" to "japanese","zh" to "pinyin","yue-HK" to "jyutping","vi" to "vietnamese","th" to "thai","bn" to "intl","he" to "intl","ur" to "intl")
+        val locales=mapOf("en" to "intl","it" to "qwerty","fr" to "azerty","de" to "qwertz","es" to "spanish","pt" to "portuguese","tr" to "turkish","uk" to "ukrainian","ru" to "cyrillic","ar" to "arabic","fa" to "persian","el" to "greek","hi" to "hindi","ko" to "korean","ja" to "japanese","zh" to "pinyin","yue-HK" to "jyutping","vi" to "vietnamese","th" to "thai","bn" to "bengali","he" to "hebrew","ur" to "urdu","nb" to "qwerty")
         for((language,id) in locales) check(KeyboardLayouts.forLocale(java.util.Locale.forLanguageTag(language)).id==id) { language }
-        check(KeyboardLayouts.families.size==11 && KeyboardLayouts.all.size==25)
+        check(KeyboardLayouts.families.size==28 && KeyboardLayouts.all.size==42)
         check("ї" in KeyboardLayouts.find("cyrillic").variants("и"))
         check("پ" in KeyboardLayouts.find("arabic").variants("ب"))
         check(KeyboardLayouts.predictionLanguage("Hello","Russian")==null)
@@ -281,7 +281,7 @@ object LayoutChecks {
         for((text,language) in listOf("Привет" to "Russian","Привіт" to "Ukrainian","مرحبا" to "Arabic","خوبی" to "Persian","γεια" to "Greek","नमस्ते" to "Hindi","안녕" to "Korean","こんにちは" to "Japanese","你好" to "Chinese","สวัสดี" to "Thai","tiếng" to "Vietnamese"))
             check(KeyboardLayouts.predictionLanguage(text,null)==language) { text }
         check(KeyboardLayouts.predictionLanguage("你好","Cantonese")=="Cantonese")
-        report.put("locale_cases",locales.size).put("families",11).put("variants",23)
+        report.put("locale_cases",locales.size).put("families",KeyboardLayouts.families.size).put("variants",KeyboardLayouts.all.size)
         return report
     }
     fun picker(test:Instrumentation,context:Context):JSONObject {

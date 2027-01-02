@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey chỉ đọc các ứng dụng bạn chọn, kể cả cuộc trò chuyện bí mật trong đó. Ban đầu chưa có ứng dụng nào được chọn."</string>
     <string name="screen_agree">"Tôi đồng ý"</string>
     <string name="screen_permission">"Mở phần cài đặt hỗ trợ tiếp cận"</string>
-    <string name="screen_disclosure">"Khi bàn phím đang mở, dịch vụ hỗ trợ tiếp cận của Android cho phép Lokey đọc văn bản hiển thị trong các ứng dụng bạn chọn, kể cả tin nhắn riêng tư. Gợi ý có thể lặp lại thông tin bí mật. Văn bản chỉ nằm trong RAM. Lokey không lưu, chia sẻ hay học từ văn bản này. Tắt tính năng tại đây để thu hồi quyền truy cập."</string>
+    <string name="screen_disclosure">"Khi bàn phím đang mở, dịch vụ hỗ trợ tiếp cận của Android cho phép Lokey đọc văn bản hiển thị trong các ứng dụng bạn chọn, kể cả tin nhắn riêng tư. Gợi ý có thể lặp lại thông tin bí mật. Văn bản chỉ nằm trong RAM. Lokey không lưu, chia sẻ hay học từ văn bản này. Tắt tính năng tại đây để thu hồi quyền truy cập. Văn bản hiển thị có thể ảnh hưởng đến độ rộng của phím và tính năng tự động sửa. Bạn có thể hiển thị bản dịch của dòng cuối bên trên bàn phím."</string>
     <string name="screen_filters">"Bộ lọc"</string>
     <string name="screen_top">"Đầu"</string>
     <string name="screen_show">"Hiện"</string>

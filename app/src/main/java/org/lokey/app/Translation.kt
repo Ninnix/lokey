@@ -30,7 +30,7 @@ class Translation(private val context:Context) {
     private var lastModel=""
     fun request(source:String,target:String,from:String=ModelLanguages.selected(context,Prefs(context)).name,callback:(Result)->Unit) {
         val ticket=version.incrementAndGet()
-        pending?.let { main.removeCallbacks(it) }
+        pending?.let { main.removeCallbacks(it) };pending=null
         if(active) Native.cancelTranslation()
         active=false
         if(source.isBlank()) { callback(Result(source,target));return }
@@ -72,8 +72,12 @@ class Translation(private val context:Context) {
         }
         pending=task;main.postDelayed(task,600)
     }
-    fun cancel() { version.incrementAndGet();pending?.let { main.removeCallbacks(it) };if(active) Native.cancelTranslation();active=false }
-    fun close() { cancel();worker.execute { if(loaded.isNotEmpty()) Native.closeTranslator() };worker.shutdown() }
+    fun cancel() { version.incrementAndGet();pending?.let { main.removeCallbacks(it) };pending=null;if(active) Native.cancelTranslation();active=false }
+    fun forget() {
+        cancel()
+        lastSource="";lastFrom="";lastTarget="";lastText="";lastModel=""
+    }
+    fun close() { forget();worker.execute { if(loaded.isNotEmpty()) Native.closeTranslator() };worker.shutdown() }
     companion object {
         fun initial(context:Context,prefs:Prefs):Direction {
             val primary=ModelLanguages.selected(context,prefs).name

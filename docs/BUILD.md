@@ -97,7 +97,7 @@ the device tests and replay procedure.
 
 The [TinyTranslate benchmark](TINYTRANSLATE-BENCHMARK.md#reproduction)
 stages test fixtures separately from user downloads. To regenerate the
-118 pack checksums after a runtime update, use a checkout with the matching
+226 pack checksums after a runtime update, use a checkout with the matching
 `models/` files and run `python3 tools/prepare-tinytranslate.py ../tinytranslate`.
 The manifest is tracked. Normal builds need no weights.
 

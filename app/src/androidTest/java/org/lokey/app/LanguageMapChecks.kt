@@ -18,14 +18,22 @@ object LanguageMapChecks {
             check(Prefs(retired).model=="qwen")
         } finally { context.deleteSharedPreferences("retired-model-test") }
         val languages=ModelLanguages.all(context)
-        check(languages.size==39 && LanguageLayouts.all.size==39)
-        check(languages.map { it.code }.toSet()==ModelLanguages.parakeetCodes+ModelLanguages.qwenVoiceCodes)
+        check(languages.size==75 && LanguageLayouts.all.size==75)
+        check(languages.map { it.code }.toSet()==ModelLanguages.parakeetCodes+ModelLanguages.qwenVoiceCodes+TinyAsr.files.filter { it.name.endsWith(".tzf") }.flatMap { it.languages })
         for(language in languages) {
             val mapping=checkNotNull(language.mapping)
             check(mapping.code.isNotBlank() && mapping.script.isNotBlank() && mapping.target.isNotBlank())
             check(mapping.layout==null || KeyboardLayouts.all.any { it.id==mapping.layout })
             check(mapping.layout!=null || mapping.status=="missing")
             check(mapping.status=="available" || mapping.note.isNotEmpty())
+        }
+        val tiny=ModelLanguages.forModel(context,"tinyasr")
+        check(tiny.size==73 && tiny.count { it.cohere }==14)
+        check(tiny.count { !it.qwenVoice && !it.parakeet }==36)
+        for(language in languages) {
+            val locale=java.util.Locale.forLanguageTag(language.code)
+            check(ModelLanguages.forLocale(context,locale)==language) { language.name }
+            check(KeyboardLayouts.forLocale(locale).id==language.layout) { language.name }
         }
         fun mapping(name:String)=LanguageLayouts.all.getValue(name)
         check(KeyboardLayouts.variants("qwerty").take(2).map { it.id }==listOf("intl","qwerty"))
@@ -37,9 +45,9 @@ object LanguageMapChecks {
         check(KeyboardLayouts.variants("hindi").map { it.id }==listOf("hindi","hindi_phonetic","bolnagri"))
         check(KeyboardLayouts.variants("pinyin").map { it.id }==listOf("pinyin","wubi86","wubi98","jyutping","cangjie","sucheng"))
         check("simplified" in mapping("Chinese").note)
-        for(name in listOf("Bengali","Hebrew","Urdu","Welsh","Akan","Yoruba")) check(name !in LanguageLayouts.all)
-        check(LatinAccents.common.values.flatten().none { it in listOf("ō","ŷ","ŵ","ẁ","ẃ","ẅ","ð","ĝ","ĥ","ĵ","þ") })
-        check(LatinAccents.common.values.sumOf { it.size }==75)
+        for(name in listOf("Welsh","Akan","Yoruba")) check(name !in LanguageLayouts.all)
+        check(LatinAccents.common.values.flatten().none { it in listOf("ō","ŷ","ŵ","ẁ","ẃ","ẅ","ĝ","ĥ","ĵ") })
+        check(LatinAccents.common.values.sumOf { it.size }==77)
         check(LatinAccents.options('u',"de").first()=="ü")
         check(LatinAccents.options('i',"ro").first()=="î")
         check(LatinAccents.options('r',"cs").first()=="ř")
@@ -59,6 +67,6 @@ object LanguageMapChecks {
         check(azerty.rows.first().joinToString("") { azerty.variants(it,"fr").last() }=="1234567890")
         val statuses=JSONObject()
         languages.groupingBy { it.mapping!!.status }.eachCount().forEach { (key,count) -> statuses.put(key,count) }
-        return JSONObject().put("mapped_languages",39).put("voice_models_define_scope",true).put("qwerty_intl_first",true).put("common_accents",75).put("language_specific_order",true).put("combining_accents",true).put("all_input_methods_available",true).put("statuses",statuses)
+        return JSONObject().put("mapped_languages",75).put("voice_models_define_scope",true).put("qwerty_intl_first",true).put("common_accents",77).put("language_specific_order",true).put("combining_accents",true).put("all_input_methods_available",true).put("statuses",statuses)
     }
 }

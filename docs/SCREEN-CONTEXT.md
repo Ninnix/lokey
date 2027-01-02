@@ -1,7 +1,9 @@
 # Screen context
 
-GitHub Full can use visible messages to suggest the next word. It starts
-off. A downloaded text model is required. Google Play builds omit the
+GitHub Full can use visible messages for suggestions, adaptive letter sizes,
+autocorrection and incoming translation. The feature starts off. Users
+who enabled the previous suggestions-only version must review the new
+disclosure and select apps again. Google Play builds omit the
 service, permission declaration, settings and service resources.
 
 In **Feel → Typing features**, find **Privacy** and turn on **Screen context**. Read the separate
@@ -97,10 +99,19 @@ actions or extra libraries are used.
 
 ### Prediction
 
-Only neural suggestion generation and ranking get the prefix, including
-short continuations if [Multi-word suggestions](KEYBOARD.md#multi-word-suggestions)
-is also enabled. The two switches are independent. Language
-selection, spelling and automatic correction continue to use the editor.
+A downloaded predictor uses the prefix for word suggestions and ranking,
+including short continuations if [Multi-word suggestions](KEYBOARD.md#multi-word-suggestions)
+is also enabled. Language detection and spelling candidates use the editor.
+When all nearby corrections are dictionary words, the model can score the
+original and those candidates in the combined context. It still protects known
+words and names, requires the existing confidence margins and supports undo.
+
+With **Adaptive letter sizes** on, the Latin keyboard combines normalized
+first-token probabilities and whole-word probabilities in equal parts
+when both are available. Each candidate adds weight to the next letter
+after the typed prefix. The boundary limit stays at 12% of the key pitch.
+The result is cached per prefix and discarded on a conversation change.
+
 The model sees its usual language header, the most recent
 32 tokens of screen text, a newline, and the typed stem. The existing
 192-character editor window takes priority. If the combined prompt exceeds
@@ -141,6 +152,23 @@ the continuation and resumes the remaining search. A new request stops
 the phrase even if it can reuse the single words. If fewer than three
 words qualify, the usual end-of-search rules apply. Paths below the
 existing five-unit log probability cutoff can be skipped entirely.
+
+### Incoming translation
+
+Turn on **Translate · Screen context** in the same Privacy panel. Choose the
+conversation languages under **Models → TinyTranslate** and install
+their packs. The incoming strip reverses the tool's
+direction, so an English → Italian draft setting shows Italian → English
+above the keyboard. Tap the direction to swap it for this session.
+The strip uses the last eligible visible line, which can be a line you sent.
+It cannot determine the sender or automatically identify the language.
+
+After 600 ms without a new line, the strip displays partial results as
+they arrive. Changing focus, scrolling, closing the keyboard or revoking
+access clears the preview and cancels old work. It never writes to the
+editor, clipboard or a file. Screen events cannot start a download. If
+neither a predictor nor an enabled translation pair is ready, capture
+stays off.
 
 ### Swipe to type
 

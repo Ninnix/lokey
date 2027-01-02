@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey jaqra biss l-apps li tagħżel, inklużi ċ-chats sigrieti tagħhom. Fil-bidu ma tkun magħżula l-ebda waħda."</string>
     <string name="screen_agree">"Naqbel"</string>
     <string name="screen_permission">"Iftaħ is-settings tal-aċċessibbiltà"</string>
-    <string name="screen_disclosure">"Meta t-tastiera tkun miftuħa, is-servizz tal-aċċessibbiltà ta’ Android iħalli lil Lokey jaqra t-test viżibbli fl-apps li tagħżel, anki f’konverżazzjonijiet privati. Is-suġġerimenti jistgħu jirrepetu tagħrif kunfidenzjali. It-test jibqa’ biss fir-RAM. Lokey ma jsalvahx, ma jaqsmux ma’ ħadd u ma jitgħallimx minnu. Itfi din il-funzjoni hawn biex tneħħi l-aċċess."</string>
+    <string name="screen_disclosure">"Meta t-tastiera tkun miftuħa, is-servizz tal-aċċessibbiltà ta’ Android iħalli lil Lokey jaqra t-test viżibbli fl-apps li tagħżel, anki f’konverżazzjonijiet privati. Is-suġġerimenti jistgħu jirrepetu tagħrif kunfidenzjali. It-test jibqa’ biss fir-RAM. Lokey ma jsalvahx, ma jaqsmux ma’ ħadd u ma jitgħallimx minnu. Itfi din il-funzjoni hawn biex tneħħi l-aċċess. It-test viżibbli jista’ jaffettwa l-wisa’ tat-tasti u l-korrezzjoni awtomatika. Tista’ turi t-traduzzjoni tal-aħħar linja fuq it-tastiera."</string>
     <string name="screen_filters">"Filtri"</string>
     <string name="screen_top">"Fuq"</string>
     <string name="screen_show">"Uri"</string>

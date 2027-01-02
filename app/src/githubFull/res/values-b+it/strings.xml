@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey legge solo le app che scegli, comprese le loro chat segrete. All’inizio non ne è scelta nessuna."</string>
     <string name="screen_agree">"Acconsento"</string>
     <string name="screen_permission">"Apri le impostazioni di accessibilità"</string>
-    <string name="screen_disclosure">"Quando la tastiera è aperta, il servizio di accessibilità di Android permette a Lokey di leggere il testo visibile nelle app che scegli, anche nelle chat private. I suggerimenti possono ripetere informazioni riservate. Il testo resta solo in RAM. Lokey non lo salva, non lo condivide e non lo usa per imparare. Disattiva la funzione qui per revocare l’accesso."</string>
+    <string name="screen_disclosure">"Quando la tastiera è aperta, il servizio di accessibilità di Android permette a Lokey di leggere il testo visibile nelle app che scegli, anche nelle chat private. I suggerimenti possono ripetere informazioni riservate. Il testo resta solo in RAM. Lokey non lo salva, non lo condivide e non lo usa per imparare. Disattiva la funzione qui per revocare l’accesso. Il testo visibile può influire sulla larghezza dei tasti e sulla correzione automatica. Puoi mostrare la traduzione dell’ultima riga sopra la tastiera."</string>
     <string name="screen_filters">"Filtri"</string>
     <string name="screen_top">"In alto"</string>
     <string name="screen_show">"Mostra"</string>

@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey loeb ainult sinu valitud rakendusi, ka nende salajasi vestlusi. Alguses pole ühtegi valitud."</string>
     <string name="screen_agree">"Nõustun"</string>
     <string name="screen_permission">"Ava juurdepääsetavuse seaded"</string>
-    <string name="screen_disclosure">"Kui klaviatuur on avatud, saab Lokey Androidi juurdepääsetavusteenuse kaudu lugeda valitud rakendustes nähtavat teksti, ka eravestlusi. Soovitused võivad korrata salajasi andmeid. Tekst püsib ainult muutmälus. Lokey ei salvesta ega jaga seda ega õpi sellest. Juurdepääsu tühistamiseks lülita funktsioon siin välja."</string>
+    <string name="screen_disclosure">"Kui klaviatuur on avatud, saab Lokey Androidi juurdepääsetavusteenuse kaudu lugeda valitud rakendustes nähtavat teksti, ka eravestlusi. Soovitused võivad korrata salajasi andmeid. Tekst püsib ainult muutmälus. Lokey ei salvesta ega jaga seda ega õpi sellest. Juurdepääsu tühistamiseks lülita funktsioon siin välja. Nähtav tekst võib mõjutada klahvide laiust ja automaatparandust. Soovi korral kuvatakse klaviatuuri kohal viimase rea tõlge."</string>
     <string name="screen_filters">"Filtrid"</string>
     <string name="screen_top">"Ülal"</string>
     <string name="screen_show">"Näita"</string>

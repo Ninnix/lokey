@@ -20,6 +20,16 @@ object AdaptiveKeys {
         if(total>0) for(i in out.indices) out[i]/=total
         return out
     }
+    // First-token logits can give many continuations of a common token the same
+    // vote. Mix in the probability of complete words when the search has it.
+    fun contextual(prefix:String,candidates:List<Pair<String,Double>>,completed:Map<String,Float>):FloatArray {
+        val prior=probabilities(prefix,candidates)
+        if(completed.isEmpty()) return prior
+        val words=probabilities(prefix,completed.map { it.key to it.value.toDouble() })
+        if(words.none { it>0 }) return prior
+        if(prior.none { it>0 }) return words
+        return FloatArray(26) { (prior[it]+words[it])/2 }
+    }
     fun allowed(type:Int,options:Int):Boolean {
         val variation=type and InputType.TYPE_MASK_VARIATION
         return type and InputType.TYPE_MASK_CLASS==InputType.TYPE_CLASS_TEXT &&

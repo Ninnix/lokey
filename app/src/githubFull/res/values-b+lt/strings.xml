@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"„Lokey“ skaito tik jūsų pasirinktas programas, įskaitant jų slaptus pokalbius. Iš pradžių nepasirinkta nė viena."</string>
     <string name="screen_agree">"Sutinku"</string>
     <string name="screen_permission">"Atverti pritaikymo neįgaliesiems nustatymus"</string>
-    <string name="screen_disclosure">"Kai klaviatūra atverta, „Android“ pritaikymo neįgaliesiems paslauga leidžia „Lokey“ skaityti pasirinktose programose matomą tekstą, įskaitant privačius pokalbius. Pasiūlymuose gali pasikartoti konfidenciali informacija. Tekstas lieka tik operatyviojoje atmintyje. „Lokey“ jo neišsaugo, juo nesidalija ir iš jo nesimoko. Norėdami atšaukti prieigą, čia išjunkite funkciją."</string>
+    <string name="screen_disclosure">"Kai klaviatūra atverta, „Android“ pritaikymo neįgaliesiems paslauga leidžia „Lokey“ skaityti pasirinktose programose matomą tekstą, įskaitant privačius pokalbius. Pasiūlymuose gali pasikartoti konfidenciali informacija. Tekstas lieka tik operatyviojoje atmintyje. „Lokey“ jo neišsaugo, juo nesidalija ir iš jo nesimoko. Norėdami atšaukti prieigą, čia išjunkite funkciją. Matomas tekstas gali turėti įtakos klavišų pločiui ir automatiniam taisymui. Virš klaviatūros galite rodyti paskutinės eilutės vertimą."</string>
     <string name="screen_filters">"Filtrai"</string>
     <string name="screen_top">"Viršuje"</string>
     <string name="screen_show">"Rodyti"</string>

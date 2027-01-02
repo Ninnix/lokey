@@ -312,7 +312,7 @@ object CustomizationUiChecks {
             }
             val items=views(root)
             val toggles=items.filterIsInstance<android.widget.ToggleButton>()
-            check(toggles.size==37 && toggles.map { it.contentDescription }.distinct().size==37)
+            check(toggles.size==73 && toggles.map { it.contentDescription }.distinct().size==73)
             check(toggles.filter { it.isChecked }.map { it.contentDescription }.toSet()==setOf("English","Italian"))
             if(context.resources.configuration.screenWidthDp>=360 && context.resources.configuration.fontScale<=1f)
                 check(toggles[0].parent.parent==toggles[2].parent.parent)

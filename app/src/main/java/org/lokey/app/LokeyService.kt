@@ -126,11 +126,15 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
             if(screenActive && key!="model") watchScreen()
             refresh();keyboard?.invalidate()
         }
-        if(key==null || key.startsWith("screen_") || key=="model") { watchScreen();refresh() }
-        if(key=="layout" && keyboard!=null) {
+        if(key==null || key.startsWith("screen_") || key=="model" || key=="setup_language" || key.startsWith("translation_")) {
+            clearScreenTranslation()
+            watchScreen();refresh()
+        }
+        if(key in listOf("layout","setup_language") && keyboard!=null) {
             resetLearning()
             clearDead(true)
             resetComposition();clearGlide();correction.reset();clearPrediction()
+            if(screenActive && key=="layout") watchScreen()
             currentInputEditorInfo?.let { info ->
                 keyboard?.editor(info.inputType,editorAction,
                     !rawEditor() && inputLayout().automaticCaps && (connection()?.getCursorCapsMode(info.inputType) ?: 0)!=0,decimalSeparator(info))
@@ -149,6 +153,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private var composePage=0
     private var composeWaiting=false
     private val composeQueued=ArrayList<String?>()
+    private var screenTranslation:ScreenTranslation?=null
     private var screenActive=false
     private var screenPending=false
     private fun watchScreen() {
@@ -159,9 +164,20 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         screenActive=label.isNotEmpty()
         screenPending=screenActive && text==null
         keyboard?.contextLabel=label
+        if(screenActive && prefs.screenTranslation && ::root.isInitialized) {
+            val strip=screenTranslation ?: ScreenTranslation(this,prefs,translation).also {
+                screenTranslation=it
+                root.addView(it,0,LinearLayout.LayoutParams(-1,dp(60)))
+            }
+            strip.update(text)
+        } else clearScreenTranslation()
         resetLearning();clearGlide();correction.reset();editorConnection?.invalidate()
         clearPrediction(text.orEmpty())
         if(text!=null) refresh()
+    }
+    private fun clearScreenTranslation() {
+        screenTranslation?.let { it.update(null);root.removeView(it) }
+        screenTranslation=null
     }
     private fun speedTestEditor()=currentInputEditorInfo?.let { it.packageName==packageName && it.privateImeOptions=="org.lokey.app.speedtest" }==true
     private fun statsAllowed()=stats.enabled && !screenActive && !privateField && toolMode.isEmpty() && !speedTestEditor()
@@ -301,6 +317,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         getSharedPreferences("lokey",MODE_PRIVATE).registerOnSharedPreferenceChangeListener(layoutListener)
     }
     override fun onCreateInputView(): View {
+        clearScreenTranslation()
         root=ImeLayout(this)
         keyboard=KeyboardView(this,prefs,this,allowLayoutSwitch=true).apply { addOnLayoutChangeListener { _,_,_,_,_,_,_,_,_ -> updateFloatingSpeech() } };renderTool()
         return root
@@ -328,7 +345,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     }
     private fun renderTool() {
         if(!::root.isInitialized) return
-        watchScreen()
+        clearScreenTranslation()
         root.removeAllViews();translationBar=null;languagePicker=null;launcher=null
         keyboard?.superEnabled=toolMode.isEmpty() || toolMode=="apps"
         keyboard?.searchingApps=toolMode=="apps"
@@ -390,6 +407,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
                 keyboard?.let { root.addView(it,LinearLayout.LayoutParams(-1,-2)) }
             }
         }
+        watchScreen()
         keyboardBackground()
     }
     // Predictive Back can dismiss the whole IME without sending KEYCODE_BACK.
@@ -874,7 +892,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
     private fun restrictedCorrection(hint:String?,spellingOnly:Boolean): Boolean {
         if(toolMode=="languages") return true
         if(inputLayout().composer !in listOf("","dead")) return true
-        if(!spellingOnly && (!inputLayout().latin || hint in listOf("Maltese","Indonesian","Malay","Filipino","Tagalog"))) return true
+        if(!spellingOnly && (!inputLayout().latin || hint!=null && ModelLanguages.code(hint) !in Languages.names)) return true
         if(sourceEditor!=null) return false
         val info = currentInputEditorInfo ?: return true
         val type = info.inputType
@@ -970,7 +988,7 @@ class LokeyService : InputMethodService(), KeyboardView.Listener {
         if (privateField) { message(tr("Voice is disabled in private fields")); return false }
         val language=ModelLanguages.dictationLanguage(this,prefs)
         val model=Models.selectedVoice(this,prefs,language)
-        if(!Models.ready(this,model)) {
+        if(!Models.usable(this,model,language)) {
             startActivity(MainActivity.modelSetup(this,"speech"))
             return false
         }

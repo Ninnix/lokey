@@ -46,6 +46,49 @@ for key,extra in {'र':['ॄ','ॠ'],'ल':['ॣ','ॡ'],'न':['ं','ँ'],'�
 data['thai']['alternates'].setdefault('ื',[]).append('๎')
 # Keep the obsolete Thai consonants available without adding another primary key.
 data['thai']['alternates'].setdefault('ล',[]).extend(['ฃ','ฅ'])
+# Keep the letter rows from XKB. Put omitted number-row forms on related keys.
+for name,source in {
+ 'bengali':'in ben','gujarati':'in guj','kannada':'in kan','malayalam':'in mal',
+ 'odia':'in ori','tamil':'in tam','telugu':'in tel','punjabi':'in guru',
+ 'urdu':'pk urd-phonetic','sinhala':'lk sin_phonetic','khmer':'kh basic',
+ 'burmese':'mm basic','lao':'la basic','hebrew':'il basic','armenian':'am basic','georgian':'ge basic',
+}.items():
+ layout=extract(*source.split(),[('AD',12),('AC',11),('AB',10)])
+ data[name]=layout
+ for row in layout['rows']:
+  if 'z' in row:
+   row.remove('z')
+   layout['shift'].pop('z',None)
+   layout['alternates'].pop('z',None)
+data['bengali']['rows'][-1].remove('ব')
+data['bengali']['rows'][-1].insert(0,'ৱ')
+for name,keys in {
+ 'bengali':'ংঃ রৃঋৄৠৰ লঌৡৢৣ তৎ াঽৗ ্‌‍',
+ 'gujarati':'ંઃૐ રૃઋૄૠ ેૅઍ ોૉઑ ાઽ',
+ 'kannada':'ಂಃ ರೃಋೄೠ ಲಌೡ ೋೊಒ ಾಽೕೖ',
+ 'malayalam':'ംഃ രൃഋൄൠർ ോൊഒ നൻൺ ലൽൾ കൿ ്‌‍ ൌൗ',
+ 'odia':'ଂଃ ରୃଋ ଯୟ ଵୱ',
+ 'tamil':'ஂஃ ோொஒ',
+ 'telugu':'ంః రృఋౄౠ లఌౡ ోొఒ ాౕౖ',
+ 'punjabi':'ਂੴ ੀੲ ੂੳ',
+ 'khmer':'ិឥ លឭឮ ោឲ ់៍័៏',
+ 'burmese':'တဋ ထဍဎ ြရ ေ၏',
+ 'lao':'ກຂຄ ສຈຊ ດຕຖ ຝຟ ຍຢ ຶຸ ືູ ລຼ ເໂ ່໌ໍ ຫໜໝ',
+ 'armenian':'եէ դձ լղ ոօ փֆ',
+}.items():
+ for group in keys.split():
+  layout=data[name]
+  base=group[0]
+  assert any(base in row for row in layout['rows']),(name,base)
+  layout['alternates'].setdefault(base,[]).extend(group[1:])
+# Each Ethiopic key opens its vowel series, including labialized forms.
+# CLDR 49 Amharic exemplars. Some series omit the second or eighth form.
+letters=list('ሀለሐመሠረሰሸቀቈበቨተቸኀኈነኘአከኰኸወዐዘዠየደጀገጐጠጨጰጸፀፈፐ')
+series={}
+for base in letters:
+ offsets=range(2,6) if base in 'ቈኈኰጐ' else range(1,7 if base in 'ሀቀኀከኸወዐየገፀ' else 8)
+ series[base]=[chr(ord(base)+i) for i in offsets]
+data['amharic']={'rows':[letters[i:i+10] for i in range(0,len(letters),10)],'shift':{k:v[0] for k,v in series.items()},'alternates':series}
 def string(value): return json.dumps(value,ensure_ascii=False).replace('$','\\$')
 def strings(values): return 'listOf('+','.join(string(value) for value in values)+')'
 def mapping(values,lists=False):

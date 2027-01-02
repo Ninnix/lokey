@@ -15,9 +15,10 @@ ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'.local/language-audit'
 BASE='https://raw.githubusercontent.com/unicode-org/cldr-json/49.0.0/cldr-json/'
 PARENTS={'ayr':'ay','prs':'fa','dhd':'hi','ydd':'yi','khk':'mn','mhr':'chm','azj':'az','kmr':'ku','uzn':'uz','plt':'mg','dik':'din','als':'sq','tw':'ak','gaz':'om'}
-LOCALES={**PARENTS,'prs':'fa-AF','zh-Hans':'zh','fuv':'ff','pbt':'ps'}
+LOCALES={**PARENTS,'no':'nb','prs':'fa-AF','zh-Hans':'zh','fuv':'ff','pbt':'ps'}
 SCRIPT_NAMES={'Latn':'Latin QWERTY','Arab':'Arabic script','Cyrl':'Cyrillic','Deva':'Devanagari InScript','Beng':'Bengali / Assamese','Ethi':'Ethiopic','Mymr':'Burmese / Shan','Hant':'Traditional Chinese','Hans':'Chinese Pinyin','Hebr':'Hebrew script','Knda':'Kannada','Armn':'Armenian','Geor':'Georgian','Grek':'Greek','Gujr':'Gujarati','Jpan':'Japanese Romaji','Khmr':'Khmer','Kore':'Korean Hangul','Laoo':'Lao','Mlym':'Malayalam','Orya':'Odia','Guru':'Gurmukhi','Sinh':'Sinhala','Tibt':'Tibetan','Taml':'Tamil','Telu':'Telugu','Thai':'Thai Kedmanee'}
 SPECIAL={'fr':'azerty','de':'qwertz','cs':'qwertz','sk':'qwertz','sl':'qwertz','hr':'qwertz','hu':'qwertz','bs':'qwertz','es':'spanish','pt':'portuguese','tr':'turkish','vi':'vietnamese','uk':'ukrainian','fa':'persian','prs':'persian','ckb':'persian','ks':'persian','pbt':'persian','ug':'persian'}
+SPECIAL.update({'am': 'amharic', 'hy': 'armenian', 'bn': 'bengali', 'my': 'burmese', 'ka': 'georgian', 'gu': 'gujarati', 'he': 'hebrew', 'kn': 'kannada', 'km': 'khmer', 'lo': 'lao', 'ml': 'malayalam', 'or': 'odia', 'pa': 'punjabi', 'si': 'sinhala', 'ta': 'tamil', 'te': 'telugu', 'ur': 'urdu', 'as': 'bengali'})
 NATIVE={'Cyrl':'cyrillic','Arab':'arabic','Deva':'hindi','Grek':'greek','Hans':'pinyin','Kore':'korean','Jpan':'japanese','Thai':'thai'}
 KEY_BASE={'æ':'a','œ':'o','ø':'o','ß':'s','ð':'d','þ':'t','ł':'l','đ':'d','ħ':'h','ı':'i','İ':'i','ɛ':'e','ɔ':'o','ŋ':'n','ɲ':'n','ɓ':'b','ɗ':'d','ƒ':'f','ɖ':'d','ɣ':'g','ɩ':'i','ɪ':'i','ʊ':'u','ʋ':'v','ʃ':'s','ʒ':'z','ə':'e','ǝ':'e','ɨ':'i','ƴ':'y','ƙ':'k','ƭ':'t','ƈ':'c','ɟ':'j','ǀ':'x','ǁ':'x','ǂ':'x','ǃ':'x'}
 OLD={'a':'àáâäãåæāąă','e':'èéêëēėęě','i':'ìíîïīįıİ','o':'òóôöõøœōő','u':'ùúûüūůűų','c':'çćčċ','n':'ñńňņ','s':'ßśšșş','y':'ýÿŷ','w':'ŵẁẃẅ','d':'ðďđ','g':'ğģĝġ','h':'ħĥ','j':'ĵ','k':'ķ','l':'łĺľļ','r':'ŕř','t':'þťț','z':'žźż'}
@@ -57,7 +58,7 @@ def clusters(value):
 
 def native_characters(layout):
     source=(ROOT/'app/src/main/java/org/lokey/app/NativeLayouts.kt').read_text()
-    if layout in ['hindi','bolnagri','persian','thai']:
+    if 'val '+layout+'=Keys(' in source:
         line=next(line for line in source.splitlines() if 'val '+layout+'=Keys(' in line)
         return set(''.join(json.loads(x.replace('\\$','$')) for x in re.findall(r'"(?:[^"\\]|\\.)*"',line)))
     source=(ROOT/'app/src/main/java/org/lokey/app/KeyboardLayouts.kt').read_text()
@@ -68,6 +69,7 @@ def native_characters(layout):
     return chars
 
 def key(value):
+    if value in ('ʻ','ʼ'): return 'g'
     if value in KEY_BASE: return KEY_BASE[value]
     parts=U.normalize('NFD',value).lower()
     first=parts[0]
@@ -85,6 +87,7 @@ def generate(download):
         fetch('https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/supplemental/likelySubtags.xml',CACHE/'likelySubtags.xml')
         with ThreadPoolExecutor(max_workers=8) as pool:
             list(pool.map(lambda c:fetch(BASE+'cldr-misc-full/main/'+c+'/characters.json',CACHE/(c+'.json')),sorted({LOCALES.get(c,c) for c in codes.values()})))
+    (ROOT/'app/src/main/assets/translation-languages.txt').write_text('\n'.join(codes)+'\n')
     likely={x.attrib['from']:x.attrib['to'] for x in ET.parse(CACHE/'likelySubtags.xml').iter('likelySubtag')}
     rows=[];usage=collections.defaultdict(list);per_language={};sources={}
     for name,code in codes.items():
@@ -108,12 +111,11 @@ def generate(download):
                     base=key(c)
                     if base:
                         options[base].append(c);usage[c].append(name)
+                if code=='uz': options['o'].append('ʻ')
                 per_language[name]=dict(options)
                 unsupported=[c for c in extra if not key(c) and not all(v.lower() in 'abcdefghijklmnopqrstuvwxyz' or U.category(v).startswith('M') for v in c)]
                 if unsupported: status='partial';note='Additional letters: '+' '.join(unsupported)
             else: status='review';note='Latin layout mapped; character inventory needs verification'
-        elif name in ['Bengali','Hebrew','Urdu']:
-            layout=None;status='excluded';note='Native keyboard excluded as requested'
         elif name=='Cantonese':
             layout='jyutping';target='Jyutping / Cangjie / Sucheng';note='Traditional characters; optional Jyutping tones, or shape codes'
             for method in ['jyutping','cangjie','sucheng']:
@@ -131,7 +133,7 @@ def generate(download):
             available=native_characters(layout)
             missing=sorted({c for value in required for c in value if (U.category(c).startswith(('L','M'))) and c.lower() not in available})
             if missing: status='partial';note='Additional characters needed: '+' '.join(missing)
-        if locale!=code and required and code not in ['zh-Hans','azj','uzn','plt','als','tw','gaz']:
+        if locale!=code and required and code not in ['no','zh-Hans','azj','uzn','plt','als','tw','gaz']:
             if status=='available': status='review'
             note=('Parent-language inventory used; '+note).rstrip('; ')
         if name=='Chinese': note='Pinyin currently produces simplified characters'
@@ -152,7 +154,7 @@ def generate(download):
         vals=[kotlin(row[x]) if row[x] is not None else 'null' for x in ['code','script','target','layout','status','note']]
         code.append('        '+kotlin(row['name'])+' to Mapping('+','.join(vals)+'),')
     aliases={parent:code for code,parent in PARENTS.items() if code in codes.values() and parent not in codes.values()}
-    aliases.update({'tl':'fil'})
+    aliases.update({'tl':'fil','nb':'no','nn':'no','iw':'he','in':'id'})
     code+=['    )','    private val codes=all.values.associateBy { it.code }','    private val aliases=mapOf('+','.join(kotlin(k)+' to '+kotlin(v) for k,v in aliases.items())+')',
         '    fun forCode(code:String):Mapping? {','        val base=code.substringBefore(\'-\')','        return codes[code] ?: codes[aliases[code]] ?: codes[base] ?: codes[aliases[base]]','    }','}']
     (ROOT/'app/src/main/java/org/lokey/app/LanguageLayouts.kt').write_text('\n'.join(code)+'\n')
@@ -163,9 +165,9 @@ def generate(download):
         if groups: code.append('        '+kotlin(name)+' to mapOf('+','.join("'"+base+"' to "+strings(vals) for base,vals in groups.items())+'),')
     code+=['    )','    private val names=LanguageLayouts.all.entries.associate { it.value.code to it.key }','    fun options(base:Char,language:String):List<String> {','        val name=if(language in languages) language else names[language] ?: names[language.substringBefore(\'-\')]','        val usual=common[base].orEmpty()','        val local=languages[name]?.get(base).orEmpty()','        return (local.filter { it !in usual }+usual.filter { it in local }+usual).distinct()','    }','}']
     (ROOT/'app/src/main/java/org/lokey/app/LatinAccents.kt').write_text('\n'.join(code)+'\n')
-    report={'scope':'Parakeet v3 or Qwen3 ASR languages','cldr_version':'49','script_source':{'url':'https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/supplemental/likelySubtags.xml','sha256':hashlib.sha256((CACHE/'likelySubtags.xml').read_bytes()).hexdigest()},'sources':sources,'mappings':rows,'common_accents':common,'removed_from_common':removed,'accent_languages':dict(usage)}
+    report={'scope':'Dictation model coverage','cldr_version':'49','script_source':{'url':'https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/supplemental/likelySubtags.xml','sha256':hashlib.sha256((CACHE/'likelySubtags.xml').read_bytes()).hexdigest()},'sources':sources,'mappings':rows,'common_accents':common,'removed_from_common':removed,'accent_languages':dict(usage)}
     (ROOT/'artifacts/language-layout-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    lines=['# Language and keyboard mapping','','Every one of the 39 languages listed by Parakeet v3 or Qwen3 ASR has an explicit code, default script, and an implemented input method. Broader text-model coverage does not expand Lokey’s supported-language list. Available means the audited main alphabet or a working script converter is present; it does not promise equal prediction quality or every regional typing convention.','',
+    lines=['# Language and keyboard mapping','','Lokey maps each dictation language to a default script and keyboard. Available means the audited main alphabet or a working script converter is present. Prediction quality and regional typing conventions vary.','',
         'Script defaults and main character inventories use [Unicode CLDR 49](https://github.com/unicode-org/cldr/tree/release-49). Language codes use ISO 639. Regional scripts can differ from the default shown here. A parent-language inventory is evidence for its shared script, not proof of a dialect\'s complete spelling system.','',
         'QWERTY Intl appears before QWERTY Accent. Plain Latin alphabets use Intl; accented Latin alphabets share Accent unless a regional layout or composing method is more appropriate. Common accent menus are retained only where a mapped language uses the character. Additional alphabet characters are offered for the selected language.','',
         '## Complete mapping','','| Language | Code | Script | Target keyboard | Status | Notes |','| --- | --- | --- | --- | --- | --- |']

@@ -17,14 +17,18 @@ object KeyboardLayouts {
         }
         val phonetic get()=dictionary.isNotEmpty()
         val flow get()=latin && composer in listOf("","dead")
-        val wordSpaces get()=family!="pinyin" && behaviorId !in listOf("japanese","thai")
+        val wordSpaces get()=family!="pinyin" && behaviorId !in listOf("japanese","thai","lao","khmer","burmese")
         val automaticCaps get()=cased && !phonetic
         val shiftLabel get()=when { behaviorId in listOf("arabic","persian") -> "marks";behaviorId=="japanese" -> "kana";cased -> "caps";else -> "shift" }
         fun punctuation(value:String):String=when(behaviorId) {
-            "arabic","persian" -> when(value) { "?" -> "؟";"," -> "،";";" -> "؛";else -> value }
+            "arabic","persian","urdu" -> when(value) { "?" -> "؟";"," -> "،";";" -> "؛";else -> value }
             "pinyin","jyutping","cangjie","sucheng","wubi86","wubi98","japanese" -> when(value) { "." -> "。";"," -> if(behaviorId=="japanese") "、" else "，";"?" -> "？";"!" -> "！";":" -> "：";";" -> "；";"-" -> if(behaviorId=="japanese") "ー" else value;else -> value }
             "greek" -> if(value=="?") ";" else value
-            "hindi","bolnagri","hindi_phonetic" -> if(value==".") "।" else value
+            "hindi","bolnagri","hindi_phonetic","bengali","punjabi","odia" -> if(value==".") "।" else value
+            "burmese" -> when(value) { "." -> "။";"," -> "၊";else -> value }
+            "khmer" -> if(value==".") "។" else value
+            "amharic" -> if(value==".") "።" else value
+            "armenian" -> if(value==".") "։" else value
             else -> value
         }
         fun output(code:String,shift:Boolean):String {
@@ -55,10 +59,29 @@ object KeyboardLayouts {
     private val radicals="日月金木水火土竹戈十大中一弓人心手口尸廿山女田難卜重"
     fun radical(code:String)=code.singleOrNull()?.takeIf { it in 'a'..'z' }?.let { radicals[it-'a'].toString() }.orEmpty()
     private val arabicMarks=mapOf("ض" to "َ","ص" to "ً","ث" to "ُ","ق" to "ٌ","ف" to "ِ","غ" to "ٍ","ع" to "ْ","ه" to "ّ","ا" to "أ","ل" to "إ","لا" to "لآ","ى" to "ٰ","ج" to "]","د" to "[","ح" to "؛","ك" to ":","ط" to "\"")
-    private val cyrillic=variants("е" to "ёєѐ","и" to "іїѝ","г" to "ґѓ","к" to "ќ","с" to "ѕ","н" to "њ","л" to "љ","д" to "џ","й" to "ј","ь" to "ʼ","ы" to "і","э" to "є","ъ" to "ї","і" to "їиы","ї" to "іъ","є" to "эе","ґ" to "г")
+    private val cyrillic=variants("а" to "ә","о" to "ө","у" to "ўүұӯ","ч" to "ћҷ","х" to "һҳ","ж" to "җ","е" to "ёєѐ","и" to "іїѝӣ","г" to "ґѓғ","к" to "ќқҡ","с" to "ѕҫ","н" to "њң","л" to "љ","д" to "џђҙ","й" to "ј","ь" to "ʼ","ы" to "і","э" to "є","ъ" to "ї","і" to "їиы","ї" to "іъ","є" to "эе","ґ" to "г")
     private val arabic=variants("ا" to "أإآٱ","و" to "ؤ","ي" to "یئى","ه" to "ة","ك" to "کگ","ة" to "ه","ب" to "پ","ج" to "چ","ز" to "ژ")
     private fun native(id:String,title:String,language:String,keys:NativeLayouts.Keys,family:String=id,variant:String="")=
         Layout(id,title,keys.rows,language,false,family,variant,cased=false,shifted=keys.shift,alternates=keys.alternates)
+    private val extra=listOf(
+        native("amharic","Amharic","Amharic",NativeLayouts.amharic),
+        native("armenian","Armenian","Armenian",NativeLayouts.armenian).copy(cased=true),
+        native("bengali","Bengali","Bengali",NativeLayouts.bengali),
+        native("burmese","Burmese","Burmese",NativeLayouts.burmese),
+        native("georgian","Georgian","Georgian",NativeLayouts.georgian),
+        native("gujarati","Gujarati","Gujarati",NativeLayouts.gujarati),
+        native("hebrew","Hebrew","Hebrew",NativeLayouts.hebrew),
+        native("kannada","Kannada","Kannada",NativeLayouts.kannada),
+        native("khmer","Khmer","Khmer",NativeLayouts.khmer),
+        native("lao","Lao","Lao",NativeLayouts.lao),
+        native("malayalam","Malayalam","Malayalam",NativeLayouts.malayalam),
+        native("odia","Odia","Odia",NativeLayouts.odia),
+        native("punjabi","Punjabi","Punjabi",NativeLayouts.punjabi),
+        native("sinhala","Sinhala","Sinhala",NativeLayouts.sinhala),
+        native("tamil","Tamil","Tamil",NativeLayouts.tamil),
+        native("telugu","Telugu","Telugu",NativeLayouts.telugu),
+        native("urdu","Urdu","Urdu",NativeLayouts.urdu)
+    )
     val all=listOf(
         Layout("intl","QWERTY Intl",latinRows,family="qwerty",variant="Intl · dead keys",composer="dead",
             alternates=variants("l" to "'\"","k" to ":;","m" to "<>/","p" to "|\\","o" to "=+","9" to "[{","0" to "]}","q" to "`~")),
@@ -88,13 +111,13 @@ object KeyboardLayouts {
         Layout("cangjie","倉頡 · Cangjie",latinRows,"Cantonese",family="pinyin",variant="Cangjie 5",composer="cangjie"),
         Layout("sucheng","速成 · Sucheng",latinRows,"Cantonese",family="pinyin",variant="Sucheng",composer="sucheng"),
         native("thai","ไทย · Thai","Thai",NativeLayouts.thai)
-    )
+    )+extra
     val families=listOf(
         Family("qwerty","QWERTY","Multilingual Latin"),Family("azerty","AZERTY","French"),Family("qwertz","QWERTZ","German & Central Europe"),
         Family("cyrillic","Cyrillic","Russian, Ukrainian & more"),Family("arabic","Arabic script","Arabic & Persian"),Family("greek","Greek","Ελληνικά"),
         Family("hindi","Hindi","InScript · Roman · Bolnagri"),Family("korean","Korean","한국어 · Hangul"),Family("japanese","Japanese","日本語 · Romaji"),
         Family("pinyin","Chinese & Cantonese","Pinyin · Jyutping · Shape"),Family("thai","Thai","ไทย · Kedmanee")
-    )
+    )+extra.map { Family(it.id,it.title,Locale.forLanguageTag(ModelLanguages.code(it.title)).let { locale -> locale.getDisplayLanguage(locale) }) }
     fun find(id:String)=all.firstOrNull { it.id==id } ?: all.first { it.id=="qwerty" }
     fun variants(family:String)=all.filter { it.family==family }
     fun forLocale(locale:Locale):Layout {
@@ -120,16 +143,16 @@ object KeyboardLayouts {
     fun predictionLanguage(before:String,hint:String?):String? {
         val letter=before.lastOrNull { it.isLetter() } ?: return hint
         return when(Character.UnicodeScript.of(letter.code)) {
-            Character.UnicodeScript.CYRILLIC -> if(before.takeLast(120).any { it.lowercaseChar() in "іїєґ" }) "Ukrainian" else if(hint in listOf("Ukrainian","Bulgarian","Macedonian")) hint else "Russian"
-            Character.UnicodeScript.ARABIC -> if(hint=="Persian" || before.takeLast(120).any { it in "پچژگکی" }) "Persian" else "Arabic"
+            Character.UnicodeScript.CYRILLIC -> if(hint!=null && hint!="Russian" && LanguageLayouts.all[hint]?.script=="Cyrl") hint else if(before.takeLast(120).any { it.lowercaseChar() in "іїєґ" }) "Ukrainian" else "Russian"
+            Character.UnicodeScript.ARABIC -> if(hint=="Urdu") hint else if(hint=="Persian" || before.takeLast(120).any { it in "پچژگکی" }) "Persian" else "Arabic"
             Character.UnicodeScript.GREEK -> "Greek"
-            Character.UnicodeScript.DEVANAGARI -> "Hindi"
+            Character.UnicodeScript.DEVANAGARI -> if(hint=="Marathi") hint else "Hindi"
             Character.UnicodeScript.HANGUL -> "Korean"
             Character.UnicodeScript.HIRAGANA,Character.UnicodeScript.KATAKANA -> "Japanese"
             Character.UnicodeScript.HAN -> if(hint=="Japanese" || before.takeLast(120).any { it in 'ぁ'..'ヿ' }) "Japanese" else if(hint=="Cantonese") "Cantonese" else "Chinese"
             Character.UnicodeScript.THAI -> "Thai"
             Character.UnicodeScript.LATIN -> if(hint=="Vietnamese" || before.takeLast(120).any { it in 'Ạ'..'ỹ' || it in "ơưƠƯ" }) "Vietnamese" else hint?.takeIf { it !in Languages.names.values && ModelLanguages.latinLanguage(it) }
-            else -> null
+            else -> hint?.takeIf { !ModelLanguages.latinLanguage(it) }
         }
     }
     fun display(value:String):String {

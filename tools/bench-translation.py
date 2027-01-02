@@ -94,7 +94,7 @@ def stage():
         row=next(row for row in catalog if code in row['lang'])
         coverage[code]=[row[k] for k in ('file','input_file','output_file')]
         if not all('models/'+f in tree for f in coverage[code]): raise ValueError(code)
-    if len(coverage)!=39: raise ValueError('Expected all 39 Lokey languages')
+    if len(coverage)!=len(codes): raise ValueError('Duplicate language codes')
     manifest=dict(revision=revision,coverage=coverage,packs={})
     app('mkdir -p '+remote)
     existing={s.split()[1]:s.split()[0] for s in app('cd '+remote+' && (sha256sum *.ttpack 2>/dev/null || true)').splitlines()}

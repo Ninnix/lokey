@@ -142,7 +142,7 @@ object ScreenChecks {
                 check(!prefs.screenContext && prefs.screenApps.isEmpty())
                 prefs.screenApps=setOf(APP)
                 watch(editor);check(ScreenContext.watching==null)
-                store.edit().putBoolean("screen_consent_v1",true).apply()
+                store.edit().putBoolean("screen_consent_v2",true).apply()
                 prefs.screenApps=emptySet()
                 watch(editor);check(ScreenContext.watching==null)
                 prefs.screenApps=setOf(APP)
@@ -196,7 +196,7 @@ object ScreenChecks {
             }
             if(hasModel) inference(test,sandbox,prefs)
             return JSONObject().put("extraction",true).put("app_filters",true).put("consent",true).put("personal_ranking",true)
-                .put("same_app_switch",hasModel).put("inference",hasModel)
+                .put("incoming_translation",incoming(test,sandbox,prefs)).put("same_app_switch",hasModel).put("inference",hasModel)
         } finally {
             test.runOnMainSync { if(ScreenContext.service===service) service.onDestroy();watch(null) }
             store.edit().clear().commit()
@@ -340,6 +340,41 @@ object ScreenChecks {
         } finally { test.runOnMainSync { activity.finish() } }
     }
 
+    private fun incoming(test:Instrumentation,context:Context,prefs:Prefs):Boolean {
+        prefs.setupLanguage="English";prefs.translationTarget="Italian"
+        if(TinyTranslate.files(context,Translation.initial(context,prefs).swapped())==null) return false
+        lateinit var strip:ScreenTranslation
+        lateinit var engine:Translation
+        lateinit var output:TextView
+        test.runOnMainSync {
+            engine=Translation(context)
+            strip=ScreenTranslation(context,prefs,engine)
+            output=(strip.getChildAt(1) as ViewGroup).getChildAt(0) as TextView
+            strip.update("Ciao")
+            check(output.text.isEmpty())
+            prefs.screenStore.edit().putBoolean("screen_translation",true).apply()
+            strip.update("Old message")
+            strip.update("Earlier text\nTi va un caffè?")
+        }
+        try {
+            val until=SystemClock.uptimeMillis()+15000
+            var translated=false
+            while(!translated && SystemClock.uptimeMillis()<until) {
+                test.runOnMainSync { translated=output.text.contains("coffee",true) }
+                SystemClock.sleep(40)
+            }
+            check(translated)
+            test.runOnMainSync {
+                strip.update("Ti va un caffè?")
+                strip.update(null)
+                check(output.text.isEmpty())
+            }
+            SystemClock.sleep(850)
+            test.runOnMainSync { check(output.text.isEmpty()) }
+            return true
+        } finally { test.runOnMainSync { engine.close() } }
+    }
+
     private fun inference(test:Instrumentation,context:Context,prefs:Prefs) {
         prefs.model="gemma"
         check(Native.loadText(Models.file(context,Models.text.first()).path,1))
@@ -385,7 +420,12 @@ object ScreenChecks {
                 check(done.await(15,TimeUnit.SECONDS))
                 return checkNotNull(engine.latest)
             }
+            prefs.adaptive=true
             val first=awaitResult(chat)
+            check(first.letters.any { it>0 })
+            val prior=AdaptiveKeys.contextual("ca",listOf("car" to 0.0,"cat" to 0.0),mapOf("car" to -1f,"cat" to -6f))
+            check(prior['r'-'a']>prior['t'-'a'] && kotlin.math.abs(prior.sum()-1)<.001f)
+            check(AdaptiveKeys.boundary("r","t",prior,100f) in 0f..12f)
             test.runOnMainSync {
                 var cached=false
                 engine.request(stem,stable=true) { if(it.neural) cached=true }
@@ -395,6 +435,22 @@ object ScreenChecks {
             SystemClock.sleep(40)
             val second=awaitResult("Can you bring the pizza?")
             check(!stale && first.before==second.before && first.words!=second.words)
+            check(!first.letters.contentEquals(second.letters))
+            fun corrected(message:String,word:String):String? {
+                val done=CountDownLatch(1)
+                var fixed:String?=null
+                test.runOnMainSync {
+                    engine.clear(message)
+                    engine.correct(stem+word) { fixed=it?.correction;done.countDown() }
+                }
+                check(done.await(10,TimeUnit.SECONDS))
+                return fixed
+            }
+            val meal="Can you bring the soup?"
+            val wash="Can you bring the soap?"
+            val pair=listOf(corrected(meal,"sowp"),corrected(wash,"sowp"))
+            check(pair==listOf("soup","soap")) { "Ambiguous typo after two different requests: $pair" }
+            check(corrected(meal,"soap")==null)
             // A phrase queued after a settled result belongs to that conversation too.
             prefs.multiWord=true
             test.runOnMainSync {

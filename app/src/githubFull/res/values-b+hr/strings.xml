@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey čita samo aplikacije koje odaberete, uključujući njihove tajne razgovore. U početku nijedna nije odabrana."</string>
     <string name="screen_agree">"Prihvaćam"</string>
     <string name="screen_permission">"Otvori postavke pristupačnosti"</string>
-    <string name="screen_disclosure">"Dok je tipkovnica otvorena, Androidova usluga pristupačnosti omogućuje aplikaciji Lokey čitanje vidljivog teksta u odabranim aplikacijama, uključujući privatne razgovore. Prijedlozi mogu ponoviti povjerljive podatke. Tekst ostaje samo u RAM-u. Lokey ga ne sprema, ne dijeli i ne uči iz njega. Ovdje isključite opciju za opoziv pristupa."</string>
+    <string name="screen_disclosure">"Dok je tipkovnica otvorena, Androidova usluga pristupačnosti omogućuje aplikaciji Lokey čitanje vidljivog teksta u odabranim aplikacijama, uključujući privatne razgovore. Prijedlozi mogu ponoviti povjerljive podatke. Tekst ostaje samo u RAM-u. Lokey ga ne sprema, ne dijeli i ne uči iz njega. Ovdje isključite opciju za opoziv pristupa. Vidljivi tekst može utjecati na širinu tipki i automatsko ispravljanje. Po želji se iznad tipkovnice prikazuje prijevod posljednjeg retka."</string>
     <string name="screen_filters">"Filtri"</string>
     <string name="screen_top">"Vrh"</string>
     <string name="screen_show">"Prikaži"</string>

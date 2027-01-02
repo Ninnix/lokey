@@ -25,7 +25,7 @@ object ModelLanguages {
             "tinyasr" -> TinyAsr.supports(base)
             else -> false
         }
-        val voiceModel get()=when { parakeet -> "parakeet";qwenVoice -> "qwen_asr";else -> null }
+        val voiceModel get()=when { parakeet -> "parakeet";qwenVoice -> "qwen_asr";TinyAsr.supports(base) -> "tinyasr";else -> null }
         val textDescription get()=Models.text.joinToString(" · ") { it.title }
         val voiceDescription get()=Models.voices.filter { supportsVoice(it.id) }.joinToString(" · ") { it.title }.ifEmpty { "Not listed" }
     }
@@ -54,8 +54,8 @@ object ModelLanguages {
     fun inputHint(context:Context,prefs:Prefs):String? {
         val layout=prefs.currentLayout;val primary=selected(context,prefs)
         if(layout.id in listOf("cangjie","sucheng") && primary.base in listOf("zh","yue")) return primary.name
-        if(layout.id=="cyrillic" && primary.base in listOf("bg","mk")) return primary.name
-        if(primary.base !in Languages.names && primary.layout!=null && KeyboardLayouts.find(primary.layout).latin && layout.latin && !layout.phonetic)
+        if(layout.behaviorId==primary.layout && !layout.latin) return primary.name
+        if(primary.base !in Languages.names && primary.layout==layout.behaviorId && layout.latin && !layout.phonetic)
             return primary.name
         return layout.language
     }

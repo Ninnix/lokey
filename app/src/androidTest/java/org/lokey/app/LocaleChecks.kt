@@ -20,6 +20,13 @@ import java.io.File
 import java.util.Locale
 
 object LocaleChecks {
+    private fun locales(context:Context)=context.resources.getXml(R.xml.locales_config).use { xml ->
+        buildList {
+            while(xml.next()!=org.xmlpull.v1.XmlPullParser.END_DOCUMENT)
+                if(xml.eventType==org.xmlpull.v1.XmlPullParser.START_TAG && xml.name=="locale")
+                    add(xml.getAttributeValue(0).let { if(it=="in") "id" else it })
+        }
+    }
     private val format=Regex("%(\\d+)\\$(?:\\.\\d+)?([sdf])|%%")
     fun feel(test:Instrumentation,context:Context,locale:String?=null):JSONObject {
         val manager=context.getSystemService(LocaleManager::class.java)
@@ -32,7 +39,7 @@ object LocaleChecks {
         prefs.vibration=45;prefs.returnHaptics=true
         prefs.soundEnabled=false
         try {
-            val locales=locale?.let(::listOf) ?: (ModelLanguages.all(context).map { it.code }+"zh-Hant")
+            val locales=locale?.let(::listOf) ?: (locales(context))
             for(code in locales) {
                 manager.applicationLocales=LocaleList.forLanguageTags(code)
                 val activity=test.startActivitySync(Intent(context,MainActivity::class.java).putExtra("page","feel").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -207,7 +214,7 @@ object LocaleChecks {
         image.recycle()
     }
     fun run(test:Instrumentation,context:Context):JSONObject {
-        val codes=ModelLanguages.all(context).map { it.code }+"zh-Hant"
+        val codes=locales(context)
         check(codes.size==40 && codes.distinct().size==40)
         val rows=JSONArray();val prefs=Prefs(context);val original=if(prefs.automaticLayout) "auto" else prefs.layout
         val shortcuts=prefs.quickLayouts

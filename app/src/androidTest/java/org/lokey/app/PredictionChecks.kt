@@ -58,6 +58,40 @@ object PredictionChecks {
         return JSONObject().put("model",model.filename).put("dotprod",Native.dotprod()).put("rows",rows)
     }
 
+    // The same passage on each backend. One prefix is a smoke test, not a quality ranking.
+    fun catalog(context:Context):JSONObject {
+        val passages=JSONObject(context.assets.open("speed-passages.json").bufferedReader().use { it.readText() })
+        val report=JSONObject()
+        try {
+            for(backend in accelerators()) for(model in Models.text) {
+                check(Native.loadText(Models.file(context,model).path,backend))
+                val rows=JSONObject()
+                val name=model.id+"-"+Native.textBackend()
+                report.put(name,rows)
+                Native.complete("Hello","English","")
+                for(lang in ModelLanguages.all(context)) {
+                    val text=passages.getString(lang.code)
+                    val unspaced=lang.base in listOf("zh","yue","ja","th","my","lo","km")
+                    val targets=if(unspaced) emptyList() else Languages.wordMatches(text).drop(2).filter { it.value.length in 4..20 }
+                    val trials=JSONArray()
+                    repeat(3) { index ->
+                        val target=targets.getOrNull(index*2)
+                        val stem=if(target!=null) text.take(target.range.first).trimEnd() else text.take(8+index*8)
+                        val prefix=target?.value?.take(2).orEmpty().lowercase()
+                        Native.resetText()
+                        val start=SystemClock.elapsedRealtime()
+                        val result=Native.complete(stem,lang.name,prefix).lines().filter { it.any(Char::isLetter) }.take(3)
+                        val elapsed=SystemClock.elapsedRealtime()-start
+                        val rank=if(target==null) -1 else result.indexOfFirst { it.equals(target.value,true) }+1
+                        trials.put(JSONArray(listOf(elapsed,result.size,rank)))
+                    }
+                    rows.put(lang.code,trials)
+                }
+            }
+        } finally { Native.release() }
+        return report
+    }
+
     fun phraseCpu(context:Context):JSONObject {
         val report=JSONObject().put("dotprod",Native.dotprod())
         val prompts=listOf("I am looking forward","Thank you very","I will see you","Have a nice",

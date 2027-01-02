@@ -1,6 +1,6 @@
 # Lokey privacy policy
 
-Effective December 31, 2026
+Effective January 2, 2027
 
 Lokey (`org.lokey.app`) is developed by Nicolo' D'Evangelista, also known as
 Ninnix. This policy describes the Android app. Websites and other apps you
@@ -70,7 +70,12 @@ each selection before allowing access.
 
 While the keyboard shows the Screen context indicator in a supported field,
 Lokey uses Android accessibility events and visible text nodes in the selected
-app to help a downloaded model suggest words. This may include private messages,
+app to help a downloaded model suggest words, adjust letter widths and
+choose between nearby spellings when those features are on. With the
+separate Translate switch on, TinyTranslate can show a translation of the
+last eligible line above the keyboard. It uses downloaded packs and does
+not insert the translation or copy it to the clipboard. Visible text
+may include private messages,
 names or confidential text, even in secret chats. Lokey ignores editable and
 password fields and filters likely secrets. App labels and filters can miss
 sensitive information. Choose only apps whose visible text you are comfortable
@@ -78,8 +83,9 @@ using this way. Lokey takes no screenshots and records no screen images.
 
 Screen text stays in RAM. Lokey does not send it off the device, save it,
 log it or include it in statistics or personal learning. Suggestions may
-repeat visible text. The app receives a word if you insert it. Lokey drops
-the current context and cancels pending suggestions when it detects a change
+repeat visible text. The app receives words you insert and corrections
+applied to the field. Lokey clears the preview and current context and
+cancels pending work when it detects a change
 of conversation, app or editor, or when the keyboard closes. Detection depends
 on the events supplied by Android and the app.
 

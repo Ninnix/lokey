@@ -2,7 +2,11 @@
 
 31 December 2026 · TinyASR CPU backend · [Raw trials](benchmarks/tinyasr/raw.json.gz) · [Per-language CSV](benchmarks/tinyasr/languages.csv) · [References and WAV hashes](benchmarks/tinyasr/fixtures.json)
 
-## Decision
+The following report records the original 39-language experiment. For the
+current policy, see [automatic dictation](AUTOMATIC-DICTATION.md) and the
+[75-language table](LANGUAGES.md).
+
+## Decision at the time of the benchmark
 
 **Keep the existing Automatic choices, all three speech models and whisper.cpp.** TinyASR is a useful manual option for users who value a small download and fast recognition after release. These measurements do not support replacing the current defaults.
 

@@ -29,7 +29,7 @@ class Voice(private val context: Context) {
             loaded=""
             val ok=if(model==Models.tiny) Native.loadTiny(file.path,packs) else Native.loadSpeech(file.path,encoder?.path ?: "")
             check(ok) { context.tr("Could not load %1\$s",model.title) }
-            if(model!=Models.tiny) Acceleration.observed(Native.speechBackend())
+            if(model!=Models.tiny) Acceleration.observed(Native.speechBackend(),speech=true)
             loaded=identity
             loadedGeneration=Native.modelGeneration(ModelMemory.SPEECH)
         }

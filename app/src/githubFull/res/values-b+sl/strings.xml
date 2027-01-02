@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey bere samo aplikacije, ki jih izberete, tudi njihove skrivne klepete. Na začetku ni izbrana nobena."</string>
     <string name="screen_agree">"Strinjam se"</string>
     <string name="screen_permission">"Odpri nastavitve dostopnosti"</string>
-    <string name="screen_disclosure">"Ko je tipkovnica odprta, Androidova storitev dostopnosti omogoča aplikaciji Lokey branje vidnega besedila v izbranih aplikacijah, tudi v zasebnih klepetih. Predlogi lahko ponovijo zaupne podatke. Besedilo ostane samo v delovnem pomnilniku. Lokey ga ne shrani, ne deli in se iz njega ne uči. Za preklic dostopa tukaj izklopite to funkcijo."</string>
+    <string name="screen_disclosure">"Ko je tipkovnica odprta, Androidova storitev dostopnosti omogoča aplikaciji Lokey branje vidnega besedila v izbranih aplikacijah, tudi v zasebnih klepetih. Predlogi lahko ponovijo zaupne podatke. Besedilo ostane samo v delovnem pomnilniku. Lokey ga ne shrani, ne deli in se iz njega ne uči. Za preklic dostopa tukaj izklopite to funkcijo. Vidno besedilo lahko vpliva na širino tipk in samodejno popravljanje. Nad tipkovnico lahko prikažete prevod zadnje vrstice."</string>
     <string name="screen_filters">"Filtri"</string>
     <string name="screen_top">"Na vrh"</string>
     <string name="screen_show">"Prikaži"</string>

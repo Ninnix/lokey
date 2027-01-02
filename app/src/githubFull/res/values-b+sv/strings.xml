@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey läser bara de appar du väljer, även deras hemliga chattar. Ingen är vald från början."</string>
     <string name="screen_agree">"Jag godkänner"</string>
     <string name="screen_permission">"Öppna tillgänglighetsinställningar"</string>
-    <string name="screen_disclosure">"När tangentbordet är öppet kan Lokey läsa synlig text i valda appar via Androids tillgänglighetstjänst, även i privata chattar. Förslag kan upprepa känsliga uppgifter. Texten finns bara i arbetsminnet. Lokey sparar eller delar den inte och lär sig inte av den. Stäng av funktionen här för att återkalla åtkomsten."</string>
+    <string name="screen_disclosure">"När tangentbordet är öppet kan Lokey läsa synlig text i valda appar via Androids tillgänglighetstjänst, även i privata chattar. Förslag kan upprepa känsliga uppgifter. Texten finns bara i arbetsminnet. Lokey sparar eller delar den inte och lär sig inte av den. Stäng av funktionen här för att återkalla åtkomsten. Synlig text kan påverka tangenternas bredd och automatisk korrigering. Du kan visa en översättning av den sista raden ovanför tangentbordet."</string>
     <string name="screen_filters">"Filter"</string>
     <string name="screen_top">"Överst"</string>
     <string name="screen_show">"Visa"</string>

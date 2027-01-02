@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey 只會讀取您選取的應用程式，包括其中的私密對話。一開始未選取任何應用程式。"</string>
     <string name="screen_agree">"我同意"</string>
     <string name="screen_permission">"開啟無障礙設定"</string>
-    <string name="screen_disclosure">"鍵盤開啟時，Lokey 可透過 Android 無障礙服務讀取所選應用程式中顯示的文字，包括私人對話。建議字詞可能重複機密資訊。文字僅保留在記憶體中，Lokey 不會儲存、分享這些文字或用於學習。在這裡關閉此功能即可撤銷存取權。"</string>
+    <string name="screen_disclosure">"鍵盤開啟時，Lokey 可透過 Android 無障礙服務讀取所選應用程式中顯示的文字，包括私人對話。建議字詞可能重複機密資訊。文字僅保留在記憶體中，Lokey 不會儲存、分享這些文字或用於學習。在這裡關閉此功能即可撤銷存取權。 畫面上的文字可能影響按鍵寬度和自動修正。你可以在鍵盤上方顯示最後一行的翻譯。"</string>
     <string name="screen_filters">"篩選"</string>
     <string name="screen_top">"置頂"</string>
     <string name="screen_show">"顯示"</string>

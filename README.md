@@ -13,7 +13,7 @@ translation. The models run on your phone. Writing a message does not require
 an account, a subscription or a connection to an inference service.
 
 The keyboard is native Kotlin and Android Canvas, with a C11 bridge to the
-inference runtimes. It supports **39 languages**, eleven keyboard families,
+inference runtimes. It supports **75 languages**, 28 keyboard families,
 and a few small models chosen for work that belongs on a phone.
 
 ## Screenshots
@@ -29,7 +29,8 @@ and a few small models chosen for work that belongs on a phone.
   offer a phrase after four words, or after one word when the model has
   screen context. This starts off in both builds.
 * In GitHub Full, optionally use visible messages in selected apps to guide
-  suggestions. [Screen context](docs/SCREEN-CONTEXT.md) is off by default.
+  suggestions, adaptive letter sizes and corrections, or show an incoming
+  translation above the keyboard. [Screen context](docs/SCREEN-CONTEXT.md) is off by default.
 * Hold Enter to dictate; slide up to keep recording or left to cancel.
   Or enable One-tap speech in Feel for a floating microphone with stop and
   pause/resume controls. Grant overlay permission to drag it outside the
@@ -73,13 +74,14 @@ remain separate choices. See [supported languages](docs/LANGUAGES.md).
 | --- | --- | --- |
 | [Gemma 3 270M Base Q8_0](https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF) | Prediction and autocorrection | 292 MB |
 | [Qwen3.5 0.8B Base GSQ-RCO Q4_K_M](https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF) | Prediction and autocorrection | 535 MB |
-| TinyTranslate | Translation in 39 languages | Varies by language, about 62 MB for two |
-| TinyASR | Dictation in 37 languages | 39 MB for English, Spanish, Italian and Portuguese together |
+| TinyTranslate | Translation in 75 languages | Varies by language, about 62 MB for two |
+| TinyASR | Dictation in 73 languages | 39 MB for English, Spanish, Italian and Portuguese together |
 | Parakeet v3 · 0.6B | Dictation in 25 languages | 418 MB |
 | Qwen3 ASR · 0.6B | Dictation in 30 languages | 631 MB download, including its encoder |
 | Cohere Transcribe 2 Nano · 456M | Dictation in 14 languages | 335 MB |
 
-Automatic prefers Gemma on CPU and Qwen with supported Hexagon acceleration.
+Automatic favors Gemma on CPU and usually Qwen on Hexagon. See the
+[language and model comparison](docs/LANGUAGES.md) for exceptions and speech choices.
 You can choose either predictor under **Models → Prediction**. Upgrading from
 the older Instruct models requires a new download.
 

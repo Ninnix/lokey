@@ -13,7 +13,9 @@ int main(void) {
     assert(word_part(" Привет,",word,&done) && done && !strcmp(word,"Привет"));
     assert(word_part(" مرحبًا.",word,&done) && done && !strcmp(word,"مرحبًا"));
     assert(word_part(" 你好。",word,&done) && done && !strcmp(word,"你好"));
-    const char *scripts[]={"γεια","नमस्ते","안녕하세요","こんにちは","tiếng","สวัสดี","می‌روم"};
+    const char *scripts[]={"γεια","नमस्ते","안녕하세요","こんにちは","tiếng","สวัสดี","می‌روم",
+        "አማርኛ","বাংলা","ગુજરાતી","ಕನ್ನಡ","മലയാളം","ଓଡ଼ିଆ","ਪੰਜਾਬੀ","தமிழ்","తెలుగు","සිංහල",
+        "ქართული","Հայերեն","မြန်မာ","עברית","ខ្មែរ","ລາວ","اردو","Oʻzbek","Azərbaycan"};
     for(size_t i=0;i<sizeof(scripts)/sizeof(*scripts);i++) {
         char raw[160];snprintf(raw,sizeof(raw)," %s!",scripts[i]);
         assert(word_part(raw,word,&done) && done && !strcmp(word,scripts[i]));

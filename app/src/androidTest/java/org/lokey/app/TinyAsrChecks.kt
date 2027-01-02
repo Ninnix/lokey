@@ -11,6 +11,27 @@ import java.io.File
 import kotlin.concurrent.thread
 
 internal object TinyAsrChecks {
+    fun packs(context:Context):JSONObject {
+        val root=File(context.filesDir,"tiny-fixtures")
+        val dir=java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(),"tiny-packs").toFile()
+        val path=File(dir,Models.tiny.filename).path
+        val packs=TinyAsr.files.filter { it.name.endsWith(".tzf") }
+        val codes=packs.flatMap { it.languages }.distinct()
+        try {
+            for(pack in TinyAsr.files-packs.toSet())
+                pack.install(File(root,pack.name+".gz").copyTo(File(dir,"shared.part")),File(dir,pack.name)) { false }
+            for(pack in packs) {
+                val name=pack.name.removeSuffix(".tzf")
+                val target=File(dir,pack.name)
+                pack.install(File(root,pack.name+".gz").copyTo(File(dir,"pack.part")),target) { false }
+                check(Native.loadTiny(path,pack.languages.joinToString(",") { "$it=$name" })) { name }
+                check(target.delete())
+            }
+            check(codes.size==73)
+            return JSONObject().put("loaded",packs.size).put("languages",codes.size)
+        } finally { Native.release();dir.deleteRecursively() }
+    }
+
     private fun removal(test:Instrumentation,context:Context) {
         val dir=java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(),"tiny-remove").toFile()
         val sandbox=object:ContextWrapper(context) {
@@ -48,7 +69,9 @@ internal object TinyAsrChecks {
         val root=File(context.filesDir,"tiny-fixtures")
         val missing=ModelLanguages.all(context).filterNot { it.supportsVoice(model.id) }
         check(missing.map { it.base }.toSet()==setOf("fil","mt"))
-        check(ModelLanguages.all(context).none { Models.recommended(it,true).second==model.id || Models.recommended(it,false).second==model.id })
+        val codes=ModelLanguages.forModel(context,model.id).map { it.base }
+        check(codes.size==73 && TinyAsr.mapping(context,codes).size==73)
+        check(TinyAsr.required(context,listOf("bn","as","gu","pa","si","or")).size==3)
         check(ModelLanguages.forModel(context,"qwen").all { lang -> Models.voices.any { lang.supportsVoice(it.id) } })
         check(!Models.downloading(context,model))
         val result=JSONObject()
@@ -84,6 +107,7 @@ internal object TinyAsrChecks {
             result.put(if(first) "initialFiles" else "additionalFiles",pending.size)
         }
         try {
+            prefs.tinyLanguages=emptyList()
             prefs.setupLanguage="Maltese";prefs.layout="qwerty";prefs.quickLayouts=emptyList()
             check(TinyAsr.initial(context,prefs).isEmpty())
             prefs.setupLanguage="Italian"
@@ -108,6 +132,8 @@ internal object TinyAsrChecks {
             check(TinyAsr.missing(context,listOf("es","pt")).isEmpty())
             check(TinyAsr.required(context,listOf("en","it","de")).minus(packs.toSet()).single().name=="fr-de.tzf")
             val path=Models.file(context,model).path
+            val all=TinyAsr.mapping(context,listOf("it")+codes).entries.joinToString(",") { "${it.key}=${it.value.name.removeSuffix(".tzf")}" }
+            check(Native.loadTiny(path,all))
             check(!Native.loadTiny(path,""))
             check(!Native.loadTiny(path,"it=../it"))
             check(SpeechChecks.load(context,model))

@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"A Lokey csak az általad kiválasztott alkalmazásokat olvassa, a titkos csevegéseiket is. Kezdetben egy sincs kiválasztva."</string>
     <string name="screen_agree">"Elfogadom"</string>
     <string name="screen_permission">"Kisegítő lehetőségek megnyitása"</string>
-    <string name="screen_disclosure">"Amikor a billentyűzet nyitva van, az Android kisegítő szolgáltatásával a Lokey elolvashatja a kiválasztott alkalmazásokban látható szöveget, a privát beszélgetéseket is. A javaslatok bizalmas adatokat ismételhetnek meg. A szöveg csak a RAM-ban marad. A Lokey nem menti, nem osztja meg és nem tanul belőle. A hozzáférés visszavonásához itt kapcsolja ki a funkciót."</string>
+    <string name="screen_disclosure">"Amikor a billentyűzet nyitva van, az Android kisegítő szolgáltatásával a Lokey elolvashatja a kiválasztott alkalmazásokban látható szöveget, a privát beszélgetéseket is. A javaslatok bizalmas adatokat ismételhetnek meg. A szöveg csak a RAM-ban marad. A Lokey nem menti, nem osztja meg és nem tanul belőle. A hozzáférés visszavonásához itt kapcsolja ki a funkciót. A látható szöveg befolyásolhatja a billentyűk szélességét és az automatikus javítást. Kérésre a billentyűzet felett megjelenik az utolsó sor fordítása."</string>
     <string name="screen_filters">"Szűrők"</string>
     <string name="screen_top">"Elöl"</string>
     <string name="screen_show">"Mutat"</string>

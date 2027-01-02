@@ -329,9 +329,40 @@ recordings as male, so the sample uses eight per duration range.
 | Brazilian Portuguese | Qwen3 ASR, automatic | 5.34% | 1,305 ms |
 | Brazilian Portuguese | Qwen3 ASR, Portuguese | 5.34% | 1,294 ms |
 
-The `modelpolicy` mode checks automatic model preferences for all 39 languages,
+The `modelpolicy` mode checks automatic model preferences for all 75 languages across CPU, limited CPU and Hexagon,
 layout-based dictation routing, installed-model fallback, and manual overrides.
 Stage Gemma, Qwen Base, Parakeet, Qwen ASR, Cohere and the English → Italian TinyTranslate packs before running it.
+
+Run `automatic` for model card switching, `modeldelete` for upgrade recovery
+and stale job checks and `catalogprediction` for the [predictor replay](CATALOG-PREDICTION.md).
+For `tinypacks`, stage the compressed TinyASR files in `files/tiny-fixtures/`.
+This mode checks each pack hash, unpacks it in temporary storage and opens
+the recognizer through the C API. Use `tinyasr` with the audio fixtures
+for transcription, cancellation and pack reuse. GitHub Full's
+`screencontext` uses synthetic messages. Stage both English and Italian
+TinyTranslate packs to exercise incoming translation and its cancellation.
+
+### OnePlus 15 catalog checks, January 2, 2027
+
+The isolated GitHub Full debug install verified and opened 36 TinyASR
+packs with 73 distinct codes. The audio replay switched between Italian,
+English and German. The 900 predictor queries are in the [replay CSV](benchmarks/catalog-prediction.csv).
+The model policy test used live Hexagon detection and supplied both CPU
+profiles as test inputs.
+
+The synthetic screen test kept the typed words fixed and changed the
+visible message. The letter probabilities changed between requests for
+a guitar and a pizza. In the correction test, “I will bring the sowp”
+ended in “soup” or “soap” according to the incoming request. An already
+correct “soap” stayed intact. The translation strip showed an Italian
+request for coffee in English and cleared it on cancellation. These
+checks did not grant Android accessibility access to any personal apps.
+
+The Play debug build verified that the accessibility service was absent.
+It translated fixtures into English, Italian, French, Spanish, Japanese,
+Afrikaans, Bengali and Hebrew. These are functional checks. Neither the
+typing error rate nor translation quality across all 75 languages was
+measured.
 
 ### Arabic, Indonesian, Russian, and German dictation
 
@@ -389,7 +420,7 @@ python3 tools/test-device.py --serial SERIAL --label locales localization privac
 python3 tools/test-app-locales.py --serial SERIAL
 ```
 
-Resource checks cover all 39 languages and the Traditional Chinese variant,
+Resource checks cover all 39 interface languages and the Traditional Chinese variant,
 formatting arguments and nonempty strings. Android checks also draw the
 keyboard, validate accessibility text and preserve user-provided names and
 clipboard content. The visible-screen runner changes Android's per-app locale,
@@ -482,7 +513,7 @@ results, not a language-quality benchmark.
 
 `translationmodels` checks the language picker and missing-pack routing with neither, one and both predictors available. With both English and Italian directions installed, it tests a partial pack set, translation, cache reuse, swapping direction, deletion and rejection of cached output after deletion. All file changes are confined to the test directory.
 
-`translationpacks` checks the 39-language manifest, download queue, cancellation and pack reuse. In a disposable debug install, copy the seven pinned compressed files (`core`, `en`, `it`, `en_in`, `it_in`, `en_out`, `it_out`) from `models/NAME.ttpack.gz` into `files/models/tinytranslate/NAME.ttpack.part` before the first run. Stage `fr`, `fr_in`, `fr_out`, `es`, `es_in` and `es_out` the same way to test two successive language choices in the translation tool. The job resumes these complete downloads without an HTTP transfer. Existing complete packs are reused. The test leaves both directions installed.
+`translationpacks` checks the 75-language manifest, download queue, cancellation and pack reuse. In a disposable debug install, copy the seven pinned compressed files (`core`, `en`, `it`, `en_in`, `it_in`, `en_out`, `it_out`) from `models/NAME.ttpack.gz` into `files/models/tinytranslate/NAME.ttpack.part` before the first run. Stage `fr`, `fr_in`, `fr_out`, `es`, `es_in` and `es_out` the same way to test two successive language choices in the translation tool. The job resumes these complete downloads without an HTTP transfer. Existing complete packs are reused. The test leaves both directions installed.
 
 `translatebench` runs one TinyTranslate batch from a [host-generated plan](TINYTRANSLATE-BENCHMARK.md#reproduction).
 

@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey læser kun de apps, du vælger, også deres hemmelige chats. Ingen er valgt fra start."</string>
     <string name="screen_agree">"Jeg accepterer"</string>
     <string name="screen_permission">"Åbn indstillinger for tilgængelighed"</string>
-    <string name="screen_disclosure">"Når tastaturet er åbent, giver Androids tilgængelighedstjeneste Lokey adgang til synlig tekst i de valgte apps, også private samtaler. Forslag kan gentage fortrolige oplysninger. Teksten findes kun i RAM. Lokey gemmer eller deler den ikke og lærer ikke af den. Slå funktionen fra her for at fjerne adgangen."</string>
+    <string name="screen_disclosure">"Når tastaturet er åbent, giver Androids tilgængelighedstjeneste Lokey adgang til synlig tekst i de valgte apps, også private samtaler. Forslag kan gentage fortrolige oplysninger. Teksten findes kun i RAM. Lokey gemmer eller deler den ikke og lærer ikke af den. Slå funktionen fra her for at fjerne adgangen. Synlig tekst kan påvirke tastbredde og automatisk rettelse. Du kan få vist en oversættelse af den sidste linje over tastaturet."</string>
     <string name="screen_filters">"Filtre"</string>
     <string name="screen_top">"Øverst"</string>
     <string name="screen_show">"Vis"</string>

@@ -17,20 +17,33 @@ import java.util.Locale
 object AutomaticChecks {
     fun run(test:Instrumentation,context:Context,ui:Boolean=true):JSONObject {
         val npu=Acceleration.await()
+        if(npu) {
+            Acceleration.observed("CPU",speech=true)
+            check(Acceleration.textNpu && !Acceleration.speechNpu)
+            Acceleration.observed("HTP0",speech=true)
+            Acceleration.observed("CPU")
+            check(!Acceleration.textNpu && Acceleration.speechNpu)
+            Acceleration.observed("HTP0")
+        }
         val languages=ModelLanguages.all(context)
         val cases=JSONArray()
-        val cohere=setOf("ar","de","el","en","es","ja","ko","nl","pl","vi")
-        check(languages.size==39)
+        check(languages.size==75)
         for(language in languages) {
-            val cpu=Models.recommended(language,false);val accelerated=Models.recommended(language,true)
-            val npuVoice=if(language.base in cohere) "cohere" else checkNotNull(language.voiceModel)
-            val cpuVoice=if(language.base=="fr") "cohere" else npuVoice
-            check(cpu.first=="gemma")
-            check(cpu.second==cpuVoice) { "${language.name}: $cpu" }
-            check(accelerated==("qwen" to npuVoice)) { "${language.name}: $accelerated" }
-            check(language.supportsVoice(cpuVoice) && language.supportsVoice(npuVoice))
+            val cpu=Models.recommended(language,false,false);val accelerated=Models.recommended(language,true,false)
+            val limited=Models.recommended(language,false,true)
+            check(cpu.first=="gemma" && accelerated.first==if(language.base in listOf("hi","am","lo")) "gemma" else "qwen")
+            for(npuMode in listOf(false,true)) for(low in listOf(false,true)) {
+                val choices=Models.voiceChoices(language,npuMode,low)
+                check(choices.isNotEmpty() && choices.distinct()==choices)
+                check(choices.toSet()==Models.voices.filter { language.supportsVoice(it.id) }.toSet()) { language.name }
+            }
+            if(language.base=="en") check(cpu.second=="cohere" && limited.second=="tinyasr" && accelerated.second=="cohere")
+            if(language.base=="fr") check(cpu.second=="cohere" && accelerated.second=="parakeet")
+            if(language.base in listOf("ja","zh","yue","cs","fil","mt")) check(limited.second!="tinyasr")
+            if(!language.qwenVoice && !language.parakeet || language.base in listOf("hi","fa","lv","mk"))
+                check(cpu.second=="tinyasr" && accelerated.second=="tinyasr")
             cases.put(JSONObject().put("language",language.name).put("cpu_text",cpu.first).put("cpu_speech",cpu.second)
-                .put("npu_text",accelerated.first).put("npu_speech",accelerated.second))
+                .put("low_end_speech",limited.second).put("npu_text",accelerated.first).put("npu_speech",accelerated.second))
         }
         val prefs=Prefs(context);val model=prefs.model;val speech=prefs.speechModel;val language=prefs.setupLanguage;val layout=prefs.layoutSelection
         val shortcuts=prefs.quickLayouts
@@ -47,6 +60,19 @@ object AutomaticChecks {
                 val sandbox=object:ContextWrapper(context) { override fun getFilesDir()=storage }
                 val english=languages.first { it.code=="en" }
                 val marker=ByteArray(1025)
+                val old=prefs.tinyLanguages
+                try {
+                    val bengali=languages.first { it.base=="bn" }
+                    prefs.tinyLanguages=listOf("gu")
+                    for(pack in TinyAsr.required(sandbox))
+                        java.io.RandomAccessFile(pack.file(sandbox),"rw").use { it.setLength(pack.installedBytes) }
+                    check(Models.ready(sandbox,Models.tiny) && !Models.usable(sandbox,Models.tiny,bengali))
+                    prefs.tinyLanguages=listOf("gu","bn")
+                    check(Models.usable(sandbox,Models.tiny,bengali))
+                    prefs.modelPair("gemma","cohere")
+                    check(Models.selectedVoice(sandbox,prefs,bengali)==Models.tiny)
+                    prefs.model="auto"
+                } finally { prefs.tinyLanguages=old }
                 for(entry in listOf(Models.qwenAsr,Models.qwenEncoder)) Models.file(sandbox,entry).writeBytes(marker)
                 check(Models.selectedVoice(sandbox,prefs,english)==Models.qwenAsr)
                 Models.file(sandbox,Models.speech).writeBytes(marker)
@@ -83,7 +109,9 @@ object AutomaticChecks {
             prefs.layout="auto"
             for(code in listOf("en","es","fr","pt","it","pl","zh","bg","uk","mt","ar","de","id","ru")) {
                 val selected=ModelLanguages.forLocale(context,Locale.forLanguageTag(code));prefs.setupLanguage=selected.name
-                val pair=Models.recommended(selected,npu)
+                val target=Models.recommended(selected,npu)
+                val pair=if(target.second=="tinyasr" && !Models.usable(context,Models.tiny,selected))
+                    target.first to Models.voiceChoices(selected,npu).first { it!=Models.tiny }.id else target
                 for(id in listOfNotNull(pair.first,pair.second)) {
                     val entry=(Models.text+Models.voices).first { it.id==id }
                     check(Models.ready(context,entry)) { "Install $id before Automatic device checks" }

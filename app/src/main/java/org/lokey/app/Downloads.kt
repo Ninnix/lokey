@@ -28,7 +28,26 @@ object Downloads {
     private val deleting=ConcurrentHashMap.newKeySet<String>()
     private val callbacks=HashMap<String,MutableList<(String?)->Unit>>()
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
-    @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() && it!="model:lfm" }
+    // A logical model ID can survive a change of weights. A queued download
+    // only authorizes the revision that was offered when the user tapped it.
+    private fun revision(key:String):String? {
+        val id=key.removePrefix("model:")
+        return when(id) {
+            Models.qwenEncoder.id -> Models.qwenAsr.url
+            Models.tiny.id -> TinyAsr.base
+            else -> (Models.text+Models.voices).firstOrNull { it.id==id }?.url
+        }
+    }
+    @Synchronized internal fun pending(context:Context):List<String> {
+        val prefs=store(context)
+        return prefs.getString("queue","").orEmpty().split('\n').filter { key ->
+            if(!key.startsWith("model:") || key==TinyTranslate.key) return@filter key.isNotBlank()
+            val url=revision(key) ?: return@filter false
+            val saved=prefs.getString("revision.$key",null)
+            if(saved==null) key !in listOf("model:qwen","model:qwen_asr","model:qwen_asr_encoder")
+            else saved==url
+        }
+    }
     @Synchronized internal fun remove(context:Context,key:String,success:Boolean=false) {
         if(key==TinyTranslate.key && success) TinyTranslate.completeSelection(context)
         if(key=="model:${Models.tiny.id}") {
@@ -37,7 +56,7 @@ object Downloads {
             if(success && codes.isNotEmpty()) prefs.tinyLanguages=codes
             else prefs.tinyRequest=emptyList()
         }
-        store(context).edit().putString("queue",pending(context).filter { it!=key }.joinToString("\n")).apply()
+        store(context).edit().remove("revision.$key").putString("queue",pending(context).filter { it!=key }.joinToString("\n")).apply()
     }
     fun state(context:Context,key:String)=states[key] ?: if(key in pending(context)) State("Queued",active=true) else null
     fun deleting(key:String)=key in deleting
@@ -71,7 +90,9 @@ object Downloads {
         callbacks.getOrPut(key) { ArrayList() }.add(complete)
         if(key !in pending(context)) {
             states[key]=State("Queued",active=true)
-            store(context).edit().putString("queue",(pending(context)+key).joinToString("\n")).apply()
+            val edit=store(context).edit().putString("queue",(pending(context)+key).joinToString("\n"))
+            if(key.startsWith("model:") && key!=TinyTranslate.key) edit.putString("revision.$key",revision(key))
+            edit.apply()
         }
         try { schedule(context,key) }
         catch(error:Exception) { remove(context,key);finish(key,error.message ?: "Could not start download") }

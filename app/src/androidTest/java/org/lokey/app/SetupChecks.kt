@@ -19,13 +19,15 @@ import java.io.File
 import java.util.Locale
 
 object SetupChecks {
-    private val flagCounts=mapOf("gemma" to 39,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14,"tinyasr" to 37)
+    private val flagCounts=mapOf("gemma" to 75,"qwen" to 75,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14,"tinyasr" to 73)
     private fun checkFlags(card:ViewGroup,id:String) {
         val label=card.context.tr("Supported languages")+" · "
         val strip=(0 until card.childCount).map(card::getChildAt).filterIsInstance<TextView>()
             .single { it.contentDescription?.startsWith(label)==true }
         val flags=strip.text.split(' ')
-        check(flags.size==flagCounts.getValue(id) && flags.distinct().size==flags.size) { "$id flags: $flags" }
+        check(flags.size==flagCounts.getValue(id)) { "$id flags: $flags" }
+        val names=strip.contentDescription.toString().removePrefix(label).split(", ")
+        check(names.distinct().size==flags.size)
         check(flags.first()=="🇺🇸") { "$id flags should start with English" }
         check(flags.all { flag -> flag.codePoints().toArray().let { it.size==2 && it.all { code -> code in 0x1f1e6..0x1f1ff } } })
         check(strip.layout!=null && strip.lineCount>0 && strip.layout.getLineEnd(strip.lineCount-1)==strip.text.length)
@@ -85,7 +87,7 @@ object SetupChecks {
         var activity:Activity?=null
         try {
             val all=ModelLanguages.all(context)
-            check(all.size==39 && all.map { it.name }.distinct().size==39)
+            check(all.size==75 && all.map { it.name }.distinct().size==75)
             check(Models.text.all { ModelLanguages.forModel(context,it.id)==all })
             check(all.filter { it.parakeet }.map { it.base }.toSet()==ModelLanguages.parakeetCodes)
             check(all.filter { it.qwenVoice }.map { it.base }.toSet()==ModelLanguages.qwenVoiceCodes)
@@ -144,7 +146,7 @@ object SetupChecks {
                 test.runOnMainSync { (find(setup.window.decorView,"Skip model downloads") ?: find(setup.window.decorView,"Setup continue"))!!.performClick() }
                 activity=test.waitForMonitorWithTimeout(home,8000) ?: error("Setup did not finish")
                 test.removeMonitor(home);focus(test,activity)
-                check(prefs.setupComplete && prefs.model==preferred.id && prefs.speechModel=="qwen_asr")
+                check(prefs.setupComplete && prefs.model=="auto" && prefs.speechModel=="qwen_asr")
                 test.runOnMainSync { activity!!.finish() };activity=null
                 prefs.layout="auto";prefs.setupLanguage="English"
             }
@@ -182,7 +184,7 @@ object SetupChecks {
                 }
                 check(find(sheet,"Close Language coverage")!!.performClick())
             }
-            return JSONObject().put("text_catalog",39).put("voice_languages",39).put("coverage_matches_model_cards",true).put("flags_on_setup_and_models",true).put("recommendations",true).put("first_run_and_completion",true).put("existing_preferences_preserved",true).put("two_models_only",true).put("dark_and_light",true).put("searchable_languages",true).put("dead_key_cases",11)
+            return JSONObject().put("text_catalog",75).put("voice_languages",75).put("coverage_matches_model_cards",true).put("flags_on_setup_and_models",true).put("recommendations",true).put("first_run_and_completion",true).put("existing_preferences_preserved",true).put("two_models_only",true).put("dark_and_light",true).put("searchable_languages",true).put("dead_key_cases",11)
         } finally {
             activity?.let { a -> test.runOnMainSync { a.finish() } }
             val edit=store.edit()

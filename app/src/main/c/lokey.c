@@ -610,6 +610,8 @@ static int word_key(const char *word,uint32_t out[128]) {
         else if(c==0x4c0) c=0x4cf;
         else if(c>=0x4c1 && c<=0x4ce && (c&1)) c++;
         else if(c>=0x4d0 && c<=0x52f && !(c&1)) c++;
+        else if(c>=0x531 && c<=0x556) c+=0x30;
+        else if(c==0x18f) c=0x259;
         else if(c==0x130) c='i';
         else if(c>=0x100 && c<=0x137 && !(c&1)) c++;
         else if(c>=0x139 && c<=0x148 && (c&1)) c++;
@@ -638,6 +640,13 @@ static bool word_part(const char *raw,char word[128],bool *done) {
             (c>=0x66e && c<=0x6d3) || c==0x6d5 || (c>=0x6d6 && c<=0x6ed) ||
             (c>=0x6ee && c<=0x6ef) || (c>=0x6fa && c<=0x6fc) || c==0x6ff ||
             (c>=0x750 && c<=0x77f) || (c>=0x8a0 && c<=0x8c9) ||
+            c==0x259 || c==0x2bb || c==0x2bc || (c>=0x531 && c<=0x556) || (c>=0x560 && c<=0x588) ||
+            (c>=0x591 && c<=0x5bd) || (c>=0x5c1 && c<=0x5c2) || (c>=0x5d0 && c<=0x5f2) ||
+            (c>=0x980 && c<=0xdff && (c&127)<0x66) || c==0x9f0 || c==0x9f1 ||
+            (c>=0xa70 && c<=0xa75) || (c>=0xd7a && c<=0xd7f) || (c>=0xeb0 && c<=0xecd) ||
+            (c>=0xe81 && c<=0xeae) || (c>=0xedc && c<=0xedf) || (c>=0x1000 && c<=0x103f) ||
+            (c>=0x104c && c<=0x109d) || (c>=0x10d0 && c<=0x10fa) || (c>=0x1200 && c<=0x135f) ||
+            (c>=0x1780 && c<=0x17d3) || (c>=0x17dc && c<=0x17dd) ||
             (c>=0x900 && c<=0x963) || (c>=0xe01 && c<=0xe3a) || (c>=0xe40 && c<=0xe4e) ||
             (c>=0x1100 && c<=0x11ff) || (c>=0x3131 && c<=0x318e) || (c>=0xac00 && c<=0xd7a3) ||
             (c>=0x3041 && c<=0x3096) || (c>=0x3099 && c<=0x309f) || (c>=0x30a1 && c<=0x30fa) || c==0x30fc ||
@@ -871,7 +880,8 @@ static void complete(const char *context,const char *language,const char *prefix
     free(prompt);
     uint32_t key[128];int prefix_size=word_key(prefix,key);
     struct word_step roots[COMPLETION_WORDS];
-    bool boundary=*context && context[strlen(context)-1]!='\n' && strcmp(language,"Chinese") && strcmp(language,"Cantonese") && strcmp(language,"Japanese") && strcmp(language,"Thai");
+    bool boundary=*context && context[strlen(context)-1]!='\n' && strcmp(language,"Chinese") && strcmp(language,"Cantonese") && strcmp(language,"Japanese") && strcmp(language,"Thai") &&
+        strcmp(language,"Lao") && strcmp(language,"Khmer") && strcmp(language,"Burmese");
     int count=word_steps("",key,prefix_size,rank_logits,roots,COMPLETION_WORDS,edits,boundary);
     const struct text_checkpoint *saved=current_checkpoint();
     if(!saved) return;

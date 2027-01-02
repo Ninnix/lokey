@@ -21,7 +21,12 @@ object Models {
     val qwenEncoder=Model("qwen_asr_encoder","Qwen audio encoder","required for Qwen ASR","mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf","")
     val qwenAsr=Model("qwen_asr","Qwen3 ASR","0.6B · 30 languages, including Chinese and Arabic","Qwen3-ASR-0.6B-Q4_K.gguf","https://huggingface.co/cstr/qwen3-asr-0.6b-GGUF/resolve/58bd3202f835f46b24b17142cb503b0860c737a5/qwen3-asr-0.6b-q4_k.gguf",listOf(qwenEncoder))
     val cohere=Model("cohere","Cohere Transcribe 2 Nano","456M · on-device dictation in 14 languages","cohere-transcribe-2.0-nano-Q4_K_M.gguf","https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf")
-    private val oldQwenFiles=listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf")
+    data class Replacement(val previous:String,val files:List<String>)
+    private val replacements=mapOf(
+        "gemma" to Replacement("LFM 2.5 Instruct",listOf("LFM2.5-350M-Q4_K_M.gguf")),
+        "qwen" to Replacement("Qwen 3.5 Instruct",listOf("Qwen3.5-0.8B-Q4_K_M.gguf")),
+        "qwen_asr" to Replacement("Qwen3 ASR Q8",listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"))
+    )
     val tiny=Model("tinyasr","TinyASR","TinyLID chooses one enabled language per recording. Shared packs download once.","tinylid.bin",TinyAsr.source)
     val standardVoices=listOf(speech,qwenAsr,cohere)
     val voices=standardVoices+tiny
@@ -60,25 +65,50 @@ object Models {
     fun downloadState(context:Context,model:Model)=Downloads.state(context,"model:${model.id}")
     fun downloadStatus(context:Context,model:Model)=downloadState(context,model)?.message.orEmpty()
     fun downloading(context:Context,model:Model)=downloadState(context,model)?.active==true
-    private fun voiceChoices(language:ModelLanguages.Language,npu:Boolean):List<Model> =
-        (if(npu) hexagonVoiceOrder[language.base] else null)
-            ?: cpuVoiceOrder[language.base] ?: standardVoices.filter { language.supportsVoice(it.id) }
-    fun recommended(language:ModelLanguages.Language,npu:Boolean=Acceleration.npu)=
-        recommendedText(npu) to voiceChoices(language,npu).firstOrNull()?.id
-    fun recommendedText(npu:Boolean=Acceleration.npu)=if(npu) "qwen" else "gemma"
+    // Paired full-context trials in docs/benchmarks/tinyasr/languages.csv.
+    // Require 3/3 language hits. Allow a small error gap only on limited CPUs.
+    private val tinyLead=setOf("et","hi","lv","lt","mk","fa","ro","tr")
+    private val tinyClose=setOf("ar","hr","en","fr","de","pt","es")
+    private val tinyTie=setOf("el","hu","id","ko","pl","ru","sk","th","uk","vi")
+    internal fun voiceChoices(language:ModelLanguages.Language,npu:Boolean,lowEnd:Boolean=Acceleration.lowEnd):List<Model> {
+        val code=language.base
+        val order=(if(npu) hexagonVoiceOrder[code] else null)
+            ?: cpuVoiceOrder[code] ?: standardVoices.filter { language.supportsVoice(it.id) }
+        if(!TinyAsr.supports(code)) return order
+        val first=code in tinyLead || if(npu) code=="th"
+            else code=="fi" || code in tinyTie || lowEnd && code in tinyClose
+        if(first) return listOf(tiny)+order
+        // Preserve the longer head-to-head rankings among the larger models.
+        val index=when(code) {
+            "cs","da","fi","hu","el","ko","pl","ru","sv","vi" -> 1
+            "de","en","es","fr","it","nl","pt" -> 2
+            else -> order.size
+        }
+        return order.toMutableList().apply { add(index.coerceAtMost(size),tiny) }
+    }
+    fun recommended(language:ModelLanguages.Language,npu:Boolean?=null,lowEnd:Boolean=Acceleration.lowEnd)=
+        recommendedText(npu ?: Acceleration.textNpu,language.base) to
+            voiceChoices(language,npu ?: Acceleration.speechNpu,lowEnd).firstOrNull()?.id
+    // Hindi completion accuracy, plus repeated empty Qwen searches in the
+    // Amharic and Lao replay. See docs/CATALOG-PREDICTION.md.
+    private val gemmaFirst=setOf("hi","am","lo")
+    fun recommendedText(npu:Boolean=Acceleration.textNpu,code:String="")=if(npu && code !in gemmaFirst) "qwen" else "gemma"
     fun selectedText(context:Context,prefs:Prefs):Model {
-        val id=if(prefs.model=="auto") recommendedText() else prefs.model
+        val id=if(prefs.model=="auto") recommendedText(code=ModelLanguages.selected(context,prefs).base) else prefs.model
         val preferred=text.firstOrNull { it.id==id } ?: text.first()
         return preferred.takeIf { ready(context,it) } ?: text.firstOrNull { ready(context,it) } ?: preferred
     }
+    fun usable(context:Context,model:Model,language:ModelLanguages.Language)=
+        ready(context,model) && (model!=tiny || language.base in Prefs(context).tinyLanguages)
     fun selectedVoice(context:Context,prefs:Prefs,language:ModelLanguages.Language=ModelLanguages.selected(context,prefs)):Model {
         val manual=if(prefs.model!="auto") voice(prefs.speechModel) else null
-        if(manual!=null && ready(context,manual)) return manual
-        val choices=voiceChoices(language,Acceleration.npu)
-        return choices.firstOrNull { ready(context,it) } ?: manual ?: choices.firstOrNull() ?: speech
+        if(manual!=null && language.supportsVoice(manual.id) && usable(context,manual,language)) return manual
+        val choices=voiceChoices(language,Acceleration.speechNpu)
+        return choices.firstOrNull { usable(context,it,language) } ?: choices.firstOrNull() ?: speech
     }
     fun select(context:Context,prefs:Prefs,id:String,voice:Boolean) {
-        val text=selectedText(context,prefs).id;val speech=selectedVoice(context,prefs).id
+        val text=if(prefs.model=="auto") selectedText(context,prefs).id else prefs.model
+        val speech=if(prefs.model=="auto") selectedVoice(context,prefs).id else prefs.speechModel
         prefs.modelPair(if(voice) text else id,if(voice) id else speech)
     }
     fun directory(context: Context) = File(context.filesDir, "models").apply { mkdirs() }
@@ -99,7 +129,7 @@ object Models {
     }
     fun delete(context:Context,model:Model,complete:(Boolean)->Unit) {
         val names=if(model==tiny) TinyAsr.files.map { it.name }
-            else (listOf(model)+model.parts).map { it.filename } + if(model==qwenAsr) oldQwenFiles else emptyList()
+            else (listOf(model)+model.parts).map { it.filename } + replacements[model.id]?.files.orEmpty()
         delete(context,model,names,emptyList(),complete)
     }
     internal fun delete(context:Context,model:Model,names:List<String>,remaining:List<String>,complete:(Boolean)->Unit) {
@@ -123,7 +153,7 @@ object Models {
                     if(prefs.model==model.id) text.firstOrNull { ready(context,it) }?.let { prefs.model=it.id }
                     if(prefs.model!="auto" && prefs.speechModel==model.id) {
                         val language=ModelLanguages.selected(context,prefs)
-                        voiceChoices(language,Acceleration.npu).firstOrNull { ready(context,it) }?.let { prefs.speechModel=it.id }
+                        voiceChoices(language,Acceleration.speechNpu).firstOrNull { usable(context,it,language) }?.let { prefs.speechModel=it.id }
                     }
                 }
                 complete(success)
@@ -131,19 +161,38 @@ object Models {
         }
     }
     fun download(context: Context, model: Model, progress: (String) -> Unit) {
-        if(ready(context,model)) { progress("Ready");return }
         if(model==tiny) return TinyAsr.enable(context,TinyAsr.initial(context,Prefs(context)),progress)
+        if(ready(context,model)) { progress("Ready");return }
         progress("Queued")
         Downloads.start(context,"model:${model.id}") { error -> progress(error ?: "Ready") }
     }
-    // Keep an old download until its replacement has passed verification and been installed.
-    fun retirePrevious(context:Context,model:Model) {
-        val name=when(model.id) {
-            "gemma" -> "LFM2.5-350M-Q4_K_M.gguf"
-            "qwen" -> "Qwen3.5-0.8B-Q4_K_M.gguf"
-            else -> return
+    fun previous(context:Context,model:Model):Replacement? {
+        val old=replacements[model.id] ?: return null
+        val dir=directory(context)
+        return old.takeIf { it.files.any { name -> File(dir,name).exists() || File(dir,"$name.part").exists() } }
+    }
+    // Explicit removal can free space before a replacement download. Retired
+    // filenames never overlap an active model or its resumable transfer.
+    fun discardPrevious(context:Context,model:Model,complete:(Boolean)->Unit) {
+        val old=replacements[model.id] ?: return complete(false)
+        io.execute {
+            val removed=runCatching { deleteFiles(context,old.files) }.getOrDefault(false)
+            Handler(Looper.getMainLooper()).post { complete(removed) }
         }
-        for(suffix in listOf("",".part",".part.validator")) File(directory(context),name+suffix).delete()
+    }
+    // A crash between rename and cleanup can leave both generations installed.
+    internal fun recoverUpgrades(context:Context,models:List<Model> = text+standardVoices) {
+        for(model in models) {
+            if(previous(context,model)==null || !ready(context,model)) continue
+            val parts=listOf(model)+model.parts
+            if(parts.any { it.sha256.isEmpty() }) continue
+            if(runCatching { parts.forEach { validate(file(context,it),it) } }.isSuccess)
+                retirePrevious(context,model)
+        }
+    }
+    internal fun retirePrevious(context:Context,model:Model) {
+        val old=replacements[model.id] ?: return
+        if(ready(context,model)) deleteFiles(context,old.files)
     }
     fun validate(file:File,model:Model,cancelled:()->Boolean={ false }) {
         val magic = ByteArray(4)
@@ -163,7 +212,6 @@ object Models {
             check(enc.renameTo(encoder) && dec.renameTo(decoder)) { "Could not save Qwen model" }
         } finally { dec.delete();enc.delete() }
         source.delete()
-        for(name in oldQwenFiles)
-            for(suffix in listOf("",".part",".part.validator")) File(directory(context),name+suffix).delete()
+        retirePrevious(context,qwenAsr)
     }
 }

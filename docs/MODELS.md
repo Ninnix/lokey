@@ -13,11 +13,39 @@ Choose either predictor under **Models → Prediction**. Word completion, next-w
 | [Gemma 3 270M Base Q8_0](https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF) | 291,548,576 bytes | `2141681f22a959040183796c534242c76b76f46c967493471549fbfa4eea863d` |
 | [Qwen3.5 0.8B Base GSQ-RCO Q4_K_M](https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF) | 534,707,488 bytes | `61892558c3e28ba8e4abe85e36b0bb1caf194ec9d060009d0d7bb83eb0c694c4` |
 
-Automatic prefers Gemma on CPU and Qwen on supported Hexagon devices. If only one predictor is installed, Lokey uses it. Both conversions start from BF16 weights. See the [on-device comparison](BASE-PREDICTION.md) for the selection tradeoffs. The [Asian-language replay](ASIAN-PREDICTION.md) used the standard Qwen Q4_K_M variant.
+Automatic prefers Gemma on CPU and usually Qwen on supported Hexagon devices. See the [language table](LANGUAGES.md) for exceptions. If only one predictor is installed, Lokey uses it. Both conversions start from BF16 weights. See the [on-device comparison](BASE-PREDICTION.md) for the selection tradeoffs. The [Asian-language replay](ASIAN-PREDICTION.md) used the standard Qwen Q4_K_M variant.
 
 Andrea Baccega ([@vekexasia](https://github.com/vekexasia)) first added [Gemma 3 270M Q8_0 for prediction in his Lokey fork](https://github.com/vekexasia/lokey/commit/e4eed08ad7724f133d6f3c166d7652a84a2e847d). In our OnePlus 15 CPU replay, Lokey’s BF16-derived Q8_0 conversion put the intended completion in the first three slots on 286 of 336 two-letter prefixes, up from 217 with LFM 2.5 Instruct.
 
-On upgrade, an explicit LFM selection becomes Gemma. A Qwen selection stays Qwen. The new predictors have distinct filenames and require fresh downloads. After verifying the size and SHA-256 and installing a replacement, Lokey removes the corresponding old Instruct file and its partial download. A failed transfer leaves the previous file intact.
+### Replacing a model on update
+
+An explicit LFM 2.5 Instruct selection moves to Gemma 3 Base. Qwen 3.5
+Instruct moves to Qwen 3.5 Base. Automatic stays automatic. Home links
+to the replacement card and shows the download size. The user starts
+the transfer in Models. Until it succeeds, Lokey uses another installed
+predictor if available, then falls back to local suggestions where available.
+Retired weights cannot run in the current predictor.
+
+Replacement files need additional space during the download. To reclaim
+space first, use the trash icon on the replacement card. The confirmation
+identifies the retired model. Removing it leaves any new partial download
+intact. A canceled or failed transfer keeps the old files by default. After verifying the new size
+and SHA-256 and renaming the download into place, Lokey deletes the retired
+weights, partial downloads and validators. Startup rechecks the pinned hashes
+before retrying interrupted cleanup. A queued download for a retired revision
+does not authorize a new revision.
+
+For a future change in either catalog, benchmark quality by language,
+latency and memory on each backend. Keep the old option if it still wins
+for a language or device class. Give new weights a distinct filename and
+pinned URL, add every retired part to `Models.replacements` and map a
+renamed preference in `Prefs`. Verify every file before retiring a bundle.
+For converted models such as Qwen ASR, check the source hash before
+repacking and install both parts before cleanup. Startup recovery skips
+bundles without individual output hashes. Test cancellation, bad hashes,
+a crash after install, stale jobs and missing languages.
+
+### Dictation
 
 Automatic chooses dictation models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. It suggests the highest-ranked voice model for each language and backend and uses the highest-ranked installed model for dictation. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Suggestions by language](LANGUAGES.md) · [Dictation rankings](AUTOMATIC-DICTATION.md)
 
@@ -31,14 +59,17 @@ and languages inferred from the current layout and saved layout shortcuts.
 Automatic layouts follow the device language. Shared layouts use the selected
 language if it matches, otherwise their default language. If none are supported,
 **Languages** opens the picker. Choose **Use model** to switch to TinyASR.
-Automatic recommendations stay unchanged.
+Automatic considers only enabled languages whose TinyASR packs are installed.
+On a later download, Lokey adds the requested language to the enabled set.
+If you switch to a language unsupported by a manual choice, Lokey looks for
+a compatible installed model and retains your original preference.
 
 Open **Manage languages** to add or disable languages. Checked tiles are enabled.
 A download arrow marks a missing pack. The header shows the selected count
 and combined download size. Tap **Save** if all the files are local. Current languages stay active until
 the transfer succeeds. English and Italian share a single pack.
 Adding Spanish or Portuguese to that pair needs no extra download. English can
-also reuse the Russian and Ukrainian pack.
+also reuse the Russian/Ukrainian or Khmer pack.
 
 Unchecking a language disables it and leaves its files on the device.
 To remove languages, tap **Delete** in the grid, select the languages and
@@ -133,7 +164,7 @@ expired models can be reclaimed when execution resumes. Shared runtime/device
 initialization stays available for subsequent loads; model files and user
 settings remain on disk.
 
-Models → Speak offers Parakeet v3, Qwen3-ASR-0.6B and Cohere Transcribe 2 Nano. Cohere uses the 335 MB handy-computer Q4_K_M single-file GGUF through the Loina whisper.cpp fork. Qwen downloads the pinned `cstr/qwen3-asr-0.6b-GGUF` single-file conversion (631 MB), verifies SHA-256, and repacks it for llama.cpp into `Qwen3-ASR-0.6B-Q4_K.gguf` (429 MB) and `mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf` (208 MB). The Q4_K decoder and Q8_0 encoder payloads are copied without requantization; the adapter renames tensors, supplies runtime metadata and generates the deterministic audio position table. The prepared files occupy 637 MB instead of 1.02 GB. Preparation temporarily needs space for both the download and the prepared files (about 1.27 GB, plus any previous Q8 installation). Successful installation removes the source and obsolete Q8 files. Existing Q8 users download the replacement from Models.
+Models → Speak offers TinyASR, Parakeet v3, Qwen3-ASR-0.6B and Cohere Transcribe 2 Nano. Cohere uses the 335 MB handy-computer Q4_K_M single-file GGUF through the Loina whisper.cpp fork. Qwen downloads the pinned `cstr/qwen3-asr-0.6b-GGUF` single-file conversion (631 MB), verifies SHA-256, and repacks it for llama.cpp into `Qwen3-ASR-0.6B-Q4_K.gguf` (429 MB) and `mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf` (208 MB). The Q4_K decoder and Q8_0 encoder payloads are copied without requantization; the adapter renames tensors, supplies runtime metadata and generates the deterministic audio position table. The prepared files occupy 637 MB instead of 1.02 GB. Preparation temporarily needs space for both the download and the prepared files (about 1.27 GB, plus any previous Q8 installation). Successful installation removes the source and obsolete Q8 files. Existing Q8 users download the replacement from Models.
 
 The C11 bridge uses llama.cpp and its mtmd public C APIs for the Qwen decoder and audio encoder. Speech jobs share one lock, can be cancelled, and preserve the active editor guard. The runtime revisions are pinned in `runtimes.json`; Parakeet carries a cropped relative-position view compatible with the newer shared GGML bounds checks.
 
@@ -153,7 +184,7 @@ TinyTranslate uses the source and target from the [translation bar](KEYBOARD.md#
 
 When the opening direction needs files, **Tools → Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate before reading any editor text. Tap **Download** to open the language picker. Select at least two languages and confirm the download. The picker shows the combined size of missing files. Each selected language works as both source and target. Tap **Languages** to add more later.
 
-The picker downloads a shared core plus a vocabulary, encoder and decoder for each language. English and Italian together need 61.18 MB. Additional languages reuse the core. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 39 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
+The picker downloads a shared core plus a vocabulary, encoder and decoder for each language. English and Italian together need 61.18 MB. Additional languages reuse the core. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 75 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
 
 To remove individual languages, tap **Delete** in the language grid, select the languages and tap **Delete** again. This removes their files and keeps the core while other languages remain. If you remove a language from your starting pair, Lokey uses another installed language when possible. Translation needs at least two languages.
 

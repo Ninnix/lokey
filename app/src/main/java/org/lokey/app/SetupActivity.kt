@@ -30,9 +30,10 @@ class SetupActivity:AppScreen() {
         if(state==null && intent.getBooleanExtra("downloads",false)) {
             val chosen=getSharedPreferences("setup_downloads",MODE_PRIVATE)
             step=1;textChoice=chosen.getString("text",textChoice)!!;voiceChoice=chosen.getString("voice",voiceChoice)!!
-            manualModels=true
+            manualModels=chosen.getBoolean("manual",true)
         }
         if(Models.text.none { it.id==textChoice }) textChoice=pair.first
+        if(!language.supportsVoice(voiceChoice)) voiceChoice=pair.second.orEmpty()
         if(android.os.Build.VERSION.SDK_INT>=33) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
         render()
     }
@@ -92,16 +93,18 @@ class SetupActivity:AppScreen() {
             val preview=vertical().apply { setPadding(dp(24),dp(8),dp(24),0) }
             layoutTitle=text(layoutName(prefs.currentLayout),12f,muted).apply { setPadding(0,0,0,dp(6));contentDescription=tr("Setup preview layout") }
             preview.addView(layoutTitle)
-            layoutPreview=PresetPreview(this,prefs,prefs.keyboardTheme,(resources.configuration.screenHeightDp*.34f).toInt()) { }.apply { contentDescription=tr("Selected keyboard preview") }
+            val landscape=resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE
+            val height=if(landscape) 210 else (resources.configuration.screenHeightDp*.34f).toInt()
+            layoutPreview=PresetPreview(this,prefs,prefs.keyboardTheme,height) { }.apply { contentDescription=tr("Selected keyboard preview") }
             preview.addView(layoutPreview)
-            if(resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE) content.addView(preview) else root.addView(preview)
+            if(landscape) content.addView(preview) else root.addView(preview)
         }
         val bottom=vertical().apply { setPadding(dp(24),dp(10),dp(24),dp(16)) }
         next=button(if(step==0) tr("Choose models") else tr("Download models"),true) {
             if(step==0) { syncModels();step=1;render() } else downloadOrFinish()
         }.apply { contentDescription=tr("Setup continue") }
         bottom.addView(next,LinearLayout.LayoutParams(-1,-2))
-        if(step==1 && chosen().any { !Models.ready(this,it) }) bottom.addView(button(tr("Use keyboard without downloading")) { finishSetup() }.apply { contentDescription=tr("Skip model downloads") },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10) })
+        if(step==1 && chosen().any { !Models.usable(this,it,language) }) bottom.addView(button(tr("Use keyboard without downloading")) { finishSetup() }.apply { contentDescription=tr("Skip model downloads") },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10) })
         root.addView(bottom);updateDownloads()
     }
     private fun modelChoice(parent:LinearLayout,voice:Boolean) {
@@ -157,24 +160,23 @@ class SetupActivity:AppScreen() {
     private fun updateDownloads() {
         if(step!=1) return
         fun update(view:DownloadProgress?,model:Models.Model) {
-            val ready=Models.ready(this,model)
+            val ready=Models.usable(this,model,language)
             view?.update(Models.downloadState(this,model)?.takeIf { it.active || !ready },if(ready) tr("Ready on this device") else tr(model.detail)+tr(" · Not downloaded"))
         }
         val models=chosen();update(textState,models.first())
         models.getOrNull(1)?.let { update(voiceState,it) } ?: voiceState?.update(null,tr("Voice is not available for this language"))
-        val busy=models.any { Models.downloading(this,it) };val ready=models.all { Models.ready(this,it) }
+        val busy=models.any { Models.downloading(this,it) };val ready=models.all { Models.usable(this,it,language) }
         next?.text=when { ready -> tr("Use these models");busy -> tr("Downloading…");else -> tr("Download ")+if(models.size==2) tr("2 models") else tr("text model") }
         next?.isEnabled=!busy;next?.alpha=if(busy) .6f else 1f
     }
     private fun downloadOrFinish() {
-        if(chosen().all { Models.ready(this,it) }) { finishSetup();return }
-        getSharedPreferences("setup_downloads",MODE_PRIVATE).edit().putString("text",textChoice).putString("voice",voiceChoice).apply()
-        for(model in chosen()) if(!Models.ready(this,model)) Models.download(applicationContext,model) { }
+        if(chosen().all { Models.usable(this,it,language) }) { finishSetup();return }
+        getSharedPreferences("setup_downloads",MODE_PRIVATE).edit().putString("text",textChoice).putString("voice",voiceChoice).putBoolean("manual",manualModels).apply()
+        for(model in chosen()) if(!Models.usable(this,model,language)) Models.download(applicationContext,model) { }
         updateDownloads()
     }
     private fun finishSetup() {
-        prefs.model=textChoice
-        if(voiceChoice.isNotEmpty()) prefs.speechModel=voiceChoice
+        prefs.modelPair(if(manualModels) textChoice else "auto",voiceChoice)
         prefs.setupComplete=true
         startActivity(Intent(this,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));finish()
     }

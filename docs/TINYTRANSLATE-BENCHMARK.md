@@ -76,7 +76,7 @@ Reversing the first direction needs only the Italian encoder and English decoder
 
 Before the download UI was added, the two matched TinyASR-enabled ARM64 debug APKs measured 42,919,991 bytes without TinyTranslate and 43,284,527 with it. The difference is **364,536 bytes**. Both exclude model weights. These are isolated debug builds with the same Hexagon libraries.
 
-The [pinned catalog](https://github.com/dkaraush/tinytranslate/blob/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/models.json) and file tree contain a vocabulary, input and output pack for **39 of 39** Lokey languages, including Maltese and Filipino (pack code `tl`). This is file availability. The 26 languages without measured translations are Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, Greek, Hindi, Hungarian, Indonesian, Latvian, Lithuanian, Macedonian, Malay, Persian, Polish, Romanian, Russian, Slovak, Slovenian, Swedish, Thai, Turkish, Ukrainian and Vietnamese.
+The [pinned catalog](https://github.com/dkaraush/tinytranslate/blob/7a5531ca12c0712394664dd7dc9f94d888c9a6c5/models/models.json) and file tree contain a vocabulary, input and output pack for **75 of 75** [current Lokey languages](LANGUAGES.md), including Maltese and Filipino (pack code `tl`). This is file availability. This earlier 39-language comparison omitted all 36 later additions. The other 26 languages without measured translations are Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, Greek, Hindi, Hungarian, Indonesian, Latvian, Lithuanian, Macedonian, Malay, Persian, Polish, Romanian, Russian, Slovak, Slovenian, Swedish, Thai, Turkish, Ukrainian and Vietnamese.
 
 ## Scores by direction
 

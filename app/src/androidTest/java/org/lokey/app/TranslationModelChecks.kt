@@ -20,7 +20,7 @@ object TranslationModelChecks {
             val other=if(name=="English") "Italian" else "English"
             TinyTranslate.required(context,Translation.Direction(name,other))+TinyTranslate.required(context,Translation.Direction(other,name))
         }.distinct()
-        check(names.size==39 && catalog.size==118)
+        check(names.size==75 && catalog.size==226)
         check(catalog.any { it.name.endsWith("/tl_out.ttpack") })
         check(TinyTranslate.required(context,names).toSet()==catalog.toSet())
         val three=listOf("Spanish","English","Italian")
@@ -193,7 +193,7 @@ object TranslationModelChecks {
                 fun checkFlags(picker:TranslationLanguages) {
                     val list=picker.getChildAt(2) as android.widget.ListView
                     val adapter=list.adapter
-                    check(adapter.count==39)
+                    check(adapter.count==75)
                     var row:android.widget.TextView?=null
                     for(i in 0 until adapter.count) {
                         row=adapter.getView(i,row,list) as android.widget.TextView
@@ -260,7 +260,7 @@ object TranslationModelChecks {
                 missing()
             }
             return JSONObject().put("selected_source",true).put("tiny_directions",staged).put("language_removal",staged)
-                .put("flagged_languages_per_picker",39).put("swap_control",true)
+                .put("flagged_languages_per_picker",75).put("swap_control",true)
                 .put("no_text_fallback",true).put("cache_requires_packs",staged).put("cases",rows)
         } finally {
             test.runOnMainSync { engine.close() }

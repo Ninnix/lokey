@@ -101,7 +101,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             val folded=key(word)
             for(end in 0..folded.length) index.getOrPut(folded.take(end)) { ArrayList() }.add(word)
         }
-        val letters=index.mapValues { (prefix,matches) -> AdaptiveKeys.probabilities(prefix,matches.mapNotNull { word -> scores[word]?.let { word to it } }) }
+        val letters=index.mapValues { (prefix,matches) -> AdaptiveKeys.contextual(prefix,matches.mapNotNull { word -> scores[word]?.let { word to it } },completed.filterKeys { it in matches }) }
         val cache=WordCache(wordContext(boundary),language,key(prefix),index,loaded,epoch,scores,letters,completed)
         synchronized(this) {
             if(epoch==session.get()) wordCaches=(listOf(cache)+wordCaches.filter { it.boundary!=cache.boundary || it.language!=language || it.prefix!=cache.prefix }).take(4)
@@ -211,7 +211,10 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
         }
         var answer:Result?=null
         if(choices.isNotEmpty()) {
-            val scores=Native.score(stem.takeLast(240),detected.name,(listOf(prefix)+choices).toTypedArray())
+            // Screen text may disambiguate existing spelling candidates, never supply a replacement.
+            val prompt=if(choices.all { Languages.lower(it) in detected.words })
+                modelContext(stem,detected.name,session.get()) ?: return null else stem
+            val scores=Native.score(prompt,detected.name,(listOf(prefix)+choices).toTypedArray())
             if(scores.size==choices.size+1 && scores.all { it.isFinite() }) {
                 val ranked=choices.indices.sortedByDescending { scores[it+1] }
                 val best=ranked.first();val margin=if(ranked.size>1) scores[best+1]-scores[ranked[1]+1] else 10f
@@ -236,22 +239,24 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             "Russian" -> "ru";"Ukrainian" -> "uk";"Bulgarian" -> "bg";"Macedonian" -> "mk";"Arabic" -> "ar";"Persian" -> "fa";"Greek" -> "el"
             "Hindi" -> "hi";"Korean" -> "ko";"Japanese" -> "ja";"Vietnamese" -> "vi";"Thai" -> "th";"Chinese" -> "zh";else -> ModelLanguages.code(name)
         }
-        val unspaced=code in listOf("zh","yue","ja","th")
+        val unspaced=code in listOf("zh","yue","ja","th","lo","km","my")
         val epoch=session.get()
         val prefix=if(unspaced) "" else Languages.prefix(before)
         val stem=wordContext(before.dropLast(prefix.length))
-        fun result(words:List<String>)=words.take(limit).map { Languages.casing(it,prefix,code) }.let {
-            Result(before,it,FloatArray(26),code,true,appendWords=if(unspaced) it.toSet() else emptySet())
+        fun result(words:List<String>,letters:FloatArray?)=words.take(limit).map { Languages.casing(it,prefix,code) }.let {
+            Result(before,it,letters ?: FloatArray(26),code,true,appendWords=if(unspaced) it.toSet() else emptySet())
         }
-        val cached=if(allowed) cached(stem,prefix,code)?.second.orEmpty() else emptyList()
-        val immediate=if(cached.isNotEmpty()) result(cached) else Result(before,emptyList(),FloatArray(26),code,false)
+        fun hit()=cached(stem,prefix,code)?.let { (cache,words) ->
+            if(words.isEmpty()) null else result(words,cache.letters[key(prefix)])
+        }
+        val cached=if(allowed) hit() else null
+        val immediate=cached ?: Result(before,emptyList(),FloatArray(26),code,false)
         val empty=before.isBlank() && conversation==null
         callback(immediate,!allowed || empty)
-        if(!allowed || empty || cached.size>=limit) return
-        if(cached.isEmpty() && running!=null && ticket==version.get()) fromCache={
+        if(!allowed || empty || immediate.words.size>=limit) return
+        if(cached==null && running!=null && ticket==version.get()) fromCache={
             if(ticket==version.get() && epoch==session.get()) {
-                val matches=cached(stem,prefix,code)?.second.orEmpty()
-                if(matches.isNotEmpty()) { fromCache=null;callback(result(matches),true) }
+                hit()?.let { fromCache=null;callback(it,true) }
             }
         }
         val task=Runnable { worker.execute {
@@ -263,11 +268,13 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                 val current=Run(stem,prefix)
                 running=current
                 if(ticket!=version.get()) return@execute
-                val words=complete(model,prompt,name,prefix.lowercase(),0,trackTiming,search=current.search).lines()
-                    .filter { it.isNotBlank() && it.any { c -> c.isLetter() } }.distinctBy { Languages.lower(it) }.take(24)
+                val scores=if(prefs.adaptive && ModelLanguages.latinLanguage(name)) FloatArray(24) else null
+                val lines=complete(model,prompt,name,prefix.lowercase(),0,trackTiming,scores,current.search).lines().take(24)
+                val completed=if(scores==null) emptyMap() else lines.zip(scores.toList()).toMap()
+                val words=lines.filter { it.isNotBlank() && it.any { c -> c.isLetter() } }.distinctBy { Languages.lower(it) }.take(24)
                 if(current.search.stopped || epoch!=session.get()) return@execute
-                remember(stem,prefix,code,words,epoch)
-                val value=result(words)
+                remember(stem,prefix,code,words,epoch,completed=completed)
+                val value=result(words,AdaptiveKeys.contextual(prefix,emptyList(),completed))
                 main.post {
                     if(ticket==version.get()) callback(value,true)
                     else if(epoch==session.get()) fromCache?.invoke()
@@ -306,6 +313,8 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             val value=if(languageData.isInitialized()) languages.spelling(personal,prefs.autocorrect,limit) else personal
             latest=value
             if(!stable) callback(value)
+            else if(contextual && value.neural && value.words==shown?.words && value.letters.any { it>0f } &&
+                !value.letters.contentEquals(shown.letters)) publish(value)
             else if(better(value) && (value.words.isNotEmpty() || finished)) {
                 if(value.neural || finished || SystemClock.uptimeMillis()>=deadline) {
                     main.removeCallbacks(timeout)
@@ -397,7 +406,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                     val letterScores=pool.mapIndexedNotNull { i,choice -> scores?.getOrNull(i)?.let { choice.word to it.toDouble() } }+
                         generated.mapIndexedNotNull { i,word -> (scores?.getOrNull(pool.size+fixes.size+i)?.toDouble() ?: cachedScores[word])?.let { word to it } }
                     val adaptiveScores=if(stable && (!neural || letterScores.isEmpty())) ranked.take(24).map { (choice,score) -> choice.word to score } else letterScores
-                    val letters=AdaptiveKeys.probabilities(if(complete) "" else prefix,adaptiveScores)
+                    val letters=AdaptiveKeys.contextual(if(complete) "" else prefix,adaptiveScores,completed)
                     val wordScores=(cachedScores.toList()+letterScores).associate { Languages.lower(it.first) to it.second }
                     return local.spelling(Result(before, words, letters, detected.code, neural, correction?.let { casing(it) }, append,wordScores),detected,prefs.autocorrect,cached=!neural,limit=limit)
                 }
@@ -455,7 +464,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
                                         (prefix.isEmpty() || complete) && word in listOf("?",".","!")
                                 }.distinctBy { Languages.lower(it) }.take(24)
                             // Native.rank estimates first-token scores. Use actual word probabilities for close calls.
-                            val probabilities=if(readOnly && prompt!=sentence && fixes.isEmpty()) FloatArray(24) else null
+                            val probabilities=if((readOnly || prefs.adaptive) && prompt!=sentence && fixes.isEmpty()) FloatArray(24) else null
                             fun completed(text:String):Map<String,Float> {
                                 if(probabilities==null || text.isEmpty()) return emptyMap()
                                 return text.trimEnd().lines().mapIndexed { i,word -> word to probabilities[i] }.toMap()

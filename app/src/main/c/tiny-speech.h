@@ -5,8 +5,8 @@
 static struct {
     TinylidModel *lid;
     tinyasr_models *model;
-    char directory[PATH_MAX],languages[256],*mapping,*pack;
-    char *codes[64],*packs[64];
+    char directory[PATH_MAX],languages[512],*mapping,*pack;
+    char *codes[96],*packs[96];
     int count,threads,beam;
     bool stream;
 } tiny;
@@ -33,7 +33,9 @@ static uint8_t *tiny_read(const char *path,size_t *size) {
 
 static bool tiny_select(const char *code) {
     int i=0;
-    while(i<tiny.count && strcmp(tiny.codes[i],code)) i++;
+    // TinyLID returns ku-Kurmanji or ku-Sorani for the shared Kurdish pack.
+    const char *base=!strncmp(code,"ku-",3)?"ku":code;
+    while(i<tiny.count && strcmp(tiny.codes[i],base)) i++;
     if(i==tiny.count) return false;
     char *pack=tiny.packs[i];
     if(!tiny.model || strcmp(tiny.pack,pack)) {
@@ -67,7 +69,7 @@ static bool tiny_open(const char *path,const char *mapping) {
     char *rest=tiny.mapping,*pair;
     while((pair=strsep(&rest,","))) {
         char *code=strsep(&pair,"=");
-        if(!pair || !*pair || !*code || tiny.count>=64 || strlen(pair)>48 ||
+        if(!pair || !*pair || !*code || tiny.count>=96 || strlen(pair)>48 ||
            strspn(pair,"abcdefghijklmnopqrstuvwxyz-")!=strlen(pair) ||
            strspn(code,"abcdefghijklmnopqrstuvwxyz")!=strlen(code) ||
            strlen(tiny.languages)+strlen(code)+2>sizeof(tiny.languages)) return false;

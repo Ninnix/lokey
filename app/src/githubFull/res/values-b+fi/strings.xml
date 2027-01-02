@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey lukee vain valitsemasi sovellukset, myös niiden salaiset keskustelut. Aluksi mitään ei ole valittu."</string>
     <string name="screen_agree">"Hyväksyn"</string>
     <string name="screen_permission">"Avaa esteettömyysasetukset"</string>
-    <string name="screen_disclosure">"Kun näppäimistö on auki, Androidin esteettömyyspalvelu antaa Lokeyn lukea näkyvää tekstiä valitsemissasi sovelluksissa, myös yksityisissä keskusteluissa. Ehdotukset voivat toistaa salaisia tietoja. Teksti pysyy vain keskusmuistissa. Lokey ei tallenna eikä jaa tekstiä eikä opi siitä. Voit perua pääsyn poistamalla toiminnon käytöstä tässä."</string>
+    <string name="screen_disclosure">"Kun näppäimistö on auki, Androidin esteettömyyspalvelu antaa Lokeyn lukea näkyvää tekstiä valitsemissasi sovelluksissa, myös yksityisissä keskusteluissa. Ehdotukset voivat toistaa salaisia tietoja. Teksti pysyy vain keskusmuistissa. Lokey ei tallenna eikä jaa tekstiä eikä opi siitä. Voit perua pääsyn poistamalla toiminnon käytöstä tässä. Näkyvä teksti voi vaikuttaa näppäinten leveyteen ja automaattiseen korjaukseen. Voit näyttää viimeisen rivin käännöksen näppäimistön yläpuolella."</string>
     <string name="screen_filters">"Suodattimet"</string>
     <string name="screen_top">"Ylös"</string>
     <string name="screen_show">"Näytä"</string>

@@ -114,7 +114,7 @@ object ScreenLive {
                 prefs.model=model
                 check(Models.selectedText(context,prefs).id==model && Models.ready(context,Models.selectedText(context,prefs)))
                 ScreenContext.service=service
-                store.edit().putBoolean("screen_consent_v1",true).putStringSet("screen_apps",setOf(app)).apply()
+                store.edit().putBoolean("screen_consent_v2",true).putStringSet("screen_apps",setOf(app)).apply()
                 context.startActivity(Intent().setClassName(app,"org.lokey.benchmark.ChatFixture").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
             waitFor("isolated keyboard") {
@@ -163,7 +163,7 @@ object ScreenLive {
         } finally {
             automation.setOnAccessibilityEventListener(null)
             test.runOnMainSync {
-                store.edit().remove("screen_consent_v1").remove("screen_apps").apply()
+                store.edit().remove("screen_consent_v2").remove("screen_apps").apply()
                 service.onDestroy()
                 prefs.model=oldModel
             }

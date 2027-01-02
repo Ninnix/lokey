@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey hanya membaca aplikasi yang Anda pilih, termasuk obrolan rahasianya. Awalnya tidak ada yang dipilih."</string>
     <string name="screen_agree">"Saya setuju"</string>
     <string name="screen_permission">"Buka setelan aksesibilitas"</string>
-    <string name="screen_disclosure">"Saat keyboard terbuka, layanan aksesibilitas Android memungkinkan Lokey membaca teks yang terlihat di aplikasi pilihan Anda, termasuk obrolan pribadi. Saran dapat mengulang informasi rahasia. Teks hanya ada di RAM. Lokey tidak menyimpan, membagikan, atau mempelajarinya. Nonaktifkan fitur ini di sini untuk mencabut akses."</string>
+    <string name="screen_disclosure">"Saat keyboard terbuka, layanan aksesibilitas Android memungkinkan Lokey membaca teks yang terlihat di aplikasi pilihan Anda, termasuk obrolan pribadi. Saran dapat mengulang informasi rahasia. Teks hanya ada di RAM. Lokey tidak menyimpan, membagikan, atau mempelajarinya. Nonaktifkan fitur ini di sini untuk mencabut akses. Teks yang terlihat dapat memengaruhi lebar tombol dan koreksi otomatis. Anda bisa menampilkan terjemahan baris terakhir di atas papan ketik."</string>
     <string name="screen_filters">"Filter"</string>
     <string name="screen_top">"Atas"</string>
     <string name="screen_show">"Tampilkan"</string>

@@ -6,7 +6,7 @@
     <string name="ui_screen_apps_help">"Lokey leest alleen de apps die je kiest, ook hun geheime chats. In het begin is er geen gekozen."</string>
     <string name="screen_agree">"Ik ga akkoord"</string>
     <string name="screen_permission">"Toegankelijkheidsinstellingen openen"</string>
-    <string name="screen_disclosure">"Als het toetsenbord open is, kan Lokey via de toegankelijkheidsservice van Android zichtbare tekst in de gekozen apps lezen, ook in privéchats. Suggesties kunnen vertrouwelijke gegevens herhalen. De tekst blijft alleen in het werkgeheugen. Lokey slaat de tekst niet op, deelt deze niet en leert er niet van. Schakel dit hier uit om de toegang in te trekken."</string>
+    <string name="screen_disclosure">"Als het toetsenbord open is, kan Lokey via de toegankelijkheidsservice van Android zichtbare tekst in de gekozen apps lezen, ook in privéchats. Suggesties kunnen vertrouwelijke gegevens herhalen. De tekst blijft alleen in het werkgeheugen. Lokey slaat de tekst niet op, deelt deze niet en leert er niet van. Schakel dit hier uit om de toegang in te trekken. Zichtbare tekst kan de toetsbreedte en autocorrectie beïnvloeden. Je kunt boven het toetsenbord een vertaling van de laatste regel weergeven."</string>
     <string name="screen_filters">"Filters"</string>
     <string name="screen_top">"Boven"</string>
     <string name="screen_show">"Toon"</string>
