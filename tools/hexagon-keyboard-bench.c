@@ -23,9 +23,38 @@ static double now_ms(void) {
     struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);
     return ts.tv_sec*1000.0+ts.tv_nsec/1000000.0;
 }
+/* The driver supplies only the visible context and prefix. A blank line
+ * starts a fresh reply, preserving incremental decoding within each one. */
+static int replay(void) {
+    char line[2048],output[COMPLETION_BYTES];
+    while(fgets(line,sizeof(line),stdin)) {
+        char *end=strchr(line,'\n');
+        if(!end) return 2;
+        *end=0;
+        if(!*line) { reset_text();continue; }
+        char *context=strchr(line,'|');
+        if(!context) return 2;
+        *context++=0;
+        char *prefix=strchr(context,'|');
+        if(!prefix) return 2;
+        *prefix++=0;
+        double start=now_ms();
+        complete(context,line,prefix,0,NULL,output);
+        double elapsed=now_ms()-start;
+        if(!rank_prompt || !isfinite(rank_logits[0])) return 1;
+        printf("[%.3f",elapsed);
+        int n=0;
+        for(char *p=strtok(output,"\n");p && n<3;p=strtok(NULL,"\n"),n++) {
+            putchar(',');json_string(p);
+        }
+        puts("]");fflush(stdout);
+    }
+    return ferror(stdin)?1:0;
+}
 int main(int argc,char **argv) {
-    if(argc!=3 || (strcmp(argv[2],"cpu") && strcmp(argv[2],"htp") && strcmp(argv[2],"auto"))) {
-        fprintf(stderr,"Usage: %s model.gguf cpu|htp|auto\n",argv[0]);return 2;
+    if((argc!=3 && (argc!=4 || strcmp(argv[3],"--replay"))) ||
+       (strcmp(argv[2],"cpu") && strcmp(argv[2],"htp") && strcmp(argv[2],"auto"))) {
+        fprintf(stderr,"Usage: %s model.gguf cpu|htp|auto [--replay]\n",argv[0]);return 2;
     }
     int accelerator=!strcmp(argv[2],"htp")?2:!strcmp(argv[2],"cpu")?1:0;
     const struct JNINativeInterface table={.GetStringChars=path_chars,.GetStringLength=path_length,.ReleaseStringChars=path_release};
@@ -33,6 +62,12 @@ int main(int argc,char **argv) {
     double start=now_ms();
     if(!Java_org_lokey_app_Native_loadText(&env,NULL,(jstring)argv[1],accelerator)) {
         fprintf(stderr,"Cannot load model on %s\n",argv[2]);return 1;
+    }
+    if(argc==4) {
+        printf("[\"%s\",%.3f]\n",text_accelerated?"HTP0":"CPU",now_ms()-start);
+        int result=replay();
+        close_text();
+        return result;
     }
     printf("{\"device\":");json_string(text_accelerated?"HTP0":"CPU");printf(",\"load_ms\":%.3f,\"trials\":[",now_ms()-start);
     const char *prompts[]={"I am on my way ","Can you send me the ","Thank you for your ","See you ","Good mor","I would like to ","Let me know when you ","Ciao come stai ","C'é un amico mio che ha una casa in costa azzu"};

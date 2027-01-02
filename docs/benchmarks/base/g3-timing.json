@@ -1,0 +1,26 @@
+{
+  "baseline_sha256": "84e324357c5428dc9dbfa12e6be2c57014cdb7d8e8bdc4a6a014b412f7035560",
+  "bf16_bytes": 542833152,
+  "q4_bytes": 253117504,
+  "input_sha256": "f55d38a050ac00789237ca96195e540867b1ca619581965d1f2fa756d0af48b1",
+  "upload_s": 14.753,
+  "phone4": [
+    1.623,
+    1.6,
+    1.665
+  ],
+  "phone4_sha256": "33c88b47641c1a8c5cc68159ac917ea14ab9d2cad3efad6db53c64d7dfa3d7ab",
+  "phone8": [
+    1.492,
+    1.472,
+    1.482
+  ],
+  "phone8_sha256": "33c88b47641c1a8c5cc68159ac917ea14ab9d2cad3efad6db53c64d7dfa3d7ab",
+  "pull_s": 5.356,
+  "host4": [
+    3.541,
+    4.547,
+    4.164
+  ],
+  "host4_sha256": "84e324357c5428dc9dbfa12e6be2c57014cdb7d8e8bdc4a6a014b412f7035560"
+}
