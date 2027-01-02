@@ -1,13 +1,92 @@
 # Prediction speed and parity
 
-The [two Base downloads](MODELS.md) ran on a OnePlus 15 (CPH2747).
-**Gemma was fastest on CPU. Qwen was fastest on Hexagon** in the
-[charging run](benchmarks/prediction-charging.json) with ARM dot-product
-dispatch enabled. These are native timings with the screen off. Foreground
-keyboard latency also depends on power state, cache hits, dictionary
-ranking and the UI.
+The [two Base downloads](MODELS.md) ran on a OnePlus 15 (CPH2747) with
+the screen off. These timings cover native inference and word search.
+Foreground keyboard latency also depends on power state, cache hits,
+dictionary ranking and the UI.
 
-## Charging with ARM dispatch
+## Gemma 3 on Hexagon v81
+
+The [original charging run](benchmarks/prediction-charging.json) took
+104.1 ms to settle the first suggestions on Hexagon and 59.8 ms on CPU.
+In a single-token trace, all 313 operations ran in one Hexagon batch.
+Projecting onto the 262,144-token vocabulary took 4.31 of its 9.28 ms.
+Switching the power mode to burst sped up the DSP but left the host
+scoring work almost unchanged.
+
+The CPU normalizes the logits and sums the probability of 158,166 possible
+word endings. In a separate diagnostic these two passes took 12.0 ms after
+a blocking DSP wait and 1.5 ms after a CPU decode. The host usually resumed
+at 538 MHz after blocking. Continuous polling kept it at 2.44 GHz and
+reduced those passes to 1.5 ms. The clocks and timings varied with power
+state.
+
+Lokey now polls for at most 16 ms per decode while evaluating the prompt
+and the first three search steps. A reply ends the wait immediately.
+After the limit, the pinned backend resumes its blocking queue read.
+This only applies to Gemma 3 on v81. The deadline is thread-local so
+speech can use the same backend concurrently. The model, power mode,
+search limits and scoring math are unchanged.
+
+### What changed on the OnePlus
+
+The [v81 measurements](benchmarks/gemma-hexagon.json) used the same
+Gemma 3 Q8_0 and balanced power mode throughout. The phone was charging
+and reported a 1.50 GHz maximum on its fastest cores during these runs.
+Each row shows median milliseconds to the first settled suggestions or
+the end of the search, across 36 requests per configuration.
+
+| Test | Hexagon blocking | Hexagon bounded polling | CPU |
+| --- | ---: | ---: | ---: |
+| Separate processes, back to back | 86.4 | 59.9 | 67.9 |
+| Separate processes, 350 ms pauses | 89.4 | 75.5 | 85.9 |
+| Alternating in one process, back to back | 59.2 | 59.1 | 68.6 |
+| Alternating in one process, 350 ms pauses | 67.6 | 67.6 | 85.9 |
+
+With pauses and separate launches, the first suggestions came sooner on
+all 36 prompts. The full search took 272.3 → 268.7 ms, and the number
+ready within 240 ms stayed at 27/36. Median process CPU time per search
+rose from 148.3 to 191.8 ms. Battery impact was not measured. Alternating
+both waits in a single process showed little difference under the normal
+deadline. The improvement depends on the state of the host.
+
+Each test used three passes over 12 inputs. For separate launches we ran
+one process per Hexagon mode and pass, reversing their order for pass two.
+The back-to-back run reset all inputs and repeated the same order. The
+other tests used the original charging sequence with a warm prompt and a
+reversed second pass. In the shared process we alternated which wait ran
+first on every input. CPU ran separately, once per pause setting for the
+original sequence. Both paused rows use that same CPU measurement.
+
+The [full-vocabulary check](../tools/npu-text-parity.c) produced
+byte-identical results across both waits on ten prompts and ten restored
+continuations. All 36 six-step pairs had identical words and scores.
+All four timed runs kept the same top three in all 144 pairs. Lower
+results can change when more candidates fit in the window. These checks
+compare the two Hexagon waits. CPU and Hexagon can disagree.
+
+### Reproducing the phase timings
+
+Build the [phase probe](../tools/profile-prediction.c) with
+`python3 tools/build-native-probe.py tools/profile-prediction.c --build "$ABI_BUILD"`
+using a Hexagon-enabled arm64 CMake build. Stage the probe, matching
+`libggml-htp-v81.so` and Gemma GGUF in the same directory on the device.
+Run these commands there.
+
+```sh
+GGML_HEXAGON_OPPOLL=0 ./profile-prediction model.gguf htp 4 blocking.bin
+./profile-prediction model.gguf htp 4 bounded.bin
+./profile-prediction model.gguf cpu 4 cpu.bin
+sha256sum blocking.bin bounded.bin
+```
+
+Each probe writes a backend header followed by JSON arrays containing the
+pass, prompt index, step, prefill, decode, normalization and boundary sum,
+candidate scan, restore, boundary probability and next token ID. Times are
+in milliseconds. Discard the first pass. The binary files contain the
+normalized prompt scores and raw continuation logits for four prompts.
+
+## Original charging run with ARM dispatch
 
 The test ran 12 inputs three times, reversing their order on the second
 pass. Both the old and optimized search used the same dispatch. All

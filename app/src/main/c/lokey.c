@@ -22,6 +22,9 @@
 #include "cohere.h"
 #include "loina.h"
 #include "qwen-repack.h"
+#ifdef LOKEY_HEXAGON
+#include <dspqueue.h>
+#endif
 #ifdef LOKEY_TINYTRANSLATE
 #include "tinytranslate.h"
 static tinytranslate_translator *tiny_translator;
@@ -65,7 +68,20 @@ static bool text_accelerated;
 static int speech_accelerator;
 static pthread_once_t backend_once=PTHREAD_ONCE_INIT;
 #ifdef LOKEY_HEXAGON
+static double milliseconds(void);
 extern int htpdrv_get_arch(int domain,int *arch);
+static bool poll_prediction;
+static _Thread_local double poll_until;
+
+// The pinned HTP backend retries nonblocking reads. Keep its blocking wait
+// for speech, other threads and any decode that outlasts the short poll.
+extern __typeof__(dspqueue_read) __real_dspqueue_read;
+AEEResult __wrap_dspqueue_read(dspqueue_t queue,uint32_t *flags,uint32_t capacity,
+        uint32_t *count,struct dspqueue_buffer *buffers,uint32_t size,
+        uint32_t *length,uint8_t *message,uint32_t timeout) {
+    if(poll_until && milliseconds()<poll_until) timeout=0;
+    return __real_dspqueue_read(queue,flags,capacity,count,buffers,size,length,message,timeout);
+}
 #endif
 
 static uint64_t model_millis(void) {
@@ -338,6 +354,19 @@ static char *prompt_for(const char *context,const char *language) {
 static bool cached_rank(const char *prompt) {
     return text_ctx && !atomic_load(&cancelled) && rank_prompt && rank_logits && !strcmp(prompt,rank_prompt);
 }
+static int decode_prediction(llama_token *tokens,int count,bool urgent) {
+#ifdef LOKEY_HEXAGON
+    // Blocking here can leave the host at idle clocks for the vocabulary scan.
+    if(poll_prediction && urgent) poll_until=milliseconds()+16;
+#else
+    (void)urgent;
+#endif
+    int status=llama_decode(text_ctx,llama_batch_get_one(tokens,count));
+#ifdef LOKEY_HEXAGON
+    poll_until=0;
+#endif
+    return status;
+}
 static bool rank_context(const char *prompt) {
     if(!text_ctx || atomic_load(&cancelled)) return false;
     if(cached_rank(prompt)) return true;
@@ -365,7 +394,7 @@ static bool rank_context(const char *prompt) {
         memcpy(rank_tokens,tokens,(size_t)n*sizeof(*tokens));rank_count=n;
         rank_prompt=strdup(prompt);return rank_prompt!=NULL;
     }
-    if(reused<n && llama_decode(text_ctx,llama_batch_get_one(tokens+reused,n-reused))) return false;
+    if(reused<n && decode_prediction(tokens+reused,n-reused,true)) return false;
     const float *logits=llama_get_logits_ith(text_ctx,-1);
     if(!logits) return false;
     float high=-INFINITY;
@@ -483,6 +512,12 @@ JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadText(JNIEnv *env,jobjec
         text_devices[0]=NULL;
     }
     if(!text_ctx) goto done;
+#ifdef LOKEY_HEXAGON
+    char arch[32];int dsp=0;
+    poll_prediction=text_accelerated && !getenv("GGML_HEXAGON_OPPOLL") &&
+        llama_model_meta_val_str(model,"general.architecture",arch,sizeof(arch))>0 &&
+        !strcmp(arch,"gemma3") && !htpdrv_get_arch(3,&dsp) && dsp==81;
+#endif
     const struct llama_vocab *vocab=llama_model_get_vocab(model);
     vocab_size=llama_vocab_n_tokens(vocab);
     token_pieces=calloc((size_t)vocab_size,sizeof(*token_pieces));
@@ -881,7 +916,7 @@ static void complete(const char *context,const char *language,const char *prefix
         }
         int reused=decoded_count<=path.count && !memcmp(decoded,path.tokens,(size_t)decoded_count*sizeof(*decoded))?decoded_count:0;
         if(!reused && !restore_text(saved)) break;
-        if(reused<path.count && llama_decode(text_ctx,llama_batch_get_one(path.tokens+reused,path.count-reused))) break;
+        if(reused<path.count && decode_prediction(path.tokens+reused,path.count-reused,expanded<FIRST_WORDS)) break;
         memcpy(decoded,path.tokens,(size_t)path.count*sizeof(*decoded));decoded_count=path.count;
         const float *logits=llama_get_logits_ith(text_ctx,-1);
         if(!logits) break;

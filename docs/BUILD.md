@@ -111,6 +111,12 @@ For a Hexagon-enabled APK, install Qualcomm Hexagon SDK 6.7.0.0 (tools 21.0.04) 
 
 In Hexagon-enabled builds, Gemma 3 and Qwen3.5 Base text prediction use Hexagon when available, in balanced power mode. Qwen ASR runs its audio encoder and decoder on Hexagon. Parakeet and Cohere use Hexagon for supported operations and schedule the rest on CPU. Automatic backend selection retries on CPU if initialization fails. Translation runs on CPU. `Native.textBackend()` and `Native.speechBackend()` report the active paths. See `artifacts/oneplus15-npu-support-summary.json` for measured performance and parity limits.
 
+On v81, Gemma 3 briefly polls the DSP queue during prompt evaluation and
+the first three search steps. The [prediction measurements](PREDICTION-RUNTIME.md)
+cover latency and CPU time. Set `GGML_HEXAGON_OPPOLL=0` before starting a
+native probe to use the original blocking wait. The pinned Hexagon runtime
+treats any nonzero value as continuous polling for the whole process.
+
 Install `app/build/outputs/apk/play/debug/app-play-debug.apk`. Open Lokey, enable it in Android settings, then choose it as your keyboard. Allow microphone access from Models. The Try it tab contains an editor.
 
 ## Distributions

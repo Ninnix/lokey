@@ -57,10 +57,10 @@ int main(int argc,char **argv) {
         const struct text_checkpoint *saved=current_checkpoint();
         if(!saved) return 1;
         trace.phase=1;
-        if(llama_decode(text_ctx,llama_batch_get_one(next,1))) return 1;
+        if(decode_prediction(next,1,true)) return 1;
         float *expected=malloc((size_t)vocab_size*sizeof(float));memcpy(expected,llama_get_logits_ith(text_ctx,-1),(size_t)vocab_size*sizeof(float));
         trace.phase=2;
-        if(!restore_text(saved) || llama_decode(text_ctx,llama_batch_get_one(next,1))) return 1;
+        if(!restore_text(saved) || decode_prediction(next,1,true)) return 1;
         float error=0;const float *actual=llama_get_logits_ith(text_ctx,-1);
         for(int j=0;j<vocab_size;j++) { float delta=fabsf(actual[j]-expected[j]);if(delta>error) error=delta; }
         fwrite(actual,sizeof(float),(size_t)vocab_size,file);

@@ -29,6 +29,12 @@ if dispatch:
     dispatch.append(str(build/'dotprod.o'))
     if args.source.name!='native-dotprod-test.c':
         dispatch.append(str(build/'CMakeFiles/lokey.dir/cpu.c.o'))
+if '-Wl,--wrap=dspqueue_read' in parts:
+    # Standalone GGML probes do not include Lokey's prediction code.
+    nm=Path(compile[0]).with_name('llvm-nm')
+    symbols=subprocess.check_output([nm,'--defined-only','--just-symbol-name',str(out)+'.o'])
+    if b'__wrap_dspqueue_read' in symbols.splitlines():
+        dispatch.append('-Wl,--wrap=dspqueue_read')
 compiler=compile[0]+'++'
 target=[p for p in compile if p.startswith(('--target=','--sysroot='))]
 subprocess.run([compiler,*target,'-static-libstdc++','-Wl,--gc-sections','-Wl,-z,max-page-size=16384',
