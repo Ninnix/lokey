@@ -22,6 +22,12 @@ object TranslationModelChecks {
         }.distinct()
         check(names.size==39 && catalog.size==118)
         check(catalog.any { it.name.endsWith("/tl_out.ttpack") })
+        check(TinyTranslate.required(context,names).toSet()==catalog.toSet())
+        val three=listOf("Spanish","English","Italian")
+        val group=TinyTranslate.required(context,three+"Spanish")
+        check(group.size==10 && group.distinct().size==10)
+        for(from in three) for(to in three) if(from!=to)
+            check(group.containsAll(TinyTranslate.required(context,Translation.Direction(from,to))))
         check(Downloads.state(context,TinyTranslate.key)?.active!=true)
         fun install(direction:Translation.Direction):Int {
             val missing=TinyTranslate.missing(context,direction)
@@ -48,8 +54,35 @@ object TranslationModelChecks {
         }
         val first=install(pair)
         val before=TinyTranslate.files(context,pair)!!.associateWith { it.lastModified() }
-        val second=install(reverse)
-        check(second<=2 && install(pair)==0 && before.all { (file,stamp) -> file.lastModified()==stamp })
+        val second=TinyTranslate.missing(context,reverse)
+        check(second.size<=2 && second.all { File(it.file(context).path+".part").length()==it.bytes })
+        val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
+        val original=listOf("setup_language","translation_source","translation_target").associateWith { store.getString(it,null) }
+        val prefs=Prefs(context)
+        try {
+            prefs.setupLanguage="French";prefs.translationTarget="Spanish"
+            val chosen=listOf("Italian","English")
+            test.runOnMainSync {
+                TinyTranslate.download(context,chosen.take(1))
+                check(Downloads.state(context,TinyTranslate.key)?.active!=true)
+                TinyTranslate.download(context,chosen)
+                check(TinyTranslate.selection(context)==chosen)
+                if(second.isNotEmpty()) {
+                    check(Downloads.state(context,TinyTranslate.key)?.active==true)
+                    Downloads.cancel(context,TinyTranslate.key)
+                    check(prefs.translationTarget=="Spanish")
+                    TinyTranslate.download(context,chosen)
+                }
+            }
+            val end=SystemClock.uptimeMillis()+60000
+            while(Downloads.state(context,TinyTranslate.key)?.active==true && SystemClock.uptimeMillis()<end) SystemClock.sleep(50)
+            check(TinyTranslate.size(context,chosen).isEmpty())
+            check(Translation.initial(context,prefs)==reverse.copy(automatic=false))
+            check(prefs.setupLanguage=="French" && TinyTranslate.files(context,reverse)?.size==5)
+        } finally {
+            store.edit().apply { original.forEach { (key,value) -> putString(key,value) } }.apply()
+        }
+        check(install(pair)==0 && before.all { (file,stamp) -> file.lastModified()==stamp })
         test.runOnMainSync {
             val editor=LocalEditor(context).apply { setText("Can you send me the address?");setSelection(length()) }
             val bar=TranslationBar(context,Prefs(context),editor,pair,{},{},{},{},{})
@@ -62,7 +95,7 @@ object TranslationModelChecks {
             bitmap.recycle()
         }
         return JSONObject().put("languages",names.size).put("packs",catalog.size).put("initial",first)
-            .put("reverse",second).put("shared_files_unchanged",true)
+            .put("reverse",second.size).put("shared_files_unchanged",true).put("bidirectional_selection",true)
     }
 
     fun run(test:Instrumentation,context:Context):JSONObject {

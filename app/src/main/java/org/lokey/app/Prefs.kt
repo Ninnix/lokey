@@ -240,6 +240,9 @@ class Prefs(context: Context) {
     var model: String
         get() = store.getString("model", "auto")!!
         set(value) { store.edit().putString("model", value).apply() }
+    internal var translationSource:String?
+        get()=store.getString("translation_source",null)
+        set(value) { store.edit().putString("translation_source",value).apply() }
     var translationTarget:String
         get()=supportedLanguage(store.getString("translation_target","English")!!,"English")
         set(value) { store.edit().putString("translation_target",value).apply() }

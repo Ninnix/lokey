@@ -25,8 +25,8 @@ Use the red trash icon on an installed model’s card to remove its download. De
 
 Qwen ASR uses the recording language for Hindi and Spanish, and for Arabic and Mandarin when the Hexagon backend is active. Cohere uses the recording language as a hint when it supports that language and detects the language otherwise.
 
-With [TinyASR](BUILD.md#tinyasr) installed in the build, tap **Download** on
-**Models → Speak → TinyASR**. The first download includes the selected language
+Every build includes the [TinyASR runtime](BUILD.md#tinyasr). Tap **Download**
+under **Models → Speak → TinyASR**. The first download includes the selected language
 and languages inferred from the current layout and saved layout shortcuts.
 Automatic layouts follow the device language. Shared layouts use the selected
 language if it matches, otherwise their default language. If none are supported,
@@ -145,9 +145,11 @@ Downloads use Hugging Face or GitHub and may expose network metadata to the host
 
 ## Translation
 
-TinyTranslate uses the selected source and target from the [translation bar](KEYBOARD.md#clipboard-and-translation). A new draft starts with the language selected in Lokey. The keyboard remembers the destination. Changing either language invalidates the translation cache.
+TinyTranslate uses the source and target from the [translation bar](KEYBOARD.md#clipboard-and-translation). A new draft starts with the language selected in Lokey or, if you left that language out of your download, the first language you chose. The keyboard remembers the destination. Changing either language invalidates the translation cache.
 
-When the opening direction needs files, **Tools → Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate before reading any editor text. Tap **Download** to start. The requested direction uses a shared core, two vocabularies, a source encoder and a target decoder. English → Italian downloads 46.68 MB. Adding Italian → English uses another 14.50 MB. Other directions reuse installed files. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 39 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
+When the opening direction needs files, **Tools → Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate before reading any editor text. Tap **Download** to open the language picker. Select at least two languages and confirm the download. The picker shows the combined size of missing files. Each selected language works as both source and target. Tap **Languages** to add more later.
+
+The picker downloads a shared core plus a vocabulary, encoder and decoder for each language. English and Italian together need 61.18 MB. The translation bar can also download one direction at a time. English → Italian needs 46.68 MB and the reverse direction adds 14.50 MB. Other directions reuse installed files. The [pack manifest](../app/src/main/assets/tinytranslate.txt) covers all 39 catalog languages, including Filipino (`tl`). The APK includes the runtime and manifest only.
 
 Downloads from the [pinned TinyTranslate revision](https://github.com/dkaraush/tinytranslate/tree/7a5531ca12c0712394664dd7dc9f94d888c9a6c5) use the existing resumable queue. Lokey checks compressed size and SHA-256 before unpacking each file, then verifies installed size before renaming it. In Models, tap the **TinyTranslate** name to expand its details. Choose **Delete** and confirm to remove all TinyTranslate files, including partial downloads. The runtime and model packs are covered by the bundled Apache 2.0 notice. See the [OnePlus comparison](TINYTRANSLATE-BENCHMARK.md) for measurements and limitations.
 

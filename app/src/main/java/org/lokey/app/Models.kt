@@ -24,7 +24,7 @@ object Models {
     private val oldQwenFiles=listOf("Qwen3-ASR-0.6B-Q8_0.gguf","mmproj-Qwen3-ASR-0.6B-Q8_0.gguf")
     val tiny=Model("tinyasr","TinyASR","TinyLID chooses one enabled language per recording. Shared packs download once.","tinylid.bin",TinyAsr.source)
     val standardVoices=listOf(speech,qwenAsr,cohere)
-    val voices=if(BuildConfig.TINY_ASR) standardVoices+tiny else standardVoices
+    val voices=standardVoices+tiny
     fun downloadSize(context:Context,model:Model):String {
         if(model==tiny) return TinyAsr.downloadSize(context,TinyAsr.initial(context,Prefs(context)))
         val mb=if(model.bytes>0) (model.bytes+999999)/1000000 else when(model.id) { "parakeet" -> 418;"qwen_asr" -> 631;"cohere" -> 335;else -> return "" }
@@ -85,7 +85,7 @@ object Models {
     fun file(context: Context, model: Model) = File(directory(context), model.filename)
     fun deleting(model:Model)=Downloads.deleting("model:${model.id}")
     fun ready(context:Context,model:Model)=!deleting(model) && if(model==tiny)
-        BuildConfig.TINY_ASR && TinyAsr.ready(context)
+        TinyAsr.ready(context)
     else (listOf(model)+model.parts).all { installed(file(context,it),it.bytes) }
     fun installed(file:File,bytes:Long)=if(bytes>0) file.length()==bytes else file.length()>1024
     private fun downloadFiles(context:Context,model:Model):List<File> {

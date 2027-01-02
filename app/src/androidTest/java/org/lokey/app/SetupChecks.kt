@@ -19,8 +19,7 @@ import java.io.File
 import java.util.Locale
 
 object SetupChecks {
-    private val flagCounts=mapOf("gemma" to 39,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14)+
-        if(BuildConfig.TINY_ASR) mapOf("tinyasr" to 37) else emptyMap()
+    private val flagCounts=mapOf("gemma" to 39,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14,"tinyasr" to 37)
     private fun checkFlags(card:ViewGroup,id:String) {
         val label=card.context.tr("Supported languages")+" · "
         val strip=(0 until card.childCount).map(card::getChildAt).filterIsInstance<TextView>()

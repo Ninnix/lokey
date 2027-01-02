@@ -30,6 +30,7 @@ object Downloads {
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
     @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() && it!="model:lfm" }
     @Synchronized internal fun remove(context:Context,key:String,success:Boolean=false) {
+        if(key==TinyTranslate.key && success) TinyTranslate.completeSelection(context)
         if(key=="model:${Models.tiny.id}") {
             val prefs=Prefs(context)
             val codes=prefs.tinyRequest
@@ -141,14 +142,15 @@ class DownloadService:JobService() {
         private fun parts(key:String):List<Part> {
             val id=key.substringAfter(':')
             if(key==TinyTranslate.key) {
-                val pair=TinyTranslate.request(context)
-                return TinyTranslate.missing(context,pair).map { Part(it.url,it.file(context),pack=it) }
+                val packs=TinyTranslate.selection(context)?.let { TinyTranslate.required(context,it) }
+                    ?: TinyTranslate.required(context,TinyTranslate.request(context))
+                return packs.filterNot { it.installed(context) }.map { Part(it.url,it.file(context),pack=it) }
             }
             if(key.startsWith("model:")) {
                 if(id==Models.tiny.id) {
                     val prefs=Prefs(context)
                     val codes=prefs.tinyRequest.ifEmpty { prefs.tinyLanguages }
-                    check(BuildConfig.TINY_ASR && codes.isNotEmpty())
+                    check(codes.isNotEmpty())
                     return TinyAsr.missing(context,codes).map { Part(it.url,it.file(context),pack=it) }
                 }
                 val model=(Models.text+Models.voices+Models.qwenEncoder).first { it.id==id }

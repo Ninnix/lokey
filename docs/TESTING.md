@@ -399,14 +399,17 @@ locale and screen-awake setting. Keep the phone unlocked for these UI checks.
 The privacy check opens the policy through the Models screen, checks the
 packaged contact and content, and verifies that setup links to it as well.
 
-`modelui` checks that Translate follows Speak and uses the Telegram logo.
+`modelui` checks that TinyASR is present, Gemma's terms follow the card's
+expanded state, and TinyTranslate shows the language count and Telegram logo.
 With the Translate tool enabled and a missing language pair, it opens the
 tool from the keyboard preview, checks the card highlight and verifies
 that Download is visible and no transfer starts.
 
 `translationguide` opens the missing-pack route directly. It checks the
-requested language pair, scroll position and highlighted Download action
-without starting a transfer. The capture is saved as `files/translate-guided.png`.
+scroll position and highlighted Download action. On Android 10 and later
+it opens the picker, checks the initial pair, download size and minimum
+selection, then cancels without transferring data. The captures are saved
+as `files/translate-guided.png` and `files/translate-languages.png`.
 `modeldelete` also tests both predictor upgrades with a synthetic GGUF,
 including rejection of a same-size file with the wrong SHA-256.
 

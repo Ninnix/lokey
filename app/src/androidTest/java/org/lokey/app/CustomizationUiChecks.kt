@@ -330,7 +330,7 @@ object CustomizationUiChecks {
     fun translationGuide(test:Instrumentation,context:Context):JSONObject {
         val prefs=Prefs(context)
         val old=prefs.translationTarget
-        val from=ModelLanguages.selected(context,prefs).name
+        val from=Translation.initial(context,prefs).from
         val missing=Translation.languages(context).first { it!=from && TinyTranslate.files(context,Translation.Direction(from,it))==null }
         check(Downloads.state(context,TinyTranslate.key)?.active!=true)
         try {
@@ -347,15 +347,40 @@ object CustomizationUiChecks {
                     root.layout(0,0,display.widthPixels,display.heightPixels)
                     capture(root,"translate-guided")
                     failure=runCatching {
-                        val label="TinyTranslate · "+activity.tr(from)+" → "+activity.tr(missing)
+                        val label="TinyTranslate · "+activity.tr("%1\$s languages",ModelLanguages.all(context).size)
                         val summary=views(root).single { it.contentDescription==label }
                         val button=views(summary.parent as View).filterIsInstance<TextView>().single { it.text==activity.tr("Download") }
                         check(button.isEnabled && button.tag==true)
                         val rect=android.graphics.Rect()
                         check(button.getLocalVisibleRect(rect) && rect.height()==button.height)
+                        if(android.os.Build.VERSION.SDK_INT>=29) check(button.performClick())
                     }.exceptionOrNull()
                 }
                 failure?.let { throw it }
+                if(android.os.Build.VERSION.SDK_INT>=29) {
+                    test.waitForIdleSync()
+                    test.runOnMainSync {
+                        val root=android.view.inspector.WindowInspector.getGlobalWindowViews().single { root ->
+                            views(root).any { it is android.widget.ToggleButton }
+                        }
+                        val items=views(root)
+                        val toggles=items.filterIsInstance<android.widget.ToggleButton>()
+                        check(toggles.size==ModelLanguages.all(context).size)
+                        check(toggles.filter { it.isChecked }.map { it.contentDescription }.toSet()==setOf(activity.tr(from),activity.tr(missing)))
+                        val buttons=items.filterIsInstance<TextView>()
+                        val download=buttons.single { it.text==activity.tr("Download") }
+                        check(download.isEnabled && Downloads.state(context,TinyTranslate.key)?.active!=true)
+                        check(buttons.any { it.text==TinyTranslate.size(context,listOf(from,missing)) })
+                        capture(root,"translate-languages")
+                        val target=toggles.single { it.contentDescription==activity.tr(missing) }
+                        target.performClick()
+                        check(!download.isEnabled)
+                        target.performClick()
+                        toggles.first { !it.isChecked }.performClick()
+                        check(download.isEnabled && toggles.count { it.isChecked }==3)
+                        buttons.single { it.text==activity.tr("Cancel") }.performClick()
+                    }
+                }
                 check(Downloads.state(context,TinyTranslate.key)?.active!=true)
                 return JSONObject().put("direction","$from → $missing").put("highlighted",true).put("download_started",false)
             } finally { test.runOnMainSync { activity.finish() } }
@@ -368,8 +393,9 @@ object CustomizationUiChecks {
         val prefs=Prefs(context)
         val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
         val previousTarget=store.getString("translation_target",null)
-        val original=listOf("tiny_languages","tiny_request","setup_language","layout","quick_layouts").associateWith { store.getString(it,null) }
-        val tiny=BuildConfig.TINY_ASR && !Models.downloading(context,Models.tiny)
+        val original=listOf("tiny_languages","tiny_request","setup_language","layout","quick_layouts","model","speech_model")
+            .associateWith { store.getString(it,null) }
+        val tiny=!Models.downloading(context,Models.tiny)
         val grid=tiny && android.os.Build.VERSION.SDK_INT>=29 && TinyAsr.missing(context,listOf("it","en")).isEmpty()
         val first=tiny && !TinyAsr.installed(context)
         if(grid || first) {
@@ -385,16 +411,23 @@ object CustomizationUiChecks {
             val labels=views.filterIsInstance<TextView>().map { it.text.toString() }
             val buttons=views.filterIsInstance<TextView>().filter { it.contentDescription?.startsWith("Model action: ")==true }
             val actions=buttons.map { it.contentDescription.toString().removePrefix("Model action: ") }
-            val expected=setOf("gemma","qwen","parakeet","qwen_asr","cohere")+if(BuildConfig.TINY_ASR) setOf("tinyasr") else emptySet()
+            val expected=setOf("gemma","qwen","parakeet","qwen_asr","cohere","tinyasr")
             check(actions.toSet()==expected && actions.size==expected.size)
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
             check(labels.containsAll(listOf("Prediction","Speak","Translate","TinyTranslate","Models & inference credits")))
-            check("Gemma Terms of Use" in labels)
+            val gemma=views.single { it.contentDescription?.startsWith("Gemma 3 · ")==true }
+            val terms=views.filterIsInstance<TextView>().single { it.text=="Gemma Terms of Use" }
+            test.runOnMainSync {
+                check(!terms.isShown)
+                check(gemma.performClick() && terms.isShown && terms.isClickable)
+                check(gemma.performClick() && !terms.isShown)
+            }
             check(context.tr("Prediction · 0.8B · Base · Q4_K_M") in labels)
             check(ModelCredits.all.single { it.id=="qwen" }.format=="Q4_K_M")
             check(views.count { it.contentDescription?.toString()?.endsWith(" logo")==true }==actions.size+1)
-            val translate=views.single { it.contentDescription?.startsWith("TinyTranslate · ")==true }
+            val translationCount=context.tr("%1\$s languages",ModelLanguages.all(context).size)
+            val translate=views.single { it.contentDescription=="TinyTranslate · $translationCount" }
             check(CustomizationUiChecks.views(translate).any { it.contentDescription=="Telegram logo" })
             val card=translate.parent.parent as View
             val remove=views.single { it.contentDescription=="Delete TinyTranslate?" }
@@ -422,6 +455,11 @@ object CustomizationUiChecks {
                         check("CPU · IT, EN" in labels && manage.isShown)
                         tinyGrid(test,context,manage)
                         check(manage.isShown && page().filterIsInstance<TextView>().any { it.text=="CPU · ES" })
+                        val use=buttons.single { it.contentDescription=="Model action: tinyasr" }
+                        test.runOnMainSync {
+                            if(!use.isSelected) check(use.text=="Use model" && use.performClick())
+                            check(use.isSelected && Models.selectedVoice(context,prefs)==Models.tiny)
+                        }
                     } else if(first) {
                         val download=buttons.single { it.contentDescription=="Model action: tinyasr" }
                         check(!manage.isShown && download.text=="Download")
@@ -470,7 +508,7 @@ object CustomizationUiChecks {
                 val automatic=views.single { it.contentDescription=="Select automatic model" } as TextView
                 check(automatic.isSelected==(prefs.model=="auto"))
                 check(automatic.compoundDrawablesRelative[0]==null)
-                check("Download suggested model" !in labels)
+                check(page().filterIsInstance<TextView>().none { it.text=="Download suggested model" })
                 val selected=buttons.first { it.isSelected };val available=buttons.first { !it.isSelected }
                 check(selected.currentTextColor!=available.currentTextColor)
             }
@@ -501,7 +539,7 @@ object CustomizationUiChecks {
             test.runOnMainSync { collect(creditsActivity.window.decorView,providerLabels) }
             val people=listOf("The people behind Lokey.","Developer","Ninnix","Contributors","Federico (@federicoguastella0)","MXC48")
             check(providerLabels.windowed(people.size).contains(people))
-            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp","TinyTranslate")))
+            check(providerLabels.containsAll(listOf("Models","Inference","loina-core","llama.cpp","whisper.cpp","TinyASR","TinyTranslate")))
             check("Mechanical switch recordings" !in providerLabels)
             check("Model license" !in providerLabels)
             test.runOnMainSync {
@@ -543,7 +581,7 @@ object CustomizationUiChecks {
                 }
                 guidedModel(test,action)
             }
-            val from=ModelLanguages.selected(context,prefs).name
+            val from=Translation.initial(context,prefs).from
             val missing=Translation.languages(context).firstOrNull { it!=from && TinyTranslate.files(context,Translation.Direction(from,it))==null }
             val guide=missing!=null && prefs.toolEnabled("translate") && Downloads.state(context,TinyTranslate.key)?.active!=true
             if(guide) {
@@ -562,9 +600,9 @@ object CustomizationUiChecks {
                 test.waitForIdleSync();SystemClock.sleep(400)
                 lateinit var action:TextView
                 test.runOnMainSync {
-                    val summary=page().single { it.contentDescription=="TinyTranslate · $from → $missing" }
+                    val summary=page().single { it.contentDescription=="TinyTranslate · $translationCount" }
                     val header=CustomizationUiChecks.views(summary.parent as View).filterIsInstance<TextView>()
-                    check(header.any { it.text=="$from → $missing" })
+                    check(header.any { it.text==translationCount } && header.none { '→' in it.text })
                     action=header.single { it.text=="Download" }
                     check(action.isEnabled && action.tag==true)
                     capture(activity.window.decorView,"translate-guided")

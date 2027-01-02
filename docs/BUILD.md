@@ -16,6 +16,9 @@ git clone --filter=blob:none https://github.com/Loina-AI/llama.cpp.git
 git -C llama.cpp checkout f74878cc370328c0e3696b60c0ae799f6fc804d7
 git clone --filter=blob:none https://github.com/Loina-AI/whisper.cpp.git
 git -C whisper.cpp checkout c700fb6849f940ffc334899e34adf951f03bfa7b
+git clone --filter=blob:none --sparse https://github.com/dkaraush/tinyasr.git
+git -C tinyasr sparse-checkout set src include
+git -C tinyasr checkout c2e03f26442ab2e4b9e14c3919a85eede2f86d84
 git clone --filter=blob:none --sparse https://github.com/dkaraush/tinytranslate.git
 git -C tinytranslate sparse-checkout set src include
 git -C tinytranslate checkout 7a5531ca12c0712394664dd7dc9f94d888c9a6c5
@@ -78,20 +81,11 @@ For another runtime location, add `-PlokeyRuntimeRoot=/path/to/parent`. For a se
 
 ### TinyASR
 
-Gradle includes TinyASR when it finds `tinyasr/Cargo.toml` beside the other
-runtimes. For a separate checkout, pass `-PlokeyTinyAsr=/path/to/tinyasr`.
-Builds without that checkout keep the other three speech backends.
-Both Rust libraries use the same Android target.
+Every Lokey build requires TinyASR. Place it beside the other runtimes
+or pass `-PlokeyTinyAsr=/path/to/tinyasr`. CMake stops if the checkout
+is missing. Users download language weights in **Models → Speak**.
 The [pinned runtime](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84)
 uses Rust 2024 and has no Cargo dependencies. A sparse checkout avoids the model files.
-
-```sh
-git clone --filter=blob:none --sparse https://github.com/dkaraush/tinyasr.git ../tinyasr
-git -C ../tinyasr sparse-checkout set src include
-git -C ../tinyasr checkout c2e03f26442ab2e4b9e14c3919a85eede2f86d84
-rustup target add aarch64-linux-android
-./gradlew :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
-```
 
 CMake builds the release static library offline with `--features c-api`
 under the ABI build directory in `cargo/aarch64-linux-android/release`.

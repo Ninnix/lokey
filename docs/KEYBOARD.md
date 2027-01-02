@@ -148,7 +148,7 @@ Open **Your palette** to change the background, keys, accent or whole rows. Each
 
 Hold ?123 and choose Clipboard or Translate. Clipboard shows copied text directly: tap to paste, pin to keep, or delete a clip. Recent clips expire after one hour; pinned clips persist. Android copy actions populate history while Lokey can access the clipboard. Sensitive clips and private fields are excluded.
 
-If the starting language pair is missing, **Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate. Tap **Download**, then return to your app and choose **Translate** again.
+If the starting language pair is missing, **Translate** opens **Models → Translate** below **Speak** and highlights TinyTranslate. Tap **Download** to choose two or more languages. The picker shows the size of the missing packs. Confirm **Download** to translate in both directions between any of the selected languages. Once installed, tap **Languages** to add more. Return to your app and choose **Translate** again.
 
 Translate provides a source editor above predictions. Type, use suggestions, swipe, or dictate into that box. Lokey writes the translation into the external app’s text field. Once translation finishes, press **Enter** to keep the result and continue typing in the app with the keyboard open. This does not submit the field or add a new line.
 
@@ -156,7 +156,7 @@ Use the **Back** gesture or button to leave the source editor and keep typing or
 
 Selected external text becomes the initial source and only that selection is replaced. Without a selection, translation starts with an empty draft at the current caret. Moving the external cursor pauses insertion until Retry, so subsequent results cannot replace unrelated text. Closing the mode keeps the current translated text.
 
-Translate opens with your Lokey language as the source, for example **English (Auto) → Italian**. Auto follows your language choice in Lokey. If you have no saved choice, it uses the device language when available and English otherwise. A new draft starts with the saved target or, if that matches your source, Italian for English and English for other languages.
+Translate opens with your Lokey language as the source when you include it in the download. Otherwise it starts with the first language you selected and keeps your keyboard language unchanged. Auto follows your language choice in Lokey. A new draft starts with the saved target or, if that matches your source, Italian for English and English for other languages.
 
 Tap **Swap languages** between the two names to reverse the direction for this draft. Lokey keeps your source text and translates it again. Swapping leaves your saved language choices unchanged.
 

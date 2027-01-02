@@ -11,7 +11,6 @@ import kotlin.concurrent.thread
 
 internal object TinyAsrChecks {
     fun run(test:Instrumentation,context:Context):JSONObject {
-        check(BuildConfig.TINY_ASR)
         val prefs=Prefs(context)
         val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
         val original=listOf("tiny_languages","tiny_request","setup_language","layout","quick_layouts").associateWith { store.getString(it,null) }

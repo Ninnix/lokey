@@ -13,8 +13,7 @@ val hexagonSdk=providers.gradleProperty("lokeyHexagonSdk").orNull
 val dotprod=providers.gradleProperty("lokeyDotprod").getOrElse("true").toBoolean()
 val runtimeRoot=rootProject.file(providers.gradleProperty("lokeyRuntimeRoot").getOrElse(".."))
 val tinyTranslate=providers.gradleProperty("lokeyTinyTranslate").orNull ?: runtimeRoot.resolve("tinytranslate").absolutePath
-val tinyAsr=providers.gradleProperty("lokeyTinyAsr").orNull
-    ?: runtimeRoot.resolve("tinyasr").takeIf { it.resolve("Cargo.toml").isFile }?.absolutePath
+val tinyAsr=providers.gradleProperty("lokeyTinyAsr").getOrElse(runtimeRoot.resolve("tinyasr").absolutePath)
 val swipeAssets=layout.buildDirectory.dir("generated/swipeAssets")
 val prepareSwipe=tasks.register<Exec>("prepareSwipe") {
     inputs.files(rootProject.file("tools/prepare-swipe.py"),file("src/main/assets/swipe-words/sources.json"))
@@ -69,7 +68,6 @@ android {
         versionName = "0.1.18"
         testInstrumentationRunner = "org.lokey.app.KeyboardTest"
         buildConfigField("boolean","DOTPROD",dotprod.toString())
-        buildConfigField("boolean","TINY_ASR",(tinyAsr!=null).toString())
         // Lokey ships only the ARM64 inference runtimes.
         //noinspection ChromeOsAbiSupport
         ndk { abiFilters += "arm64-v8a" }
@@ -79,7 +77,7 @@ android {
             if(dotprod) arguments += "-DLOKEY_DOTPROD=ON"
             providers.gradleProperty("lokeyRuntimeRoot").orNull?.let { arguments += "-DLOKEY_RUNTIME_ROOT=$it" }
             arguments += "-DLOKEY_TINYTRANSLATE="+rootProject.file(tinyTranslate).absolutePath
-            tinyAsr?.let { arguments += "-DLOKEY_TINYASR="+rootProject.file(it).absolutePath }
+            arguments += "-DLOKEY_TINYASR="+rootProject.file(tinyAsr).absolutePath
             targets += "lokey"
             if(hexagonSdk!=null) {
                 arguments += listOf("-DLOKEY_HEXAGON=ON","-DHEXAGON_SDK_ROOT=$hexagonSdk","-DPREBUILT_LIB_DIR=android_aarch64",

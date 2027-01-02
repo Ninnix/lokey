@@ -26,12 +26,27 @@ internal object TinyTranslate {
         }
     }
 
+    private fun code(name:String)=LanguageLayouts.all.getValue(name).code.let { if(it=="fil") "tl" else it }
+
     fun required(context:Context,pair:Translation.Direction):List<ModelPack> {
-        fun code(name:String)=LanguageLayouts.all.getValue(name).code.let { if(it=="fil") "tl" else it }
         val a=code(pair.from);val b=code(pair.target)
         require(a!=b)
         val packs=catalog(context)
         return listOf("core",a,a+"_in",b,b+"_out").map(packs::getValue)
+    }
+
+    // The model picker installs both directions. The keyboard can still add just one.
+    fun required(context:Context,languages:List<String>):List<ModelPack> {
+        val packs=catalog(context)
+        return buildList {
+            add(packs.getValue("core"))
+            for(name in languages.distinct()) {
+                val code=code(name)
+                add(packs.getValue(code))
+                add(packs.getValue(code+"_in"))
+                add(packs.getValue(code+"_out"))
+            }
+        }
     }
 
     fun missing(context:Context,pair:Translation.Direction)=required(context,pair).filterNot { it.installed(context) }
@@ -42,22 +57,46 @@ internal object TinyTranslate {
         return if(packs.all { it.installed(context) }) packs.map { it.file(context) } else null
     }
 
-    fun size(context:Context,pair:Translation.Direction):String {
-        val bytes=missing(context,pair).sumOf { it.bytes }
+    fun size(context:Context,pair:Translation.Direction)=size(context,missing(context,pair).sumOf { it.bytes })
+
+    fun size(context:Context,languages:List<String>)=size(context,required(context,languages).sumOf { if(it.installed(context)) 0L else it.bytes })
+
+    private fun size(context:Context,bytes:Long):String {
         return if(bytes==0L) "" else context.tr("~%1\$d MB",(bytes+999999)/1000000)
     }
 
-    // Only the two catalog names survive a job restart. Never store the editor text.
+    // Persist catalog names only. Older queued jobs contain one directional pair.
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
+    fun selection(context:Context)=store(context).getString("$key.languages",null)?.split('|')
+    fun choices(context:Context,pair:Translation.Direction)=
+        selection(context)?.takeIf { pair.from in it && pair.target in it } ?: listOf(pair.from,pair.target)
     fun request(context:Context):Translation.Direction {
         val (from,to)=store(context).getString(key,null)!!.split('|')
         return Translation.Direction(from,to)
     }
 
+    fun download(context:Context,languages:List<String>) {
+        val names=languages.distinct()
+        if(names.size<2 || Downloads.deleting(key) || Downloads.state(context,key)?.active==true) return
+        store(context).edit().remove(key).putString("$key.languages",names.joinToString("|")).apply()
+        if(required(context,names).all { it.installed(context) }) completeSelection(context)
+        else Downloads.start(context,key)
+    }
+
+    fun completeSelection(context:Context) {
+        val names=selection(context) ?: return
+        val prefs=Prefs(context)
+        val primary=ModelLanguages.selected(context,prefs).name
+        val from=if(primary in names) primary else names.first()
+        prefs.translationSource=from.takeUnless { it==primary }
+        if(prefs.translationTarget !in names || prefs.translationTarget==from)
+            prefs.translationTarget=names.first { it!=from }
+    }
+
     fun download(context:Context,pair:Translation.Direction,complete:(String?)->Unit={}) {
         if(Downloads.deleting(key) || Downloads.state(context,key)?.active==true) return
         if(missing(context,pair).isEmpty()) { complete(null);return }
-        store(context).edit().putString(key,pair.from+"|"+pair.target).apply()
+        store(context).edit().remove("$key.languages").putString(key,pair.from+"|"+pair.target).apply()
         Downloads.start(context,key,complete)
     }
 
@@ -73,7 +112,10 @@ internal object TinyTranslate {
             }.getOrDefault(false)
             Handler(Looper.getMainLooper()).post {
                 Downloads.finishDelete(keys)
-                store(context).edit().remove(key).apply()
+                if(success) {
+                    store(context).edit().remove(key).remove("$key.languages").apply()
+                    Prefs(context).translationSource=null
+                }
                 complete(success)
             }
         }

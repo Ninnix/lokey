@@ -1034,7 +1034,20 @@ class MainActivity : Activity() {
         }
         modelPulse=pulse;pulse.start()
     }
-    private fun tinyLanguages(languages:List<ModelLanguages.Language>) {
+    private fun tinyLanguages(languages:List<ModelLanguages.Language>,translate:Boolean=false) {
+        fun id(language:ModelLanguages.Language)=if(translate) language.name else language.base
+        val enabled:MutableSet<String>
+        val local:Set<String>
+        if(translate) {
+            val pair=Translation.initial(this,prefs)
+            enabled=TinyTranslate.choices(this,pair).toMutableSet()
+            local=languages.map { it.name }.filter { name ->
+                TinyTranslate.required(this,listOf(name)).all { it.installed(this) }
+            }.toSet()
+        } else {
+            enabled=prefs.tinyLanguages.ifEmpty { TinyAsr.initial(this,prefs) }.toMutableSet()
+            local=TinyAsr.files.filter { it.installed(this) }.flatMap { it.languages }.toSet()
+        }
         val count=text("",13f,muted)
         val download=text("",13f,muted)
         val status=LinearLayout(this).apply {
@@ -1043,35 +1056,38 @@ class MainActivity : Activity() {
             addView(download)
             setPadding(0,0,0,dp(6))
         }
-        val sheet=EditorSheet(this,prefs,"TinyASR · "+tr("Languages"),status)
-        val enabled=prefs.tinyLanguages.ifEmpty { TinyAsr.initial(this,prefs) }.toMutableSet()
-        val local=TinyAsr.files.filter { it.installed(this) }.flatMap { it.languages }.toSet()
+        val title=if(translate) "TinyTranslate" else "TinyASR"
+        val sheet=EditorSheet(this,prefs,title+" · "+tr("Languages"),status)
         sheet.action(tr("Cancel")) { sheet.dismiss() }
         val apply=sheet.action("",true) {
-            if(Models.downloading(this,Models.tiny) || Models.deleting(Models.tiny)) return@action
             sheet.dismiss()
-            TinyAsr.enable(applicationContext,enabled.toList())
+            if(translate) TinyTranslate.download(applicationContext,enabled.toList())
+            else TinyAsr.enable(applicationContext,enabled.toList())
             refresh()
         }
         fun update() {
             count.text=tr("Selected")+"  "+enabled.size+" / "+languages.size
-            apply.isEnabled=enabled.isNotEmpty()
+            apply.isEnabled=enabled.size >= (if(translate) 2 else 1)
             apply.alpha=if(apply.isEnabled) 1f else .45f
-            val size=TinyAsr.downloadSize(this,enabled.toList())
+            val size=when {
+                !apply.isEnabled -> ""
+                translate -> TinyTranslate.size(this,enabled.toList())
+                else -> TinyAsr.downloadSize(this,enabled.toList())
+            }
             download.text=size
-            apply.text=tr(if(size.isEmpty()) "Save" else "Download")
+            apply.text=tr(if(apply.isEnabled && size.isEmpty()) "Save" else "Download")
         }
         val config=resources.configuration
         val columns=((config.screenWidthDp-56)/(98*config.fontScale)).toInt().coerceIn(1,6)
         val collator=java.text.Collator.getInstance(uiLocale())
-        val sorted=languages.sortedWith(compareBy<ModelLanguages.Language> { it.base !in enabled }
+        val sorted=languages.sortedWith(compareBy<ModelLanguages.Language> { id(it) !in enabled }
             .thenComparator { a,b -> collator.compare(tr(a.name),tr(b.name)) })
         for(group in sorted.chunked(columns)) {
             val row=LinearLayout(this)
             for(i in 0 until columns) {
                 val language=group.getOrNull(i)
                 val cell=if(language==null) View(this) else FrameLayout(this).apply {
-                    val code=language.base
+                    val code=id(language)
                     val flag=language.flag()
                     val label=SpannableString(flag+"\n"+tr(language.name)).apply {
                         setSpan(RelativeSizeSpan(1.7f),0,flag.length,0)
@@ -1147,12 +1163,13 @@ class MainActivity : Activity() {
     }
     private fun translationCard(guided:Boolean):LinearLayout {
         val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
-        val detail=text("",12f,muted).apply { setPadding(0,dp(3),0,0) }
+        val languages=ModelLanguages.all(this)
+        val detail=text(tr("%1\$s languages",languages.size),12f,muted).apply { setPadding(0,dp(3),0,0) }
         val progress=DownloadProgress(this,accent,muted,compact=true)
         val key=TinyTranslate.key
         val action=button(tr("Download")) {
             if(Downloads.state(this,key)?.active==true) Downloads.cancel(this,key)
-            else TinyTranslate.download(applicationContext,Translation.initial(this,prefs))
+            else tinyLanguages(languages,translate=true)
             refresh()
         }.apply {
             minHeight=dp(48);minWidth=dp(84);maxWidth=dp(124);textSize=13f
@@ -1175,41 +1192,35 @@ class MainActivity : Activity() {
                 }
             }
         }
-        val languages=ModelLanguages.all(this)
         val details=vertical().apply {
             visibility=View.GONE
             addView(modelLanguageFlags(languages).apply { setPadding(0,dp(10),0,dp(10)) })
             addView(View(this@MainActivity).apply { setBackgroundColor(if(prefs.appLight) surface else control) },-1,dp(1))
             addView(LinearLayout(this@MainActivity).apply {
                 gravity=Gravity.CENTER_VERTICAL;minimumHeight=dp(40)
-                addView(text(tr("%1\$s languages",languages.size)+" · GitHub",13f,muted),LinearLayout.LayoutParams(0,-2,1f))
+                addView(text("GitHub",13f,muted),LinearLayout.LayoutParams(0,-2,1f))
                 addView(remove)
             })
         }
-        val summary=modelHeader(box,"tinytranslate","TinyTranslate",detail,action,details)
+        modelHeader(box,"tinytranslate","TinyTranslate",detail,action,details)
         box.addView(progress)
         updates.add {
             val state=Downloads.state(this,key)
             val active=state?.active==true
-            val pair=if(active) TinyTranslate.request(this) else Translation.initial(this,prefs)
-            val size=TinyTranslate.size(this,pair)
-            val ready=size.isEmpty()
+            val pair=Translation.initial(this,prefs)
+            val ready=TinyTranslate.files(this,pair)!=null
             if(box.isActivated && (active || ready || Downloads.deleting(key))) modelPulse?.cancel()
-            val label=tr(pair.from)+" → "+tr(pair.target)
-            if(detail.text!=label) {
-                detail.text=label
-                summary.contentDescription="TinyTranslate · "+label
-            }
-            action.isEnabled=!ready && !Downloads.deleting(key)
+            action.isEnabled=!Downloads.deleting(key)
             modelAction(action,when {
                 active -> tr("Cancel download")
-                ready -> tr("Selected")
+                ready -> tr("Languages")
                 else -> tr("Download")
             },ready && !active,primary=guided && !active && action.isEnabled)
             progress.visibility=if(active || !ready) View.VISIBLE else View.GONE
             if(progress.visibility==View.VISIBLE) {
                 val idle=!active && state?.message?.startsWith("Download failed")!=true
                 progress.setPaddingRelative(if(idle) dp(41) else 0,0,0,0)
+                val size=if(idle) TinyTranslate.size(this,TinyTranslate.choices(this,pair)) else ""
                 progress.update(if(idle) null else state,"$size · GitHub")
             }
             remove.visibility=if(!active && TinyTranslate.directory(this).isDirectory) View.VISIBLE else View.GONE
@@ -1250,9 +1261,9 @@ class MainActivity : Activity() {
             visibility=View.GONE
             addView(text(tr(model.detail),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             addView(modelLanguageFlags(languages))
+            if(model.id=="gemma") addView(ModelCredits.gemmaTerms(this@MainActivity,prefs,if(prefs.appLight) Color.rgb(193,67,0) else accent))
         }
         val summary=modelHeader(box,model.id,model.title,subtitle,action,details)
-        if(model.id=="gemma") box.addView(ModelCredits.gemmaTerms(this,prefs,if(prefs.appLight) Color.rgb(193,67,0) else accent))
         val red=if(prefs.appLight) 0xffb3261e.toInt() else 0xfff05c5e.toInt()
         val delete=ImageButton(this).apply {
             setImageDrawable(FeelIcon(FeelIcon.Kind.Trash,dp(18),red))

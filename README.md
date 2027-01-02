@@ -73,7 +73,8 @@ remain separate choices. See [supported languages](docs/LANGUAGES.md).
 | --- | --- | --- |
 | [Gemma 3 270M Base Q8_0](https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF) | Prediction and autocorrection | 292 MB |
 | [Qwen3.5 0.8B Base GSQ-RCO Q4_K_M](https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF) | Prediction and autocorrection | 535 MB |
-| TinyTranslate | Translation in 39 languages | 47 MB English → Italian, 62 MB both ways |
+| TinyTranslate | Translation in 39 languages | Varies by language, about 62 MB for two |
+| TinyASR | Dictation in 37 languages | 39 MB for English, Spanish, Italian and Portuguese together |
 | Parakeet v3 · 0.6B | Dictation in 25 languages | 418 MB |
 | Qwen3 ASR · 0.6B | Dictation in 30 languages | 631 MB download, including its encoder |
 | Cohere Transcribe 2 Nano · 456M | Dictation in 14 languages | 335 MB |
@@ -82,8 +83,10 @@ Automatic prefers Gemma on CPU and Qwen with supported Hexagon acceleration.
 You can choose either predictor under **Models → Prediction**. Upgrading from
 the older Instruct models requires a new download.
 
-Translation requires TinyTranslate. If you switch languages during a draft,
-the translation bar offers to download the missing files for that direction.
+Translation requires TinyTranslate. Choose at least two languages on the first
+download. You can translate both ways between the languages you choose.
+If you switch languages during a draft, the translation bar offers to
+download the missing files for that direction.
 Translation resumes when the files are ready.
 
 [MODELS.md](docs/MODELS.md) explains selection, formats, memory reuse and limits.
@@ -135,6 +138,7 @@ Thanks to [MXC48](https://github.com/MXC48) for improving the French AZERTY layo
 
 Lokey uses [Loina core](https://github.com/Loina-AI/loina-core),
 [llama.cpp](https://github.com/Loina-AI/llama.cpp),
+[TinyASR](https://github.com/dkaraush/tinyasr),
 [TinyTranslate](https://github.com/dkaraush/tinytranslate) and
 [whisper.cpp](https://github.com/Loina-AI/whisper.cpp).
 Their exact revisions are pinned in [runtimes.json](runtimes.json).

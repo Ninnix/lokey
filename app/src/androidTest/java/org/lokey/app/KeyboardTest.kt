@@ -1460,8 +1460,8 @@ class KeyboardTest : Instrumentation() {
                 runOnMainSync { activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java).showSoftInput(input,0) }
                 action("?123",android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);action("Translate")
                 awaitFocus(activity,"TinyTranslate download") {
-                    all(activity.window.decorView).filterIsInstance<android.widget.TextView>().any {
-                        it.text=="Italian → $missing" && it.getLocalVisibleRect(android.graphics.Rect())
+                    all(activity.window.decorView).any {
+                        it.contentDescription?.startsWith("TinyTranslate · ")==true && it.getLocalVisibleRect(android.graphics.Rect())
                     }
                 }
                 check(value()==before && Downloads.state(targetContext,TinyTranslate.key)?.active!=true)

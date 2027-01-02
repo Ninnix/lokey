@@ -58,7 +58,7 @@ internal object TinyAsr {
 
     fun enable(context:Context,codes:List<String>,progress:(String)->Unit={}) {
         val model=Models.tiny
-        if(!BuildConfig.TINY_ASR || codes.isEmpty() || Models.deleting(model) || Models.downloading(context,model)) return
+        if(codes.isEmpty() || Models.deleting(model) || Models.downloading(context,model)) return
         val prefs=Prefs(context)
         if(missing(context,codes).isEmpty()) {
             Downloads.states.remove("model:${model.id}")

@@ -43,17 +43,12 @@ target_include_directories(lokey PRIVATE "${LOKEY_RUNTIME_ROOT}/llama.cpp/includ
 target_link_libraries(lokey PRIVATE loina-core llama parakeet mtmd log m)
 target_link_options(lokey PRIVATE "-Wl,-z,max-page-size=16384")
 function(lokey_rust name path)
-    if(NOT path)
-        return()
-    endif()
     find_program(CARGO cargo REQUIRED)
     string(TOUPPER "${name}" feature)
     set(target aarch64-linux-android)
     set(lib "${CMAKE_CURRENT_BINARY_DIR}/cargo/${target}/release/lib${name}.a")
     # Keep std in separate archive members so the linker pulls it in only once.
-    if(LOKEY_TINYASR AND LOKEY_TINYTRANSLATE)
-        set(profile CARGO_PROFILE_RELEASE_LTO=off)
-    endif()
+    set(profile CARGO_PROFILE_RELEASE_LTO=off)
     file(GLOB_RECURSE sources CONFIGURE_DEPENDS "${path}/src/*.rs")
     add_custom_command(OUTPUT "${lib}"
         COMMAND "${CMAKE_COMMAND}" -E env ${profile} "${CARGO}" rustc --offline --release --lib --crate-type staticlib
@@ -69,6 +64,9 @@ function(lokey_rust name path)
     target_link_options(lokey PRIVATE "-Wl,--exclude-libs,lib${name}.a")
 endfunction()
 
+if(NOT EXISTS "${LOKEY_TINYASR}/Cargo.toml")
+    message(FATAL_ERROR "TinyASR checkout missing. See docs/BUILD.md or set -PlokeyTinyAsr=/path/to/tinyasr")
+endif()
 if(NOT EXISTS "${LOKEY_TINYTRANSLATE}/Cargo.toml")
     message(FATAL_ERROR "TinyTranslate checkout missing. See docs/BUILD.md or set -PlokeyTinyTranslate=/path/to/tinytranslate")
 endif()

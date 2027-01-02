@@ -76,9 +76,10 @@ class Translation(private val context:Context) {
     fun close() { cancel();worker.execute { if(loaded.isNotEmpty()) Native.closeTranslator() };worker.shutdown() }
     companion object {
         fun initial(context:Context,prefs:Prefs):Direction {
-            val from=ModelLanguages.selected(context,prefs).name
+            val primary=ModelLanguages.selected(context,prefs).name
+            val from=prefs.translationSource ?: primary
             val target=prefs.translationTarget.takeUnless { it==from } ?: if(from=="English") "Italian" else "English"
-            return Direction(from,target)
+            return Direction(from,target,from==primary)
         }
 
         fun languages(context:Context)=context.assets.open("translation-languages.txt").bufferedReader().useLines { rows -> rows.filter { it.isNotBlank() && !it.startsWith('#') }.toList() }

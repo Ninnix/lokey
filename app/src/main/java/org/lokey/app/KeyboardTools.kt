@@ -147,11 +147,13 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val 
         this.result=result
         val state=if(size.isEmpty()) null else Downloads.state(context,TinyTranslate.key)
         val active=state?.active==true
-        val other=if(active) TinyTranslate.request(context).takeIf { it.from!=pair.from || it.target!=pair.target } else null
-        download.isEnabled=other==null && !Downloads.deleting(TinyTranslate.key)
+        val selection=if(active) TinyTranslate.selection(context) else null
+        val other=if(active && selection==null) TinyTranslate.request(context).takeIf { it.from!=pair.from || it.target!=pair.target } else null
+        val waiting=other!=null || selection!=null && (pair.from !in selection || pair.target !in selection)
+        download.isEnabled=!waiting && !Downloads.deleting(TinyTranslate.key)
         download.visibility=if(size.isEmpty()) GONE else VISIBLE
         download.text=when {
-            other!=null -> context.tr("Downloading…")
+            waiting -> context.tr("Downloading…")
             active -> context.tr("Cancel")
             else -> context.tr("Download")+" "+size
         }

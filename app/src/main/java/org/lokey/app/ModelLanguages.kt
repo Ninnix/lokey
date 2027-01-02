@@ -22,7 +22,7 @@ object ModelLanguages {
             "parakeet" -> parakeet
             "qwen_asr" -> qwenVoice
             "cohere" -> cohere
-            "tinyasr" -> BuildConfig.TINY_ASR && TinyAsr.supports(base)
+            "tinyasr" -> TinyAsr.supports(base)
             else -> false
         }
         val voiceModel get()=when { parakeet -> "parakeet";qwenVoice -> "qwen_asr";else -> null }

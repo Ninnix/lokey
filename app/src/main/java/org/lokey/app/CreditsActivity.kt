@@ -96,7 +96,7 @@ class CreditsActivity:AppScreen() {
             link(tr("Source at this revision"),runtime.getString("url")+"/tree/"+runtime.getString("revision"))
             notice(tr("License & contributor notices"),"licenses/tinytranslate.txt")
         }
-        if(BuildConfig.TINY_ASR) inference.disclosure("TinyASR","Apache 2.0") {
+        inference.disclosure("TinyASR","Apache 2.0") {
             val runtime=runtimes.getJSONObject("tinyasr")
             link(tr("Source at this revision"),runtime.getString("url")+"/tree/"+runtime.getString("revision"))
             notice(tr("License & contributor notices"),"licenses/tinyasr.txt")
