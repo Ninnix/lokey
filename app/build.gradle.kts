@@ -64,8 +64,8 @@ android {
         applicationId = "org.lokey.app"
         minSdk = 28
         targetSdk = 37
-        versionCode = 19
-        versionName = "0.1.18"
+        versionCode = 20
+        versionName = "0.1.19"
         testInstrumentationRunner = "org.lokey.app.KeyboardTest"
         buildConfigField("boolean","DOTPROD",dotprod.toString())
         // Lokey ships only the ARM64 inference runtimes.
