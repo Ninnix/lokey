@@ -71,18 +71,20 @@ remain separate choices. See [supported languages](docs/LANGUAGES.md).
 
 | Model | Use | Approximate download |
 | --- | --- | --- |
-| LFM 2.5 · 350M | Prediction, autocorrection and fallback translation | 230 MB |
-| Qwen 3.5 · 0.8B | Prediction, autocorrection and fallback translation | 533 MB |
-| TinyTranslate | Default translator for 39 languages | 47 MB English → Italian, 62 MB both ways |
+| [Gemma 3 270M Base Q8_0](https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF) | Prediction and autocorrection | 292 MB |
+| [Qwen3.5 0.8B Base GSQ-RCO Q4_K_M](https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF) | Prediction and autocorrection | 535 MB |
+| TinyTranslate | Translation in 39 languages | 47 MB English → Italian, 62 MB both ways |
 | Parakeet v3 · 0.6B | Dictation in 25 languages | 418 MB |
 | Qwen3 ASR · 0.6B | Dictation in 30 languages | 631 MB download, including its encoder |
 | Cohere Transcribe 2 Nano · 456M | Dictation in 14 languages | 335 MB |
 
-TinyTranslate runs independently of the text and speech models. If you switch
-languages during a draft, an installed LFM or Qwen can translate offline
-while you get the new packs. Automatic chooses text and speech models for your language and hardware.
-Supported Qualcomm Hexagon devices can use the NPU; CPU execution remains
-available. Model files are downloaded separately from the app.
+Automatic prefers Gemma on CPU and Qwen with supported Hexagon acceleration.
+You can choose either predictor under **Models → Prediction**. Upgrading from
+the older Instruct models requires a new download.
+
+Translation requires TinyTranslate. If you switch languages during a draft,
+the translation bar offers to download the missing files for that direction.
+Translation resumes when the files are ready.
 
 [MODELS.md](docs/MODELS.md) explains selection, formats, memory reuse and limits.
 

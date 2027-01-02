@@ -153,7 +153,6 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val 
         download.text=when {
             other!=null -> context.tr("Downloading…")
             active -> context.tr("Cancel")
-            result.engine.isNotEmpty() -> "↓ TinyTranslate · $size"
             else -> context.tr("Download")+" "+size
         }
         download.contentDescription=if(active) download.text.toString()+" · TinyTranslate" else context.tr("Download")+" TinyTranslate · "+size
@@ -163,7 +162,7 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,private val 
             active -> "TinyTranslate · "+context.tr(state.message)
             state?.message?.startsWith("Download failed")==true -> context.tr("Download failed")
             result.busy -> context.tr("Translating…")
-            size.isNotEmpty() -> result.engine.ifEmpty { "TinyTranslate · GitHub" }
+            size.isNotEmpty() -> "TinyTranslate · GitHub"
             else -> "TinyTranslate · "+context.tr("Translation appears in your app")
         }
         retryButton.visibility=if(result.error!=null) VISIBLE else GONE

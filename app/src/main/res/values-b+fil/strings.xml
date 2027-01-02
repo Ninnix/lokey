@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 wika, kabilang ang Chinese at Arabic"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · pagdidikta sa device"</string>
     <string name="ui_cohere_dictation">"456M · pagdidikta sa device sa 14 na wika"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · pagmumungkahi ng salita at pagsasalin"</string>
     <string name="ui_1_enable_lokey">"1 Paganahin ang Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey ay pinagana ✓"</string>
     <string name="ui_2_choose_lokey">"2 Piliin ang Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey ang napili ✓"</string>
     <string name="ui_2_models">"2 modelo"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · maliit na modelo para sa mga mungkahi at pagsasalin"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 na wika na sakop ng Parakeet v3 o Qwen3 ASR. Ang pagkakaroon ng keyboard ay ipinapakita nang hiwalay."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Isang malutong na pag-click at isang natatanging pagbabalik."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Isang matatag, makapal na click-bar snap na may mapagpasyang landing."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Mga tuldik"</string>
     <string name="ui_adaptive_letter_sizes">"Mga adaptive na laki ng titik"</string>
     <string name="ui_add_1_s_in_lokey_models">"Magdagdag ng %1$s sa Lokey → Mga Modelo"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Para magsalin, magdagdag ng modelo ng teksto sa Lokey → Mga modelo."</string>
     <string name="ui_add_key">"Magdagdag ng keyboard key"</string>
     <string name="ui_add_key_to_row_1_s">"Magdagdag ng keyboard key sa row %1$s"</string>
     <string name="ui_add_row">"Magdagdag ng hilera"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Hindi ma-load ang %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Hindi ma-load ang %1$s para sa pagsasalin."</string>
     <string name="ui_could_not_open_image">"Hindi mabuksan ang larawan"</string>
-    <string name="ui_could_not_prepare_translation">"Hindi makapaghanda ng pagsasalin"</string>
     <string name="ui_could_not_restore_image">"Hindi maibalik ang larawan"</string>
     <string name="ui_could_not_save_design">"Hindi ma-save ang disenyo"</string>
     <string name="ui_could_not_save_download">"Hindi ma-save ang pag-download"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Teksto · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Ang mga tao sa likod ng Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Ang napiling modelo ng teksto ay humahawak ng hula, autocorrection at pagsasalin."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Hindi sinusuportahan ng app na ito ang pag-edit ng pagsasalin"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Tinatanggal nito ang lahat ng key ng keyboard nito. Nalalapat ang mga pagbabago kapag nag-save ka."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamese"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Lumalabas ang pagsasalin sa iyong app"</string>
     <string name="ui_translation_failed_try_again">"Nabigo ang pagsasalin. Subukan muli."</string>
     <string name="ui_translation_is_too_long">"Masyadong mahaba ang pagsasalin"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Masyadong mahaba ang pagsasalin; pumili ng mas maikling sipi"</string>
     <string name="ui_translation_source">"Tekstong isasalin"</string>
     <string name="ui_translation_status">"Katayuan ng pagsasalin"</string>
     <string name="ui_truncated_mp3_frame">"Pinutol na MP3 frame"</string>

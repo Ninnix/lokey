@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30种语言，包括中文和阿拉伯文"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · 设备端语音输入"</string>
     <string name="ui_cohere_dictation">"456M · 设备端语音输入，支持 14 种语言"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · 文本预测与翻译"</string>
     <string name="ui_1_enable_lokey">"1 使能Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey 使能 ✓"</string>
     <string name="ui_2_choose_lokey">"2选择Lokey"</string>
     <string name="ui_2_lokey_is_selected">"选择2 Lokey ✓"</string>
     <string name="ui_2_models">"2个型号"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · 轻量级文本预测与翻译"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"Parakeet v3或Qwen3 ASR覆盖39种语言。键盘可用性单独显示。"</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"清脆的咔哒声和明显的返回。"</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"牢固、厚实的点击杆卡扣具有决定性的着陆。"</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"附加符号"</string>
     <string name="ui_adaptive_letter_sizes">"自适应字母大小"</string>
     <string name="ui_add_1_s_in_lokey_models">"在Lokey→型号中添加%1$s"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"如需翻译，请在“Lokey → 模型”中添加文本模型。"</string>
     <string name="ui_add_key">"添加键盘按键"</string>
     <string name="ui_add_key_to_row_1_s">"将键盘按键添加到行%1$s"</string>
     <string name="ui_add_row">"添加行"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"无法加载%1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"无法加载 %1$s 进行翻译。"</string>
     <string name="ui_could_not_open_image">"无法打开图像"</string>
-    <string name="ui_could_not_prepare_translation">"无法准备翻译"</string>
     <string name="ui_could_not_restore_image">"无法恢复图像"</string>
     <string name="ui_could_not_save_design">"无法保存设计"</string>
     <string name="ui_could_not_save_download">"无法保存下载"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"正文·%1$s"</string>
     <string name="ui_thai_kedmanee">"泰国克德曼尼"</string>
     <string name="ui_the_people_behind_lokey">"Lokey背后的人。"</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"所选择的文本模型处理预测、自动校正和翻译。"</string>
     <string name="ui_this_app_does_not_support_translation_editing">"该应用程序不支持翻译编辑"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"这移除了其所有键盘按键。保存时更改将生效。"</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt·越南语"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"翻译出现在您的应用程序中"</string>
     <string name="ui_translation_failed_try_again">"翻译失败。再试一次。"</string>
     <string name="ui_translation_is_too_long">"翻译太长"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"翻译过长；选择较短的段落"</string>
     <string name="ui_translation_source">"原文"</string>
     <string name="ui_translation_status">"翻译状态"</string>
     <string name="ui_truncated_mp3_frame">"截断的MP3帧"</string>

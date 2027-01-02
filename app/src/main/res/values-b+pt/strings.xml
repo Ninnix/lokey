@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 idiomas, incluindo chinês e árabe"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · ditado no dispositivo"</string>
     <string name="ui_cohere_dictation">"456M · ditado no dispositivo em 14 idiomas"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · previsão e tradução de texto"</string>
     <string name="ui_1_enable_lokey">"1 Habilitar Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey está habilitado ✓"</string>
     <string name="ui_2_choose_lokey">"2 Escolha Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey é selecionado ✓"</string>
     <string name="ui_2_models">"2 modelos"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · previsão e tradução compactas"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 idiomas cobertos por Parakeet v3 ou Qwen3 ASR. A disponibilidade do teclado é mostrada separadamente."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Um clique nítido e um retorno distinto."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Um snap de barra de clique firme e grosso com uma aterrissagem decisiva."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Acentos"</string>
     <string name="ui_adaptive_letter_sizes">"Tamanhos de letras adaptáveis"</string>
     <string name="ui_add_1_s_in_lokey_models">"Adicionar %1$s em Lokey → Modelos"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Para traduzir, adicione um modelo de texto em Lokey → Modelos."</string>
     <string name="ui_add_key">"Adicionar tecla do teclado"</string>
     <string name="ui_add_key_to_row_1_s">"Adicionar tecla do teclado à linha %1$s"</string>
     <string name="ui_add_row">"Adicionar linha"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Não foi possível carregar %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Não foi possível carregar %1$s para tradução."</string>
     <string name="ui_could_not_open_image">"Não foi possível abrir a imagem"</string>
-    <string name="ui_could_not_prepare_translation">"Não foi possível preparar a tradução"</string>
     <string name="ui_could_not_restore_image">"Não foi possível restaurar a imagem"</string>
     <string name="ui_could_not_save_design">"Não foi possível salvar o projeto"</string>
     <string name="ui_could_not_save_download">"Não foi possível salvar o download"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Texto · %1$s"</string>
     <string name="ui_thai_kedmanee">"Kedmanee Tailandês"</string>
     <string name="ui_the_people_behind_lokey">"As pessoas por trás de Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"O modelo de texto selecionado lida com previsão, autocorreção e tradução."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Este aplicativo não suporta edição de tradução"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Isto remove todas as suas teclas do teclado. As alterações se aplicam quando você salva."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamita"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"A tradução aparece em seu aplicativo"</string>
     <string name="ui_translation_failed_try_again">"A tradução falhou. Tente novamente."</string>
     <string name="ui_translation_is_too_long">"A tradução é muito longa"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"A tradução é muito longa; selecione uma passagem mais curta"</string>
     <string name="ui_translation_source">"Texto original"</string>
     <string name="ui_translation_status">"Status de tradução"</string>
     <string name="ui_truncated_mp3_frame">"Quadro MP3 truncado"</string>

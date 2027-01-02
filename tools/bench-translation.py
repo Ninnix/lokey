@@ -20,13 +20,12 @@ languages=dict(en='eng_Latn',it='ita_Latn',fr='fra_Latn',de='deu_Latn',es='spa_L
                zh='zho_Hans',ja='jpn_Jpan',ar='arb_Arab',pt='por_Latn',ko='kor_Hang',
                mt='mlt_Latn',fil='tgl_Latn',yue='yue_Hant')
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('action',choices=['prepare','stage','smoke','paired','breadth','auto','beam'])
+parser.add_argument('action',choices=['prepare','stage','smoke','paired','breadth','beam'])
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--flores',type=Path)
 parser.add_argument('--runtime',type=Path)
 parser.add_argument('--serial',default=os.getenv('ANDROID_SERIAL'))
 parser.add_argument('--package',default='org.lokey.app.asrcheck')
-parser.add_argument('--models',nargs='+',choices=['tiny','lfm','qwen'],default=['tiny','lfm','qwen'])
 args=parser.parse_args()
 out=args.out
 out.mkdir(exist_ok=True,parents=True)
@@ -121,9 +120,9 @@ def sensors():
                 cpu=max(map(float,re.findall(r'mValue=([\d.]+), mType=0, mName=CPU\d',text)[-8:])),
                 battery=value(r'temperature: (\d+)')/10,wake=re.search(r'mWakefulness=(\w+)',text)[1])
 
-def run(label,model,cases,beam=4,known=True):
+def run(label,model,cases,beam=4):
     path=out/(label+'-'+model+'.json')
-    plan=dict(model=model,beam=beam,threads=4,known=known,checkLifecycle=label=='smoke',
+    plan=dict(model=model,beam=beam,threads=4,known=True,checkLifecycle=label=='smoke',
               cases=[{k:c[k] for k in ['id','source','from','to']} for c in cases])
     payload=json.dumps(plan,ensure_ascii=False).encode()
     signature=digest(payload)
@@ -152,22 +151,17 @@ def bench():
     def bilingual(c): return {c['from'],c['to']}=={'en','it'}
     paired=[c for c in cases if bilingual(c)]
     if args.action=='smoke':
-        for model in args.models: run('smoke',model,paired[:4])
+        run('smoke','tiny',paired[:4])
     if args.action=='paired':
         for i in range(3):
             for src in ['en','it']:
                 group=[c for c in paired if c['from']==src]
                 group=group[i:]+group[:i]
-                for model in args.models[i:]+args.models[:i]: run(f'paired-{i}-{src}',model,group)
+                run(f'paired-{i}-{src}','tiny',group)
     if args.action=='breadth':
         rest=[c for c in cases if not bilingual(c)]
         for i in range(0,len(rest),12):
-            offset=(i//12)%len(args.models)
-            for model in args.models[offset:]+args.models[:offset]: run(f'breadth-{i//12}',model,rest[i:i+12])
-    if args.action=='auto':
-        for model in args.models:
-            if model=='tiny': continue
-            for src in ['en','it']: run('auto-'+src,model,[c for c in paired if c['from']==src],known=False)
+            run(f'breadth-{i//12}','tiny',rest[i:i+12])
     if args.action=='beam':
         for beam in [1,2]:
             for src in ['en','it']: run(f'beam-{beam}-{src}','tiny',[c for c in paired if c['from']==src],beam)

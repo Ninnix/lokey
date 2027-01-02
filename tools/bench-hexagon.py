@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ADB=str(Path.home()/'Android/Sdk/platform-tools/adb')
 REMOTE='/data/local/tmp/lokey-hexagon'
-MODELS={'lfm':'LFM2.5-350M-Q4_K_M.gguf','qwen':'Qwen3.5-0.8B-Q4_K_M.gguf'}
+MODELS={'gemma':'gemma-3-270m-Q8_0.gguf','qwen':'Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf'}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial',required=True)
 parser.add_argument('--remote-dir',default=REMOTE)

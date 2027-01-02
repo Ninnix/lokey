@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 زبان، از جمله چینی و عربی"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · دیکته روی دستگاه"</string>
     <string name="ui_cohere_dictation">"456M · دیکته روی دستگاه به ۱۴ زبان"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · پیش بینی و ترجمه متن"</string>
     <string name="ui_1_enable_lokey">"1 Lokey را فعال کنید"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey فعال است ✓"</string>
     <string name="ui_2_choose_lokey">"2 Lokey را انتخاب کنید"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey انتخاب شده است ✓"</string>
     <string name="ui_2_models">"2 مدل"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · پیش‌بینی و ترجمه فشرده"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 زبان تحت پوشش Parakeet v3 یا Qwen3 ASR. در دسترس بودن صفحه کلید به طور جداگانه نشان داده شده است."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"یک کلیک واضح و یک بازگشت مشخص."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"ضربه محکم و ضخیم نوار کلیکی با فرود تعیین کننده."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"نشانه‌های آوایی"</string>
     <string name="ui_adaptive_letter_sizes">"اندازه حروف تطبیقی"</string>
     <string name="ui_add_1_s_in_lokey_models">"%1$s را در Lokey → Models اضافه کنید"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"برای ترجمه، یک مدل متنی در Lokey → مدل‌ها اضافه کنید."</string>
     <string name="ui_add_key">"افزودن کلید صفحه کلید"</string>
     <string name="ui_add_key_to_row_1_s">"کلید صفحه کلید را به ردیف %1$s اضافه کنید"</string>
     <string name="ui_add_row">"افزودن ردیف"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"%1$s بارگیری نشد"</string>
     <string name="ui_could_not_load_1_s_for_translation">"%1$s برای ترجمه بارگیری نشد."</string>
     <string name="ui_could_not_open_image">"تصویر باز نشد"</string>
-    <string name="ui_could_not_prepare_translation">"ترجمه آماده نشد"</string>
     <string name="ui_could_not_restore_image">"تصویر بازیابی نشد"</string>
     <string name="ui_could_not_save_design">"طراحی ذخیره نشد"</string>
     <string name="ui_could_not_save_download">"دانلود ذخیره نشد"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"متن · %1$s"</string>
     <string name="ui_thai_kedmanee">"تایلندی کدمانی"</string>
     <string name="ui_the_people_behind_lokey">"افراد پشت سر Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"مدل متن انتخاب شده پیش‌بینی، تصحیح خودکار و ترجمه را انجام می‌دهد."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"این برنامه از ویرایش ترجمه پشتیبانی نمی کند"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"این همه کلیدهای صفحه کلید آن را حذف می کند. وقتی ذخیره می کنید تغییرات اعمال می شود."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · ویتنامی"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"ترجمه در برنامه شما ظاهر می شود"</string>
     <string name="ui_translation_failed_try_again">"ترجمه ناموفق بود. دوباره امتحان کنید."</string>
     <string name="ui_translation_is_too_long">"ترجمه خیلی طولانی است"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"ترجمه خیلی طولانی است. متن کوتاه تری را انتخاب کنید"</string>
     <string name="ui_translation_source">"متن مبدأ"</string>
     <string name="ui_translation_status">"وضعیت ترجمه"</string>
     <string name="ui_truncated_mp3_frame">"قاب MP3 کوتاه شده"</string>

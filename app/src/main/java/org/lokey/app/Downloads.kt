@@ -28,7 +28,7 @@ object Downloads {
     private val deleting=ConcurrentHashMap.newKeySet<String>()
     private val callbacks=HashMap<String,MutableList<(String?)->Unit>>()
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
-    @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() }
+    @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() && it!="model:lfm" }
     @Synchronized internal fun remove(context:Context,key:String,success:Boolean=false) {
         if(key=="model:${Models.tiny.id}") {
             val prefs=Prefs(context)
@@ -131,7 +131,9 @@ class DownloadService:JobService() {
     override fun onDestroy() { transfers.values.forEach { it.stop() };transfers.clear();super.onDestroy() }
 
     private class Transfer(private val context:Context,private val network:Network?) {
-        private data class Part(val title:String,val url:String,val file:File,val model:Boolean,val qwen:Boolean=false,val pack:ModelPack?=null)
+        private data class Part(val url:String,val file:File,val model:Models.Model?=null,val pack:ModelPack?=null) {
+            val bytes=pack?.bytes ?: model?.bytes ?: 0L
+        }
         @Volatile var stopped=false
             private set
         @Volatile private var connection:HttpURLConnection?=null
@@ -140,18 +142,18 @@ class DownloadService:JobService() {
             val id=key.substringAfter(':')
             if(key==TinyTranslate.key) {
                 val pair=TinyTranslate.request(context)
-                return TinyTranslate.missing(context,pair).map { Part(it.name,it.url,it.file(context),true,pack=it) }
+                return TinyTranslate.missing(context,pair).map { Part(it.url,it.file(context),pack=it) }
             }
             if(key.startsWith("model:")) {
                 if(id==Models.tiny.id) {
                     val prefs=Prefs(context)
                     val codes=prefs.tinyRequest.ifEmpty { prefs.tinyLanguages }
                     check(BuildConfig.TINY_ASR && codes.isNotEmpty())
-                    return TinyAsr.missing(context,codes).map { Part(it.name,it.url,it.file(context),true,pack=it) }
+                    return TinyAsr.missing(context,codes).map { Part(it.url,it.file(context),pack=it) }
                 }
                 val model=(Models.text+Models.voices+Models.qwenEncoder).first { it.id==id }
-                if(model.id=="qwen_asr" || model.id=="qwen_asr_encoder") return listOf(Part(Models.qwenAsr.title,Models.qwenAsr.url,Models.file(context,Models.qwenAsr),true,true))
-                return (listOf(model)+model.parts).map { Part(it.title,it.url,Models.file(context,it),true) }
+                val files=if(model==Models.qwenAsr || model==Models.qwenEncoder) listOf(Models.qwenAsr) else listOf(model)+model.parts
+                return files.map { Part(it.url,Models.file(context,it),model=it) }
             }
             // Old installations may still have a queued switch download.
             return emptyList()
@@ -161,8 +163,8 @@ class DownloadService:JobService() {
             for((index,part) in parts.withIndex()) {
                 val installed=when {
                     part.pack!=null -> part.pack.installed(context)
-                    part.qwen -> Models.ready(context,Models.qwenAsr)
-                    else -> part.file.length()>if(part.model) 1024 else 100
+                    part.model==Models.qwenAsr -> Models.ready(context,Models.qwenAsr)
+                    else -> Models.installed(part.file,part.bytes)
                 }
                 if(installed) continue
                 check(!stopped && key in Downloads.pending(context)) { "Cancelled" }
@@ -171,7 +173,7 @@ class DownloadService:JobService() {
                 val validator=File(partial.path+".validator")
                 var offset=partial.length()
                 // A job can stop after receiving the last byte, before verification.
-                if(part.pack!=null && offset==part.pack.bytes) {
+                if(part.bytes>0 && offset==part.bytes) {
                     save(part,partial);validator.delete();continue
                 }
                 if(offset>0 && !validator.exists()) offset=0
@@ -180,7 +182,7 @@ class DownloadService:JobService() {
                 connection=link
                 try {
                     link.connectTimeout=20000;link.readTimeout=30000
-                    if(part.pack!=null) link.setRequestProperty("Accept-Encoding","identity")
+                    if(part.bytes>0) link.setRequestProperty("Accept-Encoding","identity")
                     if(offset>0) { link.setRequestProperty("Range","bytes=$offset-");link.setRequestProperty("If-Range",validator.readText()) }
                     val code=link.responseCode
                     if(code==416 && link.getHeaderField("Content-Range")=="bytes */$offset" && offset>0) {
@@ -191,7 +193,7 @@ class DownloadService:JobService() {
                     else check(link.getHeaderField("Content-Range")?.startsWith("bytes $offset-")==true) { "Invalid resumed response" }
                     val tag=link.getHeaderField("ETag")?.takeUnless { it.startsWith("W/") } ?: link.getHeaderField("Last-Modified")
                     if(tag!=null) validator.writeText(tag) else validator.delete()
-                    val total=part.pack?.bytes ?: if(link.contentLengthLong>0) offset+link.contentLengthLong else 0
+                    val total=if(part.bytes>0) part.bytes else if(link.contentLengthLong>0) offset+link.contentLengthLong else 0
                     var bytes=offset;var reported=0L
                     link.inputStream.use { input -> FileOutputStream(partial,offset>0).use { output ->
                         val buffer=ByteArray(262144)
@@ -199,7 +201,7 @@ class DownloadService:JobService() {
                             check(!stopped && key in Downloads.pending(context)) { "Cancelled" }
                             val size=input.read(buffer)
                             if(size<0) break
-                            check(part.pack==null || bytes+size<=total) { "Unexpected pack size" }
+                            check(part.bytes==0L || bytes+size<=total) { "Unexpected download size" }
                             output.write(buffer,0,size);bytes+=size
                             val now=System.currentTimeMillis()
                             if(now-reported>=250) {
@@ -222,10 +224,18 @@ class DownloadService:JobService() {
                 part.pack.install(partial,part.file) { stopped }
                 return
             }
-            try { Models.validate(partial) }
-            catch(error:Exception) { partial.delete();File(partial.path+".validator").delete();throw error }
-            if(part.qwen) Models.installQwen(context,partial)
-            else check(partial.renameTo(part.file)) { "Could not save download" }
+            val model=checkNotNull(part.model)
+            try { Models.validate(partial,model) { stopped } }
+            catch(error:Exception) {
+                if(!stopped) { partial.delete();File(partial.path+".validator").delete() }
+                throw error
+            }
+            check(!stopped) { "Cancelled" }
+            if(model==Models.qwenAsr) Models.installQwen(context,partial)
+            else {
+                check(partial.renameTo(part.file)) { "Could not save download" }
+                Models.retirePrevious(context,model)
+            }
         }
     }
 }

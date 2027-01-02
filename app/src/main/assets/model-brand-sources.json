@@ -1,9 +1,10 @@
 [
   {
-    "provider": "Liquid AI",
-    "page": "https://www.liquid.ai/",
-    "artwork": "https://www.liquid.ai/logos/liquid-ai-black.svg",
-    "use": "Icon paths from the official wordmark, recolored to match the app appearance"
+    "provider": "Google",
+    "page": "https://deepmind.google/models/gemma/",
+    "artwork": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/nav__dm__gemma__large.svg",
+    "sha256": "6e8124788ad93b54be99e45d261c7ceb686f4f4f5434403b73cdc706f6c0362e",
+    "use": "Gemma mark converted to a single-color Android vector"
   },
   {
     "provider": "Qwen",

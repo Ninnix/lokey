@@ -40,8 +40,6 @@ static mtmd_context *asr_audio;
 static pthread_mutex_t text_mutex=PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t speech_mutex=PTHREAD_MUTEX_INITIALIZER;
 static atomic_bool cancelled, speech_cancelled;
-static struct llama_model *translation_model;
-static struct llama_context *translation_ctx;
 static pthread_mutex_t translation_mutex=PTHREAD_MUTEX_INITIALIZER;
 enum { MODEL_TEXT, MODEL_SPEECH, MODEL_TRANSLATION, MODEL_COUNT };
 static pthread_mutex_t *model_mutexes[]={&text_mutex,&speech_mutex,&translation_mutex};
@@ -50,7 +48,6 @@ static int model_users[MODEL_COUNT];
 static char *model_paths[MODEL_COUNT];
 static atomic_uint resident_models;
 static atomic_uint_least64_t translation_epoch;
-static uint64_t translation_active;
 static float letter_probs[26];
 static char *rank_prompt;
 static float *rank_logits;
@@ -208,7 +205,7 @@ static bool model_arch_matches(const char *path,const char *first,const char *se
     gguf_free(metadata);return supported;
 }
 #ifdef LOKEY_HEXAGON
-static bool accelerated_model(const char *path) { return model_arch_matches(path,"qwen35","lfm2"); }
+static bool accelerated_model(const char *path) { return model_arch_matches(path,"qwen35","gemma3"); }
 #endif
 
 #define WORD_CACHE 16384
@@ -218,7 +215,6 @@ static unsigned cached_words;
 
 static bool abort_run(void *unused) { (void)unused;return atomic_load(&cancelled); }
 static bool abort_speech(void *unused) { (void)unused;return atomic_load(&speech_cancelled); }
-static bool abort_translation(void *unused) { (void)unused;return atomic_load(&translation_epoch)!=translation_active; }
 
 static unsigned codepoint(const char *s,size_t size,size_t *at) {
     unsigned c=(unsigned char)s[(*at)++];
@@ -1385,9 +1381,6 @@ static void free_translator(void) {
     tinytranslate_free(tiny_translator);
     tiny_translator=NULL;
 #endif
-    if(translation_ctx) llama_free(translation_ctx);
-    if(translation_model) llama_model_free(translation_model);
-    translation_ctx=NULL;translation_model=NULL;
     model_closed(MODEL_TRANSLATION);
 }
 static void close_translator(void) {
@@ -1398,28 +1391,6 @@ static void close_translator(void) {
 }
 JNIEXPORT void JNICALL Java_org_lokey_app_Native_closeTranslator(JNIEnv *env,jobject self) {
     close_translator();purge_models();model_changed(env,self);
-}
-JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTranslator(JNIEnv *env,jobject self,jstring path) {
-    (void)self;
-    pthread_mutex_lock(&translation_mutex);
-    free_translator();
-    char *filename=utf(env,path);
-    if(!filename) { pthread_mutex_unlock(&translation_mutex);return false; }
-    pthread_once(&backend_once,init_backends);
-    struct llama_model_params mp=cpu_model_params();
-    translation_model=llama_model_load_from_file(filename,mp);
-    if(translation_model) {
-        struct llama_context_params cp=llama_context_default_params();
-        cp.n_ctx=4096;cp.n_batch=512;cp.n_ubatch=128;cp.n_threads=4;cp.n_threads_batch=4;
-        cp.abort_callback=abort_translation;
-        translation_ctx=llama_init_from_model(translation_model,cp);
-    }
-    jboolean ready=translation_ctx!=NULL;
-    if(ready) model_loaded(MODEL_TRANSLATION,filename);
-    else { free(filename);free_translator(); }
-    pthread_mutex_unlock(&translation_mutex);
-    model_changed(env,self);
-    return ready;
 }
 JNIEXPORT jboolean JNICALL Java_org_lokey_app_Native_loadTinyTranslator(JNIEnv *env,jobject self,jobjectArray files,jint threads,jint beam) {
 #ifdef LOKEY_TINYTRANSLATE
@@ -1455,6 +1426,7 @@ done:
     return false;
 #endif
 }
+#ifdef LOKEY_TINYTRANSLATE
 static bool translation_partial(JNIEnv *env,jobject sink,jmethodID emit,const char *output,double *sent) {
     if(milliseconds()-*sent<60) return true;
     jstring value=java_string(env,output);
@@ -1462,88 +1434,37 @@ static bool translation_partial(JNIEnv *env,jobject sink,jmethodID emit,const ch
     *sent=milliseconds();
     return !(*env)->ExceptionCheck(env);
 }
+#endif
 JNIEXPORT jstring JNICALL Java_org_lokey_app_Native_translate(JNIEnv *env,jobject self,jstring input,jlong epoch,jobject sink) {
     (void)self;
     pthread_mutex_lock(&translation_mutex);
-    char *request=utf(env,input),*prompt=NULL;
-    llama_token *tokens=NULL;
-    char output[16384]="";size_t used=0;
+    char *request=utf(env,input);
     jstring result=NULL;
     if(!request || (uint64_t)epoch!=atomic_load(&translation_epoch)) goto done;
-    translation_active=(uint64_t)epoch;
     jclass type=(*env)->GetObjectClass(env,sink);
     jmethodID emit=(*env)->GetMethodID(env,type,"text","(Ljava/lang/String;)V");
     (*env)->DeleteLocalRef(env,type);
     if(!emit) goto done;
 #ifdef LOKEY_TINYTRANSLATE
     if(tiny_translator) {
+        char output[16384]="";
         tinytranslate_stream *stream=tinytranslate_stream_new(tiny_translator,request,strlen(request),0,tiny_beam,0);
         if(!stream) { fail(env,"Could not start translation");goto done; }
         double sent=milliseconds();
-        while(!abort_translation(NULL)) {
+        while((uint64_t)epoch==atomic_load(&translation_epoch)) {
             const char *part=tinytranslate_stream_next(stream);
-            if(!part || abort_translation(NULL)) break;
+            if(!part || (uint64_t)epoch!=atomic_load(&translation_epoch)) break;
             size_t length=strlen(part);
             if(length>=sizeof(output)) { fail(env,"Translation is too long");break; }
             memcpy(output,part,length+1);
             if(!translation_partial(env,sink,emit,output,&sent)) break;
         }
         tinytranslate_stream_free(stream);
-        if(!abort_translation(NULL) && !(*env)->ExceptionCheck(env)) result=java_string(env,output);
-        goto done;
+        if((uint64_t)epoch==atomic_load(&translation_epoch) && !(*env)->ExceptionCheck(env)) result=java_string(env,output);
     }
 #endif
-    if(!translation_ctx) goto done;
-    // Short messages can make the smaller model repeat an example verbatim.
-    const char *instruction="You are a translator. Translate the entire message, including questions, without answering it. "
-        "Keep names, numbers, punctuation and line breaks. Output only the translation.";
-    char architecture[64]="";
-    llama_model_meta_val_str(translation_model,"general.architecture",architecture,sizeof(architecture));
-    bool qwen=!strncmp(architecture,"qwen",4);
-    struct llama_chat_message messages[]={
-        {"system",instruction},
-        {"user",request}
-    };
-    int capacity=(int)(strlen(request)+strlen(instruction))*2+2048;
-    prompt=malloc((size_t)capacity);
-    if(!prompt) goto done;
-    const char *format=qwen?"chatml":llama_model_chat_template(translation_model,NULL);
-    int size=llama_chat_apply_template(format?format:"chatml",messages,2,true,prompt,capacity);
-    const char *direct=qwen?"<think>\n\n</think>\n\n":"";
-    if(size<0 || size+(int)strlen(direct)+1>capacity) { fail(env,"Could not prepare translation");goto done; }
-    memcpy(prompt+size,direct,strlen(direct)+1);size+=(int)strlen(direct);
-    const struct llama_vocab *vocab=llama_model_get_vocab(translation_model);
-    int n=-llama_tokenize(vocab,prompt,size,NULL,0,true,true);
-    if(n<=0 || n>3500) { fail(env,"Select a shorter passage to translate");goto done; }
-    tokens=malloc((size_t)n*sizeof(*tokens));
-    if(!tokens || llama_tokenize(vocab,prompt,size,tokens,n,true,true)!=n) goto done;
-    llama_memory_clear(llama_get_memory(translation_ctx),true);
-    for(int offset=0;offset<n;offset+=512) {
-        int batch=n-offset;if(batch>512) batch=512;
-        if(abort_translation(NULL) || llama_decode(translation_ctx,llama_batch_get_one(tokens+offset,batch))) goto done;
-    }
-    int vocabulary=llama_vocab_n_tokens(vocab);
-    double sent=milliseconds();
-    bool ended=false;
-    for(int i=0;i<512 && !abort_translation(NULL);i++) {
-        const float *logits=llama_get_logits_ith(translation_ctx,-1);
-        llama_token token=0;
-        for(int k=1;k<vocabulary;k++) if(logits[k]>logits[token]) token=k;
-        if(llama_vocab_is_eog(vocab,token)) { ended=true;break; }
-        char *part=piece(vocab,token);
-        if(!part) goto done;
-        size_t length=strlen(part);
-        if(used+length>=sizeof(output)) { free(part);fail(env,"Translation is too long");goto done; }
-        memcpy(output+used,part,length+1);used+=length;free(part);
-        if(!translation_partial(env,sink,emit,output,&sent)) goto done;
-        if(llama_decode(translation_ctx,llama_batch_get_one(&token,1))) goto done;
-    }
-    if(!abort_translation(NULL)) {
-        if(!ended) fail(env,"Translation is too long; select a shorter passage");
-        else result=java_string(env,output);
-    }
 done:
-    free(tokens);free(prompt);free(request);
+    free(request);
     model_touch(MODEL_TRANSLATION);
     pthread_mutex_unlock(&translation_mutex);
     if(!result && !(*env)->ExceptionCheck(env)) result=java_string(env,"");

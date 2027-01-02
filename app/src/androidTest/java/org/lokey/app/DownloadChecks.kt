@@ -25,7 +25,7 @@ object DownloadChecks {
             override fun getFilesDir()=storage
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("${storage.name}-$name",mode)
         }
-        val prefs=Prefs(sandbox).apply { modelPair("lfm","qwen_asr");setupLanguage="English" }
+        val prefs=Prefs(sandbox).apply { modelPair("gemma","qwen_asr");setupLanguage="English" }
         val alias=listOf("model:${Models.qwenEncoder.id}")
         fun delete(model:Models.Model):Boolean {
             val done=CountDownLatch(1);var success=false
@@ -48,10 +48,23 @@ object DownloadChecks {
             check(delete(Models.qwenAsr))
             check(listOf(model,encoder,partial,legacy).none { it.exists() })
             check(!Models.ready(sandbox,Models.qwenAsr))
-            check(Models.selectedVoice(sandbox,prefs)==Models.cohere && prefs.model=="lfm" && other.exists() && text.exists())
+            check(Models.selectedVoice(sandbox,prefs)==Models.cohere && prefs.model=="gemma" && other.exists() && text.exists())
             prefs.speechModel=Models.qwenAsr.id
             check(Models.selectedVoice(sandbox,prefs)==Models.cohere)
-            return JSONObject().put("multipart_removed",true).put("partial_removed",true).put("alias_guard",true).put("installed_fallback",true)
+            for((predictor,oldName) in Models.text.zip(listOf("LFM2.5-350M-Q4_K_M.gguf","Qwen3.5-0.8B-Q4_K_M.gguf"))) {
+                val old=File(text.parentFile,oldName).apply { writeBytes(ByteArray(1025)) }
+                val file=Models.file(sandbox,predictor).apply { writeText("GGUFfixture") }
+                check(!Models.ready(sandbox,predictor) && predictor.sha256.length==64)
+                val fixture=predictor.copy(bytes=file.length(),sha256=sha256(file))
+                file.writeText("GGUFfixturE")
+                check(runCatching { Models.validate(file,fixture) }.isFailure && old.exists())
+                file.writeText("GGUFfixture")
+                Models.validate(file,fixture)
+                Models.retirePrevious(sandbox,fixture)
+                check(!old.exists() && Models.ready(sandbox,fixture))
+            }
+            return JSONObject().put("multipart_removed",true).put("partial_removed",true).put("alias_guard",true)
+                .put("installed_fallback",true).put("predictor_checksums",true)
         } finally {
             storage.deleteRecursively()
             for(name in listOf("lokey","downloads")) context.deleteSharedPreferences("${storage.name}-$name")
@@ -125,7 +138,7 @@ object DownloadChecks {
                 val original=root();val position=scroll(original)!!;position.scrollTo(0,100);val top=position.scrollY
                 find(original,"Setup model: qwen")!!.performClick()
                 check(root()===original && position.scrollY==top) { "Setup model selection rebuilt the page" }
-                find(original,"Setup model: lfm")!!.performClick()
+                find(original,"Setup model: gemma")!!.performClick()
                 check(root()===original && position.scrollY==top)
             }
             open("models")

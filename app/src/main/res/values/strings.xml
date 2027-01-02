@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 languages, including Chinese and Arabic"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · on-device dictation"</string>
     <string name="ui_cohere_dictation">"456M · on-device dictation in 14 languages"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · text prediction and translation"</string>
     <string name="ui_1_enable_lokey">"1   Enable Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1   Lokey is enabled  ✓"</string>
     <string name="ui_2_choose_lokey">"2   Choose Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2   Lokey is selected  ✓"</string>
     <string name="ui_2_models">"2 models"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · compact prediction and translation"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 languages covered by Parakeet v3 or Qwen3 ASR. Keyboard availability is shown separately."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"A crisp click and a distinct return."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"A firm, thick click-bar snap with a decisive landing."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Accent menus"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptive letter sizes"</string>
     <string name="ui_add_1_s_in_lokey_models">"Add %1$s in Lokey → Models"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Add a text model in Lokey → Models to translate."</string>
     <string name="ui_add_key">"Add key"</string>
     <string name="ui_add_key_to_row_1_s">"Add key to row %1$s"</string>
     <string name="ui_add_row">"Add row"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Could not load %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Could not load %1$s for translation."</string>
     <string name="ui_could_not_open_image">"Could not open image"</string>
-    <string name="ui_could_not_prepare_translation">"Could not prepare translation"</string>
     <string name="ui_could_not_restore_image">"Could not restore image"</string>
     <string name="ui_could_not_save_design">"Could not save design"</string>
     <string name="ui_could_not_save_download">"Could not save download"</string>
@@ -418,7 +414,6 @@
     <string name="ui_text_1_s">"Text · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"The people behind Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"The selected text model handles prediction, autocorrection and translation."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"This app does not support translation editing"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"This removes all its keys. Changes apply when you save."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamese"</string>
@@ -434,7 +429,6 @@
     <string name="ui_translation_appears_in_your_app">"Translation appears in your app"</string>
     <string name="ui_translation_failed_try_again">"Translation failed. Try again."</string>
     <string name="ui_translation_is_too_long">"Translation is too long"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Translation is too long; select a shorter passage"</string>
     <string name="ui_translation_source">"Translation source"</string>
     <string name="ui_translation_status">"Translation status"</string>
     <string name="ui_truncated_mp3_frame">"Truncated MP3 frame"</string>

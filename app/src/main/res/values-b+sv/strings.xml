@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 språk, inklusive kinesiska och arabiska"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktering på enheten"</string>
     <string name="ui_cohere_dictation">"456M · diktering på enheten på 14 språk"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · textprediktion och översättning"</string>
     <string name="ui_1_enable_lokey">"1 Aktivera Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey är aktiverad ✓"</string>
     <string name="ui_2_choose_lokey">"2 Välj Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey är vald ✓"</string>
     <string name="ui_2_models">"2 modeller"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompakt förutsägelse och översättning"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 språk täcks av Parakeet v3 eller Qwen3 ASR. Tangentbords tillgänglighet visas separat."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Ett skarpt klick och en tydlig återgång."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"En fast, tjock klickstång med en avgörande landning."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Accenter"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptiva bokstavsstorlekar"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lägg till %1$s i Lokey → Modeller"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Lägg till en textmodell under Lokey → Modeller för att översätta."</string>
     <string name="ui_add_key">"Lägg till tangentbordstangent"</string>
     <string name="ui_add_key_to_row_1_s">"Lägg till tangentbordstangent till raden %1$s"</string>
     <string name="ui_add_row">"Lägg till rad"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Kunde inte ladda %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Kunde inte ladda %1$s för översättning."</string>
     <string name="ui_could_not_open_image">"Kunde inte öppna bilden"</string>
-    <string name="ui_could_not_prepare_translation">"Kunde inte förbereda översättning"</string>
     <string name="ui_could_not_restore_image">"Kunde inte återställa bilden"</string>
     <string name="ui_could_not_save_design">"Kunde inte spara design"</string>
     <string name="ui_could_not_save_download">"Kunde inte spara nedladdningen"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Text · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Personerna bakom Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Den valda textmodellen hanterar prediktion, autokorrigering och översättning."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Denna app stöder inte översättningsredigering"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Detta tar bort alla dess tangentbordstangenter. Ändringar gäller när du sparar."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnamesiska"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Översättning visas i din app"</string>
     <string name="ui_translation_failed_try_again">"Översättning misslyckades. Försök igen."</string>
     <string name="ui_translation_is_too_long">"Översättningen är för lång"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Översättningen är för lång; välj en kortare passage"</string>
     <string name="ui_translation_source">"Källtext"</string>
     <string name="ui_translation_status">"Översättningsstatus"</string>
     <string name="ui_truncated_mp3_frame">"Trunkerad MP3-ram"</string>

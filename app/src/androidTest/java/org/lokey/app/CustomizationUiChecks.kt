@@ -327,6 +327,41 @@ object CustomizationUiChecks {
         test.runOnMainSync { action.getLocalVisibleRect(visible) }
         check(visible.height()==action.height && visible.width()==action.width) { "Clipped model action: $visible" }
     }
+    fun translationGuide(test:Instrumentation,context:Context):JSONObject {
+        val prefs=Prefs(context)
+        val old=prefs.translationTarget
+        val from=ModelLanguages.selected(context,prefs).name
+        val missing=Translation.languages(context).first { it!=from && TinyTranslate.files(context,Translation.Direction(from,it))==null }
+        check(Downloads.state(context,TinyTranslate.key)?.active!=true)
+        try {
+            prefs.translationTarget=missing
+            val intent=checkNotNull(MainActivity.translationSetup(context,Translation.initial(context,prefs)))
+            val activity=test.startActivitySync(intent)
+            try {
+                var failure:Throwable?=null
+                test.runOnMainSync {
+                    val root=activity.window.decorView
+                    val display=context.resources.displayMetrics
+                    root.measure(View.MeasureSpec.makeMeasureSpec(display.widthPixels,View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(display.heightPixels,View.MeasureSpec.EXACTLY))
+                    root.layout(0,0,display.widthPixels,display.heightPixels)
+                    capture(root,"translate-guided")
+                    failure=runCatching {
+                        val label="TinyTranslate · "+activity.tr(from)+" → "+activity.tr(missing)
+                        val summary=views(root).single { it.contentDescription==label }
+                        val button=views(summary.parent as View).filterIsInstance<TextView>().single { it.text==activity.tr("Download") }
+                        check(button.isEnabled && button.tag==true)
+                        val rect=android.graphics.Rect()
+                        check(button.getLocalVisibleRect(rect) && rect.height()==button.height)
+                    }.exceptionOrNull()
+                }
+                failure?.let { throw it }
+                check(Downloads.state(context,TinyTranslate.key)?.active!=true)
+                return JSONObject().put("direction","$from → $missing").put("highlighted",true).put("download_started",false)
+            } finally { test.runOnMainSync { activity.finish() } }
+        } finally { prefs.translationTarget=old }
+    }
+
     fun models(test:Instrumentation,context:Context):JSONObject {
         Acceleration.await()
         check(!context.getSystemService(android.app.KeyguardManager::class.java).isKeyguardLocked) { "Unlock the screen for modelui" }
@@ -350,7 +385,7 @@ object CustomizationUiChecks {
             val labels=views.filterIsInstance<TextView>().map { it.text.toString() }
             val buttons=views.filterIsInstance<TextView>().filter { it.contentDescription?.startsWith("Model action: ")==true }
             val actions=buttons.map { it.contentDescription.toString().removePrefix("Model action: ") }
-            val expected=setOf("lfm","qwen","parakeet","qwen_asr","cohere")+if(BuildConfig.TINY_ASR) setOf("tinyasr") else emptySet()
+            val expected=setOf("gemma","qwen","parakeet","qwen_asr","cohere")+if(BuildConfig.TINY_ASR) setOf("tinyasr") else emptySet()
             check(actions.toSet()==expected && actions.size==expected.size)
             check(labels.none { it in listOf("Set up language & models","Choose file","Choose audio encoder") })
             check("Chooses text and speech models for your language." in labels)
@@ -467,7 +502,7 @@ object CustomizationUiChecks {
             check("Mechanical switch recordings" !in providerLabels)
             check("Model license" !in providerLabels)
             test.runOnMainSync {
-                for(name in listOf("LFM 2.5","llama.cpp")) {
+                for(name in listOf("Gemma 3","llama.cpp")) {
                     val title=CustomizationUiChecks.views(creditsActivity.window.decorView).filterIsInstance<TextView>().first { it.text==name }
                     (title.parent.parent as View).performClick()
                 }
@@ -528,6 +563,7 @@ object CustomizationUiChecks {
                     val header=CustomizationUiChecks.views(summary.parent as View).filterIsInstance<TextView>()
                     check(header.any { it.text=="$from → $missing" })
                     action=header.single { it.text=="Download" }
+                    check(action.isEnabled && action.tag==true)
                     capture(activity.window.decorView,"translate-guided")
                 }
                 guidedModel(test,action)

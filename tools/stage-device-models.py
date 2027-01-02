@@ -10,11 +10,11 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial',required=True)
-parser.add_argument('--models',nargs='+',choices=['lfm','qwen','parakeet','qwen_asr','cohere'],default=['lfm','qwen','parakeet','qwen_asr'])
+parser.add_argument('--models',nargs='+',choices=['gemma','qwen','parakeet','qwen_asr','cohere'],default=['gemma','qwen','parakeet','qwen_asr'])
 parser.add_argument('--fixtures',action='store_true')
 args=parser.parse_args()
 adb=str(Path.home()/'Android/Sdk/platform-tools/adb')
-models={'lfm':['LFM2.5-350M-Q4_K_M.gguf'],'qwen':['Qwen3.5-0.8B-Q4_K_M.gguf'],
+models={'gemma':['gemma-3-270m-Q8_0.gguf'],'qwen':['Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf'],
         'parakeet':['parakeet-tdt-0.6b-v3-q4_k.gguf'],
         'qwen_asr':['Qwen3-ASR-0.6B-Q4_K.gguf','mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf'],
         'cohere':['cohere-transcribe-2.0-nano-Q4_K_M.gguf']}

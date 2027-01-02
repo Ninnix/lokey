@@ -8,9 +8,9 @@ Cohere Transcribe 2 Nano also supports Arabic, Chinese, Dutch, English, French, 
 
 Model flags follow approximate total speaker counts, including second-language speakers. [Ethnologue 2025 ranking](https://www.jetpunk.com/user-quizzes/2026529/top-200-languages-ethnologue-2025) · [European language estimates](https://www.ttn.ch/Languages)
 
-LFM lists 9 of these languages; Qwen text covers the complete supported set. Sources: [LFM2.5](https://huggingface.co/LiquidAI/LFM2.5-350M), [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-0.8B). On CPU devices, prefer LFM where listed and Parakeet where listed; Chinese uses both Qwen models. The suggested-text column below describes these CPU choices.
+Lokey makes [Gemma 3 270M Base Q8_0](https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF) and [Qwen3.5 0.8B Base GSQ-RCO Q4_K_M](https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF) available for all 39 languages. The flags show where you can select a model. Prediction quality varies by language. See the [prediction comparison](BASE-PREDICTION.md) and [Asian-language tests](ASIAN-PREDICTION.md) for the measured subsets.
 
-With supported NPU acceleration, Automatic prefers Qwen text for all 39 languages. Automatic uses the setup language or the device language, and dictation follows a manually selected language-specific layout.
+Automatic prefers Gemma on CPU and Qwen with supported Hexagon acceleration. Automatic uses the setup language or the device language, and dictation follows a manually selected language-specific layout.
 
 | CPU dictation | Hexagon dictation | Languages |
 | --- | --- | --- |
@@ -23,47 +23,47 @@ Automatic uses the highest-ranked installed model for the recording language. [D
 
 ## Complete supported list
 
-| Language | Keyboard | Character coverage | Parakeet | Qwen ASR | Suggested text |
-| --- | --- | --- | --- | --- | --- |
-| Arabic | Arabic script | available | — | Yes | LFM |
-| Bulgarian | Cyrillic | available | Yes | — | Qwen |
-| Cantonese | Jyutping / Cangjie / Sucheng | available | — | Yes | Qwen |
-| Chinese | Pinyin / Wubi 86 / Wubi 98 | available | — | Yes | Qwen |
-| Croatian | QWERTZ | available | Yes | — | Qwen |
-| Czech | QWERTZ | available | Yes | Yes | Qwen |
-| Danish | QWERTY Accent | available | Yes | Yes | Qwen |
-| Dutch | QWERTY Accent | available | Yes | Yes | Qwen |
-| English | QWERTY Intl | available | Yes | Yes | LFM |
-| Estonian | QWERTY Accent | available | Yes | — | Qwen |
-| Filipino | QWERTY Accent | available | — | Yes | Qwen |
-| Finnish | QWERTY Accent | available | Yes | Yes | Qwen |
-| French | AZERTY | available | Yes | Yes | LFM |
-| German | QWERTZ | available | Yes | Yes | LFM |
-| Greek | Greek | available | Yes | Yes | Qwen |
-| Hindi | InScript / Roman / Bolnagri | available | — | Yes | Qwen |
-| Hungarian | QWERTZ | available | Yes | Yes | Qwen |
-| Indonesian | QWERTY Intl | available | — | Yes | Qwen |
-| Italian | QWERTY Accent | available | Yes | Yes | Qwen |
-| Japanese | Japanese Romaji | available | — | Yes | LFM |
-| Korean | Korean Hangul | available | — | Yes | LFM |
-| Latvian | QWERTY Accent | available | Yes | — | Qwen |
-| Lithuanian | QWERTY Accent | available | Yes | — | Qwen |
-| Macedonian | Cyrillic | available | — | Yes | Qwen |
-| Malay | QWERTY Intl | available | — | Yes | Qwen |
-| Maltese | QWERTY Accent | available | Yes | — | Qwen |
-| Persian | Arabic script | available | — | Yes | Qwen |
-| Polish | QWERTY Accent | available | Yes | Yes | Qwen |
-| Portuguese | Portuguese QWERTY | available | Yes | Yes | LFM |
-| Romanian | QWERTY Accent | available | Yes | Yes | Qwen |
-| Russian | Cyrillic | available | Yes | Yes | Qwen |
-| Slovak | QWERTZ | available | Yes | — | Qwen |
-| Slovenian | QWERTZ | available | Yes | — | Qwen |
-| Spanish | Spanish QWERTY | available | Yes | Yes | LFM |
-| Swedish | QWERTY Accent | available | Yes | Yes | Qwen |
-| Thai | Thai Kedmanee | available | — | Yes | Qwen |
-| Turkish | Turkish QWERTY | available | — | Yes | Qwen |
-| Ukrainian | Ukrainian Cyrillic | available | Yes | — | Qwen |
-| Vietnamese | Vietnamese Telex | available | — | Yes | Qwen |
+| Language | Keyboard | Character coverage | Parakeet | Qwen ASR |
+| --- | --- | --- | --- | --- |
+| Arabic | Arabic script | available | — | Yes |
+| Bulgarian | Cyrillic | available | Yes | — |
+| Cantonese | Jyutping / Cangjie / Sucheng | available | — | Yes |
+| Chinese | Pinyin / Wubi 86 / Wubi 98 | available | — | Yes |
+| Croatian | QWERTZ | available | Yes | — |
+| Czech | QWERTZ | available | Yes | Yes |
+| Danish | QWERTY Accent | available | Yes | Yes |
+| Dutch | QWERTY Accent | available | Yes | Yes |
+| English | QWERTY Intl | available | Yes | Yes |
+| Estonian | QWERTY Accent | available | Yes | — |
+| Filipino | QWERTY Accent | available | — | Yes |
+| Finnish | QWERTY Accent | available | Yes | Yes |
+| French | AZERTY | available | Yes | Yes |
+| German | QWERTZ | available | Yes | Yes |
+| Greek | Greek | available | Yes | Yes |
+| Hindi | InScript / Roman / Bolnagri | available | — | Yes |
+| Hungarian | QWERTZ | available | Yes | Yes |
+| Indonesian | QWERTY Intl | available | — | Yes |
+| Italian | QWERTY Accent | available | Yes | Yes |
+| Japanese | Japanese Romaji | available | — | Yes |
+| Korean | Korean Hangul | available | — | Yes |
+| Latvian | QWERTY Accent | available | Yes | — |
+| Lithuanian | QWERTY Accent | available | Yes | — |
+| Macedonian | Cyrillic | available | — | Yes |
+| Malay | QWERTY Intl | available | — | Yes |
+| Maltese | QWERTY Accent | available | Yes | — |
+| Persian | Arabic script | available | — | Yes |
+| Polish | QWERTY Accent | available | Yes | Yes |
+| Portuguese | Portuguese QWERTY | available | Yes | Yes |
+| Romanian | QWERTY Accent | available | Yes | Yes |
+| Russian | Cyrillic | available | Yes | Yes |
+| Slovak | QWERTZ | available | Yes | — |
+| Slovenian | QWERTZ | available | Yes | — |
+| Spanish | Spanish QWERTY | available | Yes | Yes |
+| Swedish | QWERTY Accent | available | Yes | Yes |
+| Thai | Thai Kedmanee | available | — | Yes |
+| Turkish | Turkish QWERTY | available | — | Yes |
+| Ukrainian | Ukrainian Cyrillic | available | Yes | — |
+| Vietnamese | Vietnamese Telex | available | — | Yes |
 
 ## Keyboard coverage and familiarity
 

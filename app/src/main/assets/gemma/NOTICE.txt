@@ -1,0 +1,4 @@
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+Modified by Ninnix96 for Lokey. Converted Google Gemma 3 270M Base from BF16 to GGUF Q8_0.
+Section 3.2 of the Gemma Terms of Use applies, including the Gemma Prohibited Use Policy.

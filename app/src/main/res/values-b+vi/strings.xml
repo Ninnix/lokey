@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 ngôn ngữ, bao gồm tiếng Trung và tiếng Ả Rập"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · đọc chính tả trên thiết bị"</string>
     <string name="ui_cohere_dictation">"456M · đọc chính tả trên thiết bị bằng 14 ngôn ngữ"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · dự đoán và dịch văn bản"</string>
     <string name="ui_1_enable_lokey">"1 Kích hoạt Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey được bật ✓"</string>
     <string name="ui_2_choose_lokey">"2 Chọn Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey được chọn ✓"</string>
     <string name="ui_2_models">"2 mẫu"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · dự đoán và dịch thuật nhỏ gọn"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 ngôn ngữ được bao phủ bởi Parakeet v3 hoặc Qwen3 ASR. Tính khả dụng của bàn phím được hiển thị riêng."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Một cú nhấp chuột sắc nét và một cú phản hồi rõ ràng."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Một cú búng tay dày và chắc chắn với cú hạ cánh dứt khoát."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Dấu thanh"</string>
     <string name="ui_adaptive_letter_sizes">"Kích thước chữ thích ứng"</string>
     <string name="ui_add_1_s_in_lokey_models">"Thêm %1$s vào Lokey → Kiểu máy"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Để dịch, hãy thêm mô hình văn bản trong mục Lokey → Mô hình."</string>
     <string name="ui_add_key">"Thêm phím bàn phím"</string>
     <string name="ui_add_key_to_row_1_s">"Thêm phím bàn phím vào hàng %1$s"</string>
     <string name="ui_add_row">"Thêm hàng"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Không thể tải %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Không thể tải %1$s để dịch."</string>
     <string name="ui_could_not_open_image">"Không thể mở hình ảnh"</string>
-    <string name="ui_could_not_prepare_translation">"Không thể chuẩn bị bản dịch"</string>
     <string name="ui_could_not_restore_image">"Không thể khôi phục hình ảnh"</string>
     <string name="ui_could_not_save_design">"Không thể lưu thiết kế"</string>
     <string name="ui_could_not_save_download">"Không thể lưu tải xuống"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Văn bản · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thái Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Những người đứng đằng sau Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Mô hình văn bản đã chọn xử lý dự đoán, tự động sửa và dịch."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Ứng dụng này không hỗ trợ chỉnh sửa bản dịch"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Thao tác này sẽ xóa tất cả các phím trên bàn phím của nó. Các thay đổi sẽ được áp dụng khi bạn lưu."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Tiếng Việt"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Bản dịch xuất hiện trong ứng dụng của bạn"</string>
     <string name="ui_translation_failed_try_again">"Dịch không thành công. Hãy thử lại."</string>
     <string name="ui_translation_is_too_long">"Bản dịch quá dài"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Bản dịch quá dài; chọn một đoạn văn ngắn hơn"</string>
     <string name="ui_translation_source">"Văn bản gốc"</string>
     <string name="ui_translation_status">"Trạng thái dịch"</string>
     <string name="ui_truncated_mp3_frame">"Khung MP3 bị cắt bớt"</string>

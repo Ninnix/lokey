@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 de limbi, inclusiv chineză și arabă"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dictare pe dispozitiv"</string>
     <string name="ui_cohere_dictation">"456M · dictare pe dispozitiv în 14 limbi"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · predicție de text și traducere"</string>
     <string name="ui_1_enable_lokey">"1 Activați Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey este activat ✓"</string>
     <string name="ui_2_choose_lokey">"2 Alegeţi Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey este selectat ✓"</string>
     <string name="ui_2_models">"2 modele"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · predicție compactă și traducere"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 de limbi acoperite de Parakeet v3 sau Qwen3 ASR. Disponibilitatea tastaturii este afișată separat."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Un clic clar și o întoarcere distinctă."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Un clic ferm, gros, cu bară de clic, cu o aterizare decisivă."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Diacritice"</string>
     <string name="ui_adaptive_letter_sizes">"Dimensiuni adaptive ale literelor"</string>
     <string name="ui_add_1_s_in_lokey_models">"Adăugați %1$s în Lokey → Modele"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pentru a traduce, adaugă un model de text în Lokey → Modele."</string>
     <string name="ui_add_key">"Adăugați tasta de la tastatură"</string>
     <string name="ui_add_key_to_row_1_s">"Adăugați tasta de la tastatură la rândul %1$s"</string>
     <string name="ui_add_row">"Adăugați rând"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Nu s-a putut încărca %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Nu s-a putut încărca %1$s pentru traducere."</string>
     <string name="ui_could_not_open_image">"Imaginea nu a putut fi deschisă"</string>
-    <string name="ui_could_not_prepare_translation">"Nu s-a putut pregăti traducerea"</string>
     <string name="ui_could_not_restore_image">"Nu s-a putut restabili imaginea"</string>
     <string name="ui_could_not_save_design">"Designul nu a putut fi salvat"</string>
     <string name="ui_could_not_save_download">"Nu s-a putut salva descărcarea"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Text · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Oamenii din spatele Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Modelul de text selectat gestionează predicția, corecția automată și traducerea."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Această aplicație nu acceptă editarea traducerilor"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Aceasta elimină toate tastele de la tastatură. Modificările se aplică atunci când salvați."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnameză"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Traducerea apare în aplicație"</string>
     <string name="ui_translation_failed_try_again">"Traducerea a eșuat. Încearcă din nou."</string>
     <string name="ui_translation_is_too_long">"Traducerea este prea lungă"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Traducerea este prea lungă; selectați un pasaj mai scurt"</string>
     <string name="ui_translation_source">"Text sursă"</string>
     <string name="ui_translation_status">"Starea traducerii"</string>
     <string name="ui_truncated_mp3_frame">"Cadru MP3 trunchiat"</string>

@@ -180,7 +180,7 @@ On the OnePlus 15, the same 24 Polish FLEURS test recordings contained 392 refer
 
 Stage [language-corrections.json](../tools/typing-benchmark/language-corrections.json) as
 `files/correction-corpus.json` in an isolated test app. Run
-`correctioncorpus-local`, `correctioncorpus-lfm`, or `correctioncorpus-qwen`.
+`correctioncorpus-local`, `correctioncorpus-gemma`, or `correctioncorpus-qwen`.
 Use empty model storage for the local run and install the named text model
 for each model run. The report records each expected and actual edit.
 For each proposed edit, the check exercises a space commit, undo, and a
@@ -331,7 +331,7 @@ recordings as male, so the sample uses eight per duration range.
 
 The `modelpolicy` mode checks automatic model preferences for all 39 languages,
 layout-based dictation routing, installed-model fallback, and manual overrides.
-Stage LFM, Qwen, Parakeet, Qwen ASR and Cohere before running it.
+Stage Gemma, Qwen Base, Parakeet, Qwen ASR, Cohere and the English → Italian TinyTranslate packs before running it.
 
 ### Arabic, Indonesian, Russian, and German dictation
 
@@ -404,6 +404,12 @@ With the Translate tool enabled and a missing language pair, it opens the
 tool from the keyboard preview, checks the card highlight and verifies
 that Download is visible and no transfer starts.
 
+`translationguide` opens the missing-pack route directly. It checks the
+requested language pair, scroll position and highlighted Download action
+without starting a transfer. The capture is saved as `files/translate-guided.png`.
+`modeldelete` also tests both predictor upgrades with a synthetic GGUF,
+including rejection of a same-size file with the wrong SHA-256.
+
 ## Model correctness
 
 `nativelibrary` verifies the loaded ARM64 runtime. With Qwen installed,
@@ -416,7 +422,7 @@ on 602 word boundaries per model with screen context absent.
 cancellation and a newer prediction. `fasttouch` runs the same touch and
 local prediction checks headlessly, omitting the live terminal editor.
 
-With both LFM2.5 350M and Qwen3.5 0.8B installed, `phrasecpu` runs the
+With both Gemma 3 270M and Qwen3.5 0.8B Base installed, `phrasecpu` runs the
 same twelve English prompts on each model. It calls the native decoder
 directly so even short prompts measure the cost of a phrase. It compares
 the KV state after a continuation against the same incremental input without one.
@@ -466,11 +472,11 @@ exercise CPU and also Hexagon when available. `probabilitylanguages` uses 20
 hand-picked fixtures across nine languages. Those reference hits are fixture
 results, not a language-quality benchmark.
 
-`translationmodels` isolates model availability in a test-only directory, exercises LFM-only translation and switches between LFM and Qwen. It checks the source picker, cache invalidation for source and model changes, an Italian message misclassified by the old detector, greetings and preservation of a name and a number. With both Italian and English directions installed, it verifies TinyTranslate takes priority even when a text model is installed, switches directions without either GGUF and removes the isolated copy to check fallback. The installed model files are unchanged.
+`translationmodels` checks the language picker and missing-pack routing with neither, one and both predictors available. With both English and Italian directions installed, it tests a partial pack set, translation, cache reuse, swapping direction, deletion and rejection of cached output after deletion. All file changes are confined to the test directory.
 
 `translationpacks` checks the 39-language manifest, download queue, cancellation and pack reuse. In a disposable debug install, copy the seven pinned compressed files (`core`, `en`, `it`, `en_in`, `it_in`, `en_out`, `it_out`) from `models/NAME.ttpack.gz` into `files/models/tinytranslate/NAME.ttpack.part` before the first run. The job resumes these complete downloads without an HTTP transfer. Existing complete packs are reused. The test leaves both directions installed.
 
-`translatebench` runs one batch of the [matched translation comparison](TINYTRANSLATE-BENCHMARK.md#reproduction) from a host-generated plan. Its legacy automatic-source diagnostic is separate from the selected-language results.
+`translatebench` runs one TinyTranslate batch from a [host-generated plan](TINYTRANSLATE-BENCHMARK.md#reproduction).
 
 `correction` checks real replacements and undo as well as words that should
 remain unchanged. `translation` and `translationui` cover generated output,

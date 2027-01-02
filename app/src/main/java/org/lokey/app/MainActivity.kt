@@ -71,7 +71,9 @@ class MainActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         prefs=Prefs(this);applyAppTheme()
         super.onCreate(state); feedback = Feedback(this, prefs);themeSound=ThemeSound(this)
-        if(!prefs.setupComplete) { startActivity(Intent(this,SetupActivity::class.java));finish();return }
+        if(!prefs.setupComplete && intent.getStringExtra("suggestModel")!="translate") {
+            startActivity(Intent(this,SetupActivity::class.java));finish();return
+        }
         val restored=state?.getString("settingsPage")
         if(restored==null) openPage(intent)
         else {
@@ -850,13 +852,14 @@ class MainActivity : Activity() {
             if(microphone.tag!=allowed) {
                 microphone.tag=allowed;microphone.isSelected=allowed
                 microphone.text=tr(if(allowed) "Microphone is allowed" else "Allow microphone")
-                microphone.background=shape(if(allowed) feelSurface else accent,15)
-                val color=if(allowed) ink else KeyboardTheme.ink(accent)
+                val primary=!allowed && suggestion!="translate"
+                microphone.background=shape(if(primary) accent else feelSurface,15)
+                val color=if(primary) KeyboardTheme.ink(accent) else ink
                 microphone.setTextColor(color);microphone.setFeelIcon(FeelIcon.Kind.Speech,color)
             }
         }
         heading("Translate",FeelIcon.Kind.Globe)
-        val translate=translationCard()
+        val translate=translationCard(suggestion=="translate")
         if(suggestion=="translate") guide(translate) {
             !Downloads.deleting(TinyTranslate.key) && Downloads.state(this,TinyTranslate.key)?.active!=true &&
                 TinyTranslate.files(this,Translation.initial(this,prefs))==null
@@ -960,7 +963,7 @@ class MainActivity : Activity() {
                 val timing=stats.models.getValue(model.id)
                 val header=LinearLayout(this).apply {
                     gravity=Gravity.CENTER_VERTICAL
-                    addView(ModelCredits.logo(this@MainActivity,prefs,model.id).apply {
+                    addView(ModelCredits.logo(this@MainActivity,model.id).apply {
                         if(!recording) setColorFilter(muted)
                         importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
                     },LinearLayout.LayoutParams(dp(23),dp(23)).apply { marginEnd=dp(9) })
@@ -1117,7 +1120,7 @@ class MainActivity : Activity() {
         val summary=LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL;isFocusable=true;minimumHeight=dp(50)
             contentDescription=title+" · "+subtitle.text
-            addView(ModelCredits.logo(this@MainActivity,prefs,id),LinearLayout.LayoutParams(dp(31),dp(31)).apply { marginEnd=dp(10) })
+            addView(ModelCredits.logo(this@MainActivity,id),LinearLayout.LayoutParams(dp(31),dp(31)).apply { marginEnd=dp(10) })
             addView(vertical().apply {
                 addView(LinearLayout(this@MainActivity).apply {
                     gravity=Gravity.CENTER_VERTICAL
@@ -1142,7 +1145,7 @@ class MainActivity : Activity() {
         }
         return summary
     }
-    private fun translationCard():LinearLayout {
+    private fun translationCard(guided:Boolean):LinearLayout {
         val box=settingsGroup().apply { setPadding(dp(12),dp(10),dp(12),dp(10)) }
         val detail=text("",12f,muted).apply { setPadding(0,dp(3),0,0) }
         val progress=DownloadProgress(this,accent,muted,compact=true)
@@ -1202,7 +1205,7 @@ class MainActivity : Activity() {
                 active -> tr("Cancel download")
                 ready -> tr("Selected")
                 else -> tr("Download")
-            },ready && !active,false)
+            },ready && !active,primary=guided && !active && action.isEnabled)
             progress.visibility=if(active || !ready) View.VISIBLE else View.GONE
             if(progress.visibility==View.VISIBLE) {
                 val idle=!active && state?.message?.startsWith("Download failed")!=true
@@ -1249,6 +1252,7 @@ class MainActivity : Activity() {
             addView(modelLanguageFlags(languages))
         }
         val summary=modelHeader(box,model.id,model.title,subtitle,action,details)
+        if(model.id=="gemma") box.addView(ModelCredits.gemmaTerms(this,prefs,if(prefs.appLight) Color.rgb(193,67,0) else accent))
         val red=if(prefs.appLight) 0xffb3261e.toInt() else 0xfff05c5e.toInt()
         val delete=ImageButton(this).apply {
             setImageDrawable(FeelIcon(FeelIcon.Kind.Trash,dp(18),red))

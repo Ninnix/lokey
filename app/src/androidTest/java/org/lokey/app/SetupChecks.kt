@@ -19,7 +19,7 @@ import java.io.File
 import java.util.Locale
 
 object SetupChecks {
-    private val flagCounts=mapOf("lfm" to 9,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14)+
+    private val flagCounts=mapOf("gemma" to 39,"qwen" to 39,"parakeet" to 25,"qwen_asr" to 30,"cohere" to 14)+
         if(BuildConfig.TINY_ASR) mapOf("tinyasr" to 37) else emptyMap()
     private fun checkFlags(card:ViewGroup,id:String) {
         val label=card.context.tr("Supported languages")+" · "
@@ -87,19 +87,18 @@ object SetupChecks {
         try {
             val all=ModelLanguages.all(context)
             check(all.size==39 && all.map { it.name }.distinct().size==39)
-            check(all.filter { it.lfm }.map { it.base }.toSet()==ModelLanguages.lfmCodes)
+            check(Models.text.all { ModelLanguages.forModel(context,it.id)==all })
             check(all.filter { it.parakeet }.map { it.base }.toSet()==ModelLanguages.parakeetCodes)
             check(all.filter { it.qwenVoice }.map { it.base }.toSet()==ModelLanguages.qwenVoiceCodes)
-            for((code,pair) in mapOf("en" to ("lfm" to "parakeet"),"it" to ("qwen" to "parakeet"),"fr" to ("lfm" to "parakeet"),"zh" to ("qwen" to "qwen_asr"),"ar" to ("lfm" to "qwen_asr"),"th" to ("qwen" to "qwen_asr"))) {
+            for((code,voice) in mapOf("en" to "parakeet","it" to "parakeet","fr" to "parakeet","zh" to "qwen_asr","ar" to "qwen_asr","th" to "qwen_asr")) {
                 val language=ModelLanguages.forLocale(context,Locale.forLanguageTag(code))
-                check(language.textModel==pair.first && language.voiceModel==pair.second) { "$code: $language" }
+                check(language.voiceModel==voice) { "$code: $language" }
             }
-            for(code in listOf("en","fr","de","es","pt","ar","ja","ko","it","zh")) {
-                val preferred=Models.text.first { it.id==if(Acceleration.npu) "qwen" else ModelLanguages.recommendedText(code) }
-                val selected=Models.predictor(context,"auto",code)
-                if(Models.ready(context,preferred)) check(selected==preferred)
-                else check(Models.ready(context,selected) || selected==preferred)
-            }
+            val preferred=Models.text.first { it.id==Models.recommendedText() }
+            prefs.model="auto"
+            val selected=Models.selectedText(context,prefs)
+            if(Models.ready(context,preferred)) check(selected==preferred)
+            else check(Models.ready(context,selected) || selected==preferred)
             for((input,expected) in listOf("'e" to "é","`e" to "è","\"u" to "ü","^o" to "ô","~n" to "ñ","'E" to "É","' " to "'","''" to "'","'x" to "'x","'c" to "ć")) {
                 val keys=DeadKeys();val value=input.map { keys.input(it.toString()) }.joinToString("")
                 check(value==expected) { "$input: $value" }
@@ -134,7 +133,7 @@ object SetupChecks {
                 test.runOnMainSync {
                     find(setup.window.decorView,"Setup continue")!!.performClick()
                     val text=labels(setup.window.decorView).joinToString("\n")
-                    check("✓  Qwen 3.5" in text && "✓  Qwen3 ASR" in text)
+                    check("✓  ${preferred.title}" in text && "✓  Qwen3 ASR" in text)
                     check((find(setup.window.decorView,"See all supported languages",byText=true) as TextView).compoundDrawablesRelative[0] is FeelIcon)
                     check(find(setup.window.decorView,"Setup model: onejev")==null)
                 }
@@ -146,7 +145,7 @@ object SetupChecks {
                 test.runOnMainSync { (find(setup.window.decorView,"Skip model downloads") ?: find(setup.window.decorView,"Setup continue"))!!.performClick() }
                 activity=test.waitForMonitorWithTimeout(home,8000) ?: error("Setup did not finish")
                 test.removeMonitor(home);focus(test,activity)
-                check(prefs.setupComplete && prefs.model=="qwen" && prefs.speechModel=="qwen_asr")
+                check(prefs.setupComplete && prefs.model==preferred.id && prefs.speechModel=="qwen_asr")
                 test.runOnMainSync { activity!!.finish() };activity=null
                 prefs.layout="auto";prefs.setupLanguage="English"
             }
@@ -179,7 +178,7 @@ object SetupChecks {
                 val root=activity.window.decorView
                 check(find(root,"Coverage sources",byText=true)!!.performClick())
                 val sheet=WindowInspector.getGlobalWindowViews().single { find(it,"Close Language coverage")!=null }
-                for(label in listOf("LFM 2.5","Qwen 3.5","Parakeet v3","Qwen3 ASR")) {
+                for(label in listOf("Gemma 3","Qwen 3.5","Parakeet v3","Qwen3 ASR")) {
                     check(find(sheet,label,byText=true)?.isClickable==true)
                 }
                 check(find(sheet,"Close Language coverage")!!.performClick())

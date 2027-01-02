@@ -168,7 +168,7 @@ object TypingFeatureChecks {
                 Case("English","shed ","shed "),Case("English","wed ","wed "),
                 Case("Italian","cosi ","così "),Case("Italian","cioe ","cioè "),Case("Italian","martedi ","martedì "),
                 Case("Italian","affinche ","affinché "),Case("Italian","un po ","un po' "))
-            for(path in listOf("local","lfm","qwen")) {
+            for(path in listOf("local","gemma","qwen")) {
                 Native.release();links.forEach { it.delete() };links.clear()
                 prefs.model=if(path=="local") "auto" else path
                 if(path!="local") {
@@ -255,7 +255,7 @@ object TypingFeatureChecks {
         }
         var guards=0
         try {
-            for(path in listOf("local","lfm","qwen")) for(on in listOf(false,true)) {
+            for(path in listOf("local","gemma","qwen")) for(on in listOf(false,true)) {
                 val directory=File(context.cacheDir,"confidence-$path-$on").apply { mkdirs() }
                 val sandbox=object:ContextWrapper(context) {
                     override fun getApplicationContext():Context=this
@@ -395,7 +395,7 @@ object TypingFeatureChecks {
         val root=File(context.getExternalFilesDir(null),"spelling-check")
         val reports=org.json.JSONArray()
         try {
-            for(path in if(liveOnly) emptyList() else listOf("local","lfm","qwen")) {
+            for(path in if(liveOnly) emptyList() else listOf("local","gemma","qwen")) {
                 val directory=File(context.cacheDir,"spelling-check-$path").apply { mkdirs() }
                 val sandbox=object:ContextWrapper(context) {
                     override fun getApplicationContext():Context=this
@@ -530,8 +530,8 @@ object TypingFeatureChecks {
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("learning-neural-check-$name",mode)
         }
         val store=sandbox.getSharedPreferences("lokey",0);store.edit().clear().putBoolean("learning",true).commit()
-        val prefs=Prefs(sandbox);prefs.model="lfm";prefs.setupLanguage="English";prefs.layout="qwerty"
-        check(Models.ready(sandbox,Models.text.first())) { "Stage the LFM model in external files/neural/models" }
+        val prefs=Prefs(sandbox);prefs.model="gemma";prefs.setupLanguage="English";prefs.layout="qwerty"
+        check(Models.ready(sandbox,Models.text.first())) { "Stage the Gemma model in external files/neural/models" }
         val learning=UsageLearning(sandbox,"lokey-learning-neural-test");learning.awaitIdle()
         lateinit var engine:Prediction
         Native.release();test.runOnMainSync { engine=Prediction(sandbox,prefs,learning) }
@@ -549,13 +549,13 @@ object TypingFeatureChecks {
                 "I was sold a phone by a freind" to "friend","I use quokkaloksy" to "quokkalokey")) {
                 val done=CountDownLatch(1);var value:Prediction.Result?=null
                 test.runOnMainSync { engine.clear();engine.correct(before,true) { value=it;done.countDown() } }
-                check(done.await(45,TimeUnit.SECONDS) && value?.correction==expected) { "LFM correction: $before -> ${value?.correction}, expected $expected" }
+                check(done.await(45,TimeUnit.SECONDS) && value?.correction==expected) { "Gemma correction: $before -> ${value?.correction}, expected $expected" }
             }
             learning.erase();test.runOnMainSync { engine.clear() }
             val erased=request();check("quokkalokey" !in erased.words && "quokkalokey" !in erased.wordScores) { "Erased profile remained in the neural candidate cache" }
-            return JSONObject().put("model","LFM2.5-350M-Q4_K_M.gguf").put("backend",Native.textBackend())
+            return JSONObject().put("model","gemma-3-270m-Q8_0.gguf").put("backend",Native.textBackend())
                 .put("learned",org.json.JSONArray(learned.words)).put("after_erase",org.json.JSONArray(erased.words))
-                .put("personal_candidate_scored",true).put("erase_clears_neural_cache",true).put("lfm_confidence_guards",true)
+                .put("personal_candidate_scored",true).put("erase_clears_neural_cache",true).put("gemma_confidence_guards",true)
         } finally {
             test.runOnMainSync { engine.close() };learning.erase();learning.close();store.edit().clear().commit();directory.deleteRecursively()
         }

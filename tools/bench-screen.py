@@ -20,7 +20,7 @@ out.mkdir(parents=True,exist_ok=True)
 package='org.lokey.app.fasttyping.screencheck'
 runner=package+'.test/org.lokey.app.KeyboardTest'
 budgets=[0,32,16,48,64,128]
-pairs=['qwen-htp','lfm-cpu','lfm-htp','qwen-cpu']
+pairs=['qwen-htp','gemma-cpu','gemma-htp','qwen-cpu']
 
 def shell(*command):
     if not args.serial: parser.error('Supply --serial to run device checks')
@@ -45,7 +45,7 @@ def live():
     try:
         if not enabled: shell('ime','enable',ime)
         shell('ime','set',ime)
-        for model in ['lfm','qwen']:
+        for model in ['gemma','qwen']:
             row=instrument('screenlive-'+model)
             (out/f'live-{model}.json').write_text(json.dumps(row)+'\n')
     finally:
@@ -106,7 +106,7 @@ def summary():
 def personal():
     raw={}
     for i in range(4):
-        for model in (['lfm','qwen'] if i%2==0 else ['qwen','lfm']):
+        for model in (['gemma','qwen'] if i%2==0 else ['qwen','gemma']):
             mode=f'screenpersonal-{model}-{args.backend}-{i}'
             path=out/(mode+'.json')
             if not path.exists(): path.write_text(json.dumps(instrument(mode))+'\n')
@@ -132,7 +132,7 @@ def replay():
     def hits(ranks):
         return str(ranks.count(1))+'/'+str(sum(0<r<=3 for r in ranks))
 
-    for model in ['lfm','qwen']:
+    for model in ['gemma','qwen']:
         for build in ['before','after']:
             data=json.loads((out/build/f'rapid-{model}.json').read_text())
             print(model,build,data['device'],'median and p95 ms, top1/top3, phrase count and median ms')
@@ -173,7 +173,7 @@ elif args.action=='live': live()
 elif args.action=='personal': personal()
 elif args.action in ('rapid','swipes'):
     if args.backend!='cpu': parser.error('rapid and swipes use the CPU build')
-    for model in ['lfm','qwen']:
+    for model in ['gemma','qwen']:
         if args.action=='rapid':
             cell=instrument('rapid-'+model)
             assert cell['device']=='CPU' and len(cell['rows'])==60
@@ -186,7 +186,7 @@ elif args.action in ('rapid','swipes'):
                 data.extend([[group]+row for row in cell['rows']])
             (out/f'swipes-{model}.json.gz').write_bytes(gzip.compress(json.dumps(data,separators=(',',':')).encode(),mtime=0))
 elif args.action=='order':
-    for model in ['lfm','qwen']:
+    for model in ['gemma','qwen']:
         cell=instrument('screenorder-'+model)
         assert cell['model']==model and cell['profile_unchanged'] and len(cell['rows'])==40
         (out/f'order-{model}-{cell["device"]}.json').write_text(json.dumps(cell,separators=(',',':'))+'\n')

@@ -14,7 +14,6 @@ object ModelLanguages {
             else -> "Not available yet"
         } } ?: "No keyboard mapping"
         val searchText get()=name+" "+code+" "+Locale.forLanguageTag(code).let { it.getDisplayLanguage(it) }+if(name in listOf("Tagalog","Filipino")) " Filipino Tagalog" else ""
-        val lfm get()=base in lfmCodes
         val parakeet get()=base in parakeetCodes
         val qwenVoice get()=base in qwenVoiceCodes
         val cohere get()=base in cohereCodes
@@ -26,12 +25,10 @@ object ModelLanguages {
             "tinyasr" -> BuildConfig.TINY_ASR && TinyAsr.supports(base)
             else -> false
         }
-        val textModel get()=if(lfm && base!="zh") "lfm" else "qwen"
         val voiceModel get()=when { parakeet -> "parakeet";qwenVoice -> "qwen_asr";else -> null }
-        val textDescription get()=if(lfm) "LFM 2.5 · Qwen 3.5" else "Qwen 3.5"
+        val textDescription get()=Models.text.joinToString(" · ") { it.title }
         val voiceDescription get()=Models.voices.filter { supportsVoice(it.id) }.joinToString(" · ") { it.title }.ifEmpty { "Not listed" }
     }
-    val lfmCodes="en ar zh fr de ja ko pt es".split(' ').toSet()
     val parakeetCodes="bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro sk sl es sv ru uk".split(' ').toSet()
     val qwenVoiceCodes="zh en yue ar de fr es pt id it ko ru th vi ja tr hi ms nl sv da fi pl cs fil fa el hu mk ro".split(' ').toSet()
     private val cohereCodes="en fr de it es pt el nl pl zh ja ko vi ar".split(' ').toSet()
@@ -50,8 +47,7 @@ object ModelLanguages {
     internal fun forModel(context:Context,id:String):List<Language> {
         val languages=all(context)
         return when(id) {
-            "lfm" -> languages.filter { it.lfm }
-            "qwen" -> languages
+            "gemma","qwen" -> languages
             else -> languages.filter { it.supportsVoice(id) }
         }
     }
@@ -97,5 +93,4 @@ object ModelLanguages {
     }
     internal fun dictationHint(language:Language,accelerated:Boolean):String =
         when(language.base) { "hi","es" -> language.name;"ar","zh" -> if(accelerated) language.name else "";else -> "" }
-    fun recommendedText(code:String)=if(code.substringBefore('-') in lfmCodes && code.substringBefore('-')!="zh") "lfm" else "qwen"
 }

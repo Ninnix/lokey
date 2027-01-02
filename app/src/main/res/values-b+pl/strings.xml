@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 języków, w tym chiński i arabski"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dyktowanie na urządzeniu"</string>
     <string name="ui_cohere_dictation">"456M · dyktowanie na urządzeniu w 14 językach"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · przewidywanie i tłumaczenie tekstu"</string>
     <string name="ui_1_enable_lokey">"1 Włącz Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey jest włączone ✓"</string>
     <string name="ui_2_choose_lokey">"2 Wybierz Lokey"</string>
     <string name="ui_2_lokey_is_selected">"Wybrano 2 Lokey ✓"</string>
     <string name="ui_2_models">"2 modele"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompaktowe przewidywanie i tłumaczenie"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 języków objętych Parakeet v3 lub Qwen3 ASR. Dostępność klawiatury jest pokazana osobno."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Wyraźne kliknięcie i wyraźny powrót."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Mocny, gruby zatrzask zatrzaskowy ze zdecydowanym lądowaniem."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Znaki diakrytyczne"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptacyjne rozmiary liter"</string>
     <string name="ui_add_1_s_in_lokey_models">"Dodaj %1$s w Lokey → Modele"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Aby tłumaczyć, dodaj model tekstowy w sekcji Lokey → Modele."</string>
     <string name="ui_add_key">"Dodaj klawisz klawiatury"</string>
     <string name="ui_add_key_to_row_1_s">"Dodaj klawisz klawiatury do wiersza %1$s"</string>
     <string name="ui_add_row">"Dodaj wiersz"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Nie można załadować %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Nie można załadować %1$s do tłumaczenia."</string>
     <string name="ui_could_not_open_image">"Nie można otworzyć obrazu"</string>
-    <string name="ui_could_not_prepare_translation">"Nie można przygotować tłumaczenia"</string>
     <string name="ui_could_not_restore_image">"Nie można przywrócić obrazu"</string>
     <string name="ui_could_not_save_design">"Nie można zapisać projektu"</string>
     <string name="ui_could_not_save_download">"Nie można zapisać pobierania"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
     <string name="ui_thai_kedmanee">"Tajskie Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Ludzie stojący za Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Wybrany model tekstu obsługuje przewidywanie, autokorektę i tłumaczenie."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Ta aplikacja nie obsługuje edycji tłumaczeń"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Spowoduje to usunięcie wszystkich klawiszy klawiatury. Zmiany obowiązują po zapisaniu."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Wietnamski"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"W Twojej aplikacji pojawia się tłumaczenie"</string>
     <string name="ui_translation_failed_try_again">"Tłumaczenie nie powiodło się. Spróbuj ponownie."</string>
     <string name="ui_translation_is_too_long">"Tłumaczenie jest za długie"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Tłumaczenie jest za długie; wybierz krótszy fragment"</string>
     <string name="ui_translation_source">"Tekst źródłowy"</string>
     <string name="ui_translation_status">"Stan tłumaczenia"</string>
     <string name="ui_truncated_mp3_frame">"Obcięta ramka MP3"</string>

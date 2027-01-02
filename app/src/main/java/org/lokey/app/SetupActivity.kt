@@ -9,7 +9,7 @@ import android.widget.*
 
 class SetupActivity:AppScreen() {
     private var step=0
-    private var textChoice="lfm"
+    private var textChoice=Models.recommendedText()
     private var voiceChoice="parakeet"
     private var manualModels=false
     private var textState:DownloadProgress?=null
@@ -32,6 +32,7 @@ class SetupActivity:AppScreen() {
             step=1;textChoice=chosen.getString("text",textChoice)!!;voiceChoice=chosen.getString("voice",voiceChoice)!!
             manualModels=true
         }
+        if(Models.text.none { it.id==textChoice }) textChoice=pair.first
         if(android.os.Build.VERSION.SDK_INT>=33) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
         render()
     }
@@ -106,7 +107,7 @@ class SetupActivity:AppScreen() {
     private fun modelChoice(parent:LinearLayout,voice:Boolean) {
         box(parent).apply {
             addView(text(if(voice) tr("Voice") else tr("Prediction & correction"),18f,bold=true))
-            val models=if(voice) Models.voices else Models.text.filter { it.id in listOf("lfm","qwen") }
+            val models=if(voice) Models.voices else Models.text
             val columns=if(models.size==4) 2 else models.size
             lateinit var choices:LinearLayout
             models.forEachIndexed { index,model ->
@@ -148,6 +149,7 @@ class SetupActivity:AppScreen() {
             }
             val info=DownloadProgress(this@SetupActivity,accent,muted).apply { setPadding(0,dp(10),0,0) }
             addView(info);if(voice) voiceState=info else textState=info
+            if(!voice) addView(ModelCredits.gemmaTerms(this@SetupActivity,prefs,linkColor))
             if(voice && language.voiceModel==null) addView(text(tr("Neither speech model lists %1\$s. You can continue with text only.",tr(language.name)),12f,muted))
         }
     }

@@ -161,6 +161,7 @@ class KeyboardTest : Instrumentation() {
             if(mode=="probabilitylanguages") report.put("probabilitylanguages",PredictionChecks.languages(targetContext))
             if(mode=="translation") report.put("translation",translationTest())
             if(mode=="translatebench") report.put(mode,TranslationBench.run(targetContext))
+            if(mode=="translationguide") report.put(mode,CustomizationUiChecks.translationGuide(this,targetContext))
             if(mode=="translationpacks") report.put(mode,TranslationModelChecks.packs(this,targetContext))
             if(mode=="translationmodels") report.put("translationmodels",TranslationModelChecks.run(this,targetContext))
             if(mode=="tools") report.put("tools",toolsTest())
@@ -1363,7 +1364,7 @@ class KeyboardTest : Instrumentation() {
             runOnMainSync { input.setSelection(7,23) };SystemClock.sleep(200)
             action("?123",android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK);action("Translate")
             waitFor { node("Translation source")?.text?.toString()=="Ciao, come stai?" }
-            fun translated()=node("Translation status")?.text?.toString()?.let { it.endsWith("Translation appears in your app") || it in Models.text.map { model -> model.title } }==true
+            fun translated()=node("Translation status")?.text?.toString()?.let { it=="TinyTranslate · Translation appears in your app" }==true
             val greeting=Regex("\\b(hello|hi)\\b",RegexOption.IGNORE_CASE)
             waitFor { greeting.containsMatchIn(value()) && translated() }
             check(value().startsWith("Before ") && value().endsWith(" after")) { value() }
@@ -1493,7 +1494,7 @@ class KeyboardTest : Instrumentation() {
                 val value=answer!!
                 report.put(JSONObject().put("source",source).put("target",target).put("text",value.text).put("error",value.error ?: JSONObject.NULL).put("updates",updates).put("ms",SystemClock.elapsedRealtime()-start))
                 File(targetContext.filesDir,"translation-details.json").writeText(report.toString(2))
-                check(value.error==null && value.text.isNotBlank()) { "Translation failed: $value" }
+                check(value.engine=="TinyTranslate" && value.error==null && value.text.isNotBlank()) { "Translation failed: $value" }
                 check(!value.text.contains("<think>") && !value.text.contains("<|im_"))
                 if(expected.isNotEmpty()) check(value.text.contains(expected,true)) { "Unexpected $target: ${value.text}" }
                 if(target=="Japanese") check(value.text.any { it.code in 0x3040..0x9fff }) { "No Japanese output: ${value.text}" }
@@ -1948,8 +1949,7 @@ class KeyboardTest : Instrumentation() {
         check(languages.all.size == 21 && languages.all.all { it.entries.size >= 1000 })
         result.put("language_switching", true).put("vocabularies", languages.all.size)
         val npu=Acceleration.await()
-        check(Models.predictor(targetContext, "auto", "it").id == "qwen")
-        check(Models.predictor(targetContext, "auto", "en").id == if(npu) "qwen" else "lfm")
+        check(Models.recommendedText(npu)==if(npu) "qwen" else "gemma")
         result.put("automatic_model_selection", true).put("npu",npu)
         val models = JSONArray()
         try {

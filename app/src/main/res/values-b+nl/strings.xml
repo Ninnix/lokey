@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 talen, waaronder Chinees en Arabisch"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · Dicteren op het apparaat"</string>
     <string name="ui_cohere_dictation">"456M · dicteren op het apparaat in 14 talen"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tekstvoorspelling en vertaling"</string>
     <string name="ui_1_enable_lokey">"1 Schakel Lokey in"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey is ingeschakeld ✓"</string>
     <string name="ui_2_choose_lokey">"2 Kies Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey is geselecteerd ✓"</string>
     <string name="ui_2_models">"2 modellen"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · compacte voorspelling en vertaling"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 talen gedekt door Parakeet v3 of Qwen3 ASR. De beschikbaarheid van het toetsenbord wordt afzonderlijk weergegeven."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Een scherpe klik en een duidelijke terugkeer."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Een stevige, dikke klikstang met een beslissende landing."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Accenten"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptieve letterformaten"</string>
     <string name="ui_add_1_s_in_lokey_models">"%1$s toevoegen in Lokey → Modellen"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Voeg voor vertalingen een tekstmodel toe via Lokey → Modellen."</string>
     <string name="ui_add_key">"Toetsenbordtoets toevoegen"</string>
     <string name="ui_add_key_to_row_1_s">"Toetsenbordtoets toevoegen aan rij %1$s"</string>
     <string name="ui_add_row">"Rij toevoegen"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Kan %1$s niet laden"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Kan %1$s niet laden voor vertaling."</string>
     <string name="ui_could_not_open_image">"Kon afbeelding niet openen"</string>
-    <string name="ui_could_not_prepare_translation">"Kan vertaling niet voorbereiden"</string>
     <string name="ui_could_not_restore_image">"Kon het beeld niet herstellen"</string>
     <string name="ui_could_not_save_design">"Kan ontwerp niet opslaan"</string>
     <string name="ui_could_not_save_download">"Kan download niet opslaan"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thaise Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"De mensen achter Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Het geselecteerde tekstmodel zorgt voor voorspelling, autocorrectie en vertaling."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Deze app ondersteunt geen vertalingen bewerken"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Hierdoor worden alle toetsenbordtoetsen verwijderd. Wijzigingen zijn van toepassing wanneer u opslaat."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamees"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Vertaling verschijnt in uw app"</string>
     <string name="ui_translation_failed_try_again">"De vertaling is mislukt. Probeer het opnieuw."</string>
     <string name="ui_translation_is_too_long">"De vertaling is te lang"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"De vertaling is te lang; kies een kortere passage"</string>
     <string name="ui_translation_source">"Brontekst"</string>
     <string name="ui_translation_status">"Vertaalstatus"</string>
     <string name="ui_truncated_mp3_frame">"Afgeknot MP3-frame"</string>

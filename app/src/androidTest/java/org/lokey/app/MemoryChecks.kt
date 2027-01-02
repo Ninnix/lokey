@@ -61,7 +61,7 @@ object MemoryChecks {
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("memory-check-$name",mode)
         }
         val prefs=Prefs(sandbox);val store=sandbox.getSharedPreferences("lokey",0)
-        store.edit().clear().commit();prefs.model="lfm";prefs.speechModel="qwen_asr"
+        store.edit().clear().commit();prefs.model="gemma";prefs.speechModel="qwen_asr"
         try {
             for(model in Models.text) {
                 check(Models.ready(context,model))
@@ -151,8 +151,11 @@ object MemoryChecks {
                 fun translate(source:String):String {
                     val done=CountDownLatch(1);var result:Translation.Result?=null
                     test.runOnMainSync { translation.request(source,"Italian","English") { if(!it.busy) { result=it;done.countDown() } } }
-                    check(done.await(60,TimeUnit.SECONDS));check(result!!.error==null) { result!!.error!! };check(result!!.text.isNotBlank())
-                    return result!!.text
+                    check(done.await(60,TimeUnit.SECONDS))
+                    val reply=checkNotNull(result)
+                    reply.error?.let { error(it) }
+                    check(reply.text.isNotBlank())
+                    return reply.text
                 }
                 translate("Good morning.");val generation=Native.modelGeneration(ModelMemory.TRANSLATION)
                 translate("Good evening.");check(generation==Native.modelGeneration(ModelMemory.TRANSLATION))
@@ -168,7 +171,7 @@ object MemoryChecks {
         test.runOnMainSync { prediction=Prediction(context,Prefs(context)) }
         Native.release()
         try {
-            val model=Models.text.first { it.id=="lfm" };check(Models.ready(context,model))
+            val model=Models.text.first { it.id=="gemma" };check(Models.ready(context,model))
             val path=Models.file(context,model).path
             val loaded=using(ModelMemory.TEXT) { check(Native.loadText(path,accelerator));rank();snapshot() }
             val start=SystemClock.elapsedRealtime();val generation=Native.modelGeneration(ModelMemory.TEXT)

@@ -340,7 +340,7 @@ object ScreenChecks {
     }
 
     private fun inference(test:Instrumentation,context:Context,prefs:Prefs) {
-        prefs.model="lfm"
+        prefs.model="gemma"
         check(Native.loadText(Models.file(context,Models.text.first()).path,1))
         val long="🍕明日会いましょう ".repeat(48)
         val suffix=Native.tokenSuffix(long,32)

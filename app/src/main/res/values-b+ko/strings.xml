@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 중국어 및 아랍어를 포함한 30개 언어"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · 기기 내 받아쓰기"</string>
     <string name="ui_cohere_dictation">"456M · 기기 내 받아쓰기 (14개 언어 지원)"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · 텍스트 예측 및 번역"</string>
     <string name="ui_1_enable_lokey">"1 Lokey 활성화"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey가 활성화되었습니다 ✓"</string>
     <string name="ui_2_choose_lokey">"2 Lokey를 선택하세요"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey가 선택됨 ✓"</string>
     <string name="ui_2_models">"2가지 모델"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · 컴팩트 예측 및 번역"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"Parakeet v3 또는 Qwen3 ASR에서는 39개 언어를 지원합니다. 키보드 가용성은 별도로 표시됩니다."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"선명한 클릭과 뚜렷한 복귀."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"단단하고 두꺼운 클릭바 스냅과 결정적인 착지."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"발음 구별 기호"</string>
     <string name="ui_adaptive_letter_sizes">"적응형 문자 크기"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lokey에 %1$s 추가 → 모델"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"번역하려면 Lokey → 모델에서 텍스트 모델을 추가하세요."</string>
     <string name="ui_add_key">"키보드 키 추가"</string>
     <string name="ui_add_key_to_row_1_s">"%1$s 행에 키보드 키 추가"</string>
     <string name="ui_add_row">"행 추가"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"%1$s를 로드할 수 없습니다."</string>
     <string name="ui_could_not_load_1_s_for_translation">"번역을 위해 %1$s를 로드할 수 없습니다."</string>
     <string name="ui_could_not_open_image">"이미지를 열 수 없습니다."</string>
-    <string name="ui_could_not_prepare_translation">"번역을 준비할 수 없습니다."</string>
     <string name="ui_could_not_restore_image">"이미지를 복원할 수 없습니다."</string>
     <string name="ui_could_not_save_design">"디자인을 저장할 수 없습니다."</string>
     <string name="ui_could_not_save_download">"다운로드를 저장할 수 없습니다."</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"텍스트 · %1$s"</string>
     <string name="ui_thai_kedmanee">"타이 케드마니"</string>
     <string name="ui_the_people_behind_lokey">"Lokey 뒤에 있는 사람들."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"선택한 텍스트 모델은 예측, 자동 수정 및 번역을 처리합니다."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"이 앱은 번역 편집을 지원하지 않습니다."</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"이렇게 하면 모든 키보드 키가 제거됩니다. 저장하면 변경사항이 적용됩니다."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Viet · 베트남어"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"앱에 번역이 표시됩니다."</string>
     <string name="ui_translation_failed_try_again">"번역에 실패했습니다. 다시 시도해 보세요."</string>
     <string name="ui_translation_is_too_long">"번역이 너무 깁니다"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"번역이 너무 깁니다. 더 짧은 구절을 선택하세요"</string>
     <string name="ui_translation_source">"원문"</string>
     <string name="ui_translation_status">"번역 상태"</string>
     <string name="ui_truncated_mp3_frame">"잘린 MP3 프레임"</string>

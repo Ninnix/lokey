@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 sprog, inklusive kinesisk og arabisk"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktering på enheden"</string>
     <string name="ui_cohere_dictation">"456M · diktering på enheden på 14 sprog"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tekstforudsigelse og oversættelse"</string>
     <string name="ui_1_enable_lokey">"1 Aktiver Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey er aktiveret ✓"</string>
     <string name="ui_2_choose_lokey">"2 Vælg Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey er valgt ✓"</string>
     <string name="ui_2_models">"2 modeller"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompakt forudsigelse og oversættelse"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 sprog dækket af Parakeet v3 eller Qwen3 ASR. Tastaturtilgængelighed vises separat."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Et sprødt klik og en tydelig tilbagevenden."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"En fast, tyk klikbar snap med en afgørende landing."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Accenter"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptive bogstavstørrelser"</string>
     <string name="ui_add_1_s_in_lokey_models">"Tilføj %1$s i Lokey → Modeller"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Tilføj en tekstmodel under Lokey → Modeller for at oversætte."</string>
     <string name="ui_add_key">"Tilføj tastaturtast"</string>
     <string name="ui_add_key_to_row_1_s">"Tilføj tastaturtast til række %1$s"</string>
     <string name="ui_add_row">"Tilføj række"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Kunne ikke indlæse %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Kunne ikke indlæse %1$s til oversættelse."</string>
     <string name="ui_could_not_open_image">"Billedet kunne ikke åbnes"</string>
-    <string name="ui_could_not_prepare_translation">"Kunne ikke forberede oversættelse"</string>
     <string name="ui_could_not_restore_image">"Billedet kunne ikke gendannes"</string>
     <string name="ui_could_not_save_design">"Designet kunne ikke gemmes"</string>
     <string name="ui_could_not_save_download">"Kunne ikke gemme download"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Folkene bag Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Den valgte tekstmodel håndterer forudsigelse, autokorrektion og oversættelse."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Denne app understøtter ikke oversættelsesredigering"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Dette fjerner alle dets tastaturtaster. Ændringer gælder, når du gemmer."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnamesisk"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Oversættelse vises i din app"</string>
     <string name="ui_translation_failed_try_again">"Oversættelse mislykkedes. Prøv igen."</string>
     <string name="ui_translation_is_too_long">"Oversættelsen er for lang"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Oversættelsen er for lang; vælg en kortere passage"</string>
     <string name="ui_translation_source">"Kildetekst"</string>
     <string name="ui_translation_status">"Oversættelsesstatus"</string>
     <string name="ui_truncated_mp3_frame">"Afkortet MP3-ramme"</string>

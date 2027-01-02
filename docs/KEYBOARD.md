@@ -162,7 +162,7 @@ Tap **Swap languages** between the two names to reverse the direction for this d
 
 Tap either language to search all 39 languages by name. Both lists show flags and mark the current language with a check. A manual source applies to this draft. Tap **Automatic** in the source picker to return to your Lokey language. Lokey remembers the target you pick. Mixed text and technical terms cannot switch the source automatically.
 
-TinyTranslate runs locally after a short typing pause. If you change languages during a draft, tap **Download** in the translation bar to install any missing files without leaving the editor. While a pack is missing, Lokey uses an installed LFM or Qwen when available. Check translations before sending, especially short questions and idioms.
+TinyTranslate runs locally after a short typing pause. If you change languages during a draft, tap **Download** in the translation bar to install any missing files without leaving the editor. Translation waits until TinyTranslate has all the files for the new direction. Check translations before sending, especially short questions and idioms.
 
 ## Keyboard layouts
 

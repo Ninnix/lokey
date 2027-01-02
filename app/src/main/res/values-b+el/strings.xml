@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 γλώσσες, συμπεριλαμβανομένων των κινέζικων και των αραβικών"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · υπαγόρευση στη συσκευή"</string>
     <string name="ui_cohere_dictation">"456M · υπαγόρευση στη συσκευή σε 14 γλώσσες"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · πρόβλεψη και μετάφραση κειμένου"</string>
     <string name="ui_1_enable_lokey">"1 Ενεργοποιήστε το Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey είναι ενεργοποιημένο ✓"</string>
     <string name="ui_2_choose_lokey">"2 Επιλέξτε Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Επιλέγεται Lokey ✓"</string>
     <string name="ui_2_models">"2 μοντέλα"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · συμπαγής πρόβλεψη και μετάφραση"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 γλώσσες που καλύπτονται από Parakeet v3 ή Qwen3 ASR. Η διαθεσιμότητα του πληκτρολογίου εμφανίζεται ξεχωριστά."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Ένα καθαρό κλικ και μια ευδιάκριτη επιστροφή."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Ένα σταθερό, παχύ κούμπωμα της γραμμής κλικ με αποφασιστική προσγείωση."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Τόνοι"</string>
     <string name="ui_adaptive_letter_sizes">"Προσαρμόσιμα μεγέθη γραμμάτων"</string>
     <string name="ui_add_1_s_in_lokey_models">"Προσθήκη %1$s στο Lokey → Μοντέλα"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Για μετάφραση, προσθέστε ένα μοντέλο κειμένου στο Lokey → Μοντέλα."</string>
     <string name="ui_add_key">"Προσθήκη πλήκτρου πληκτρολογίου"</string>
     <string name="ui_add_key_to_row_1_s">"Προσθήκη πλήκτρου πληκτρολογίου στη σειρά %1$s"</string>
     <string name="ui_add_row">"Προσθήκη σειράς"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Δεν ήταν δυνατή η φόρτωση του %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Δεν ήταν δυνατή η φόρτωση του %1$s για μετάφραση."</string>
     <string name="ui_could_not_open_image">"Δεν ήταν δυνατό το άνοιγμα της εικόνας"</string>
-    <string name="ui_could_not_prepare_translation">"Δεν ήταν δυνατή η προετοιμασία της μετάφρασης"</string>
     <string name="ui_could_not_restore_image">"Δεν ήταν δυνατή η επαναφορά της εικόνας"</string>
     <string name="ui_could_not_save_design">"Δεν ήταν δυνατή η αποθήκευση του σχεδίου"</string>
     <string name="ui_could_not_save_download">"Δεν ήταν δυνατή η αποθήκευση της λήψης"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Κείμενο · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Οι άνθρωποι πίσω από το Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Το επιλεγμένο μοντέλο κειμένου χειρίζεται πρόβλεψη, αυτόματη διόρθωση και μετάφραση."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Αυτή η εφαρμογή δεν υποστηρίζει επεξεργασία μετάφρασης"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Αυτό αφαιρεί όλα τα πλήκτρα του πληκτρολογίου του. Οι αλλαγές ισχύουν κατά την αποθήκευση."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Βιετναμέζικο"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Η μετάφραση εμφανίζεται στην εφαρμογή σας"</string>
     <string name="ui_translation_failed_try_again">"Η μετάφραση απέτυχε. Προσπαθήστε ξανά."</string>
     <string name="ui_translation_is_too_long">"Η μετάφραση είναι πολύ μεγάλη"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Η μετάφραση είναι πολύ μεγάλη. επιλέξτε ένα μικρότερο απόσπασμα"</string>
     <string name="ui_translation_source">"Κείμενο για μετάφραση"</string>
     <string name="ui_translation_status">"Κατάσταση μετάφρασης"</string>
     <string name="ui_truncated_mp3_frame">"Περικομμένο πλαίσιο MP3"</string>

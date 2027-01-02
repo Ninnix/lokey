@@ -82,7 +82,10 @@ class Prefs(context: Context) {
         edit.putLong("theme_image_version",themeImageVersion+1).apply()
     }
     init {
-        if(store.getString("model",null)=="onejev") store.edit().putString("model","auto").apply()
+        when(store.getString("model",null)) {
+            "onejev" -> store.edit().putString("model","auto").apply()
+            "lfm" -> store.edit().putString("model","gemma").apply()
+        }
         if(!store.contains("setup_complete")) store.edit().putBoolean("setup_complete",store.contains("multilingual_v1")).apply()
         if (!store.getBoolean("multilingual_v1", false)) store.edit().putString("model", "auto").putBoolean("multilingual_v1", true).apply()
     }

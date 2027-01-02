@@ -15,23 +15,19 @@ internal object TranslationBench {
         val dir=File(context.filesDir,"translate-bench")
         val plan=JSONObject(File(dir,"plan.json").readText())
         val model=plan.getString("model")
-        val tiny=model=="tiny"
+        check(model=="tiny")
         val beam=plan.optInt("beam",4)
         val threads=plan.optInt("threads",4)
-        val known=plan.optBoolean("known",true)
         val cases=plan.getJSONArray("cases")
         val languages=ModelLanguages.all(context).associateBy { it.base }
         val detector=Languages.shared(context)
-        val text=if(tiny) null else Models.text.single { it.id==model }
-        val path=text?.let { Models.file(context,it).path }
         fun load(from:String,to:String):Boolean {
-            if(path!=null) return Native.loadTranslator(path)
             val pair=Translation.Direction(languages.getValue(from).name,languages.getValue(to).name)
             val files=TinyTranslate.required(context,pair).map { File(dir,it.name.substringAfterLast('/')) }
             check(files.all { it.isFile }) { "Missing TinyTranslate files for $from-$to" }
             return Native.loadTinyTranslator(files.map { it.path }.toTypedArray(),threads,beam)
         }
-        check(cases.length()>0 && (known || !tiny))
+        check(cases.length()>0)
         Native.closeTranslator()
         val baseline=Debug.getPss()
         var peak=baseline
@@ -53,17 +49,10 @@ internal object TranslationBench {
                     val item=cases.getJSONObject(i)
                     val from=item.getString("from");val to=item.getString("to")
                     val source=item.getString("source")
-                    val a=languages.getValue(from).name;val b=languages.getValue(to).name
                     check(from!=to && source.isNotBlank() && source.length<=2000)
                     val detected=detector.translationLanguage(source)
-                    val request=when {
-                        tiny -> source
-                        known -> Translation.prompt(source,b,a)
-                        detected==null || detected==b -> "Translate to $b:\n\n$source"
-                        else -> Translation.prompt(source,b,detected)
-                    }
                     val row=JSONObject().put("id",item.getString("id")).put("detected",detected ?: JSONObject.NULL)
-                    if(pair.isEmpty() || tiny && pair!="$from-$to") {
+                    if(pair!="$from-$to") {
                         val start=now()
                         check(load(from,to)) { "Failed to load $model $from-$to" }
                         row.put("load_ms",now()-start)
@@ -73,7 +62,7 @@ internal object TranslationBench {
                     var first=0.0
                     val start=now()
                     val output=try {
-                        Native.translate(request,epoch,Translation.Sink {
+                        Native.translate(source,epoch,Translation.Sink {
                             if(first==0.0 && it.isNotBlank()) first=now()-start
                         }).trim()
                     } catch(error:IllegalStateException) {
@@ -86,7 +75,7 @@ internal object TranslationBench {
                 }
             }
             summary.put("retained_kib",Debug.getPss())
-            if(tiny && plan.optBoolean("checkLifecycle")) {
+            if(plan.optBoolean("checkLifecycle")) {
                 check(load("en","it"))
                 val ticket=Native.cancelTranslation()
                 var cancelled=false

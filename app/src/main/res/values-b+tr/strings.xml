@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 dil, Çince ve Arapça dahil"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · cihaz üzerinde dikte"</string>
     <string name="ui_cohere_dictation">"456M · cihaz üzerinde 14 dilde dikte"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · metin tahmini ve çevirisi"</string>
     <string name="ui_1_enable_lokey">"1 Lokey\'yi etkinleştir"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey etkinleştirildi ✓"</string>
     <string name="ui_2_choose_lokey">"2 Lokey\'yi seçin"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey seçilir ✓"</string>
     <string name="ui_2_models">"2 model"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompakt tahmin ve çeviri"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"Parakeet v3 veya Qwen3 ASR kapsamındaki 39 dil. Klavye kullanılabilirliği ayrı olarak gösterilir."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Keskin bir tıklama ve belirgin bir geri dönüş."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Belirleyici bir inişle birlikte sağlam, kalın bir tıklama çubuğu sesi."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Aksanlar"</string>
     <string name="ui_adaptive_letter_sizes">"Uyarlanabilir harf boyutları"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lokey\'ye %1$s\'yi ekleyin → Modeller"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Çeviri yapmak için Lokey → Modeller bölümünden bir metin modeli ekleyin."</string>
     <string name="ui_add_key">"Klavye tuşu ekle"</string>
     <string name="ui_add_key_to_row_1_s">"%1$s satırına klavye tuşunu ekleyin"</string>
     <string name="ui_add_row">"Satır ekle"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"%1$s yüklenemedi"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Çeviri için %1$s yüklenemedi."</string>
     <string name="ui_could_not_open_image">"Resim açılamadı"</string>
-    <string name="ui_could_not_prepare_translation">"Çeviri hazırlanamadı"</string>
     <string name="ui_could_not_restore_image">"Görüntü geri yüklenemedi"</string>
     <string name="ui_could_not_save_design">"Tasarım kaydedilemedi"</string>
     <string name="ui_could_not_save_download">"İndirme kaydedilemedi"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Metin · %1$s"</string>
     <string name="ui_thai_kedmanee">"Tay Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Lokey\'nin arkasındaki insanlar."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Seçilen metin modeli tahmin, otomatik düzeltme ve çeviri işlemlerini gerçekleştirir."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Bu uygulama çeviri düzenlemeyi desteklemiyor"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Bu, tüm klavye tuşlarını kaldırır. Kaydettiğinizde değişiklikler geçerli olur."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamca"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Çeviri uygulamanızda görünüyor"</string>
     <string name="ui_translation_failed_try_again">"Çeviri başarısız oldu. Tekrar deneyin."</string>
     <string name="ui_translation_is_too_long">"Çeviri çok uzun"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Çeviri çok uzun; daha kısa bir pasaj seçin"</string>
     <string name="ui_translation_source">"Kaynak metin"</string>
     <string name="ui_translation_status">"Çeviri durumu"</string>
     <string name="ui_truncated_mp3_frame">"Kesilmiş MP3 çerçevesi"</string>

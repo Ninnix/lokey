@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 мов, включаючи китайську та арабську"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · диктування на пристрої"</string>
     <string name="ui_cohere_dictation">"456M · диктування на пристрої 14 мовами"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · передбачення та переклад тексту"</string>
     <string name="ui_1_enable_lokey">"1 Увімкнути Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey увімкнено ✓"</string>
     <string name="ui_2_choose_lokey">"2 Виберіть Lokey"</string>
     <string name="ui_2_lokey_is_selected">"Вибрано 2 Lokey ✓"</string>
     <string name="ui_2_models">"2 моделі"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · компактне передбачення та переклад"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 мов, охоплених Parakeet v3 або Qwen3 ASR. Наявність клавіатури показано окремо."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Чітке клацання та чітке повернення."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Твердий, товстий клацання з рішучим приземленням."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Діакритика"</string>
     <string name="ui_adaptive_letter_sizes">"Адаптивні розміри букв"</string>
     <string name="ui_add_1_s_in_lokey_models">"Додайте %1$s у Lokey → Моделі"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Для перекладу додайте текстову модель у розділі Lokey → Моделі."</string>
     <string name="ui_add_key">"Додати клавішу клавіатури"</string>
     <string name="ui_add_key_to_row_1_s">"Додайте клавішу клавіатури до рядка %1$s"</string>
     <string name="ui_add_row">"Додати рядок"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Не вдалося завантажити %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Не вдалося завантажити %1$s для перекладу."</string>
     <string name="ui_could_not_open_image">"Не вдалося відкрити зображення"</string>
-    <string name="ui_could_not_prepare_translation">"Не вдалося підготувати переклад"</string>
     <string name="ui_could_not_restore_image">"Не вдалося відновити зображення"</string>
     <string name="ui_could_not_save_design">"Не вдалося зберегти дизайн"</string>
     <string name="ui_could_not_save_download">"Не вдалося зберегти завантаження"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Текст · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Люди, що стоять за Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Вибрана текстова модель обробляє передбачення, автовиправлення та переклад."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Ця програма не підтримує редагування перекладу"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Це видаляє всі клавіші клавіатури. Зміни застосовуються після збереження."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · В’єтнамська"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Переклад з’являється у вашій програмі"</string>
     <string name="ui_translation_failed_try_again">"Помилка перекладу. Спробуйте знову."</string>
     <string name="ui_translation_is_too_long">"Переклад занадто довгий"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Переклад занадто довгий; виберіть коротший уривок"</string>
     <string name="ui_translation_source">"Початковий текст"</string>
     <string name="ui_translation_status">"Статус перекладу"</string>
     <string name="ui_truncated_mp3_frame">"Усічений кадр MP3"</string>

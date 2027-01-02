@@ -30,7 +30,7 @@ object StatisticsChecks {
                 update("a",1000);update(text,1000+elapsed)
             }
             fixture.speedTest(finish(1000))
-            fixture.suggestion(10);fixture.correction();fixture.dictation();fixture.sample("lfm",500)
+            fixture.suggestion(10);fixture.correction();fixture.dictation();fixture.sample("gemma",500)
             fixture.speechSample("parakeet",16_000,500);fixture.flush()
             check(fixture.snapshot()==empty && TypingStats(context,name).snapshot()==empty)
             fixture.enabled=true
@@ -46,13 +46,13 @@ object StatisticsChecks {
             val best=TypingStats(context,name).bestSpeed()!!
             check(best.getDouble("wpm")==54.0 && best.getDouble("accuracy")==90.0)
             check(best.getInt("combo")==9 && best.getInt("score")==90 && best.getString("language")=="en")
-            for(ms in 1..67) fixture.sample("lfm",ms*1_000_000L)
+            for(ms in 1..67) fixture.sample("gemma",ms*1_000_000L)
             fixture.sample("qwen",25_000_000L);fixture.suggestion(4);fixture.correction();fixture.dictation()
             fixture.speechSample("parakeet",32_000,800_000_000L);fixture.speechSample("parakeet",16_000,400_000_000L)
             fixture.flush()
             val saved=TypingStats(context,name).snapshot()
             check(saved.suggestions==1L && saved.characters==4L && saved.corrections==1L && saved.dictations==1L)
-            check(saved.models["lfm"]==TypingStats.Timing(64,35.5,64.0) && saved.models["qwen"]==TypingStats.Timing(1,25.0,25.0))
+            check(saved.models["gemma"]==TypingStats.Timing(64,35.5,64.0) && saved.models["qwen"]==TypingStats.Timing(1,25.0,25.0))
             check(saved.models["parakeet"]==TypingStats.Timing(2,400.0,400.0))
             check(TypingStats(context,name).enabled)
             fixture.enabled=false
@@ -61,13 +61,13 @@ object StatisticsChecks {
             fixture.enabled=true
             check(fixture.bestSpeed()!!.getDouble("wpm")==54.0)
             fixture.enabled=false
-            fixture.suggestion(1);fixture.correction();fixture.dictation();fixture.sample("lfm",300);fixture.flush()
+            fixture.suggestion(1);fixture.correction();fixture.dictation();fixture.sample("gemma",300);fixture.flush()
             check(fixture.snapshot()==saved && !TypingStats(context,name).enabled)
             fixture.reset()
             check(!fixture.enabled && fixture.snapshot()==empty && TypingStats(context,name).snapshot()==empty)
             fixture.enabled=true
             check(fixture.bestSpeed()==null)
-            fixture.suggestion(3);fixture.sample("lfm",100)
+            fixture.suggestion(3);fixture.sample("gemma",100)
             fixture.speedTest(finish(1000))
             fixture.reset();fixture.flush()
             val reset=TypingStats(context,name)

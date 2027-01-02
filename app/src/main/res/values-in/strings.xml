@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 bahasa, termasuk Cina dan Arab"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dikte di perangkat"</string>
     <string name="ui_cohere_dictation">"456M · dikte di perangkat dalam 14 bahasa"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · prediksi dan terjemahan teks"</string>
     <string name="ui_1_enable_lokey">"1 Aktifkan Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey diaktifkan ✓"</string>
     <string name="ui_2_choose_lokey">"2 Pilih Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey dipilih ✓"</string>
     <string name="ui_2_models">"2 model"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · prediksi dan terjemahan ringkas"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 bahasa dicakup oleh Parakeet v3 atau Qwen3 ASR. Ketersediaan keyboard ditampilkan secara terpisah."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Klik tajam dan pengembalian yang berbeda."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Jepretan bilah klik yang kuat dan tebal dengan pendaratan yang menentukan."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Aksen"</string>
     <string name="ui_adaptive_letter_sizes">"Ukuran huruf adaptif"</string>
     <string name="ui_add_1_s_in_lokey_models">"Tambahkan %1$s di Lokey → Model"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Untuk menerjemahkan, tambahkan model teks di Lokey → Model."</string>
     <string name="ui_add_key">"Tambahkan tombol keyboard"</string>
     <string name="ui_add_key_to_row_1_s">"Tambahkan tombol keyboard ke baris %1$s"</string>
     <string name="ui_add_row">"Tambahkan baris"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Tidak dapat memuat %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Tidak dapat memuat %1$s untuk terjemahan."</string>
     <string name="ui_could_not_open_image">"Tidak dapat membuka gambar"</string>
-    <string name="ui_could_not_prepare_translation">"Tidak dapat menyiapkan terjemahan"</string>
     <string name="ui_could_not_restore_image">"Tidak dapat memulihkan gambar"</string>
     <string name="ui_could_not_save_design">"Tidak dapat menyimpan desain"</string>
     <string name="ui_could_not_save_download">"Tidak dapat menyimpan unduhan"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Teks · %1$s"</string>
     <string name="ui_thai_kedmanee">"Kedmanee Thailand"</string>
     <string name="ui_the_people_behind_lokey">"Orang-orang di belakang Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Model teks yang dipilih menangani prediksi, koreksi otomatis, dan terjemahan."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Aplikasi ini tidak mendukung pengeditan terjemahan"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Ini menghapus semua tombol keyboardnya. Perubahan berlaku saat Anda menyimpan."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnam"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Terjemahan muncul di aplikasi Anda"</string>
     <string name="ui_translation_failed_try_again">"Terjemahan gagal. Coba lagi."</string>
     <string name="ui_translation_is_too_long">"Terjemahan terlalu panjang"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Terjemahan terlalu panjang; pilih bagian yang lebih pendek"</string>
     <string name="ui_translation_source">"Teks sumber"</string>
     <string name="ui_translation_status">"Status terjemahan"</string>
     <string name="ui_truncated_mp3_frame">"Bingkai MP3 terpotong"</string>

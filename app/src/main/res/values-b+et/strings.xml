@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 keelt, sealhulgas hiina ja araabia"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · seadmesisene dikteerimine"</string>
     <string name="ui_cohere_dictation">"456M · seadmesisene dikteerimine 14 keeles"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · teksti ennustamine ja tõlkimine"</string>
     <string name="ui_1_enable_lokey">"1 Lubage Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey on lubatud ✓"</string>
     <string name="ui_2_choose_lokey">"2 Valige Lokey"</string>
     <string name="ui_2_lokey_is_selected">"Valitakse 2 Lokey ✓"</string>
     <string name="ui_2_models">"2 mudelit"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompaktne ennustamine ja translatsioon"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 keelt, mida katavad Parakeet v3 või Qwen3 ASR. Klaviatuuri saadavust näidatakse eraldi."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Karge klõps ja selge tagasitulek."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Kindel, paks klõpsuklahv koos otsustava maandumisega."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Rõhumärgid"</string>
     <string name="ui_adaptive_letter_sizes">"Kohanduvad tähesuurused"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lisage %1$s jaotisesse Lokey → Mudelid"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Tõlkimiseks lisa tekstimudel jaotises Lokey → Mudelid."</string>
     <string name="ui_add_key">"Lisa klaviatuuriklahv"</string>
     <string name="ui_add_key_to_row_1_s">"Lisage klaviatuuriklahv reale %1$s"</string>
     <string name="ui_add_row">"Lisa rida"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"%1$s ei saanud laadida"</string>
     <string name="ui_could_not_load_1_s_for_translation">"%1$s ei saanud tõlkimiseks laadida."</string>
     <string name="ui_could_not_open_image">"Pilti ei saanud avada"</string>
-    <string name="ui_could_not_prepare_translation">"Tõlget ei saanud ette valmistada"</string>
     <string name="ui_could_not_restore_image">"Kujutist ei saanud taastada"</string>
     <string name="ui_could_not_save_design">"Disaini ei saanud salvestada"</string>
     <string name="ui_could_not_save_download">"Allalaadimist ei saanud salvestada"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Tekst · %1$s"</string>
     <string name="ui_thai_kedmanee">"Tai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Inimesed Lokey taga."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Valitud tekstimudel käsitleb ennustamist, automaatset korrigeerimist ja tõlkimist."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"See rakendus ei toeta tõlke redigeerimist"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"See eemaldab kõik selle klaviatuuriklahvid. Muudatused rakenduvad salvestamisel."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnamlane"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Tõlge kuvatakse teie rakenduses"</string>
     <string name="ui_translation_failed_try_again">"Tõlge ebaõnnestus. Proovi uuesti."</string>
     <string name="ui_translation_is_too_long">"Tõlge on liiga pikk"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Tõlge on liiga pikk; valige lühem lõik"</string>
     <string name="ui_translation_source">"Lähtetekst"</string>
     <string name="ui_translation_status">"Tõlke olek"</string>
     <string name="ui_truncated_mp3_frame">"Kärbitud MP3 raam"</string>

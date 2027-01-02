@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 nyelv, köztük kínai és arab"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · készüléken belüli diktálás"</string>
     <string name="ui_cohere_dictation">"456M · diktálás az eszközön 14 nyelven"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · szöveg előrejelzése és fordítása"</string>
     <string name="ui_1_enable_lokey">"1 Lokey engedélyezése"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey engedélyezve van ✓"</string>
     <string name="ui_2_choose_lokey">"2 Válassza a Lokey lehetőséget"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey van kiválasztva ✓"</string>
     <string name="ui_2_models">"2 modell"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompakt előrejelzés és fordítás"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 nyelvet fed le a Parakeet v3 vagy a Qwen3 ASR. A billentyűzet elérhetősége külön látható."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Éles kattanás és határozott visszatérés."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Határozott, vastag kattanás, határozott landolással."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Ékezetek"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptív betűméretek"</string>
     <string name="ui_add_1_s_in_lokey_models">"%1$s hozzáadása a Lokey → Modellek menüponthoz"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"A fordításhoz adjon hozzá egy szöveges modellt a Lokey → Modellek menüben."</string>
     <string name="ui_add_key">"Billentyűzet billentyű hozzáadása"</string>
     <string name="ui_add_key_to_row_1_s">"Adja hozzá a billentyűzet billentyűjét a %1$s sorhoz"</string>
     <string name="ui_add_row">"Sor hozzáadása"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"A %1$s betöltése nem sikerült"</string>
     <string name="ui_could_not_load_1_s_for_translation">"A %1$s nem tölthető be fordításhoz."</string>
     <string name="ui_could_not_open_image">"Nem sikerült megnyitni a képet"</string>
-    <string name="ui_could_not_prepare_translation">"Nem sikerült elkészíteni a fordítást"</string>
     <string name="ui_could_not_restore_image">"Nem sikerült visszaállítani a képet"</string>
     <string name="ui_could_not_save_design">"Nem sikerült menteni a tervet"</string>
     <string name="ui_could_not_save_download">"Nem sikerült elmenteni a letöltést"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Szöveg · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"A Lokey mögött álló emberek."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"A kiválasztott szövegmodell kezeli az előrejelzést, az automatikus javítást és a fordítást."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Ez az alkalmazás nem támogatja a fordítások szerkesztését"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Ezzel eltávolítja a billentyűzet összes billentyűjét. A módosítások mentéskor érvényesek."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnami"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"A fordítás megjelenik az alkalmazásban"</string>
     <string name="ui_translation_failed_try_again">"A fordítás nem sikerült. Próbáld újra."</string>
     <string name="ui_translation_is_too_long">"A fordítás túl hosszú"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"A fordítás túl hosszú; válasszon egy rövidebb részt"</string>
     <string name="ui_translation_source">"Forrásszöveg"</string>
     <string name="ui_translation_status">"A fordítás állapota"</string>
     <string name="ui_truncated_mp3_frame">"Csonka MP3 keret"</string>

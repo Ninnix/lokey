@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 jezikov, vključno s kitajščino in arabščino"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · narekovanje v napravi"</string>
     <string name="ui_cohere_dictation">"456M · narekovanje v napravi v 14 jezikih"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · predvidevanje in prevajanje besedila"</string>
     <string name="ui_1_enable_lokey">"1 Omogoči Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey je omogočen ✓"</string>
     <string name="ui_2_choose_lokey">"2 Izberite Lokey"</string>
     <string name="ui_2_lokey_is_selected">"Izbran je 2 Lokey ✓"</string>
     <string name="ui_2_models">"2 modela"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompaktna napoved in prevod"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 jezikov, ki jih zajema Parakeet v3 ali Qwen3 ASR. Razpoložljivost tipkovnice je prikazana ločeno."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Oster klik in izrazit povratek."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Trden, debel zaskok z zaskočno palico z odločilnim pristankom."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Naglasna znamenja"</string>
     <string name="ui_adaptive_letter_sizes">"Prilagodljive velikosti črk"</string>
     <string name="ui_add_1_s_in_lokey_models">"Dodajte %1$s v Lokey → Modeli"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Za prevajanje dodajte besedilni model v razdelku Lokey → Modeli."</string>
     <string name="ui_add_key">"Dodaj tipko tipkovnice"</string>
     <string name="ui_add_key_to_row_1_s">"Dodaj tipko na tipkovnici v vrstico %1$s"</string>
     <string name="ui_add_row">"Dodaj vrstico"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"%1$s ni bilo mogoče naložiti"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Ni bilo mogoče naložiti %1$s za prevod."</string>
     <string name="ui_could_not_open_image">"Slike ni bilo mogoče odpreti"</string>
-    <string name="ui_could_not_prepare_translation">"Ni bilo mogoče pripraviti prevoda"</string>
     <string name="ui_could_not_restore_image">"Slike ni bilo mogoče obnoviti"</string>
     <string name="ui_could_not_save_design">"Dizajna ni bilo mogoče shraniti"</string>
     <string name="ui_could_not_save_download">"Prenosa ni bilo mogoče shraniti"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Besedilo · %1$s"</string>
     <string name="ui_thai_kedmanee">"Tajski Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Ljudje za Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Izbrani besedilni model obravnava predvidevanje, samodejno popravljanje in prevod."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Ta aplikacija ne podpira urejanja prevodov"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"To odstrani vse tipke na tipkovnici. Spremembe veljajo, ko shranite."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamščina"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Prevod se prikaže v vaši aplikaciji"</string>
     <string name="ui_translation_failed_try_again">"Prevod ni uspel. poskusi ponovno"</string>
     <string name="ui_translation_is_too_long">"Prevod je predolg"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Prevod je predolg; izberite krajši odlomek"</string>
     <string name="ui_translation_source">"Izvorno besedilo"</string>
     <string name="ui_translation_status">"Status prevoda"</string>
     <string name="ui_truncated_mp3_frame">"Skrajšan okvir MP3"</string>

@@ -68,30 +68,36 @@ object TranslationModelChecks {
     fun run(test:Instrumentation,context:Context):JSONObject {
         val directory=File(context.cacheDir,"translation-model-check").apply { deleteRecursively();mkdirs() }
         val sandbox=object:ContextWrapper(context) {
+            override fun getApplicationContext():Context=this
             override fun getFilesDir()=directory
             override fun getSharedPreferences(name:String,mode:Int)=context.getSharedPreferences("translation-model-check.$name",mode)
         }
         val prefs=Prefs(sandbox);prefs.model="qwen"
-        val lfm=Models.text.first { it.id=="lfm" };val qwen=Models.text.first { it.id=="qwen" }
-        check(Models.ready(context,lfm) && Models.ready(context,qwen)) { "Install both curated text models for this check" }
-        fun install(model:Models.Model) { Os.symlink(Models.file(context,model).path,Models.file(sandbox,model).path) }
         val rows=JSONArray();lateinit var engine:Translation
         test.runOnMainSync { engine=Translation(sandbox) }
-        fun translate(source:String,target:String,model:String,expected:String,cached:Boolean=false) {
+        fun missing() {
+            test.runOnMainSync {
+                var response:Translation.Result?=null
+                engine.request("Ti va un caffè?","English","Italian") { response=it }
+                check(response==Translation.Result("Ti va un caffè?","English"))
+                val setup=checkNotNull(MainActivity.translationSetup(sandbox,Translation.Direction("Italian","English")))
+                check(setup.getStringExtra("page")=="models" && setup.getStringExtra("suggestModel")=="translate")
+            }
+        }
+        fun translate(source:String,target:String,expected:String,cached:Boolean=false) {
             prefs.setupLanguage=if(target=="English") "Italian" else "English"
-            if(model!="tiny") check(Models.selectedText(sandbox,prefs).id==model)
             val done=CountDownLatch(1);var answer:Translation.Result?=null;var busy=0
             val start=SystemClock.elapsedRealtime()
             test.runOnMainSync { engine.request(source,target) {
                 if(it.busy) busy++ else { answer=it;done.countDown() }
             } }
-            check(done.await(60,TimeUnit.SECONDS)) { "$model translation timed out" }
+            check(done.await(60,TimeUnit.SECONDS)) { "TinyTranslate timed out" }
             val result=checkNotNull(answer)
-            check(result.engine==if(model=="tiny") "TinyTranslate" else Models.text.single { it.id==model }.title) { "$model: $result" }
-            rows.put(JSONObject().put("model",model).put("source",source).put("from",prefs.setupLanguage).put("target",target).put("text",result.text)
+            check(result.engine=="TinyTranslate") { "$result" }
+            rows.put(JSONObject().put("model",result.engine).put("source",source).put("from",prefs.setupLanguage).put("target",target).put("text",result.text)
                 .put("error",result.error ?: JSONObject.NULL).put("busy_updates",busy).put("ms",SystemClock.elapsedRealtime()-start))
             File(context.filesDir,"translation-model-details.json").writeText(rows.toString(2))
-            check(result.error==null && Regex(expected,RegexOption.IGNORE_CASE).containsMatchIn(result.text)) { "$model: $result" }
+            check(result.error==null && Regex(expected,RegexOption.IGNORE_CASE).containsMatchIn(result.text)) { "$result" }
             check(!result.text.contains("<think>") && !result.text.contains("<|im_"))
             check(if(cached) busy==0 else busy>0) { "Translation cache ignored model identity" }
         }
@@ -156,55 +162,36 @@ object TranslationModelChecks {
                 check(same?.error!=null && same.text.isEmpty())
             }
             check(!Models.ready(sandbox,Models.selectedText(sandbox,prefs)))
-            install(qwen);prefs.model="lfm"
-            check(Models.selectedText(sandbox,prefs).id=="qwen")
-            Models.file(sandbox,qwen).delete();install(lfm);prefs.model="qwen"
-            check(Models.selectedText(sandbox,prefs).id=="lfm")
-            translate("Good morning.","French","lfm","bonjour|bonne matinée")
-            translate("Good morning.","French","lfm","bonjour|bonne matinée",cached=true)
-            test.runOnMainSync {
-                var busy=false
-                engine.request("Good morning.","French","Italian") { busy=it.busy }
-                check(busy) { "Source language change reused cached translation" }
-                engine.cancel()
+            missing()
+            for(model in Models.text) {
+                java.io.RandomAccessFile(Models.file(sandbox,model),"rw").use { it.setLength(model.bytes) }
+                prefs.model=model.id
+                check(Models.ready(sandbox,model) && Models.selectedText(sandbox,prefs)==model)
+                missing()
             }
-            translate(technical,"English","lfm","GitHub.*tiny-asr")
-            translate("Buonasera.","English","lfm","good evening")
-            translate("Ciao, come stai?","English","lfm","how are you")
-            translate("Ciao, come va?","English","lfm","how.*[?]")
-            translate("Ciao!","English","lfm","hello|hi\\b")
-            translate("Ci vediamo alle 8, Luca.","English","lfm","8.*Luca")
-            install(qwen)
-            translate(technical,"English","qwen","^Open .*GitHub.*tiny-asr")
-            translate("Ciao, come stai?","English","qwen","how are you")
-            translate("Buonasera.","English","qwen","good evening")
-            translate("Ti va un caffè?","English","qwen","(want|need|like|fancy).*coffee.*[?]")
-            translate("Good morning.","French","qwen","bonjour|bonne matinée")
-            prefs.model="lfm"
-            translate("Good morning.","French","lfm","bonjour|bonne matinée")
-            translate("Good morning.","Spanish","lfm","buen(?:os)? d[ií]as?")
-            translate("Thank you.","French","lfm","merci")
             val packs=listOfNotNull(TinyTranslate.files(context,italian),TinyTranslate.files(context,english))
             val staged=packs.size==2
             if(staged) {
                 val dir=TinyTranslate.directory(sandbox).apply { mkdirs() }
-                for(file in packs.flatten().distinct()) Os.symlink(file.path,File(dir,file.name).path)
-                translate("Ti va un caffè?","English","tiny","Would you like a coffee")
-                Models.file(sandbox,lfm).delete();Models.file(sandbox,qwen).delete()
-                translate(technical,"English","tiny","GitHub.*tiny-asr")
-                translate("Can you send me the address?","Italian","tiny","indirizzo")
-                translate("Ti va un caffè?","English","tiny","coffee")
+                val files=packs.flatten().distinct()
+                for(file in files.drop(1)) Os.symlink(file.path,File(dir,file.name).path)
+                missing()
+                Os.symlink(files.first().path,File(dir,files.first().name).path)
+                translate("Ti va un caffè?","English","Would you like a coffee")
+                translate("Ti va un caffè?","English","coffee",cached=true)
+                for(model in Models.text) Models.file(sandbox,model).delete()
+                translate(technical,"English","GitHub.*tiny-asr")
+                translate("Can you send me the address?","Italian","indirizzo")
+                translate("Ti va un caffè?","English","coffee")
                 val removed=CountDownLatch(1)
                 test.runOnMainSync { TinyTranslate.delete(sandbox) { if(it) removed.countDown() } }
                 check(removed.await(10,TimeUnit.SECONDS))
                 check(Native.residentModels() and 4==0 && TinyTranslate.files(sandbox,english)==null)
-                install(lfm)
-                translate("Buonasera.","English","lfm","good evening")
+                missing()
             }
-            return JSONObject().put("selected_source",true).put("cache_tracks_source",true).put("tiny_directions",staged).put("distinct_greetings",true)
+            return JSONObject().put("selected_source",true).put("tiny_directions",staged)
                 .put("flagged_languages_per_picker",39).put("swap_control",true)
-                .put("lfm_only_uses_lfm",true).put("qwen_only_uses_qwen",true)
-                .put("shared_text_selection",true).put("manual_model_respected",true).put("cache_tracks_model",true).put("cases",rows)
+                .put("no_text_fallback",true).put("cache_requires_packs",staged).put("cases",rows)
         } finally {
             test.runOnMainSync { engine.close() }
             context.deleteSharedPreferences("translation-model-check.lokey")

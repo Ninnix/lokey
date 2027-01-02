@@ -39,8 +39,9 @@ Useful groups:
 * `probability`, `probabilitylanguages`: complete-word ranking, prefix reuse,
   token-matched checkpoints and multilingual fixtures.
 * `correction`: accepted corrections, protected words and immediate undo.
-* `translationmodels`: single-model availability, LFM translation and cache invalidation on model switches.
-* `translation`, `translationui`: model output, cancellation and guarded
+* `translationguide` and `translationmodels` check missing-pack guidance,
+  predictor independence and cache invalidation after removing TinyTranslate.
+* `translation` and `translationui` cover TinyTranslate output, cancellation and guarded
   insertion into the receiving app.
 * `setup`, `automatic`, `modelui`: setup, model selection and model screens.
 * `localization`, `privacy`: locale resources, user-text preservation and the

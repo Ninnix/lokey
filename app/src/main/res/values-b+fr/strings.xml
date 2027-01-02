@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 langues, dont le chinois et l\'arabe"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dictée sur l\'appareil"</string>
     <string name="ui_cohere_dictation">"456M · dictée sur l\'appareil en 14 langues"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · prédiction et traduction de texte"</string>
     <string name="ui_1_enable_lokey">"1 Activer Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey est activé ✓"</string>
     <string name="ui_2_choose_lokey">"2 Choisissez Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey est sélectionné ✓"</string>
     <string name="ui_2_models">"2 modèles"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · prédiction et traduction compactes"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 langues couvertes par Parakeet v3 ou Qwen3 ASR. La disponibilité du clavier est affichée séparément."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Un clic net et un retour distinct."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Un clic-bar ferme et épais avec un atterrissage décisif."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Accents"</string>
     <string name="ui_adaptive_letter_sizes">"Tailles de lettres adaptatives"</string>
     <string name="ui_add_1_s_in_lokey_models">"Ajouter %1$s dans Lokey → Modèles"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pour traduire, ajoutez un modèle de texte dans Lokey → Modèles."</string>
     <string name="ui_add_key">"Ajouter une touche du clavier"</string>
     <string name="ui_add_key_to_row_1_s">"Ajouter une touche du clavier à la ligne %1$s"</string>
     <string name="ui_add_row">"Ajouter une ligne"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Impossible de charger %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Impossible de charger %1$s pour la traduction."</string>
     <string name="ui_could_not_open_image">"Impossible d\'ouvrir l\'image"</string>
-    <string name="ui_could_not_prepare_translation">"Impossible de préparer la traduction"</string>
     <string name="ui_could_not_restore_image">"Impossible de restaurer l\'image"</string>
     <string name="ui_could_not_save_design">"Impossible de sauvegarder la conception"</string>
     <string name="ui_could_not_save_download">"Impossible d\'enregistrer le téléchargement"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Texte · %1$s"</string>
     <string name="ui_thai_kedmanee">"Kedmanee thaïlandais"</string>
     <string name="ui_the_people_behind_lokey">"Les personnes derrière Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Le modèle de texte sélectionné gère la prédiction, l\'autocorrection et la traduction."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Cette application ne prend pas en charge l\'édition de traduction"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Ceci supprime toutes ses touches de clavier. Les modifications s\'appliquent lorsque vous enregistrez."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamien"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"La traduction apparaît dans votre application"</string>
     <string name="ui_translation_failed_try_again">"La traduction a échoué. Essayer à nouveau."</string>
     <string name="ui_translation_is_too_long">"La traduction est trop longue"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"La traduction est trop longue ; sélectionnez un passage plus court"</string>
     <string name="ui_translation_source">"Texte source"</string>
     <string name="ui_translation_status">"Statut de la traduction"</string>
     <string name="ui_truncated_mp3_frame">"Trame MP3 tronquée"</string>

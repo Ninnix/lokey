@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 لغة، بما في ذلك الصينية والعربية"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · الإملاء على الجهاز"</string>
     <string name="ui_cohere_dictation">"456M · الإملاء على الجهاز بـ 14 لغة"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · توقع النص وترجمته"</string>
     <string name="ui_1_enable_lokey">"1 تمكين Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"تم تمكين Lokey 1 ✓"</string>
     <string name="ui_2_choose_lokey">"2 اختر Lokey"</string>
     <string name="ui_2_lokey_is_selected">"تم تحديد 2 Lokey ✓"</string>
     <string name="ui_2_models">"2 نماذج"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · التنبؤ والترجمة المدمجة"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 لغة يغطيها Parakeet v3 أو Qwen3 ASR. يتم عرض توفر لوحة المفاتيح بشكل منفصل."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"نقرة واضحة وإرجاع مميز."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"شريط نقر ثابت وسميك مع هبوط حاسم."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"علامات التشكيل"</string>
     <string name="ui_adaptive_letter_sizes">"أحجام الحروف التكيفية"</string>
     <string name="ui_add_1_s_in_lokey_models">"أضف %1$s في Lokey → النماذج"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"للترجمة، أضف نموذجًا نصيًا في Lokey → النماذج."</string>
     <string name="ui_add_key">"إضافة مفتاح لوحة المفاتيح"</string>
     <string name="ui_add_key_to_row_1_s">"أضف مفتاح لوحة المفاتيح إلى الصف %1$s"</string>
     <string name="ui_add_row">"إضافة صف"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"لا يمكن تحميل %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"لا يمكن تحميل %1$s للترجمة."</string>
     <string name="ui_could_not_open_image">"لا يمكن فتح الصورة"</string>
-    <string name="ui_could_not_prepare_translation">"لا يمكن تحضير الترجمة"</string>
     <string name="ui_could_not_restore_image">"لا يمكن استعادة الصورة"</string>
     <string name="ui_could_not_save_design">"لا يمكن حفظ التصميم"</string>
     <string name="ui_could_not_save_download">"تعذر حفظ التنزيل"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"النص · %1$s"</string>
     <string name="ui_thai_kedmanee">"كيدماني التايلاندية"</string>
     <string name="ui_the_people_behind_lokey">"الأشخاص الذين يقفون وراء Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"يتعامل نموذج النص المحدد مع التنبؤ والتصحيح التلقائي والترجمة."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"هذا التطبيق لا يدعم تحرير الترجمة"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"يؤدي هذا إلى إزالة كافة مفاتيح لوحة المفاتيح الخاصة به. تنطبق التغييرات عند الحفظ."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"تينغ فيت · الفيتنامية"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"تظهر الترجمة في تطبيقك"</string>
     <string name="ui_translation_failed_try_again">"فشلت الترجمة. حاول ثانية."</string>
     <string name="ui_translation_is_too_long">"الترجمة طويلة جدًا"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"الترجمة طويلة جدًا؛ اختر مقطعًا أقصر"</string>
     <string name="ui_translation_source">"النص الأصلي"</string>
     <string name="ui_translation_status">"حالة الترجمة"</string>
     <string name="ui_truncated_mp3_frame">"إطار MP3 مقطوع"</string>

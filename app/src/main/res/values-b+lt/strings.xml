@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 kalbų, įskaitant kinų ir arabų"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktavimas įrenginyje"</string>
     <string name="ui_cohere_dictation">"456M · diktavimas įrenginyje 14 kalbų"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · teksto numatymas ir vertimas"</string>
     <string name="ui_1_enable_lokey">"1 Įjungti Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey įjungtas ✓"</string>
     <string name="ui_2_choose_lokey">"2 Pasirinkite Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Pasirinktas Lokey ✓"</string>
     <string name="ui_2_models">"2 modeliai"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompaktiškas numatymas ir vertimas"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 kalbos, kurias apima Parakeet v3 arba Qwen3 ASR. Klaviatūros prieinamumas rodomas atskirai."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Aiškus paspaudimas ir ryškus sugrįžimas."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Tvirtas, storas spragtelėjimo juostos spragtelėjimas su lemiamu nusileidimu."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Diakritiniai ženklai"</string>
     <string name="ui_adaptive_letter_sizes">"Prisitaikantys raidžių dydžiai"</string>
     <string name="ui_add_1_s_in_lokey_models">"Pridėti %1$s prie Lokey → Modeliai"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Norėdami versti, skiltyje Lokey → Modeliai pridėkite teksto modelį."</string>
     <string name="ui_add_key">"Pridėti klaviatūros klavišą"</string>
     <string name="ui_add_key_to_row_1_s">"Pridėkite klaviatūros klavišą prie %1$s eilutės"</string>
     <string name="ui_add_row">"Pridėti eilutę"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Nepavyko įkelti %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Nepavyko įkelti %1$s vertimui."</string>
     <string name="ui_could_not_open_image">"Nepavyko atidaryti vaizdo"</string>
-    <string name="ui_could_not_prepare_translation">"Nepavyko paruošti vertimo"</string>
     <string name="ui_could_not_restore_image">"Nepavyko atkurti vaizdo"</string>
     <string name="ui_could_not_save_design">"Nepavyko išsaugoti dizaino"</string>
     <string name="ui_could_not_save_download">"Nepavyko išsaugoti atsisiuntimo"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Tekstas · %1$s"</string>
     <string name="ui_thai_kedmanee">"Tailando Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Žmonės už Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Pasirinktas teksto modelis tvarko numatymą, automatinį taisymą ir vertimą."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Ši programa nepalaiko vertimo redagavimo"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Tai pašalina visus klaviatūros klavišus. Pakeitimai taikomi išsaugojus."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnamiečių"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Vertimas rodomas jūsų programoje"</string>
     <string name="ui_translation_failed_try_again">"Vertimas nepavyko. Bandykite dar kartą."</string>
     <string name="ui_translation_is_too_long">"Vertimas per ilgas"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Vertimas per ilgas; pasirinkite trumpesnę ištrauką"</string>
     <string name="ui_translation_source">"Pradinis tekstas"</string>
     <string name="ui_translation_status">"Vertimo būsena"</string>
     <string name="ui_truncated_mp3_frame">"Sutrumpintas MP3 rėmelis"</string>

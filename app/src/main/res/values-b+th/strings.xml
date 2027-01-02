@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 ภาษา รวมถึงภาษาจีนและอารบิก"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · การเขียนตามคำบอกบนอุปกรณ์"</string>
     <string name="ui_cohere_dictation">"456M · การพิมพ์ด้วยเสียงบนอุปกรณ์ รองรับ 14 ภาษา"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · การทำนายข้อความและการแปล"</string>
     <string name="ui_1_enable_lokey">"1 เปิดใช้งาน Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey ถูกเปิดใช้งาน ✓"</string>
     <string name="ui_2_choose_lokey">"2 เลือก Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey ถูกเลือก ✓"</string>
     <string name="ui_2_models">"2 รุ่น"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · การทำนายและการแปลแบบกะทัดรัด"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 ภาษาครอบคลุมโดย Parakeet v3 หรือ Qwen3 ASR ความพร้อมใช้งานของแป้นพิมพ์จะแสดงแยกกัน"</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"เสียงคลิกคมชัดและการกลับมาที่ชัดเจน"</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"คลิกบาร์ที่แน่นและหนาพร้อมการลงจอดอย่างเด็ดขาด"</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"เครื่องหมายกำกับ"</string>
     <string name="ui_adaptive_letter_sizes">"ขนาดตัวอักษรที่ปรับเปลี่ยนได้"</string>
     <string name="ui_add_1_s_in_lokey_models">"เพิ่ม %1$s ใน Lokey → รุ่น"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"หากต้องการแปล ให้เพิ่มโมเดลข้อความใน Lokey → โมเดล"</string>
     <string name="ui_add_key">"เพิ่มแป้นคีย์บอร์ด"</string>
     <string name="ui_add_key_to_row_1_s">"เพิ่มแป้นคีย์บอร์ดไปที่แถว %1$s"</string>
     <string name="ui_add_row">"เพิ่มแถว"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"ไม่สามารถโหลด %1$s ได้"</string>
     <string name="ui_could_not_load_1_s_for_translation">"ไม่สามารถโหลด %1$s สำหรับการแปลได้"</string>
     <string name="ui_could_not_open_image">"ไม่สามารถเปิดภาพได้"</string>
-    <string name="ui_could_not_prepare_translation">"ไม่สามารถเตรียมการแปลได้"</string>
     <string name="ui_could_not_restore_image">"ไม่สามารถกู้คืนอิมเมจได้"</string>
     <string name="ui_could_not_save_design">"ไม่สามารถบันทึกการออกแบบได้"</string>
     <string name="ui_could_not_save_download">"ไม่สามารถบันทึกการดาวน์โหลดได้"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"ข้อความ · %1$s"</string>
     <string name="ui_thai_kedmanee">"ไทยเกตุมณี"</string>
     <string name="ui_the_people_behind_lokey">"ผู้อยู่เบื้องหลัง Lokey"</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"โมเดลข้อความที่เลือกรองรับการคาดเดา การแก้ไขอัตโนมัติ และการแปล"</string>
     <string name="ui_this_app_does_not_support_translation_editing">"แอปนี้ไม่รองรับการแก้ไขการแปล"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"การดำเนินการนี้จะลบแป้นคีย์บอร์ดทั้งหมดออก การเปลี่ยนแปลงจะมีผลเมื่อคุณบันทึก"</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Viết · ภาษาเวียดนาม"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"คำแปลปรากฏในแอปของคุณ"</string>
     <string name="ui_translation_failed_try_again">"การแปลล้มเหลว ลองอีกครั้ง"</string>
     <string name="ui_translation_is_too_long">"การแปลยาวเกินไป"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"การแปลยาวเกินไป เลือกข้อความที่สั้นกว่า"</string>
     <string name="ui_translation_source">"ข้อความต้นฉบับ"</string>
     <string name="ui_translation_status">"สถานะการแปล"</string>
     <string name="ui_truncated_mp3_frame">"เฟรม MP3 ที่ถูกตัดทอน"</string>

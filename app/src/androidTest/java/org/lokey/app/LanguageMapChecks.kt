@@ -5,13 +5,17 @@ import org.json.JSONObject
 
 object LanguageMapChecks {
     fun run(context:Context):JSONObject {
-        check(Models.text.map { it.id }==listOf("lfm","qwen"))
+        check(Models.text.map { it.id }==listOf("gemma","qwen"))
         val retired=object:android.content.ContextWrapper(context) {
             override fun getSharedPreferences(name:String,mode:Int)=super.getSharedPreferences("retired-model-test",mode)
         }
         try {
             retired.getSharedPreferences("lokey",Context.MODE_PRIVATE).edit().putString("model","onejev").commit()
             check(Prefs(retired).model=="auto")
+            Prefs(retired).modelPair("lfm","qwen_asr")
+            check(Prefs(retired).model=="gemma" && Prefs(retired).speechModel=="qwen_asr")
+            Prefs(retired).model="qwen"
+            check(Prefs(retired).model=="qwen")
         } finally { context.deleteSharedPreferences("retired-model-test") }
         val languages=ModelLanguages.all(context)
         check(languages.size==39 && LanguageLayouts.all.size==39)

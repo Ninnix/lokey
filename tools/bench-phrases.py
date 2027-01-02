@@ -11,7 +11,7 @@ import subprocess
 root=Path(__file__).resolve().parents[1]
 fixture=root/'app/src/androidTest/assets/phrase-replies.txt'
 replies=[line.split('|') for line in fixture.read_text().splitlines()]
-models=['lfm','qwen']
+models=['gemma','qwen']
 
 def collect(serial):
     adb=Path(os.environ.get('ANDROID_HOME',Path.home()/'Android/Sdk'))/'platform-tools/adb'

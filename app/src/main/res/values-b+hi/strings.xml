@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · चीनी और अरबी सहित 30 भाषाएँ"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · ऑन-डिवाइस श्रुतलेख"</string>
     <string name="ui_cohere_dictation">"456M · डिवाइस पर 14 भाषाओं में बोलकर लिखें"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · पाठ भविष्यवाणी और अनुवाद"</string>
     <string name="ui_1_enable_lokey">"1 Lokey सक्षम करें"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey सक्षम है ✓"</string>
     <string name="ui_2_choose_lokey">"2 Lokey चुनें"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey चयनित है ✓"</string>
     <string name="ui_2_models">"2 मॉडल"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · संक्षिप्त भविष्यवाणी और अनुवाद"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"Parakeet v3 या Qwen3 ASR द्वारा कवर की गई 39 भाषाएँ। कीबोर्ड उपलब्धता अलग से दिखाई गई है."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"एक स्पष्ट क्लिक और एक विशिष्ट रिटर्न।"</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"निर्णायक लैंडिंग के साथ एक मजबूत, मोटा क्लिक-बार स्नैप।"</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"मात्राएँ"</string>
     <string name="ui_adaptive_letter_sizes">"अनुकूली अक्षर आकार"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lokey में %1$s जोड़ें → मॉडल"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"अनुवाद के लिए Lokey → मॉडल में टेक्स्ट मॉडल जोड़ें।"</string>
     <string name="ui_add_key">"कीबोर्ड कुंजी जोड़ें"</string>
     <string name="ui_add_key_to_row_1_s">"पंक्ति %1$s में कीबोर्ड कुंजी जोड़ें"</string>
     <string name="ui_add_row">"पंक्ति जोड़ें"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"%1$s लोड नहीं हो सका"</string>
     <string name="ui_could_not_load_1_s_for_translation">"अनुवाद के लिए %1$s लोड नहीं किया जा सका।"</string>
     <string name="ui_could_not_open_image">"छवि नहीं खुल सकी"</string>
-    <string name="ui_could_not_prepare_translation">"अनुवाद तैयार नहीं किया जा सका"</string>
     <string name="ui_could_not_restore_image">"छवि को पुनर्स्थापित नहीं किया जा सका"</string>
     <string name="ui_could_not_save_design">"डिज़ाइन सहेजा नहीं जा सका"</string>
     <string name="ui_could_not_save_download">"डाउनलोड सहेजा नहीं जा सका"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"टेक्स्ट · %1$s"</string>
     <string name="ui_thai_kedmanee">"थाई केडमानी"</string>
     <string name="ui_the_people_behind_lokey">"Lokey के पीछे के लोग।"</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"चयनित टेक्स्ट मॉडल भविष्यवाणी, स्वत: सुधार और अनुवाद को संभालता है।"</string>
     <string name="ui_this_app_does_not_support_translation_editing">"यह ऐप अनुवाद संपादन का समर्थन नहीं करता है"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"इससे इसकी सभी कीबोर्ड कुंजियाँ हटा दी जाती हैं। जब आप सहेजते हैं तो परिवर्तन लागू होते हैं."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"तियांग वियत · वियतनामी"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"अनुवाद आपके ऐप में दिखाई देता है"</string>
     <string name="ui_translation_failed_try_again">"अनुवाद विफल। पुनः प्रयास करें।"</string>
     <string name="ui_translation_is_too_long">"अनुवाद बहुत लंबा है"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"अनुवाद बहुत लंबा है; एक छोटा मार्ग चुनें"</string>
     <string name="ui_translation_source">"मूल पाठ"</string>
     <string name="ui_translation_status">"अनुवाद स्थिति"</string>
     <string name="ui_truncated_mp3_frame">"छोटा किया गया एमपी3 फ्रेम"</string>

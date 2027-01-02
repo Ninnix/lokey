@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 valodas, tostarp ķīniešu un arābu"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktēšana ierīcē"</string>
     <string name="ui_cohere_dictation">"456M · diktēšana ierīcē 14 valodās"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · teksta prognozēšana un tulkošana"</string>
     <string name="ui_1_enable_lokey">"1 Iespējot Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey ir iespējots ✓"</string>
     <string name="ui_2_choose_lokey">"2 Izvēlieties Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey ir atlasīti ✓"</string>
     <string name="ui_2_models">"2 modeļi"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompakta prognozēšana un tulkošana"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 valodas, ko aptver Parakeet v3 vai Qwen3 ASR. Tastatūras pieejamība tiek parādīta atsevišķi."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Spilgts klikšķis un izteikta atdeve."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Stingrs, biezs klikšķa stienis ar izšķirošu piezemēšanos."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Diakritiskās zīmes"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptīvi burtu izmēri"</string>
     <string name="ui_add_1_s_in_lokey_models">"Pievienojiet %1$s sadaļā Lokey → Modeļi"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Lai tulkotu, sadaļā Lokey → Modeļi pievienojiet teksta modeli."</string>
     <string name="ui_add_key">"Pievienojiet tastatūras taustiņu"</string>
     <string name="ui_add_key_to_row_1_s">"Pievienojiet tastatūras taustiņu rindai %1$s"</string>
     <string name="ui_add_row">"Pievienot rindu"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Nevarēja ielādēt %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Nevarēja ielādēt %1$s tulkošanai."</string>
     <string name="ui_could_not_open_image">"Nevarēja atvērt attēlu"</string>
-    <string name="ui_could_not_prepare_translation">"Nevarēja sagatavot tulkojumu"</string>
     <string name="ui_could_not_restore_image">"Nevarēja atjaunot attēlu"</string>
     <string name="ui_could_not_save_design">"Nevarēja saglabāt dizainu"</string>
     <string name="ui_could_not_save_download">"Nevarēja saglabāt lejupielādi"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Teksts · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thai Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Cilvēki aiz Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Izvēlētais teksta modelis apstrādā prognozēšanu, automātisko labošanu un tulkošanu."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Šī lietotne neatbalsta tulkojumu rediģēšanu"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Tas noņem visus tastatūras taustiņus. Izmaiņas tiek piemērotas saglabāšanas laikā."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vjetnamiešu"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Jūsu lietotnē tiek parādīts tulkojums"</string>
     <string name="ui_translation_failed_try_again">"Tulkošana neizdevās. Mēģiniet vēlreiz."</string>
     <string name="ui_translation_is_too_long">"Tulkojums ir pārāk garš"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Tulkojums ir pārāk garš; izvēlieties īsāku fragmentu"</string>
     <string name="ui_translation_source">"Avota teksts"</string>
     <string name="ui_translation_status">"Tulkošanas statuss"</string>
     <string name="ui_truncated_mp3_frame">"Saīsināts MP3 rāmis"</string>

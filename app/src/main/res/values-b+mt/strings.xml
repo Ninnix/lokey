@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 lingwa, inklużi ċ-Ċiniż u l-Għarbi"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · dettatura fuq l-apparat"</string>
     <string name="ui_cohere_dictation">"456M · dettatura fuq l-apparat f’14-il lingwa"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tbassir u traduzzjoni tat-test"</string>
     <string name="ui_1_enable_lokey">"1 Ippermetti Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey huwa attivat ✓"</string>
     <string name="ui_2_choose_lokey">"2 Agħżel Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey jintgħażel ✓"</string>
     <string name="ui_2_models">"2 mudelli"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · tbassir kompatt u traduzzjoni"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 lingwa koperti minn Parakeet v3 jew Qwen3 ASR. Id-disponibbiltà tat-tastiera tidher separatament."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Klikk iqarmeċ u ritorn distint."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Snap sod u oħxon tal-click-bar b\'inżul deċiżiv."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Aċċenti"</string>
     <string name="ui_adaptive_letter_sizes">"Daqsijiet tal-ittri adattivi"</string>
     <string name="ui_add_1_s_in_lokey_models">"Żid %1$s f\'Lokey → Mudelli"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Biex tittraduċi, żid mudell tat-test f’Lokey → Mudelli."</string>
     <string name="ui_add_key">"Żid iċ-ċavetta tat-tastiera"</string>
     <string name="ui_add_key_to_row_1_s">"Żid iċ-ċavetta tat-tastiera mar-ringiela %1$s"</string>
     <string name="ui_add_row">"Żid ringiela"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Ma setgħetx tagħbija %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Ma setgħetx tagħbija %1$s għat-traduzzjoni."</string>
     <string name="ui_could_not_open_image">"Ma setgħetx tiftaħ l-immaġni"</string>
-    <string name="ui_could_not_prepare_translation">"Ma setgħetx tipprepara t-traduzzjoni"</string>
     <string name="ui_could_not_restore_image">"Ma setgħetx tirrestawra l-immaġni"</string>
     <string name="ui_could_not_save_design">"Ma setax isalva d-disinn"</string>
     <string name="ui_could_not_save_download">"Ma setgħetx tissejvja t-tniżżil"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Test · %1$s"</string>
     <string name="ui_thai_kedmanee">"Tajlandiż Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"In-nies wara Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Il-mudell tat-test magħżul jimmaniġġja t-tbassir, l-awtokorrezzjoni u t-traduzzjoni."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Din l-app ma tappoġġjax l-editjar tat-traduzzjoni"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Dan ineħħi t-tasti kollha tat-tastiera tiegħu. Il-bidliet japplikaw meta tiffranka."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vjetnamiż"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"It-traduzzjoni tidher fl-app tiegħek"</string>
     <string name="ui_translation_failed_try_again">"It-traduzzjoni falliet. Erġa\' pprova."</string>
     <string name="ui_translation_is_too_long">"It-traduzzjoni hija twila wisq"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"It-traduzzjoni hija twila wisq; agħżel passaġġ iqsar"</string>
     <string name="ui_translation_source">"Test oriġinali"</string>
     <string name="ui_translation_status">"L-istatus tat-traduzzjoni"</string>
     <string name="ui_truncated_mp3_frame">"Frejm MP3 maqtugħ"</string>

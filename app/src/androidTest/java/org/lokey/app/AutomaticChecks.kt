@@ -25,7 +25,7 @@ object AutomaticChecks {
             val cpu=Models.recommended(language,false);val accelerated=Models.recommended(language,true)
             val npuVoice=if(language.base in cohere) "cohere" else checkNotNull(language.voiceModel)
             val cpuVoice=if(language.base=="fr") "cohere" else npuVoice
-            check(cpu.first==if(language.lfm && language.base!="zh") "lfm" else "qwen")
+            check(cpu.first=="gemma")
             check(cpu.second==cpuVoice) { "${language.name}: $cpu" }
             check(accelerated==("qwen" to npuVoice)) { "${language.name}: $accelerated" }
             check(language.supportsVoice(cpuVoice) && language.supportsVoice(npuVoice))
@@ -77,7 +77,7 @@ object AutomaticChecks {
                 val active=ModelLanguages.dictationLanguage(context,prefs)
                 check(active.base==code && Models.selectedVoice(context,prefs,active).id==Models.recommended(active,npu).second)
             }
-            prefs.modelPair("lfm","qwen_asr")
+            prefs.modelPair("gemma","qwen_asr")
             check(Models.selectedVoice(context,prefs,spanish).id=="qwen_asr")
             prefs.model="auto"
             prefs.layout="auto"
@@ -113,7 +113,7 @@ object AutomaticChecks {
                         File(context.filesDir,"automatic-$code.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) };bitmap.recycle()
                     }
                     if(code=="en") {
-                        val other=if(pair.first=="qwen") "lfm" else "qwen"
+                        val other=if(pair.first=="qwen") "gemma" else "qwen"
                         test.runOnMainSync { buttons().first { it.contentDescription=="Model action: $other" }.performClick() }
                         check(prefs.model==other && prefs.speechModel==pair.second)
                         test.runOnMainSync { views(activity.window.decorView).first { it.contentDescription=="Select automatic model" }.performClick() }

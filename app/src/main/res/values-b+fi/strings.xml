@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 kieltä, mukaan lukien kiina ja arabia"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · laitteessa oleva sanelu"</string>
     <string name="ui_cohere_dictation">"456M · sanelu laitteella 14 kielellä"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · tekstin ennustaminen ja kääntäminen"</string>
     <string name="ui_1_enable_lokey">"1 Ota käyttöön Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey on käytössä ✓"</string>
     <string name="ui_2_choose_lokey">"2 Valitse Lokey"</string>
     <string name="ui_2_lokey_is_selected">"2 Lokey on valittu ✓"</string>
     <string name="ui_2_models">"2 mallia"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompakti ennustus ja muunnos"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"Parakeet v3 tai Qwen3 ASR kattaa 39 kieltä. Näppäimistön saatavuus näkyy erikseen."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Terävä napsautus ja selkeä paluu."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Vahva, paksu napsautustangon napsahdus ratkaisevalla laskulla."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Tarkkeet"</string>
     <string name="ui_adaptive_letter_sizes">"Mukautuvat kirjainten koot"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lisää %1$s kohtaan Lokey → Mallit"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Lisää kääntämistä varten tekstimalli kohdassa Lokey → Mallit."</string>
     <string name="ui_add_key">"Lisää näppäimistönäppäin"</string>
     <string name="ui_add_key_to_row_1_s">"Lisää näppäimistön näppäin riville %1$s"</string>
     <string name="ui_add_row">"Lisää rivi"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Ei voitu ladata %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Ei voitu ladata %1$s käännöstä varten."</string>
     <string name="ui_could_not_open_image">"Kuvaa ei voitu avata"</string>
-    <string name="ui_could_not_prepare_translation">"Käännöksen valmistelu epäonnistui"</string>
     <string name="ui_could_not_restore_image">"Kuvaa ei voitu palauttaa"</string>
     <string name="ui_could_not_save_design">"Suunnittelua ei voitu tallentaa"</string>
     <string name="ui_could_not_save_download">"Latausta ei voitu tallentaa"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Teksti · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thaimaalainen Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Ihmiset Lokey:n takana."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Valittu tekstimalli käsittelee ennustamisen, automaattisen korjauksen ja kääntämisen."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Tämä sovellus ei tue käännösten muokkausta"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Tämä poistaa kaikki sen näppäimistön näppäimet. Muutokset tulevat voimaan, kun tallennat."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · vietnam"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Käännös näkyy sovelluksessasi"</string>
     <string name="ui_translation_failed_try_again">"Käännös epäonnistui. Yritä uudelleen."</string>
     <string name="ui_translation_is_too_long">"Käännös on liian pitkä"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Käännös on liian pitkä; valitse lyhyempi kohta"</string>
     <string name="ui_translation_source">"Lähdeteksti"</string>
     <string name="ui_translation_status">"Käännöksen tila"</string>
     <string name="ui_truncated_mp3_frame">"Katkaistu MP3-kehys"</string>

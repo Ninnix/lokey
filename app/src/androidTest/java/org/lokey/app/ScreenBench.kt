@@ -195,7 +195,7 @@ I have a question about our plans this week.
     }
     fun run(test:Instrumentation,context:Context,budget:Int,distant:Boolean):JSONObject {
         val prefs=Prefs(context);val old=prefs.model
-        prefs.model="lfm"
+        prefs.model="gemma"
         check(Models.ready(context,Models.text.first()))
         lateinit var engine:Prediction
         test.runOnMainSync { engine=Prediction(context,prefs) }

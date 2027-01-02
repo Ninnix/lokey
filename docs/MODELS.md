@@ -4,9 +4,20 @@ Commands and repository paths below are relative to the repository root.
 
 ## Local models
 
-Models offers LFM2.5-350M Instruct (230 MB) and Qwen3.5-0.8B Instruct (533 MB), both in Q4_K_M. Prediction and autocorrection use the same resolved text model. TinyTranslate is the default translator. It works without a GGUF text model. Download the runtime-compatible Parakeet TDT 0.6B v3 GGUF for dictation. Keep the matching architecture for each slot; a GGUF extension alone does not imply compatibility.
+Choose either predictor under **Models → Prediction**. Word completion, next-word suggestions, phrase prediction and autocorrection share the selected model.
 
-Automatic chooses models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. It suggests the highest-ranked voice model for each language and backend and uses the highest-ranked installed model for dictation. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Suggestions by language](LANGUAGES.md) · [Dictation rankings](AUTOMATIC-DICTATION.md)
+| Prediction model | Download | SHA-256 |
+| --- | ---: | --- |
+| [Gemma 3 270M Base Q8_0](https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF) | 291,548,576 bytes | `2141681f22a959040183796c534242c76b76f46c967493471549fbfa4eea863d` |
+| [Qwen3.5 0.8B Base GSQ-RCO Q4_K_M](https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF) | 534,707,488 bytes | `61892558c3e28ba8e4abe85e36b0bb1caf194ec9d060009d0d7bb83eb0c694c4` |
+
+Automatic prefers Gemma on CPU and Qwen on supported Hexagon devices. If only one predictor is installed, Lokey uses it. Both conversions start from BF16 weights. See the [on-device comparison](BASE-PREDICTION.md) for the selection tradeoffs. The [Asian-language replay](ASIAN-PREDICTION.md) used the standard Qwen Q4_K_M variant.
+
+Andrea Baccega ([@vekexasia](https://github.com/vekexasia)) first added [Gemma 3 270M Q8_0 for prediction in his Lokey fork](https://github.com/vekexasia/lokey/commit/e4eed08ad7724f133d6f3c166d7652a84a2e847d). In our OnePlus 15 CPU replay, Lokey’s BF16-derived Q8_0 conversion put the intended completion in the first three slots on 286 of 336 two-letter prefixes, up from 217 with LFM 2.5 Instruct.
+
+On upgrade, an explicit LFM selection becomes Gemma. A Qwen selection stays Qwen. The new predictors have distinct filenames and require fresh downloads. After verifying the size and SHA-256 and installing a replacement, Lokey removes the corresponding old Instruct file and its partial download. A failed transfer leaves the previous file intact.
+
+Automatic chooses dictation models from the setup language, with the device language as the default. It follows a manually selected language-specific layout when recording dictation. It suggests the highest-ranked voice model for each language and backend and uses the highest-ranked installed model for dictation. Selecting either model manually preserves the other resolved choice and leaves Automatic. [Suggestions by language](LANGUAGES.md) · [Dictation rankings](AUTOMATIC-DICTATION.md)
 
 Use the red trash icon on an installed model’s card to remove its download. Deleting Qwen ASR removes both the decoder and audio encoder. If the selected model is deleted, Lokey uses an available replacement.
 
@@ -126,7 +137,7 @@ On the OnePlus 15, Q4 passed repeated JFK transcription, official English and Ch
 
 The two text models are the curated Instruct versions. Both use Q4_K_M weights. Qwen3 ASR uses a Q4_K decoder and Q8_0 audio encoder from cstr's conversion. These format names are implementation details and are omitted from the Models cards. Paths and download URLs are defined in `app/src/main/java/org/lokey/app/Models.kt`; changing only a displayed name does not change a model.
 
-LFM weights use the LFM Open License v1.0, Qwen and Cohere weights use Apache 2.0, and Parakeet weights use CC BY 4.0. Runtime libraries and model weights have separate licenses. Models → Models & inference credits links the original models, conversions, pinned runtime sources and offline license texts.
+Gemma is provided under the [Gemma Terms of Use](https://gemma.ai/resources/terms/). Its use is subject to Section 3.2 and the [Prohibited Use Policy](https://gemma.ai/resources/prohibited-use/). Qwen and Cohere weights use Apache 2.0 and Parakeet weights use CC BY 4.0. Runtime libraries and model weights have separate licenses. Models → Models & inference credits links the original models, conversions, pinned runtime sources and offline license texts.
 
 Downloads use Hugging Face or GitHub and may expose network metadata to the host. See [PRIVACY.md](PRIVACY.md). Lokey sends no prediction, translation or audio content in a model download.
 
@@ -138,10 +149,4 @@ When the opening direction needs files, **Tools → Translate** opens **Models �
 
 Downloads from the [pinned TinyTranslate revision](https://github.com/dkaraush/tinytranslate/tree/7a5531ca12c0712394664dd7dc9f94d888c9a6c5) use the existing resumable queue. Lokey checks compressed size and SHA-256 before unpacking each file, then verifies installed size before renaming it. In Models, tap the **TinyTranslate** name to expand its details. Choose **Delete** and confirm to remove all TinyTranslate files, including partial downloads. The runtime and model packs are covered by the bundled Apache 2.0 notice. See the [OnePlus comparison](TINYTRANSLATE-BENCHMARK.md) for measurements and limitations.
 
-Changing languages in an open draft keeps the editor open. The keyboard offers to download missing packs and can translate with the installed LFM or Qwen chosen by `Models.selectedText`. The prompt specifies both language names.
-
-Qwen keeps its non-thinking response prefix. LFM uses its own template without Qwen thought markers. Translation output caches include model identity, so changing models cannot return a cached result from the previous model. Translation and prediction have separate runtime contexts to keep their working state isolated.
-
-LFM is smaller and its published language list is narrower. Qwen is generally the stronger translation option in the recorded fixtures; enabling LFM does not imply equal quality or dependable results for every language in the picker. The active speech model supplies dictation both in normal fields and in the translation source editor.
-
-The small LFM model can produce a fluent but wrong translation or answer a question instead of translating it. The model-switch tests cover language hints, cache reuse and several greetings. Review important output, or choose Qwen for broader language coverage.
+Only TinyTranslate can translate. Changing languages in an open draft keeps the editor open. Tap **Download** in the bar for any missing packs. Translation waits for all five files, including on a cache hit. Deleting the packs disables the corresponding directions. Dictation in the source editor uses the active speech model. Review important output before sending.

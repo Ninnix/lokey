@@ -7,10 +7,15 @@ import java.io.File
 import java.util.concurrent.Executors
 
 object Models {
-    data class Model(val id: String, val title: String, val detail: String, val filename: String, val url: String,val parts:List<Model> = emptyList())
-    val text = listOf(
-        Model("lfm", "LFM 2.5", "350M · compact prediction and translation", "LFM2.5-350M-Q4_K_M.gguf", "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf"),
-        Model("qwen", "Qwen 3.5", "0.8B · text prediction and translation", "Qwen3.5-0.8B-Q4_K_M.gguf", "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf")
+    data class Model(val id:String,val title:String,val detail:String,val filename:String,val url:String,
+        val parts:List<Model> = emptyList(),val bytes:Long=0,val sha256:String="")
+    val text=listOf(
+        Model("gemma","Gemma 3","Prediction · 270M · Base · Q8_0","gemma-3-270m-Q8_0.gguf",
+            "https://huggingface.co/Ninnix96/Lokey-Gemma-3-270M-GGUF/resolve/be2462e73272e8454505e48acf4ac60af69fac21/gemma-3-270m-Q8_0.gguf",
+            bytes=291548576,sha256="2141681f22a959040183796c534242c76b76f46c967493471549fbfa4eea863d"),
+        Model("qwen","Qwen 3.5","Prediction · 0.8B · Base · GSQ-RCO Q4_K_M","Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf",
+            "https://huggingface.co/Ninnix96/Lokey-Qwen3.5-0.8B-Base-GGUF/resolve/95647b7592aaaed60486d0f8f48341fb86f34c6e/Qwen3.5-0.8B-Base-GSQ-RCO-Q4_K_M.gguf",
+            bytes=534707488,sha256="61892558c3e28ba8e4abe85e36b0bb1caf194ec9d060009d0d7bb83eb0c694c4")
     )
     val speech = Model("parakeet", "Parakeet v3", "0.6B · on-device dictation", "parakeet-tdt-0.6b-v3-q4_k.gguf", "https://huggingface.co/cstr/parakeet-tdt-0.6b-v3-GGUF/resolve/dff69b0e675921ffd5a6133f5fbe2aac690d3ec3/parakeet-tdt-0.6b-v3-q4_k.gguf")
     val qwenEncoder=Model("qwen_asr_encoder","Qwen audio encoder","required for Qwen ASR","mmproj-Qwen3-ASR-0.6B-cstr-Q8_0.gguf","")
@@ -22,7 +27,7 @@ object Models {
     val voices=if(BuildConfig.TINY_ASR) standardVoices+tiny else standardVoices
     fun downloadSize(context:Context,model:Model):String {
         if(model==tiny) return TinyAsr.downloadSize(context,TinyAsr.initial(context,Prefs(context)))
-        val mb=when(model.id) { "lfm" -> 230;"qwen" -> 533;"parakeet" -> 418;"qwen_asr" -> 631;"cohere" -> 335;else -> return "" }
+        val mb=if(model.bytes>0) (model.bytes+999999)/1000000 else when(model.id) { "parakeet" -> 418;"qwen_asr" -> 631;"cohere" -> 335;else -> return "" }
         return context.tr("~%1\$d MB",mb)
     }
     fun voice(id:String)=voices.firstOrNull { it.id==id } ?: speech
@@ -59,17 +64,11 @@ object Models {
         (if(npu) hexagonVoiceOrder[language.base] else null)
             ?: cpuVoiceOrder[language.base] ?: standardVoices.filter { language.supportsVoice(it.id) }
     fun recommended(language:ModelLanguages.Language,npu:Boolean=Acceleration.npu)=
-        (if(npu) "qwen" else language.textModel) to voiceChoices(language,npu).firstOrNull()?.id
-    fun predictor(context: Context, selected: String, language: String): Model {
-        if (selected != "auto") return text.firstOrNull { it.id == selected } ?: text.first()
-        val id=if(Acceleration.npu) "qwen" else ModelLanguages.recommendedText(language)
-        val preferred=text.first { it.id==id }
-        return if(ready(context,preferred)) preferred else text.firstOrNull {
-            (it.id=="qwen" || language.substringBefore('-') in ModelLanguages.lfmCodes) && ready(context,it)
-        } ?: preferred
-    }
+        recommendedText(npu) to voiceChoices(language,npu).firstOrNull()?.id
+    fun recommendedText(npu:Boolean=Acceleration.npu)=if(npu) "qwen" else "gemma"
     fun selectedText(context:Context,prefs:Prefs):Model {
-        val preferred=predictor(context,prefs.model,ModelLanguages.selected(context,prefs).code)
+        val id=if(prefs.model=="auto") recommendedText() else prefs.model
+        val preferred=text.firstOrNull { it.id==id } ?: text.first()
         return preferred.takeIf { ready(context,it) } ?: text.firstOrNull { ready(context,it) } ?: preferred
     }
     fun selectedVoice(context:Context,prefs:Prefs,language:ModelLanguages.Language=ModelLanguages.selected(context,prefs)):Model {
@@ -87,7 +86,8 @@ object Models {
     fun deleting(model:Model)=Downloads.deleting("model:${model.id}")
     fun ready(context:Context,model:Model)=!deleting(model) && if(model==tiny)
         BuildConfig.TINY_ASR && TinyAsr.ready(context)
-    else (listOf(model)+model.parts).all { file(context,it).length()>1024 }
+    else (listOf(model)+model.parts).all { installed(file(context,it),it.bytes) }
+    fun installed(file:File,bytes:Long)=if(bytes>0) file.length()==bytes else file.length()>1024
     private fun downloadFiles(context:Context,model:Model):List<File> {
         val names=if(model==tiny) TinyAsr.files.map { it.name }
             else (listOf(model)+model.parts).map { it.filename } + if(model==qwenAsr) oldQwenFiles else emptyList()
@@ -130,17 +130,24 @@ object Models {
         progress("Queued")
         Downloads.start(context,"model:${model.id}") { error -> progress(error ?: "Ready") }
     }
-    fun validate(file: File) {
+    // Keep an old download until its replacement has passed verification and been installed.
+    fun retirePrevious(context:Context,model:Model) {
+        val name=when(model.id) {
+            "gemma" -> "LFM2.5-350M-Q4_K_M.gguf"
+            "qwen" -> "Qwen3.5-0.8B-Q4_K_M.gguf"
+            else -> return
+        }
+        for(suffix in listOf("",".part",".part.validator")) File(directory(context),name+suffix).delete()
+    }
+    fun validate(file:File,model:Model,cancelled:()->Boolean={ false }) {
         val magic = ByteArray(4)
         file.inputStream().use { check(it.read(magic) == 4 && String(magic) == "GGUF") { "Choose a GGUF model file" } }
+        if(model.sha256.isNotEmpty()) check(file.length()==model.bytes && sha256(file,cancelled)==model.sha256) {
+            "Checksum mismatch: ${model.filename}"
+        }
     }
     fun installQwen(context:Context,source:File) {
-        val digest=java.security.MessageDigest.getInstance("SHA-256")
-        source.inputStream().use { input ->
-            val buffer=ByteArray(262144)
-            while(true) { val count=input.read(buffer);if(count<0) break;digest.update(buffer,0,count) }
-        }
-        if(digest.digest().joinToString("") { "%02x".format(it) }!="f63771c02dfa486d9399d41ab6ab8cd2d8ca24e077cd32130ea1f67f4fd8dade") {
+        if(sha256(source)!="f63771c02dfa486d9399d41ab6ab8cd2d8ca24e077cd32130ea1f67f4fd8dade") {
             source.delete();error("Qwen model checksum mismatch")
         }
         val decoder=file(context,qwenAsr);val encoder=file(context,qwenEncoder)

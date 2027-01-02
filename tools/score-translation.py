@@ -49,6 +49,7 @@ def summary(cases,runs):
     results={}
     scores={}
     for model in ('tiny','lfm','qwen'):
+        if f'paired-0-en-{model}' not in runs: continue
         paired=[runs[f'paired-{i}-{s}-{model}'] for i in range(3) for s in ('en','it')]
         breadth=[runs[f'breadth-{i}-{model}'] for i in range(6)]
         rows=[r for batch in paired[:2]+breadth for r in batch['rows']]
@@ -92,7 +93,7 @@ def summary(cases,runs):
         results[name]=dict(bilingual=round(mean(r['chrf'] for r in rows),2),
             failures={r['id']:r['failures'] for r in rows if r['failures']},
             warm_ms=times([r['ms'] for b in batches for r in b['rows'][1:]]))
-    results['intervals']={k:interval(scores['tiny'],scores[k]) for k in ('lfm','qwen')}
+    results['intervals']={k:interval(scores['tiny'],scores[k]) for k in ('lfm','qwen') if k in scores}
     failed={r['id'] for key,b in runs.items() if key.startswith(('paired-0-','breadth-')) for r in b['rows'] if not r['text']}
     results['complete_cases']={m:round(mean(s for i,s in q.items() if i not in failed),2) for m,q in scores.items()}
     return results

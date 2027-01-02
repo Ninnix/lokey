@@ -6,9 +6,7 @@
 
 **TinyTranslate won this translation comparison.** Across 120 matched messages, it scored 59.60 chrF2, compared with 49.41 for Qwen and 47.32 for LFM. For English and Italian it returned a warm translation in 30 ms at the median and 55 ms at p95. Its median peak memory was less than half that of either alternative.
 
-Use TinyTranslate with four CPU threads and beam four when the user has both language packs. Keep the existing text models for prediction, correction and translation without packs. They cost no additional download for people who already have one. More directions still need native-speaker review. This test measured 13 of the 39 catalog languages.
-
-After the comparison, Lokey made TinyTranslate the default translator. Users can download the missing direction in the translation bar or in Models. A complete pack set takes priority over LFM or Qwen. The benchmark fixtures are isolated from those downloads. No speech models or text models were removed.
+The comparison used the two Instruct models available at the time. Lokey now uses TinyTranslate exclusively, with four CPU threads and beam four. Download the files for each direction in Models or in the translation bar. This test measured 13 of the 39 catalog languages.
 
 ## Which language gets translated
 
@@ -137,7 +135,7 @@ After TinyTranslate became the default, the OnePlus installation test verified t
 
 ## Reproduction
 
-Use an isolated, debuggable ARM64 build with [Lokey’s pinned runtimes](BUILD.md#tinyasr) and both curated text models installed. Use the same APK for every measurement. Instrumentation selects each model explicitly. Staging writes to a separate test directory and has no effect on keyboard downloads. The commands below use the original [FLORES-200 dataset](https://github.com/facebookresearch/flores/blob/main/flores200/README.md#download) and Python 3.10 or later. The dataset stays on the host. The scripts do not install Python dependencies.
+Use an isolated, debuggable ARM64 build with [Lokey’s pinned runtimes](BUILD.md#tinyasr). The current runner measures TinyTranslate only. The archived results retain all three engines for rescoring. Staging writes to a separate test directory and has no effect on keyboard downloads. The commands below use the original [FLORES-200 dataset](https://github.com/facebookresearch/flores/blob/main/flores200/README.md#download) and Python 3.10 or later. The dataset stays on the host. The scripts do not install Python dependencies.
 
 ```sh
 git clone --filter=blob:none --sparse https://github.com/dkaraush/tinytranslate.git ../tinytranslate
@@ -160,7 +158,7 @@ GRADLE
 ./gradlew -I /tmp/lokey-translation.init.gradle -PlokeyTinyAsr=../tinyasr -PlokeyTinyTranslate=../tinytranslate :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
 ```
 
-Set `ANDROID_SERIAL` and `ANDROID_HOME`, install the debug and test APKs with ADB and install both curated models in the isolated app. The init script gives the debug app a separate ID. The measured APK also included [Hexagon libraries](BUILD.md#tinyasr) for other tasks. The thermal sensor parser is specific to the attached OnePlus. The runner writes its files under the test app’s private `files/translate-bench` directory. Only use the staged packs from the pinned checkout.
+Set `ANDROID_SERIAL` and `ANDROID_HOME`, install the debug and test APKs with ADB. The init script gives the debug app a separate ID. The measured APK also included [Hexagon libraries](BUILD.md#tinyasr) for other tasks. The thermal sensor parser is specific to the attached OnePlus. The runner writes its files under the test app’s private `files/translate-bench` directory. Only use the staged packs from the pinned checkout.
 
 ```sh
 PACKAGE=org.lokey.app.asrcheck
@@ -169,7 +167,7 @@ out=artifacts/translation-run
 python3 tools/bench-translation.py prepare --out "$out" --flores /path/to/flores200_dataset.tar.gz
 python3 tools/score-translation.py "$out" --archive "$dir/raw.json.gz"
 python3 tools/bench-translation.py stage --out "$out" --package "$PACKAGE" --runtime ../tinytranslate
-for suite in smoke paired breadth beam auto; do
+for suite in smoke paired breadth beam; do
     python3 tools/bench-translation.py "$suite" --out "$out" --package "$PACKAGE" || break
 done
 python3 tools/score-translation.py "$out" --archive "$out/raw.json.gz"

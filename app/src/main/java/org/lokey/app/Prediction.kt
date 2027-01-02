@@ -215,9 +215,7 @@ class Prediction(private val context: Context, private val prefs: Prefs,private 
             if(scores.size==choices.size+1 && scores.all { it.isFinite() }) {
                 val ranked=choices.indices.sortedByDescending { scores[it+1] }
                 val best=ranked.first();val margin=if(ranked.size>1) scores[best+1]-scores[ranked[1]+1] else 10f
-                // LFM needs stronger evidence before replacing unfamiliar words.
-                val gain=if(loaded.startsWith("lfm:")) 7f else 2.5f
-                if(scores[best+1]-scores[0]>=gain && margin>=1f &&
+                if(scores[best+1]-scores[0]>=2.5f && margin>=1f &&
                     (detected.code!="pl" || !LocalPrediction.addsPolishInfinitiveEnding(prefix,choices[best]))) answer=result(choices[best])
             }
         }

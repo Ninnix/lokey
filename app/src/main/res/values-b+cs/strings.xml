@@ -22,13 +22,11 @@
     <string name="ui_0_6b_30_languages_including_chinese_and_arabic">"0.6B · 30 jazyků, včetně čínštiny a arabštiny"</string>
     <string name="ui_0_6b_on_device_dictation">"0.6B · diktování na zařízení"</string>
     <string name="ui_cohere_dictation">"456M · diktování přímo v zařízení ve 14 jazycích"</string>
-    <string name="ui_0_8b_text_prediction_and_translation">"0.8B · predikce a překlad textu"</string>
     <string name="ui_1_enable_lokey">"1 Povolte Lokey"</string>
     <string name="ui_1_lokey_is_enabled">"1 Lokey je povoleno ✓"</string>
     <string name="ui_2_choose_lokey">"2 Zvolte Lokey"</string>
     <string name="ui_2_lokey_is_selected">"Je vybráno 2 Lokey ✓"</string>
     <string name="ui_2_models">"2 modely"</string>
-    <string name="ui_350m_compact_prediction_and_translation">"350M · kompaktní predikce a překlad"</string>
     <string name="ui_39_languages_covered_by_parakeet_v3_or_qwen3_asr_keyboard_availab">"39 jazyků pokrytých Parakeet v3 nebo Qwen3 ASR. Dostupnost klávesnice je uvedena samostatně."</string>
     <string name="ui_a_crisp_click_and_a_distinct_return">"Ostré kliknutí a zřetelný návrat."</string>
     <string name="ui_a_firm_thick_click_bar_snap_with_a_decisive_landing">"Pevné, tlusté zaklapnutí klikové lišty s rozhodným dopadem."</string>
@@ -45,7 +43,6 @@
     <string name="ui_accent_menus">"Diakritika"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptivní velikosti písmen"</string>
     <string name="ui_add_1_s_in_lokey_models">"Přidat %1$s do Lokey → Modely"</string>
-    <string name="ui_add_a_text_model_in_lokey_models_to_translate">"Pro překlad přidejte textový model v části Lokey → Modely."</string>
     <string name="ui_add_key">"Přidat klávesu klávesnice"</string>
     <string name="ui_add_key_to_row_1_s">"Přidejte klávesu klávesnice do řádku %1$s"</string>
     <string name="ui_add_row">"Přidat řádek"</string>
@@ -112,7 +109,6 @@
     <string name="ui_could_not_load_1_s">"Nelze načíst %1$s"</string>
     <string name="ui_could_not_load_1_s_for_translation">"Nelze načíst %1$s pro překlad."</string>
     <string name="ui_could_not_open_image">"Nelze otevřít obrázek"</string>
-    <string name="ui_could_not_prepare_translation">"Nelze připravit překlad"</string>
     <string name="ui_could_not_restore_image">"Nelze obnovit obraz"</string>
     <string name="ui_could_not_save_design">"Návrh se nepodařilo uložit"</string>
     <string name="ui_could_not_save_download">"Stahování se nepodařilo uložit"</string>
@@ -417,7 +413,6 @@
     <string name="ui_text_1_s">"Text · %1$s"</string>
     <string name="ui_thai_kedmanee">"Thajské Kedmanee"</string>
     <string name="ui_the_people_behind_lokey">"Lidé za Lokey."</string>
-    <string name="ui_the_selected_text_model_handles_prediction_autocorrection_and_tra">"Vybraný textový model zpracovává predikci, autokorekci a překlad."</string>
     <string name="ui_this_app_does_not_support_translation_editing">"Tato aplikace nepodporuje úpravy překladů"</string>
     <string name="ui_this_removes_all_its_keys_changes_apply_when_you_save">"Tím se odstraní všechny klávesy jeho klávesnice. Změny se projeví při uložení."</string>
     <string name="ui_ti_ng_vi_t_vietnamese">"Tiếng Việt · Vietnamci"</string>
@@ -433,7 +428,6 @@
     <string name="ui_translation_appears_in_your_app">"Překlad se zobrazí ve vaší aplikaci"</string>
     <string name="ui_translation_failed_try_again">"Překlad se nezdařil. Zkuste to znovu."</string>
     <string name="ui_translation_is_too_long">"Překlad je příliš dlouhý"</string>
-    <string name="ui_translation_is_too_long_select_a_shorter_passage">"Překlad je příliš dlouhý; vyberte kratší pasáž"</string>
     <string name="ui_translation_source">"Text k překladu"</string>
     <string name="ui_translation_status">"Stav překladu"</string>
     <string name="ui_truncated_mp3_frame">"Zkrácený rámeček MP3"</string>
