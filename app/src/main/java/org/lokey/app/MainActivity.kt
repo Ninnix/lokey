@@ -237,6 +237,9 @@ class MainActivity : Activity() {
     }
     private fun refresh() { updates.forEach { it() } }
     private fun applyAppTheme() { setTheme(if(prefs.appLight) R.style.AppTheme_Light else R.style.AppTheme) }
+    private fun KeyboardView.previewPredictions() {
+        prediction(resources.getStringArray(R.array.preview_suggestions).asList(),FloatArray(26),false)
+    }
     private fun home() {
         content.setPadding(dp(20),dp(10),dp(20),dp(12))
         content.addView(text(tr("Type. Speak.\nOne flow.").replace('\n',' '),23f,bold=true))
@@ -266,7 +269,7 @@ class MainActivity : Activity() {
         keyboard.background=shape(KeyboardTheme.colors(prefs).background,14)
         keyboard.clipToOutline=true
         preview.addView(keyboard,LinearLayout.LayoutParams(-1,dp(282)).apply { setMargins(dp(6),dp(6),dp(6),0) })
-        keyboard.prediction(listOf("you", "your", "you're"), FloatArray(26), false)
+        keyboard.previewPredictions()
         layoutRow(preview)
         gap(18)
         val enabled = getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName == packageName }
@@ -546,7 +549,7 @@ class MainActivity : Activity() {
             clipToOutline=true
             importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
             isEnabled=false
-            prediction(listOf("you","your","you're"),FloatArray(26),false)
+            previewPredictions()
         }
         settingsGroup().apply {
             setPadding(dp(14),dp(12),dp(14),dp(4))

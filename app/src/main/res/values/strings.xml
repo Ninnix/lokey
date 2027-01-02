@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ui_language_tag">en</string>
+    <string-array name="preview_suggestions">
+        <item>you</item>
+        <item>your</item>
+        <item>you\'re</item>
+    </string-array>
     <string name="ui_mit_license">"\nMIT License"</string>
     <string name="ui_not_downloaded">" · Not downloaded"</string>
     <string name="ui_1_0f_wpm_2_0f_accuracy_3_d_4_d">"%1$.0f WPM · %2$.0f%% accuracy · %3$d/%4$d"</string>

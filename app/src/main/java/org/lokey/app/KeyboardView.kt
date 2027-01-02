@@ -149,7 +149,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     }
     private fun variants(code:String)=if(numeric) emptyList() else layout.variants(code,accentLanguage ?: prefs.setupLanguage)
     private fun secondaryLabel(key:Key):String {
-        if(key.code=="symbols") return if(superSpace || superApps) "tools/super" else "tools"
+        if(key.code=="symbols") return context.tr("tools")+if(superSpace || superApps) "/super" else ""
         key.custom?.let { return it.secondary.joinToString(" ") }
         if(layout.composer=="dead" && !numeric && !symbols) return layout.variants(key.code).joinToString(" ").ifEmpty { key.alternate }
         return key.alternate
@@ -766,7 +766,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 val half=min(key.anchor.centerX()-key.rect.left,key.rect.right-key.anchor.centerX())-dp(4f)
                 labelArea.set(key.anchor.centerX()-half,key.rect.top+key.rect.height()*.36f,key.anchor.centerX()+half,key.rect.bottom-dp(3f))
                 keyLabel(canvas,key.label,labelArea,baseSize,color,bold=contrast)
-                val hint=if(key.code in listOf("shift","delete","symbols","page","enter")) context.tr(secondaryLabel(key)) else secondaryLabel(key)
+                val hint=if(key.code in listOf("shift","delete","page","enter")) context.tr(secondaryLabel(key)) else secondaryLabel(key)
                 if(hint.isNotEmpty()) {
                     hintArea(key,labelArea)
                     if(symbolHints(key)) {

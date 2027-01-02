@@ -59,7 +59,7 @@ object LocaleChecks {
                         group.layout(0,0,width,group.measuredHeight)
                     }
                     fun checkLabel(control:TextView) {
-                        val textLayout=checkNotNull(control.layout)
+                        val textLayout=checkNotNull(control.layout) { "Unmeasured label in $code: ${control.text}" }
                         check(textLayout.height<=control.height-control.totalPaddingTop-control.totalPaddingBottom &&
                             (0 until textLayout.lineCount).all { textLayout.getEllipsisCount(it)==0 && textLayout.getLineMax(it)<=textLayout.width+1f }) {
                             "Clipped Feel label in $code: ${control.text}"
@@ -94,6 +94,7 @@ object LocaleChecks {
                     } finally { prefs.multiWord=enabled }
                     val keyboard=control("Swipe to type").parent
                     val typing=keyboard.parent as ViewGroup
+                    check(typing.isShown)
                     typing.layoutDirection=activity.resources.configuration.layoutDirection
                     measure(typing,320)
                     val titles=listOf(R.string.ui_keyboard_voice,R.string.ui_prediction_correction,R.string.ui_privacy)
@@ -110,7 +111,7 @@ object LocaleChecks {
                     check(switches.map { (it.compoundDrawables[start] as FeelIcon).kind }.distinct().size==switches.size)
                     for(item in views(typing).filterIsInstance<TextView>()) {
                         check(item.text.toString()!=activity.tr("Enter / microphone"))
-                        if(item.visibility==View.VISIBLE) checkLabel(item)
+                        if(item.isShown) checkLabel(item)
                     }
                     if(code in listOf("en","ar")) {
                         val bitmap=Bitmap.createBitmap(typing.width,typing.height,Bitmap.Config.ARGB_8888)
@@ -215,7 +216,7 @@ object LocaleChecks {
     }
     fun run(test:Instrumentation,context:Context):JSONObject {
         val codes=locales(context)
-        check(codes.size==40 && codes.distinct().size==40)
+        check(codes.size==41 && codes.distinct().size==codes.size)
         val rows=JSONArray();val prefs=Prefs(context);val original=if(prefs.automaticLayout) "auto" else prefs.layout
         val shortcuts=prefs.quickLayouts
         fun locale(code:String):Context {
@@ -224,6 +225,13 @@ object LocaleChecks {
             return ContextThemeWrapper(context.createConfigurationContext(config),R.style.AppTheme)
         }
         val english=locale("en")
+        val samples=english.resources.getStringArray(R.array.preview_suggestions)
+        for(tag in listOf("uz-UZ","uz-Latn-UZ")) {
+            val uz=locale(tag)
+            check(uz.getString(R.string.ui_language_tag)=="uz") { "Resource fallback for $tag" }
+            val words=uz.resources.getStringArray(R.array.preview_suggestions)
+            check(words.size==3 && words.none { it.isBlank() || it in samples })
+        }
         for((source,id) in Strings.ids) check(english.getString(id)==source) { "English changed: $source -> ${english.getString(id)}" }
         try {
             prefs.layout="qwerty"
@@ -289,7 +297,7 @@ object LocaleChecks {
             }
             check(locale("sw").getString(R.string.ui_language_tag)=="en")
         } finally { prefs.layout=original;prefs.quickLayouts=shortcuts }
-        return JSONObject().put("languages",39).put("locales",rows).put("english_fallback",true).put("formatted_strings_valid",true)
+        return JSONObject().put("languages",codes.distinctBy { it.substringBefore('-') }.size).put("locales",rows).put("english_fallback",true).put("formatted_strings_valid",true)
             .put("keyboard_geometry_preserved",true).put("user_text_preserved",true).put("bottom_tabs_320dp",true)
     }
 }

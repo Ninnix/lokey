@@ -193,14 +193,15 @@ object FastTypingChecks {
                 check(commands.size==2 && typed.toString()=="p")
                 val symbols=keys.indexOfFirst { it.code=="symbols" }
                 fun hint()=view.accessibilityNodeProvider.createAccessibilityNodeInfo(symbols)!!.contentDescription.toString()
-                check("tools/super" in hint())
+                val superHint=context.tr("tools")+"/super"
+                check(superHint in hint())
                 prefs.enableTool("super_space",false)
-                check("tools/super" !in hint())
+                check(superHint !in hint())
                 openTools();event(MotionEvent.ACTION_DOWN,' ');event(MotionEvent.ACTION_UP,' ')
                 check(commands.size==2 && typed.toString()=="p ")
                 report.put("tools_visibility_and_one_handed_super",true)
                 prefs.appShortcuts=true
-                check("tools/super" in hint())
+                check(superHint in hint())
                 commands.clear()
                 for(ch in "dbefcmst#") {
                     openTools()
@@ -220,7 +221,7 @@ object FastTypingChecks {
                 check(prefs.recentApps==listOf(app.flattenToString()))
                 prefs.enableTool("super_space",true)
                 prefs.launcher=false
-                check("tools/super" !in hint() && prefs.recentApps.isEmpty())
+                check(superHint !in hint() && prefs.recentApps.isEmpty())
                 report.put("apps_off_disables_super",true)
                 view.cancelTouches();report.put("overlapping_thumb_pairs",100).put("overlapping_space_pairs",100).put("overlapping_punctuation_pairs",100)
             } finally { store.edit().clear().commit() }

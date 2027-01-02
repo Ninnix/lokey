@@ -1,0 +1,21 @@
+<resources>
+    <string name="ui_screen_context">"Ekran konteksti"</string>
+    <string name="ui_screen_context_description">"Takliflarni yaxshilash uchun ekranda koʻrinadigan matnni oʻqiydi. Tahrirlanadigan maydonlar va parol maydonlari bundan mustasno. Matn shu qurilmada qoladi."</string>
+    <string name="ui_screen_context_service">"Qurilmada keyingi soʻzni taklif qilish uchun boshqa ilovalardagi koʻrinadigan matnni oʻqiydi"</string>
+    <string name="ui_screen_apps">"Matni oʻqiladigan ilovalar"</string>
+    <string name="ui_screen_apps_help">"Lokey faqat siz tanlagan ilovalardagi matnni, jumladan, ulardagi maxfiy chatlarni ham oʻqiydi. Dastlab hech bir ilova tanlanmagan."</string>
+    <string name="screen_agree">Roziman</string>
+    <string name="screen_permission">Maxsus imkoniyatlar sozlamalarini ochish</string>
+    <string name="screen_disclosure">Android maxsus imkoniyatlari klaviatura ochiq paytda Lokeyga siz tanlagan ilovalardagi koʻrinib turgan xabarlar va boshqa matnlarni oʻqish imkonini beradi. Ular orasida filtrlar aniqlamagan shaxsiy yozishmalar, ismlar va maxfiy maʼlumotlar ham boʻlishi mumkin. Koʻrinib turgan xabarlar takliflar, harflar oʻlchami va tuzatishlarga taʼsir qilishi mumkin. Takliflar va tuzatishlarda siz yozayotgan ilovadagi matn takrorlanishi mumkin. Tarjimani yoqsangiz, ekrandagi oxirgi xabarning tarjimasi tugmalar ustida koʻrinadi.\n\nEkrandagi matn faqat shu qurilmaning tezkor xotirasida qoladi. Lokey uni hech qachon saqlamaydi, ulashmaydi, internetga yubormaydi va undan oʻrganmaydi. Funksiya faol boʻlganda «Ekran konteksti» belgisi koʻrinadi. Tanlangan ilovalar roʻyxatini tozalash va matnni oʻqishni toʻxtatish uchun funksiyani shu yerda oʻchiring.</string>
+    <string name="screen_filters">"Filtrlar"</string>
+    <string name="screen_top">"Tepada"</string>
+    <string name="screen_show">"Koʻrsatish"</string>
+    <string name="screen_hide">"Yashirish"</string>
+    <string name="screen_social">"Ijtimoiy tarmoqlar"</string>
+    <string name="screen_work">"Ish unumdorligi"</string>
+    <string name="screen_media">"Media va oʻyinlar"</string>
+    <string name="screen_bank">"Bank xizmatlari"</string>
+    <string name="screen_other">"Boshqa"</string>
+    <string name="screen_hide_system">"Tizim ilovalarini yashirish"</string>
+    <string name="screen_all">"Hammasini koʻrsatish"</string>
+</resources>

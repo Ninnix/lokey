@@ -1,0 +1,13 @@
+<resources>
+    <string name="ui_one_tap_speech">Bir bosishda ovozli kiritish</string>
+    <string name="ui_one_tap_speech_description">Tugmani bosib turmasdan ovoz yozish uchun suzuvchi mikrofonni bosing. Istalgan payt yozishni vaqtincha toʻxtatish, davom ettirish yoki tugatish mumkin.</string>
+    <string name="ui_learn_from_typing">Yozganlaringizdan oʻrganish</string>
+    <string name="ui_learning_description">Tez-tez ishlatadigan soʻzlaringiz va tuzatishlaringizni shu qurilmada oʻrganadi. Maxfiy maydonlardagi matndan oʻrganmaydi. Maʼlumotlar shifrlanadi va hech qachon internetga yuborilmaydi. Bu funksiyani oʻchirsangiz, oʻrganilgan maʼlumotlar oʻchiriladi.</string>
+    <string name="ui_erase_learned_data">Oʻrganilgan maʼlumotlarni oʻchirish</string>
+    <string name="ui_learned_data_erased">Oʻrganilgan maʼlumotlar oʻchirildi</string>
+    <string name="ui_adaptive_sizes_description">Bosilish ehtimoli yuqori tugmalar kattalashadi. Harflar joyida qoladi.</string>
+    <string name="ui_start_recording">Yozib olishni boshlash</string>
+    <string name="ui_pause_recording">Yozib olishni vaqtincha toʻxtatish</string>
+    <string name="ui_resume_recording">Yozib olishni davom ettirish</string>
+    <string name="ui_recording_paused">YOZIB OLISH VAQTINCHA TOʻXTATILDI</string>
+</resources>

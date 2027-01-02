@@ -119,6 +119,6 @@ The visible layout families stay grouped. Changing model or keyboard preferences
 
 ## Interface language
 
-The app bundles translations for the original 39 interface languages, plus a Traditional Chinese variant. Android chooses the interface language from the system setting, or its per-app override on Android 13 and later. Unsupported locales use English. This does not change the chosen keyboard or model language.
+The app supports 40 interface languages, including Uzbek in the Latin script, plus a Traditional Chinese variant. Android chooses the interface language from the system setting, or its per-app override on Android 13 and later. Unsupported locales use English. This does not change the chosen keyboard or model language.
 
 Interface text, accessibility labels and keyboard hints use Android resources. Clipboard contents, custom names and text you enter are preserved. The English privacy policy is available offline from Models and setup. Native-speaker review of the interface translations remains pending.

@@ -420,7 +420,7 @@ python3 tools/test-device.py --serial SERIAL --label locales localization privac
 python3 tools/test-app-locales.py --serial SERIAL
 ```
 
-Resource checks cover all 39 interface languages and the Traditional Chinese variant,
+Resource checks cover all 40 interface languages and the Traditional Chinese variant,
 formatting arguments and nonempty strings. Android checks also draw the
 keyboard, validate accessibility text and preserve user-provided names and
 clipboard content. The visible-screen runner changes Android's per-app locale,
