@@ -23,12 +23,12 @@ The last three columns show the suggested download for each device profile. Auto
 | Language | Code | Keyboard | Supported dictation models | Limited CPU | CPU | Hexagon |
 | --- | --- | --- | --- | --- | --- | --- |
 | Afrikaans | af | QWERTY Intl | TinyASR | TinyASR | TinyASR | TinyASR |
-| Albanian | sq | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Albanian | sq | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Amharic | am | Ethiopic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Arabic | ar | Arabic script | Cohere, Qwen ASR, TinyASR | TinyASR | Cohere | Cohere |
 | Armenian | hy | Armenian | TinyASR | TinyASR | TinyASR | TinyASR |
 | Assamese | as | Bengali / Assamese | TinyASR | TinyASR | TinyASR | TinyASR |
-| Azerbaijani | az | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Azerbaijani | az | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Bashkir | ba | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Belarusian | be | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Bengali | bn | Bengali / Assamese | TinyASR | TinyASR | TinyASR | TinyASR |
@@ -39,12 +39,12 @@ The last three columns show the suggested download for each device profile. Auto
 | Chinese | zh | Chinese Pinyin | Cohere, Qwen ASR, TinyASR | Qwen ASR | Qwen ASR | Qwen ASR |
 | Croatian | hr | QWERTZ | Parakeet, TinyASR | TinyASR | Parakeet | Parakeet |
 | Czech | cs | QWERTZ | Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
-| Danish | da | QWERTY Accent | Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
-| Dutch | nl | QWERTY Accent | Cohere, Parakeet, Qwen ASR, TinyASR | Cohere | Cohere | Cohere |
+| Danish | da | Intl Accent | Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
+| Dutch | nl | Intl Accent | Cohere, Parakeet, Qwen ASR, TinyASR | Cohere | Cohere | Cohere |
 | English | en | QWERTY Intl | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | Cohere | Cohere |
-| Estonian | et | QWERTY Accent | Parakeet, TinyASR | TinyASR | TinyASR | TinyASR |
-| Filipino | fil | QWERTY Accent | Qwen ASR | Qwen ASR | Qwen ASR | Qwen ASR |
-| Finnish | fi | QWERTY Accent | Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | Parakeet |
+| Estonian | et | Intl Accent | Parakeet, TinyASR | TinyASR | TinyASR | TinyASR |
+| Filipino | fil | Intl Accent | Qwen ASR | Qwen ASR | Qwen ASR | Qwen ASR |
+| Finnish | fi | Intl Accent | Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | Parakeet |
 | French | fr | AZERTY | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | Cohere | Parakeet |
 | Georgian | ka | Georgian | TinyASR | TinyASR | TinyASR | TinyASR |
 | German | de | QWERTZ | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | Cohere | Cohere |
@@ -53,49 +53,49 @@ The last three columns show the suggested download for each device profile. Auto
 | Hebrew | he | Hebrew script | TinyASR | TinyASR | TinyASR | TinyASR |
 | Hindi | hi | Devanagari InScript | Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
 | Hungarian | hu | QWERTZ | Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | Parakeet |
-| Icelandic | is | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Icelandic | is | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Indonesian | id | QWERTY Intl | Qwen ASR, TinyASR | TinyASR | TinyASR | Qwen ASR |
-| Italian | it | QWERTY Accent | Cohere, Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
+| Italian | it | Intl Accent | Cohere, Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
 | Japanese | ja | Japanese Romaji | Cohere, Qwen ASR, TinyASR | Cohere | Cohere | Cohere |
 | Kannada | kn | Kannada | TinyASR | TinyASR | TinyASR | TinyASR |
 | Kazakh | kk | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Khmer | km | Khmer | TinyASR | TinyASR | TinyASR | TinyASR |
 | Korean | ko | Korean Hangul | Cohere, Qwen ASR, TinyASR | TinyASR | TinyASR | Cohere |
-| Kurdish | ku | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Kurdish | ku | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Kyrgyz | ky | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Lao | lo | Lao | TinyASR | TinyASR | TinyASR | TinyASR |
-| Latvian | lv | QWERTY Accent | Parakeet, TinyASR | TinyASR | TinyASR | TinyASR |
-| Lithuanian | lt | QWERTY Accent | Parakeet, TinyASR | TinyASR | TinyASR | TinyASR |
+| Latvian | lv | Intl Accent | Parakeet, TinyASR | TinyASR | TinyASR | TinyASR |
+| Lithuanian | lt | Intl Accent | Parakeet, TinyASR | TinyASR | TinyASR | TinyASR |
 | Macedonian | mk | Cyrillic | Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
 | Malay | ms | QWERTY Intl | Qwen ASR, TinyASR | Qwen ASR | Qwen ASR | Qwen ASR |
 | Malayalam | ml | Malayalam | TinyASR | TinyASR | TinyASR | TinyASR |
-| Maltese | mt | QWERTY Accent | Parakeet | Parakeet | Parakeet | Parakeet |
+| Maltese | mt | Intl Accent | Parakeet | Parakeet | Parakeet | Parakeet |
 | Marathi | mr | Devanagari InScript | TinyASR | TinyASR | TinyASR | TinyASR |
 | Mongolian | mn | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
-| Norwegian | no | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Norwegian | no | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Odia | or | Odia | TinyASR | TinyASR | TinyASR | TinyASR |
 | Persian | fa | Arabic script | Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
-| Polish | pl | QWERTY Accent | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | Cohere |
+| Polish | pl | Intl Accent | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | Cohere |
 | Portuguese | pt | Portuguese QWERTY | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | Parakeet | Parakeet |
 | Punjabi | pa | Gurmukhi | TinyASR | TinyASR | TinyASR | TinyASR |
-| Romanian | ro | QWERTY Accent | Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
+| Romanian | ro | Intl Accent | Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
 | Russian | ru | Cyrillic | Parakeet, Qwen ASR, TinyASR | TinyASR | TinyASR | Parakeet |
 | Serbian | sr | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Sinhala | si | Sinhala | TinyASR | TinyASR | TinyASR | TinyASR |
 | Slovak | sk | QWERTZ | Parakeet, TinyASR | TinyASR | TinyASR | Parakeet |
 | Slovenian | sl | QWERTZ | Parakeet, TinyASR | Parakeet | Parakeet | Parakeet |
 | Spanish | es | Spanish QWERTY | Cohere, Parakeet, Qwen ASR, TinyASR | TinyASR | Cohere | Cohere |
-| Swedish | sv | QWERTY Accent | Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
+| Swedish | sv | Intl Accent | Parakeet, Qwen ASR, TinyASR | Parakeet | Parakeet | Parakeet |
 | Tajik | tg | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Tamil | ta | Tamil | TinyASR | TinyASR | TinyASR | TinyASR |
 | Tatar | tt | Cyrillic | TinyASR | TinyASR | TinyASR | TinyASR |
 | Telugu | te | Telugu | TinyASR | TinyASR | TinyASR | TinyASR |
 | Thai | th | Thai Kedmanee | Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
 | Turkish | tr | Turkish QWERTY | Qwen ASR, TinyASR | TinyASR | TinyASR | TinyASR |
-| Turkmen | tk | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Turkmen | tk | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Ukrainian | uk | Cyrillic | Parakeet, TinyASR | TinyASR | TinyASR | Parakeet |
 | Urdu | ur | Arabic script | TinyASR | TinyASR | TinyASR | TinyASR |
-| Uzbek | uz | QWERTY Accent | TinyASR | TinyASR | TinyASR | TinyASR |
+| Uzbek | uz | Intl Accent | TinyASR | TinyASR | TinyASR | TinyASR |
 | Vietnamese | vi | Vietnamese Telex | Cohere, Qwen ASR, TinyASR | TinyASR | TinyASR | Cohere |
 
 ## Keyboard coverage and familiarity
@@ -113,7 +113,7 @@ Chinese defaults to Simplified Pinyin. Wubi 86 and Wubi 98 are available in the 
 
 ## QWERTY accents
 
-QWERTY Intl appears first and uses dead keys. QWERTY Accent shares 77 useful characters across the supported languages, with the active language’s characters prioritized. Icelandic adds ð and þ to the shared menu.
+QWERTY Intl appears first and uses dead keys. Intl Accent shares 77 useful characters across the supported languages, with the active language’s characters prioritized. Icelandic adds ð and þ to the shared menu.
 
 The visible layout families stay grouped. Changing model or keyboard preferences remains possible after setup.
 

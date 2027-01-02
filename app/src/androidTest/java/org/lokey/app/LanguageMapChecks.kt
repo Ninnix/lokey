@@ -16,6 +16,26 @@ object LanguageMapChecks {
             check(Prefs(retired).model=="gemma" && Prefs(retired).speechModel=="qwen_asr")
             Prefs(retired).model="qwen"
             check(Prefs(retired).model=="qwen")
+            val prefs=Prefs(retired)
+            prefs.layout="auto"
+            prefs.setupLanguage=""
+            check(prefs.currentLayout==KeyboardLayouts.forLocale(KeyboardLayouts.deviceLocale()))
+            prefs.setupLanguage="English"
+            check(prefs.layout=="intl" && prefs.currentLayout.composer=="dead")
+            prefs.setupLanguage="Italian"
+            check(prefs.automaticLayout && prefs.layout=="qwerty" && prefs.currentLayout.composer.isEmpty())
+            check(prefs.layoutChoices().getValue("auto")==prefs.currentLayout)
+            check(context.layoutName(prefs.currentLayout)=="Intl Accent" && context.layoutVariant(prefs.currentLayout)=="Intl Accent")
+            check(context.languageLabel(ModelLanguages.selected(context,prefs)).startsWith("🇮🇹"))
+            prefs.layout="intl"
+            prefs.setupLanguage="French"
+            check(prefs.layout=="intl" && prefs.suggestedLayout.family in listOf("azerty","qwerty","qwertz"))
+            prefs.setupLanguage="Italian"
+            check(prefs.layout=="intl" && prefs.suggestedLayout.id=="qwerty")
+            check(KeyboardLayouts.automatic("French",java.util.Locale.CANADA_FRENCH).id=="qwerty")
+            check(KeyboardLayouts.automatic("Italian",java.util.Locale.US).id=="qwerty")
+            val malayalam=KeyboardLayouts.find("malayalam")
+            check(malayalam.label("ം",true)=="␣" && malayalam.output("ം",true)=="\u200b")
         } finally { context.deleteSharedPreferences("retired-model-test") }
         val languages=ModelLanguages.all(context)
         check(languages.size==75 && LanguageLayouts.all.size==75)

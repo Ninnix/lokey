@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"Disposizione %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"Punti %1$s · Combinazione migliore %2$s"</string>
     <string name="ui_1_s_variants">"Varianti %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · Lingua del dispositivo"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, tieni premuto per %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, tieni premuto per registrare. Scorri verso l’alto per continuare senza tenere premuto"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s combinato ×%3$s %4$s punti"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"PRECISIONE"</string>
     <string name="ui_accent">"Colore di accento"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accento %1$s · Premi una lettera per aggiungerlo, Spazio per inserirlo da solo"</string>
-    <string name="ui_accent_menus">"Accenti"</string>
     <string name="ui_adaptive_letter_sizes">"Dimensioni delle lettere adattative"</string>
     <string name="ui_add_1_s_in_lokey_models">"Aggiungere %1$s in Lokey → Modelli"</string>
     <string name="ui_add_key">"Aggiungi tasto"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Immettere crediti"</string>
     <string name="ui_intelligent_typing_private_by_design">"Digitazione intelligente. Privato per progettazione."</string>
     <string name="ui_intl_dead_keys">"Intl · tasti accento"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · tieni premuto L per \' o \"; tieni premuto Q per ` o ~. Tasti accento: \' + e → é, ` + e → è, \' + Spazio → \'.\nAccenti · tieni premuta una lettera per scegliere gli accenti e le lettere aggiuntive della tua lingua."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · tieni premuto L per \' o \"; tieni premuto Q per ` o ~. Tasti accento: \' + e → é, ` + e → è, \' + Spazio → \'.\nIntl Accent · tieni premuta una lettera per scegliere gli accenti e le lettere aggiuntive della tua lingua."</string>
     <string name="ui_invalid_mp3_bitrate">"Bitrate MP3 non valido"</string>
     <string name="ui_invalid_mp3_rate">"Tariffa MP3 non valida"</string>
     <string name="ui_invalid_resumed_response">"Risposta ripresa non valida"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Informativa sulla privacy"</string>
     <string name="ui_provider_logo_sources">"Fonti del logo del fornitore"</string>
     <string name="ui_purple">"Viola"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Accenti"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"In coda"</string>
     <string name="ui_qwen_audio_encoder">"Codificatore audio Qwen"</string>

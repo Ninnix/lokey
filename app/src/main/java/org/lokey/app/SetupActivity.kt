@@ -55,9 +55,9 @@ class SetupActivity:AppScreen() {
         val content=vertical().apply { setPadding(dp(24),dp(12),dp(24),dp(12)) }
         val scroll=ScrollView(this).apply { addView(content) };root.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
         if(step==0) {
-            val languageButton=button(tr("Language · %1\$s",tr(language.name))) { chooseLanguage() }
+            val languageButton=button(tr("Language · %1\$s",languageLabel(language))) { chooseLanguage() }
             content.addView(languageButton,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
-            fun suggested()=tr("Suggested · %1\$s",language.layout?.let { tr(KeyboardLayouts.find(it).title) } ?: tr("Choose a keyboard below"))
+            fun suggested()=tr("Suggested · %1\$s",layoutName(prefs.suggestedLayout))
             val suggestion=text(suggested(),13f,accent,true).apply { setPadding(0,0,0,dp(12)) }
             content.addView(suggestion)
             if(language.mapping?.status!="available") content.addView(text(tr(language.keyboardDescription)+"\n"+tr(language.mapping?.note.orEmpty()),12f,muted))
@@ -66,7 +66,7 @@ class SetupActivity:AppScreen() {
                 val code=if(id=="intl" || id=="qwerty") "" else ModelLanguages.layoutCode(prefs.currentLayout,language)
                 if(prefs.automaticLayout || code.isNotEmpty() && language.layout!=id) {
                     prefs.setupLanguage=ModelLanguages.forLocale(this,if(prefs.automaticLayout) KeyboardLayouts.deviceLocale() else java.util.Locale.forLanguageTag(code)).name
-                    manualModels=false;syncModels();languageButton.text=tr("Language · %1\$s",tr(language.name))
+                    manualModels=false;syncModels();languageButton.text=tr("Language · %1\$s",languageLabel(language))
                     suggestion.text=suggested()
                 }
                 layoutTitle?.text=layoutName(prefs.currentLayout)
@@ -74,12 +74,12 @@ class SetupActivity:AppScreen() {
             })
             box(content).apply {
                 addView(text(tr("Two ways to use QWERTY"),16f,bold=true))
-                addView(text(tr("Intl · hold L for ' or \"; hold Q for ` or ~. Dead keys: ' + e → é, ` + e → è, ' + Space → '.\nAccent · shared accent menus, with extra letters for your language."),12f,muted))
+                addView(text(tr("Intl · hold L for ' or \"; hold Q for ` or ~. Dead keys: ' + e → é, ` + e → è, ' + Space → '.\nIntl Accent · shared accent menus, with extra letters for your language."),12f,muted))
             }
         } else {
             content.addView(text(tr("Choose your models."),26f,bold=true))
             content.addView(text(tr("One for text, one for voice. Suggested for %1\$s.",tr(language.name)),13f,muted).apply { setPadding(0,dp(8),0,dp(16)) })
-            content.addView(button(tr("Language · %1\$s",tr(language.name))) { chooseLanguage() },LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
+            content.addView(button(tr("Language · %1\$s",languageLabel(language))) { chooseLanguage() },LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
             modelChoice(content,false);modelChoice(content,true)
             content.addView(text(tr("Model downloads send your IP address to Hugging Face or GitHub. Typing and audio stay on your device."),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             content.addView(text(tr("Suggested for your language and device. Downloads stay on your device. Qwen ASR includes its audio encoder."),12f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
@@ -185,7 +185,7 @@ class SetupActivity:AppScreen() {
         if(request==21 && result==RESULT_OK) {
             val selected=data?.getStringExtra("language") ?: return
             prefs.setupLanguage=selected;manualModels=false;syncModels()
-            language.layout?.let { prefs.layout=it };render()
+            prefs.layout="auto";render()
         }
     }
     override fun onStart() { super.onStart();main.post(poll) }

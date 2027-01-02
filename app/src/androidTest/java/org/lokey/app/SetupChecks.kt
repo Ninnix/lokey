@@ -165,7 +165,7 @@ object SetupChecks {
                 val rows=list(root)!!;check(rows.adapter.count==1)
                 val row=rows.adapter.getView(0,null,rows);val content=labels(row).joinToString("\n")
                 check("🇮🇹" in content && "Qwen 3.5" in content && "Parakeet v3" in content)
-                check("QWERTY Accent" in content)
+                check("Intl Accent" in content)
                 search.setText("Cantonese")
                 val cantonese=rows.adapter.getView(0,null,rows)
                 check("Jyutping / Cangjie / Sucheng" in labels(cantonese).joinToString(" "))

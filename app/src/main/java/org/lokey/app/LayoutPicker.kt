@@ -65,7 +65,8 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
         }
         val labels=LinearLayout(context).apply { orientation=VERTICAL }
         labels.addView(text(context.tr("Automatic"),16f).apply { typeface=Typeface.create("sans-serif",Typeface.BOLD) })
-        labels.addView(text(context.tr("%1\$s · Device language",context.layoutName(KeyboardLayouts.automatic())),12f,muted).apply { setPadding(0,dp(4),0,0) })
+        val language=ModelLanguages.selected(context,prefs)
+        labels.addView(text(context.languageLabel(language)+" · "+context.layoutName(prefs.suggestedLayout),13f,muted).apply { setPadding(0,dp(4),0,0) })
         automatic.addView(labels,LayoutParams(0,-2,1f));autoCheck=text("✓",18f,accent)
         automatic.addView(autoCheck)
         if(automaticChoice) addView(automatic,LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
@@ -78,7 +79,7 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
                     orientation=VERTICAL;setPadding(dp(10),dp(10),dp(10),dp(8));isClickable=true;isFocusable=true;isSoundEffectsEnabled=false
                     contentDescription=context.tr("Keyboard layout: %1\$s",context.tr(family.title))
                     setOnClickListener {
-                        val current=prefs.currentLayout;val automatic=KeyboardLayouts.automatic()
+                        val current=prefs.currentLayout;val automatic=prefs.suggestedLayout
                         val layout=when { current.family==family.id && current.keyRows.isEmpty() -> current;automatic.family==family.id -> automatic;else -> KeyboardLayouts.variants(family.id).first() }
                         choose(layout.id)
                     }

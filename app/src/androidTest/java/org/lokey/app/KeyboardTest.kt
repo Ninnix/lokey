@@ -713,7 +713,7 @@ class KeyboardTest : Instrumentation() {
             flick(12,0f,-18f)
             runOnMainSync { view.prediction(emptyList(),FloatArray(26),false,"fr") }
             flick(12,0f,-18f)
-            check(typed.endsWith("éèé")) { "QWERTY Accent language changes: $typed" }
+            check(typed.endsWith("éèé")) { "Intl Accent language changes: $typed" }
             result.put("accent_language_switch",true)
             runOnMainSync {
                 settings.edit().putString("layout","azerty").apply()

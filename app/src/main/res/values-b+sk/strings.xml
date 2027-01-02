@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"Rozloženie %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"Body %1$s · Najlepšia kombinácia %2$s"</string>
     <string name="ui_1_s_variants">"Varianty %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · Jazyk zariadenia"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, podržte pre %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, podržaním nahrávate, posunutím nahor uzamknete"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · Kombinácia %2$s ×%3$s %4$s bodov"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"PRESNOSŤ"</string>
     <string name="ui_accent">"Farba zvýraznenia"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Prízvuk %1$s · Písmeno na zostavenie · Priestor pre doslov"</string>
-    <string name="ui_accent_menus">"Diakritika"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptívne veľkosti písmen"</string>
     <string name="ui_add_1_s_in_lokey_models">"Pridajte %1$s do Lokey → Modely"</string>
     <string name="ui_add_key">"Pridať kláves na klávesnici"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Vstupné kredity"</string>
     <string name="ui_intelligent_typing_private_by_design">"Inteligentné písanie. Súkromné ​​podľa návrhu."</string>
     <string name="ui_intl_dead_keys">"Intl · mŕtve klávesy"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · podržte L pre \' alebo \"; podržte Q pre ` alebo ~. Nefunkčné klávesy: \' + e → é, ` + e → è, \' + Medzerník → \'.\nAccent · zdieľané menu s diakritikou s ďalšími písmenami pre váš jazyk."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · podržte L pre \' alebo \"; podržte Q pre ` alebo ~. Nefunkčné klávesy: \' + e → é, ` + e → è, \' + Medzerník → \'.\nIntl Accent · zdieľané menu s diakritikou s ďalšími písmenami pre váš jazyk."</string>
     <string name="ui_invalid_mp3_bitrate">"Neplatná bitová rýchlosť MP3"</string>
     <string name="ui_invalid_mp3_rate">"Neplatná rýchlosť MP3"</string>
     <string name="ui_invalid_resumed_response">"Neplatná obnovená odpoveď"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Zásady ochrany osobných údajov"</string>
     <string name="ui_provider_logo_sources">"Zdroje loga poskytovateľa"</string>
     <string name="ui_purple">"Fialová"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Diakritika"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"V rade"</string>
     <string name="ui_qwen_audio_encoder">"Zvukový kódovač Qwen"</string>

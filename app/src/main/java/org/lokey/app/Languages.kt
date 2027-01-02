@@ -113,8 +113,7 @@ class Languages(context: Context) {
             for (i in 1 until words.size) {
                 val stem = lower(words.take(i).joinToString(" "))
                 if ((tail == stem || tail.endsWith(" $stem")) && fold(words[i]).startsWith(key)) {
-                    val rest = words.drop(i).take(3).joinToString(" ")
-                    result.add(0, Choice(rest, 6.0))
+                    // Phrase continuations go through Prediction's multi-word setting and context checks.
                     result.add(0, Choice(words[i], 6.1))
                 }
             }

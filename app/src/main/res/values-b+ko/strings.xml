@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"%1$s 레이아웃: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s 포인트 · %2$s 최고의 콤보"</string>
     <string name="ui_1_s_variants">"%1$s 변형"</string>
-    <string name="ui_1_s_device_language">"%1$s · 장치 언어"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, %2$s를 위해 보류"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, 길게 눌러 녹음하고 위로 밀어 녹음 상태를 유지하세요"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s 콤보 ×%3$s %4$s 포인트"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"정확성"</string>
     <string name="ui_accent">"강조 색상"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · 작성할 문자 · 리터럴을 위한 공간"</string>
-    <string name="ui_accent_menus">"발음 구별 기호"</string>
     <string name="ui_adaptive_letter_sizes">"적응형 문자 크기"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lokey에 %1$s 추가 → 모델"</string>
     <string name="ui_add_key">"키보드 키 추가"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"입력 크레딧"</string>
     <string name="ui_intelligent_typing_private_by_design">"지능형 타이핑. 디자인에 따라 비공개입니다."</string>
     <string name="ui_intl_dead_keys">"Intl · 데드 키"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · \' 또는 \"의 경우 L을 누르고 ` 또는 ~의 경우 Q를 누릅니다. 데드 키: \' + e → é, ` + e → è, \' + Space → \'.\nAccent · 공유 악센트 메뉴, 해당 언어에 대한 추가 문자 포함."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · \' 또는 \"의 경우 L을 누르고 ` 또는 ~의 경우 Q를 누릅니다. 데드 키: \' + e → é, ` + e → è, \' + Space → \'.\nIntl Accent · 공유 악센트 메뉴, 해당 언어에 대한 추가 문자 포함."</string>
     <string name="ui_invalid_mp3_bitrate">"잘못된 MP3 비트 전송률"</string>
     <string name="ui_invalid_mp3_rate">"잘못된 MP3 속도"</string>
     <string name="ui_invalid_resumed_response">"재개된 응답이 잘못되었습니다."</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"개인 정보 보호 정책"</string>
     <string name="ui_provider_logo_sources">"제공업체 로고 소스"</string>
     <string name="ui_purple">"보라"</string>
-    <string name="ui_qwerty_accent">"QWERTY · 발음 구별 기호"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"대기 중"</string>
     <string name="ui_qwen_audio_encoder">"Qwen 오디오 인코더"</string>

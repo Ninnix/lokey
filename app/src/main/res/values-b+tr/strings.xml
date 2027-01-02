@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"%1$s düzeni: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s puanları · %2$s en iyi kombinasyon"</string>
     <string name="ui_1_s_variants">"%1$s çeşitleri"</string>
-    <string name="ui_1_s_device_language">"%1$s · Cihaz dili"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, %2$s için basılı tutun"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, kaydetmek için basılı tutun, kilitlemek için yukarı kaydırın"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s kombo ×%3$s %4$s puan"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"DOĞRULUK"</string>
     <string name="ui_accent">"Vurgu rengi"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Vurgu %1$s · Yazılacak mektup · Gerçek metin için alan"</string>
-    <string name="ui_accent_menus">"Aksanlar"</string>
     <string name="ui_adaptive_letter_sizes">"Uyarlanabilir harf boyutları"</string>
     <string name="ui_add_1_s_in_lokey_models">"Lokey\'ye %1$s\'yi ekleyin → Modeller"</string>
     <string name="ui_add_key">"Klavye tuşu ekle"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Giriş kredileri"</string>
     <string name="ui_intelligent_typing_private_by_design">"Akıllı yazma. Tasarım gereği özel."</string>
     <string name="ui_intl_dead_keys">"Intl · ölü tuşlar"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Uluslararası · \' veya \" için L tuşunu basılı tutun; ` veya ~ için Q tuşunu basılı tutun. Ölü tuşlar: \' + e → é, ` + e → è, \' + Boşluk → \'.\nAvurgu · diliniz için ekstra harflerle birlikte paylaşılan vurgu menüleri."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Uluslararası · \' veya \" için L tuşunu basılı tutun; ` veya ~ için Q tuşunu basılı tutun. Ölü tuşlar: \' + e → é, ` + e → è, \' + Boşluk → \'.\nIntl Accent · diliniz için ekstra harflerle birlikte paylaşılan vurgu menüleri."</string>
     <string name="ui_invalid_mp3_bitrate">"Geçersiz MP3 bit hızı"</string>
     <string name="ui_invalid_mp3_rate">"Geçersiz MP3 hızı"</string>
     <string name="ui_invalid_resumed_response">"Geçersiz devam ettirilen yanıt"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Gizlilik politikası"</string>
     <string name="ui_provider_logo_sources">"Sağlayıcı logosu kaynakları"</string>
     <string name="ui_purple">"Mor"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Aksanlar"</string>
     <string name="ui_qwerty_intl">"QWERTY Uluslararası"</string>
     <string name="ui_queued">"Sıraya alındı"</string>
     <string name="ui_qwen_audio_encoder">"Qwen ses kodlayıcı"</string>

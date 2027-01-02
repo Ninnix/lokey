@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"Bố cục %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"Điểm %1$s · Combo %2$s tốt nhất"</string>
     <string name="ui_1_s_variants">"Các biến thể %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · Ngôn ngữ thiết bị"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, giữ cho %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, giữ để ghi, trượt lên để khóa"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · Tổ hợp %2$s ×%3$s %4$s điểm"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"ĐỘ CHÍNH XÁC"</string>
     <string name="ui_accent">"Màu nhấn"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Giọng %1$s · Thư để sáng tác · Khoảng trống cho nghĩa đen"</string>
-    <string name="ui_accent_menus">"Dấu thanh"</string>
     <string name="ui_adaptive_letter_sizes">"Kích thước chữ thích ứng"</string>
     <string name="ui_add_1_s_in_lokey_models">"Thêm %1$s vào Lokey → Kiểu máy"</string>
     <string name="ui_add_key">"Thêm phím bàn phím"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Thông tin đầu vào"</string>
     <string name="ui_intelligent_typing_private_by_design">"Đánh máy thông minh. Riêng tư theo thiết kế."</string>
     <string name="ui_intl_dead_keys">"Intl · phím chết"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · giữ L cho \' hoặc \"; giữ Q cho ` hoặc ~. Phím chết: \' + e → é, ` + e → è, \' + Space → \'.\nAccent · menu có dấu chung, có thêm các chữ cái cho ngôn ngữ của bạn."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · giữ L cho \' hoặc \"; giữ Q cho ` hoặc ~. Phím chết: \' + e → é, ` + e → è, \' + Space → \'.\nIntl Accent · menu có dấu chung, có thêm các chữ cái cho ngôn ngữ của bạn."</string>
     <string name="ui_invalid_mp3_bitrate">"Tốc độ bit MP3 không hợp lệ"</string>
     <string name="ui_invalid_mp3_rate">"Tốc độ MP3 không hợp lệ"</string>
     <string name="ui_invalid_resumed_response">"Phản hồi được tiếp tục không hợp lệ"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Chính sách bảo mật"</string>
     <string name="ui_provider_logo_sources">"Nguồn logo nhà cung cấp"</string>
     <string name="ui_purple">"Màu tím"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Dấu thanh"</string>
     <string name="ui_qwerty_intl">"QWERTY quốc tế"</string>
     <string name="ui_queued">"Đã xếp hàng"</string>
     <string name="ui_qwen_audio_encoder">"Bộ mã hóa âm thanh Qwen"</string>

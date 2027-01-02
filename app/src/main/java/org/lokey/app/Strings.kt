@@ -57,7 +57,6 @@ object Strings {
         "%1\$s layout: %2\$s" to R.string.ui_1_s_layout_2_s,
         "%1\$s points · %2\$s best combo" to R.string.ui_1_s_points_2_s_best_combo,
         "%1\$s variants" to R.string.ui_1_s_variants,
-        "%1\$s · Device language" to R.string.ui_1_s_device_language,
         "%1\$s, hold for %2\$s" to R.string.ui_1_s_hold_for_2_s,
         "%1\$s, hold to record, slide up to lock" to R.string.ui_1_s_hold_to_record_slide_up_to_lock,
         "+%1\$s · %2\$s combo ×%3\$s     %4\$s pts" to R.string.ui_1_s_2_s_combo_3_s_4_s_pts,
@@ -83,7 +82,6 @@ object Strings {
         "ACCURACY" to R.string.ui_accuracy,
         "Accent" to R.string.ui_accent,
         "Accent %1\$s · Letter to compose · Space for literal" to R.string.ui_accent_1_s_letter_to_compose_space_for_literal,
-        "Accent menus" to R.string.ui_accent_menus,
         "Adaptive letter sizes" to R.string.ui_adaptive_letter_sizes,
         "Add %1\$s in Lokey → Models" to R.string.ui_add_1_s_in_lokey_models,
         "Add key" to R.string.ui_add_key,
@@ -250,7 +248,7 @@ object Strings {
         "Input credits" to R.string.ui_input_credits,
         "Intelligent typing. Private by design." to R.string.ui_intelligent_typing_private_by_design,
         "Intl · dead keys" to R.string.ui_intl_dead_keys,
-        "Intl · hold L for ' or \"; hold Q for ` or ~. Dead keys: ' + e → é, ` + e → è, ' + Space → '.\nAccent · shared accent menus, with extra letters for your language." to R.string.ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share,
+        "Intl · hold L for ' or \"; hold Q for ` or ~. Dead keys: ' + e → é, ` + e → è, ' + Space → '.\nIntl Accent · shared accent menus, with extra letters for your language." to R.string.ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share,
         "Invalid MP3 bitrate" to R.string.ui_invalid_mp3_bitrate,
         "Invalid MP3 rate" to R.string.ui_invalid_mp3_rate,
         "Invalid resumed response" to R.string.ui_invalid_resumed_response,
@@ -364,7 +362,6 @@ object Strings {
         "Privacy policy" to R.string.ui_privacy_policy,
         "Provider logo sources" to R.string.ui_provider_logo_sources,
         "Purple" to R.string.ui_purple,
-        "QWERTY Accent" to R.string.ui_qwerty_accent,
         "QWERTY Intl" to R.string.ui_qwerty_intl,
         "Queued" to R.string.ui_queued,
         "Qwen audio encoder" to R.string.ui_qwen_audio_encoder,
@@ -581,7 +578,7 @@ object Strings {
 fun Context.uiLocale()=Locale.forLanguageTag(getString(R.string.ui_language_tag))
 fun Context.tr(value:String,vararg args:Any)=Strings.text(this,value,*args)
 fun Context.layoutName(layout:KeyboardLayouts.Layout)=if(layout.keyRows.isEmpty()) tr(layout.title) else layout.title
-fun Context.layoutVariant(layout:KeyboardLayouts.Layout)=if(layout.variant=="Accent") tr("Accent menus") else tr(layout.variant.ifEmpty { layout.title })
+fun Context.layoutVariant(layout:KeyboardLayouts.Layout)=tr(layout.variant.ifEmpty { layout.title })
 
 internal fun regionFlag(region:String)=if(region.length==2 && region.all { it in 'A'..'Z' })
     buildString { for(letter in region) appendCodePoint(0x1f1e6+(letter-'A')) } else "🌐"

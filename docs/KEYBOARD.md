@@ -172,7 +172,7 @@ TinyTranslate runs locally after a short typing pause. A download arrow marks la
 
 ## Keyboard layouts
 
-Open **Keyboard layout** below the keyboard preview or from **Feel**. Choose a keyboard family and variant, or select **Automatic** to follow the device language.
+Open **Keyboard layout** below the keyboard preview or from **Feel**. Choose a keyboard family and variant, or select **Automatic** to follow the language in **Models**. Lokey suggests the device language during setup. Choosing Italian in Models gives you **Intl Accent** when the layout is automatic. A manually selected layout stays in place.
 
 Choose **New layout** to make a copy of the current keyboard or **Start blank** to begin with the control keys. You can switch between both drafts while editing. They share a name, and **Save layout** saves and activates only the visible draft. To change a saved layout in place, tap **Edit** beside its name.
 
@@ -180,11 +180,11 @@ On an empty row, **Fill row** turns a sequence like `qwertyuiop` into individual
 
 Turn on **Show language switch key** in **Feel → Keyboard layout** or **hold ?123 → Layout** to add a globe beside the spacebar. Tap it to cycle through your layout shortcuts, or hold it to open the layout picker. Use **Add layout** in the picker to pair layouts such as Russian and English. If you only have one layout, tapping the globe opens the picker.
 
-Hold ?123 → Layout to see your layout shortcuts in a grid with country and region flags. Your current layout is hidden and recently selected layouts appear first. The grid shows a saved Automatic shortcut under the name and flags of the layout it resolves to, once per layout. With no saved shortcuts, the grid starts empty for QWERTY Intl and Accent. For other layouts it starts with QWERTY Intl (dead keys). Tap a layout to switch and return to your text. Add layout shows layouts you can add to the grid. Hold a tile and choose Remove shortcut to take it off the grid. The layout remains available to add again.
+Hold ?123 → Layout to see your layout shortcuts in a grid with country and region flags. Your current layout is hidden and recently selected layouts appear first. The grid shows a saved Automatic shortcut under the name and flags of the layout it resolves to, once per layout. With no saved shortcuts, the grid starts empty for QWERTY Intl and Intl Accent. For other layouts it starts with QWERTY Intl (dead keys). Tap a layout to switch and return to your text. Add layout shows layouts you can add to the grid. Hold a tile and choose Remove shortcut to take it off the grid. The layout remains available to add again.
 
-On QWERTY Accent and AZERTY, accent menus start with your selected language and adapt as you type. Flick up on E for `é` in French or `è` in Italian.
+On Intl Accent and AZERTY, accent menus start with your selected language and adapt as you type. Flick up on E for `é` in French or `è` in Italian.
 
-- QWERTY offers Accent menus, Intl dead keys, Spanish ñ, Portuguese ç, Turkish letters and casing, and Vietnamese Telex.
+- QWERTY offers Intl Accent, Intl dead keys, Spanish ñ, Portuguese ç, Turkish letters and casing, and Vietnamese Telex.
 - On AZERTY, hold a top-row letter and slide to its digit (`A → 1` through `P → 0`). Hold the apostrophe for `‘ ’ “ ” « »` or tap it with Shift for `?`.
 - QWERTZ: Latin accent alternatives remain available by hold or upward flick.
 - Cyrillic: Russian and Ukrainian variants share held alternatives, including ё, є, і, ї and ґ.

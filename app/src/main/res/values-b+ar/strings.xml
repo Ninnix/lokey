@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"تخطيط %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"نقاط %1$s · أفضل مجموعة %2$s"</string>
     <string name="ui_1_s_variants">"متغيرات %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · لغة الجهاز"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s، اضغط مع الاستمرار على %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s، اضغط مطوّلًا للتسجيل واسحب لأعلى لمتابعة التسجيل دون ضغط"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · مجموعة %2$s ×%3$s %4$s نقاط"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"الدقة"</string>
     <string name="ui_accent">"لون التمييز"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"تشكيل %1$s · حرف للتأليف · مسافة للحرف"</string>
-    <string name="ui_accent_menus">"علامات التشكيل"</string>
     <string name="ui_adaptive_letter_sizes">"أحجام الحروف التكيفية"</string>
     <string name="ui_add_1_s_in_lokey_models">"أضف %1$s في Lokey → النماذج"</string>
     <string name="ui_add_key">"إضافة مفتاح لوحة المفاتيح"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"اعتمادات الإدخال"</string>
     <string name="ui_intelligent_typing_private_by_design">"الكتابة الذكية. خاص بالتصميم."</string>
     <string name="ui_intl_dead_keys">"Intl · مفاتيح التشكيل"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · اضغط مع الاستمرار على L لـ \' أو \"؛ اضغط على Q لـ ` أو ~. المفاتيح الميتة: \' + e → é، ` + e → è، \' + Space → \'.\nAccent · قوائم اللكنة المشتركة، مع أحرف إضافية للغتك."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · اضغط مع الاستمرار على L لـ \' أو \"؛ اضغط على Q لـ ` أو ~. المفاتيح الميتة: \' + e → é، ` + e → è، \' + Space → \'.\nIntl Accent · قوائم اللكنة المشتركة، مع أحرف إضافية للغتك."</string>
     <string name="ui_invalid_mp3_bitrate">"معدل بت MP3 غير صالح"</string>
     <string name="ui_invalid_mp3_rate">"معدل MP3 غير صالح"</string>
     <string name="ui_invalid_resumed_response">"استجابة مستأنفة غير صالحة"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"سياسة الخصوصية"</string>
     <string name="ui_provider_logo_sources">"مصادر شعار الموفر"</string>
     <string name="ui_purple">"بنفسجي"</string>
-    <string name="ui_qwerty_accent">"QWERTY · علامات التشكيل"</string>
     <string name="ui_qwerty_intl">"QWERTY الدولي"</string>
     <string name="ui_queued">"في قائمة الانتظار"</string>
     <string name="ui_qwen_audio_encoder">"جهاز تشفير الصوت Qwen"</string>

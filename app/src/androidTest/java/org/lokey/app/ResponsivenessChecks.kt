@@ -44,6 +44,7 @@ object ResponsivenessChecks {
         try {
             fun singles(values:List<Prediction.Result>)=values.all { row -> row.words.none { ' ' in it } }
             check(singles(predict(stem)))
+            check(singles(predict("Thank "))) { "Dictionary offered a phrase with multi-word suggestions off" }
             prefs.multiWord=true
             check(Prefs(sandbox).multiWord)
             val short="Thank you very "
@@ -52,7 +53,8 @@ object ResponsivenessChecks {
             check(singles(predict(stem+"\n")))
             check(singles(predict(short,screen="   ")))
             check(!singles(predict("Thank ",screen="Happy birthday!"))) { "Missing short contextual phrase" }
-            check(singles(predict("Thank ")))
+            val plain=predict("Thank ")
+            check(singles(plain)) { "Unexpected phrase after clearing context: ${plain.map { it.words }}" }
             val shown=predict(stem)
             val words=shown.last().words
             check(words.last().startsWith(words.first()+" ") && words.last().split(' ').size==2)

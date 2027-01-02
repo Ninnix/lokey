@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"%1$s-layout: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s point · %2$s bedste kombination"</string>
     <string name="ui_1_s_variants">"%1$s varianter"</string>
-    <string name="ui_1_s_device_language">"%1$s · Enhedssprog"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, hold nede for %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, hold for at optage, skub op for at låse"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s combo ×%3$s %4$s pts"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"NØJAGTIGHED"</string>
     <string name="ui_accent">"Accentfarve"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · Bogstav at komponere · Plads til bogstaveligt"</string>
-    <string name="ui_accent_menus">"Accenter"</string>
     <string name="ui_adaptive_letter_sizes">"Adaptive bogstavstørrelser"</string>
     <string name="ui_add_1_s_in_lokey_models">"Tilføj %1$s i Lokey → Modeller"</string>
     <string name="ui_add_key">"Tilføj tastaturtast"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Input kreditter"</string>
     <string name="ui_intelligent_typing_private_by_design">"Intelligent skrivning. Privat af design."</string>
     <string name="ui_intl_dead_keys">"Intl · døde taster"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · hold L nede for \' eller \"; hold Q for ` eller ~. Døde taster: \' + e → é, ` + e → è, \' + Mellemrum → \'.\nAccent · delte accentmenuer med ekstra bogstaver til dit sprog."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · hold L nede for \' eller \"; hold Q for ` eller ~. Døde taster: \' + e → é, ` + e → è, \' + Mellemrum → \'.\nIntl Accent · delte accentmenuer med ekstra bogstaver til dit sprog."</string>
     <string name="ui_invalid_mp3_bitrate">"Ugyldig MP3-bithastighed"</string>
     <string name="ui_invalid_mp3_rate">"Ugyldig MP3-hastighed"</string>
     <string name="ui_invalid_resumed_response">"Ugyldigt genoptaget svar"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Privatlivspolitik"</string>
     <string name="ui_provider_logo_sources">"Leverandørlogokilder"</string>
     <string name="ui_purple">"Lilla"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Accenter"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"I kø"</string>
     <string name="ui_qwen_audio_encoder">"Qwen lydencoder"</string>

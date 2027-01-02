@@ -32,9 +32,10 @@ class Prefs(context: Context) {
         if(raw!=layoutCache) { savedLayouts=CustomLayouts.parse(raw);resolvedLayouts=savedLayouts.associate { it.id to it.layout() };layoutCache=raw }
         return savedLayouts
     }
+    val suggestedLayout get()=KeyboardLayouts.automatic(setupLanguage)
     val currentLayout get():KeyboardLayouts.Layout { layouts();return resolvedLayouts[layout] ?: KeyboardLayouts.find(layout) }
     internal fun layoutChoices()=buildMap {
-        put("auto",KeyboardLayouts.automatic())
+        put("auto",suggestedLayout)
         for(layout in KeyboardLayouts.all) put(layout.id,layout)
         layouts();putAll(resolvedLayouts)
     }
@@ -61,7 +62,7 @@ class Prefs(context: Context) {
 
     internal fun selectLayout(id:String,rememberPrevious:Boolean=false) {
         val recent=if(rememberPrevious) listOf(id,layoutSelection) else listOf(id)
-        val saved=savedQuickLayouts() ?: defaultQuickLayouts(if(id=="auto") KeyboardLayouts.automatic().id else id)
+        val saved=savedQuickLayouts() ?: defaultQuickLayouts(if(id=="auto") suggestedLayout.id else id)
         val edit=store.edit()
         if(id=="auto") edit.remove("layout") else edit.putString("layout",id)
         edit.putString("quick_layouts",(recent+saved).distinct().joinToString(",")).apply()
@@ -251,7 +252,7 @@ class Prefs(context: Context) {
         get()=supportedLanguage(store.getString("translation_target","English")!!,"English")
         set(value) { store.edit().putString("translation_target",value).apply() }
     var layout:String
-        get()=layoutSelection.takeUnless { it=="auto" } ?: KeyboardLayouts.automatic().id
+        get()=layoutSelection.takeUnless { it=="auto" } ?: suggestedLayout.id
         set(value) { selectLayout(value) }
     val automaticLayout get()=layoutSelection=="auto"
     var setupComplete:Boolean

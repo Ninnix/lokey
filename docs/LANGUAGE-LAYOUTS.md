@@ -4,19 +4,19 @@ Lokey maps each dictation language to a default script and keyboard. Available m
 
 Script defaults and main character inventories use [Unicode CLDR 49](https://github.com/unicode-org/cldr/tree/release-49). Language codes use ISO 639. Regional scripts can differ from the default shown here. A parent-language inventory is evidence for its shared script, not proof of a dialect's complete spelling system.
 
-QWERTY Intl appears before QWERTY Accent. Plain Latin alphabets use Intl; accented Latin alphabets share Accent unless a regional layout or composing method is more appropriate. Common accent menus are retained only where a mapped language uses the character. Additional alphabet characters are offered for the selected language.
+QWERTY Intl appears before Intl Accent. Plain Latin alphabets use Intl; accented Latin alphabets share Intl Accent unless a regional layout or composing method is more appropriate. Common accent menus are retained only where a mapped language uses the character. Additional alphabet characters are offered for the selected language.
 
 ## Complete mapping
 
 | Language | Code | Script | Target keyboard | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Afrikaans | af | Latn | QWERTY Intl | available |  |
-| Albanian | sq | Latn | QWERTY Accent | available |  |
+| Albanian | sq | Latn | Intl Accent | available |  |
 | Amharic | am | Ethi | Ethiopic | available |  |
 | Arabic | ar | Arab | Arabic script | available |  |
 | Armenian | hy | Armn | Armenian | available |  |
 | Assamese | as | Beng | Bengali / Assamese | available |  |
-| Azerbaijani | az | Latn | QWERTY Accent | available |  |
+| Azerbaijani | az | Latn | Intl Accent | available |  |
 | Bashkir | ba | Cyrl | Cyrillic | available |  |
 | Belarusian | be | Cyrl | Cyrillic | available |  |
 | Bengali | bn | Beng | Bengali / Assamese | available |  |
@@ -27,12 +27,12 @@ QWERTY Intl appears before QWERTY Accent. Plain Latin alphabets use Intl; accent
 | Chinese | zh | Hans | Chinese Pinyin | available | Pinyin currently produces simplified characters |
 | Croatian | hr | Latn | QWERTZ | available |  |
 | Czech | cs | Latn | QWERTZ | available |  |
-| Danish | da | Latn | QWERTY Accent | available |  |
-| Dutch | nl | Latn | QWERTY Accent | available |  |
+| Danish | da | Latn | Intl Accent | available |  |
+| Dutch | nl | Latn | Intl Accent | available |  |
 | English | en | Latn | QWERTY Intl | available |  |
-| Estonian | et | Latn | QWERTY Accent | available |  |
-| Filipino | fil | Latn | QWERTY Accent | available |  |
-| Finnish | fi | Latn | QWERTY Accent | available |  |
+| Estonian | et | Latn | Intl Accent | available |  |
+| Filipino | fil | Latn | Intl Accent | available |  |
+| Finnish | fi | Latn | Intl Accent | available |  |
 | French | fr | Latn | AZERTY | available |  |
 | Georgian | ka | Geor | Georgian | available |  |
 | German | de | Latn | QWERTZ | available |  |
@@ -41,49 +41,49 @@ QWERTY Intl appears before QWERTY Accent. Plain Latin alphabets use Intl; accent
 | Hebrew | he | Hebr | Hebrew script | available |  |
 | Hindi | hi | Deva | Devanagari InScript | available | InScript, Roman transliteration, or Bolnagri; ृ is a flick/hold on र in InScript |
 | Hungarian | hu | Latn | QWERTZ | available |  |
-| Icelandic | is | Latn | QWERTY Accent | available |  |
+| Icelandic | is | Latn | Intl Accent | available |  |
 | Indonesian | id | Latn | QWERTY Intl | available |  |
-| Italian | it | Latn | QWERTY Accent | available |  |
+| Italian | it | Latn | Intl Accent | available |  |
 | Japanese | ja | Jpan | Japanese Romaji | available |  |
 | Kannada | kn | Knda | Kannada | available |  |
 | Kazakh | kk | Cyrl | Cyrillic | available |  |
 | Khmer | km | Khmr | Khmer | available |  |
 | Korean | ko | Kore | Korean Hangul | available |  |
-| Kurdish | ku | Latn | QWERTY Accent | available |  |
+| Kurdish | ku | Latn | Intl Accent | available |  |
 | Kyrgyz | ky | Cyrl | Cyrillic | available |  |
 | Lao | lo | Laoo | Lao | available |  |
-| Latvian | lv | Latn | QWERTY Accent | available |  |
-| Lithuanian | lt | Latn | QWERTY Accent | available |  |
+| Latvian | lv | Latn | Intl Accent | available |  |
+| Lithuanian | lt | Latn | Intl Accent | available |  |
 | Macedonian | mk | Cyrl | Cyrillic | available |  |
 | Malay | ms | Latn | QWERTY Intl | available |  |
 | Malayalam | ml | Mlym | Malayalam | available |  |
-| Maltese | mt | Latn | QWERTY Accent | available |  |
+| Maltese | mt | Latn | Intl Accent | available |  |
 | Marathi | mr | Deva | Devanagari InScript | available |  |
 | Mongolian | mn | Cyrl | Cyrillic | available |  |
-| Norwegian | no | Latn | QWERTY Accent | available |  |
+| Norwegian | no | Latn | Intl Accent | available |  |
 | Odia | or | Orya | Odia | available |  |
 | Persian | fa | Arab | Arabic script | available |  |
-| Polish | pl | Latn | QWERTY Accent | available |  |
+| Polish | pl | Latn | Intl Accent | available |  |
 | Portuguese | pt | Latn | Portuguese QWERTY | available |  |
 | Punjabi | pa | Guru | Gurmukhi | available |  |
-| Romanian | ro | Latn | QWERTY Accent | available |  |
+| Romanian | ro | Latn | Intl Accent | available |  |
 | Russian | ru | Cyrl | Cyrillic | available |  |
 | Serbian | sr | Cyrl | Cyrillic | available |  |
 | Sinhala | si | Sinh | Sinhala | available |  |
 | Slovak | sk | Latn | QWERTZ | available |  |
 | Slovenian | sl | Latn | QWERTZ | available |  |
 | Spanish | es | Latn | Spanish QWERTY | available |  |
-| Swedish | sv | Latn | QWERTY Accent | available |  |
+| Swedish | sv | Latn | Intl Accent | available |  |
 | Tajik | tg | Cyrl | Cyrillic | available |  |
 | Tamil | ta | Taml | Tamil | available |  |
 | Tatar | tt | Cyrl | Cyrillic | available |  |
 | Telugu | te | Telu | Telugu | available |  |
 | Thai | th | Thai | Thai Kedmanee | available |  |
 | Turkish | tr | Latn | Turkish QWERTY | available |  |
-| Turkmen | tk | Latn | QWERTY Accent | available |  |
+| Turkmen | tk | Latn | Intl Accent | available |  |
 | Ukrainian | uk | Cyrl | Cyrillic | available |  |
 | Urdu | ur | Arab | Arabic script | available |  |
-| Uzbek | uz | Latn | QWERTY Accent | available |  |
+| Uzbek | uz | Latn | Intl Accent | available |  |
 | Vietnamese | vi | Latn | Vietnamese Telex | available |  |
 
 ## Common accent audit

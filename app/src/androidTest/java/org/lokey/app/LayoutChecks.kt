@@ -527,7 +527,7 @@ object LayoutChecks {
                         open();await { node(english)!=null && node(russian)==null };action(english);action("space")
                         for(key in "qwe") action(key.toString())
                         await { value()=="Ciao йцу qwe" }
-                        val derived=KeyboardLayouts.automatic().id
+                        val derived=prefs.suggestedLayout.id
                         val resolved=context.layoutName(KeyboardLayouts.find(derived))
                         val automatic="${context.tr("Automatic")} · $resolved"
                         val other=if(derived=="cyrillic") "qwerty" else "cyrillic"

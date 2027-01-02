@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"Postavitev %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s točke · %2$s najboljša kombinacija"</string>
     <string name="ui_1_s_variants">"Različice %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · Jezik naprave"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, drži za %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, pridržite za snemanje, potisnite navzgor za zaklepanje"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s kombinacija ×%3$s %4$s točke"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"NATANČNOST"</string>
     <string name="ui_accent">"Barva poudarka"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Naglas %1$s · Pismo za sestavljanje · Prostor za dobesedno"</string>
-    <string name="ui_accent_menus">"Naglasna znamenja"</string>
     <string name="ui_adaptive_letter_sizes">"Prilagodljive velikosti črk"</string>
     <string name="ui_add_1_s_in_lokey_models">"Dodajte %1$s v Lokey → Modeli"</string>
     <string name="ui_add_key">"Dodaj tipko tipkovnice"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Vhodni krediti"</string>
     <string name="ui_intelligent_typing_private_by_design">"Inteligentno tipkanje. Zasebno po zasnovi."</string>
     <string name="ui_intl_dead_keys">"Intl · mrtve tipke"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · držite L za \' ali \"; držite Q za ` ali ~. Mrtve tipke: \' + e → é, ` + e → è, \' + preslednica → \'.\nAccent · skupni meniji za naglas, z dodatnimi črkami za vaš jezik."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · držite L za \' ali \"; držite Q za ` ali ~. Mrtve tipke: \' + e → é, ` + e → è, \' + preslednica → \'.\nIntl Accent · skupni meniji za naglas, z dodatnimi črkami za vaš jezik."</string>
     <string name="ui_invalid_mp3_bitrate">"Neveljavna bitna hitrost MP3"</string>
     <string name="ui_invalid_mp3_rate">"Neveljavna hitrost MP3"</string>
     <string name="ui_invalid_resumed_response">"Neveljaven nadaljevani odgovor"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Politika zasebnosti"</string>
     <string name="ui_provider_logo_sources">"Viri logotipa ponudnika"</string>
     <string name="ui_purple">"Vijolična"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Naglasna znamenja"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"V čakalni vrsti"</string>
     <string name="ui_qwen_audio_encoder">"Avdio kodirnik Qwen"</string>

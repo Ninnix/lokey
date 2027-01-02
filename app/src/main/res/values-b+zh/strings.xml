@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"%1$s布局：%2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s积分·%2$s最佳组合"</string>
     <string name="ui_1_s_variants">"%1$s变体"</string>
-    <string name="ui_1_s_device_language">"%1$s·设备语言"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s，保留为%2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s，按住录音，向上滑动锁定"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s 组合 ×%3$s %4$s 分"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"准确性"</string>
     <string name="ui_accent">"强调色"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"重音%1$s·要撰写的字母·文字的空格"</string>
-    <string name="ui_accent_menus">"附加符号"</string>
     <string name="ui_adaptive_letter_sizes">"自适应字母大小"</string>
     <string name="ui_add_1_s_in_lokey_models">"在Lokey→型号中添加%1$s"</string>
     <string name="ui_add_key">"添加键盘按键"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"输入积分"</string>
     <string name="ui_intelligent_typing_private_by_design">"智能打字。设计上的私密性。"</string>
     <string name="ui_intl_dead_keys">"Intl · 组合键"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · 按住 L 表示 \' 或 \"；按住 Q 表示 ` 或 ~。死键：\' + e → é、` + e → è、\' + Space → \'。\nAccent · 共享重音菜单，带有适合您的语言的额外字母。"</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · 按住 L 表示 \' 或 \"；按住 Q 表示 ` 或 ~。死键：\' + e → é、` + e → è、\' + Space → \'。\nIntl Accent · 共享重音菜单，带有适合您的语言的额外字母。"</string>
     <string name="ui_invalid_mp3_bitrate">"无效的MP3比特率"</string>
     <string name="ui_invalid_mp3_rate">"MP3速率无效"</string>
     <string name="ui_invalid_resumed_response">"无效的恢复响应"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"隐私政策"</string>
     <string name="ui_provider_logo_sources">"提供商标识源"</string>
     <string name="ui_purple">"紫色"</string>
-    <string name="ui_qwerty_accent">"QWERTY · 附加符号"</string>
     <string name="ui_qwerty_intl">"QWERTY 国际"</string>
     <string name="ui_queued">"排队"</string>
     <string name="ui_qwen_audio_encoder">"Qwen音频编码器"</string>

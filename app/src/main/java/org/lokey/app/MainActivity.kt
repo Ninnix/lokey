@@ -343,7 +343,7 @@ class MainActivity : Activity() {
 
     private fun layoutRow(group:LinearLayout) {
         val layout=prefs.currentLayout
-        settingsRow(group,pageTitle("layout"),FeelIcon.Kind.Keyboard,value=if(layout.id=="qwerty") "QWERTY" else layoutName(layout),
+        settingsRow(group,pageTitle("layout"),FeelIcon.Kind.Keyboard,value=layoutName(layout),
             description=tr("Keyboard layout settings")) {
             layoutParent=page;show("layout")
         }
@@ -793,8 +793,8 @@ class MainActivity : Activity() {
         val language=button("") {
             startActivityForResult(Intent(this,LanguageActivity::class.java).putExtra("select",true),12)
         }.apply {
-            textSize=13f;contentDescription=tr("Automatic model language");isFocusable=true
-            minHeight=dp(44);maxWidth=dp(154);compoundDrawablePadding=dp(6)
+            textSize=15f;contentDescription=tr("Automatic model language");isFocusable=true
+            minHeight=dp(48);maxWidth=dp(164);compoundDrawablePadding=dp(6)
             setPadding(dp(10),dp(6),dp(10),dp(6))
             setCompoundDrawablesRelativeWithIntrinsicBounds(null,null,FeelIcon(FeelIcon.Kind.Down,dp(14),muted),null)
         }
@@ -842,7 +842,7 @@ class MainActivity : Activity() {
             if(language.tag!=current) {
                 language.tag=current
                 val name=tr(current.name)
-                language.text=getString(R.string.flag_label,current.flag(),name)
+                language.text=languageLabel(current)
                 if(Build.VERSION.SDK_INT>=30) language.stateDescription=name
             }
         }

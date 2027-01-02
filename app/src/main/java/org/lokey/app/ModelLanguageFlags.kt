@@ -12,6 +12,8 @@ private val speakerOrder="en zh hi es ar fr pt ru id de ja vi tr fil yue fa ko t
 
 internal fun ModelLanguages.Language.flag()=regionFlag(ULocale.addLikelySubtags(ULocale.forLanguageTag(code)).country)
 
+internal fun Context.languageLabel(language:ModelLanguages.Language)=getString(R.string.flag_label,language.flag(),tr(language.name))
+
 internal fun Context.modelLanguageFlags(languages:List<ModelLanguages.Language>,centered:Boolean=false)=TextView(this).apply {
     val ordered=languages.sortedBy { speakerOrder[it.base] ?: Int.MAX_VALUE }
     text=ordered.joinToString(" ") { it.flag() }

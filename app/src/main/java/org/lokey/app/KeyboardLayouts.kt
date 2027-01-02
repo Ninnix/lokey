@@ -85,7 +85,7 @@ object KeyboardLayouts {
     val all=listOf(
         Layout("intl","QWERTY Intl",latinRows,family="qwerty",variant="Intl · dead keys",composer="dead",
             alternates=variants("l" to "'\"","k" to ":;","m" to "<>/","p" to "|\\","o" to "=+","9" to "[{","0" to "]}","q" to "`~")),
-        Layout("qwerty","QWERTY Accent",latinRows,family="qwerty",variant="Accent",alternates=variants("p" to "'")),
+        Layout("qwerty","Intl Accent",latinRows,family="qwerty",variant="Intl Accent",alternates=variants("p" to "'")),
         Layout("spanish","Español · Spanish",rows("qwertyuiop","asdfghjklñ","zxcvbnm"),family="qwerty",variant="Spanish",alternates=variants("a" to "áàäâã","e" to "éèêë","i" to "íìïî","o" to "óòôöõ","u" to "úüùû")),
         Layout("portuguese","Português · Portuguese",rows("qwertyuiop","asdfghjklç","zxcvbnm"),family="qwerty",variant="Portuguese",alternates=variants("a" to "áàâãä","e" to "éêèë","o" to "óôõòö")),
         Layout("turkish","Türkçe · Turkish",rows("qwertyuıopğü","asdfghjklşi","zxcvbnmöç"),family="qwerty",variant="Turkish"),
@@ -139,7 +139,12 @@ object KeyboardLayouts {
         val locales=Resources.getSystem().configuration.locales
         return if(locales.isEmpty) Locale.getDefault() else locales[0]
     }
-    fun automatic():Layout=forLocale(deviceLocale())
+    fun automatic(language:String,device:Locale=deviceLocale()):Layout {
+        val selected=LanguageLayouts.all[language]
+        // Keep regional variants such as Canadian French when the language matches.
+        if(selected?.layout==null || selected===LanguageLayouts.forCode(device.toLanguageTag())) return forLocale(device)
+        return find(selected.layout)
+    }
     fun predictionLanguage(before:String,hint:String?):String? {
         val letter=before.lastOrNull { it.isLetter() } ?: return hint
         return when(Character.UnicodeScript.of(letter.code)) {
@@ -156,6 +161,7 @@ object KeyboardLayouts {
         }
     }
     fun display(value:String):String {
+        if(value=="\u200b") return "␣"
         if(value=="\u200c") return "½"
         if(value=="\u200d") return "↔"
         val type=value.firstOrNull()?.let { Character.getType(it) }

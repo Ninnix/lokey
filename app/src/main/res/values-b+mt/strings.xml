@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"Tqassim %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"%1$s punti · %2$s aħjar combo"</string>
     <string name="ui_1_s_variants">"Varjanti %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · Lingwa tal-apparat"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, żomm għal %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, żomm biex tirrekordja, żżerżaq \'il fuq biex tissakkar"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s kombo ×%3$s %4$s punti"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"EŻATEĊITÀ"</string>
     <string name="ui_accent">"Kulur tal-aċċent"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Aċċent %1$s · Ittra biex tikkomponi · Spazju għal letterali"</string>
-    <string name="ui_accent_menus">"Aċċenti"</string>
     <string name="ui_adaptive_letter_sizes">"Daqsijiet tal-ittri adattivi"</string>
     <string name="ui_add_1_s_in_lokey_models">"Żid %1$s f\'Lokey → Mudelli"</string>
     <string name="ui_add_key">"Żid iċ-ċavetta tat-tastiera"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Krediti tal-input"</string>
     <string name="ui_intelligent_typing_private_by_design">"Ittajpjar intelliġenti. Privat bid-disinn."</string>
     <string name="ui_intl_dead_keys">"Intl · tasti mejta"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · żomm L għal \' jew \"; żomm Q għal ` jew ~. Ċwievet mejta: \' + e → é, ` + e → è, \' + Spazju → \'.\nAċċent · menus tal-aċċent kondiviżi, b\'ittri żejda għal-lingwa tiegħek."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · żomm L għal \' jew \"; żomm Q għal ` jew ~. Ċwievet mejta: \' + e → é, ` + e → è, \' + Spazju → \'.\nIntl Accent · menus tal-aċċent kondiviżi, b\'ittri żejda għal-lingwa tiegħek."</string>
     <string name="ui_invalid_mp3_bitrate">"Bitrate MP3 invalida"</string>
     <string name="ui_invalid_mp3_rate">"Rata MP3 mhux valida"</string>
     <string name="ui_invalid_resumed_response">"Tkomplija t-tweġiba invalida"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Politika ta\' privatezza"</string>
     <string name="ui_provider_logo_sources">"Sorsi tal-logo tal-fornitur"</string>
     <string name="ui_purple">"Vjola"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Aċċenti"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"Fil-kju"</string>
     <string name="ui_qwen_audio_encoder">"Encoder tal-awdjo Qwen"</string>

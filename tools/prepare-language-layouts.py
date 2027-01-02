@@ -104,7 +104,7 @@ def generate(download):
         target=SCRIPT_NAMES[script];status='available';note=''
         if script=='Latn':
             layout=SPECIAL.get(code,'qwerty' if extra or not required else 'intl')
-            target={'azerty':'AZERTY','qwertz':'QWERTZ','spanish':'Spanish QWERTY','portuguese':'Portuguese QWERTY','turkish':'Turkish QWERTY','vietnamese':'Vietnamese Telex','intl':'QWERTY Intl','qwerty':'QWERTY Accent'}[layout]
+            target={'azerty':'AZERTY','qwertz':'QWERTZ','spanish':'Spanish QWERTY','portuguese':'Portuguese QWERTY','turkish':'Turkish QWERTY','vietnamese':'Vietnamese Telex','intl':'QWERTY Intl','qwerty':'Intl Accent'}[layout]
             if required:
                 options=collections.defaultdict(list)
                 for c in extra:
@@ -169,7 +169,7 @@ def generate(download):
     (ROOT/'artifacts/language-layout-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     lines=['# Language and keyboard mapping','','Lokey maps each dictation language to a default script and keyboard. Available means the audited main alphabet or a working script converter is present. Prediction quality and regional typing conventions vary.','',
         'Script defaults and main character inventories use [Unicode CLDR 49](https://github.com/unicode-org/cldr/tree/release-49). Language codes use ISO 639. Regional scripts can differ from the default shown here. A parent-language inventory is evidence for its shared script, not proof of a dialect\'s complete spelling system.','',
-        'QWERTY Intl appears before QWERTY Accent. Plain Latin alphabets use Intl; accented Latin alphabets share Accent unless a regional layout or composing method is more appropriate. Common accent menus are retained only where a mapped language uses the character. Additional alphabet characters are offered for the selected language.','',
+        'QWERTY Intl appears before Intl Accent. Plain Latin alphabets use Intl; accented Latin alphabets share Intl Accent unless a regional layout or composing method is more appropriate. Common accent menus are retained only where a mapped language uses the character. Additional alphabet characters are offered for the selected language.','',
         '## Complete mapping','','| Language | Code | Script | Target keyboard | Status | Notes |','| --- | --- | --- | --- | --- | --- |']
     for r in rows: lines.append('| '+' | '.join(str(r[x] or '') for x in ['name','code','script','target','status','note'])+' |')
     lines+=['','## Common accent audit','','Removed from common menus: '+' '.join(removed)+'. These have no main-alphabet witness in the audited catalog; this is not a claim about all languages outside the catalog.','','| Key | Character | Mapped languages using it |','| --- | --- | --- |']

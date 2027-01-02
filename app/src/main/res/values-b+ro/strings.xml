@@ -14,7 +14,6 @@
     <string name="ui_1_s_layout_2_s">"Aspect %1$s: %2$s"</string>
     <string name="ui_1_s_points_2_s_best_combo">"Puncte %1$s · %2$s cea mai bună combinație"</string>
     <string name="ui_1_s_variants">"Variante %1$s"</string>
-    <string name="ui_1_s_device_language">"%1$s · Limba dispozitivului"</string>
     <string name="ui_1_s_hold_for_2_s">"%1$s, țineți apăsat pentru %2$s"</string>
     <string name="ui_1_s_hold_to_record_slide_up_to_lock">"%1$s, țineți apăsat pentru a înregistra, glisați în sus pentru a bloca"</string>
     <string name="ui_1_s_2_s_combo_3_s_4_s_pts">"+%1$s · %2$s combinație ×%3$s %4$s puncte"</string>
@@ -40,7 +39,6 @@
     <string name="ui_accuracy">"PRECIZIE"</string>
     <string name="ui_accent">"Culoare de accent"</string>
     <string name="ui_accent_1_s_letter_to_compose_space_for_literal">"Accent %1$s · Literă de compus · Spațiu pentru literal"</string>
-    <string name="ui_accent_menus">"Diacritice"</string>
     <string name="ui_adaptive_letter_sizes">"Dimensiuni adaptive ale literelor"</string>
     <string name="ui_add_1_s_in_lokey_models">"Adăugați %1$s în Lokey → Modele"</string>
     <string name="ui_add_key">"Adăugați tasta de la tastatură"</string>
@@ -205,7 +203,7 @@
     <string name="ui_input_credits">"Credite de intrare"</string>
     <string name="ui_intelligent_typing_private_by_design">"Tastare inteligentă. Privat prin design."</string>
     <string name="ui_intl_dead_keys">"Intl · taste moarte"</string>
-    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · țineți apăsat L pentru \' sau \"; țineți apăsat Q pentru ` sau ~. Taste nefuncționale: \' + e → é, ` + e → è, \' + Spațiu → \'.\nAcent · meniuri de accent partajate, cu litere suplimentare pentru limba dvs."</string>
+    <string name="ui_intl_hold_l_for_or_hold_q_for_or_dead_keys_e_e_space_accent_share">"Intl · țineți apăsat L pentru \' sau \"; țineți apăsat Q pentru ` sau ~. Taste nefuncționale: \' + e → é, ` + e → è, \' + Spațiu → \'.\nIntl Accent · meniuri de accent partajate, cu litere suplimentare pentru limba dvs."</string>
     <string name="ui_invalid_mp3_bitrate">"Rată de biți MP3 nevalidă"</string>
     <string name="ui_invalid_mp3_rate">"Rată MP3 nevalidă"</string>
     <string name="ui_invalid_resumed_response">"Răspuns reluat nevalid"</string>
@@ -318,7 +316,6 @@
     <string name="ui_privacy_policy">"Politica de confidențialitate"</string>
     <string name="ui_provider_logo_sources">"Surse sigle ale furnizorului"</string>
     <string name="ui_purple">"Violet"</string>
-    <string name="ui_qwerty_accent">"QWERTY · Diacritice"</string>
     <string name="ui_qwerty_intl">"QWERTY Intl"</string>
     <string name="ui_queued">"În coadă"</string>
     <string name="ui_qwen_audio_encoder">"codificator audio Qwen"</string>
